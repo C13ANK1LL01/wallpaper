@@ -13,7 +13,7 @@ partial class Gallery : Form {
  string data=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"C13ANK1LL","WallpaperData");
  WebView2 web=new WebView2();
  FlowLayoutPanel bar=new FlowLayoutPanel();
- Button online,library,atomic;
+ Button online,library;
  [DllImport("user32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
  static extern bool SystemParametersInfo(int action,int param,string path,int flags);
  [STAThread] static void Main(){ Application.EnableVisualStyles(); Application.Run(new Gallery()); }
@@ -28,11 +28,6 @@ partial class Gallery : Form {
  bar.Dock=DockStyle.Top;bar.AutoSize=true;bar.Padding=new Padding(10,6,10,6);bar.Enabled=false;
  bar.Controls.Add(new Label{Text="AFTERDARK   /   WALLPAPERS",AutoSize=true,Padding=new Padding(5,9,20,0),ForeColor=Color.Thistle,Font=new Font("Segoe UI",10,FontStyle.Bold)});
  online=Add("Live gallery",delegate{web.CoreWebView2.Navigate(site);});
- atomic=Add("Atomic Heart (2023)",delegate{
- if(web.CoreWebView2.Source.StartsWith(site))web.CoreWebView2.ExecuteScriptAsync("window.afterdarkAtomic && window.afterdarkAtomic()");
- else web.CoreWebView2.Navigate(site+"?collection=atomic");
- });
- Add("Offline",delegate{web.CoreWebView2.Navigate(local+"index.html?atomic");});
  library=Add("On this PC",delegate{web.CoreWebView2.Navigate(local+"index.html");});
  Add("Refresh",delegate{web.Reload();});
  check=Add("Check for updates",delegate{CheckNow(true);});schedule.Tick+=delegate{CheckNow(false);};
@@ -49,9 +44,8 @@ partial class Gallery : Form {
  c.NavigationStarting+=(s,e)=>{if(!e.Uri.StartsWith(local)&&!e.Uri.StartsWith(site))e.Cancel=true;};
  c.NavigationCompleted+=(s,e)=>{
  bool disk=c.Source.StartsWith(local);
- online.BackColor=disk?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
+ online.BackColor=disk&&!c.Source.Contains("?atomic")?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  bool game=c.Source.StartsWith(local+"index.html?atomic");
- atomic.BackColor=game?Color.DarkSlateBlue:Color.FromArgb(40,35,53);
  if(e.IsSuccess&&c.Source.StartsWith(site))c.ExecuteScriptAsync(AtomicScript()+(c.Source.Contains("?collection=atomic")?";window.afterdarkAtomic && window.afterdarkAtomic();":""));
  library.BackColor=!disk||game?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  if(!e.IsSuccess&&!disk&&e.WebErrorStatus!=CoreWebView2WebErrorStatus.OperationCanceled)c.Navigate(local+"index.html?atomic");

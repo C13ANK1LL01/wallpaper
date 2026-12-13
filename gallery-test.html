@@ -5,7 +5,7 @@ document.getElementById('grid').innerHTML=original
 </script>
 <script src="test-atomic.js"></script>
 <script>
-function verify(n){if(document.querySelectorAll('#grid article').length!==n||document.getElementById('count').textContent!==String(n)||document.querySelectorAll('#grid h3').length!==1)throw Error('Unexpected gallery layout '+n)}
+function verify(n){if(document.querySelectorAll('#grid article').length!==n||document.getElementById('count').textContent!==String(n)||document.querySelectorAll('#grid h3').length!==1||document.querySelector('#grid h3').style.display!=='none'||document.getElementById('title').textContent!=='Atomic Heart (2023)')throw Error('Unexpected gallery layout '+n)}
 verify(40)
 const g=document.getElementById('grid')
 g.innerHTML=original

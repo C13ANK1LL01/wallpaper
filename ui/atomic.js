@@ -54,6 +54,10 @@ function sync(){
  sorted.sort((a,b)=>a.querySelector('b').textContent.localeCompare(b.querySelector('b').textContent,undefined,{numeric:true})).forEach(a=>grid.insertBefore(a,next))
  }
  }
+ if(atomic&&!fav){
+   if(title.textContent!==game)title.textContent=game
+   if(heading)heading.style.display='none'
+ }else if(heading)heading.style.removeProperty('display')
  if(atomic||fav)count.textContent=String(grid.querySelectorAll('article').length)
  }finally{observer.observe(grid,{childList:true});observer.observe(title,{childList:true,subtree:true})}
 }
