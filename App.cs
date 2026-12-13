@@ -27,7 +27,7 @@ partial class Gallery : Form {
  BackColor=Color.FromArgb(17,14,26);Font=new Font("Segoe UI",10);
  bar.Dock=DockStyle.Top;bar.AutoSize=true;bar.Padding=new Padding(10,6,10,6);bar.Enabled=false;
  bar.Controls.Add(new Label{Text="AFTERDARK   /   WALLPAPERS",AutoSize=true,Padding=new Padding(5,9,20,0),ForeColor=Color.Thistle,Font=new Font("Segoe UI",10,FontStyle.Bold)});
- online=Add("Live gallery",delegate{web.CoreWebView2.Navigate(site+"?collection=atomic");});
+ online=Add("Live gallery",delegate{web.CoreWebView2.Navigate(site);});
  library=Add("On this PC",delegate{web.CoreWebView2.Navigate(local+"index.html");});
  Add("Refresh",delegate{web.Reload();});
  check=Add("Check for updates",delegate{CheckNow(true);});schedule.Tick+=delegate{CheckNow(false);};
@@ -71,7 +71,13 @@ partial class Gallery : Form {
  string msg=e.TryGetWebMessageAsString();
  var list=new System.Collections.Generic.List<string>();
  foreach(string path in Directory.GetFiles(Path.Combine(root,"Wallpapers")))if(ImageFile(path))list.Add(Path.GetFileName(path));
- if(msg=="list"){if(e.Source.StartsWith(local+"index.html?atomic"))LoadShots();foreach(string n in list)c.PostWebMessageAsString(n);return;}
+ if(msg=="list"){if(e.Source.StartsWith(local+"index.html?atomic"))LoadShots();
+ else {
+ var bundled=new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
+ for(int i=0;i<artNames.Length+shotNames.Length;i++)bundled.Add(AtomicFile(i));
+ list.RemoveAll(n=>bundled.Contains(n));
+ }
+ foreach(string n in list)c.PostWebMessageAsString(n);return;}
  if(!list.Contains(msg))return;
  string file=Path.Combine(root,"Wallpapers",msg);
  if(MessageBox.Show(this,"Set "+msg+" as your desktop background?","Afterdark",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
@@ -81,7 +87,7 @@ partial class Gallery : Form {
  }catch(Exception ex){MessageBox.Show(ex.Message);}
  };
  c.SetVirtualHostNameToFolderMapping("pictures.invalid",Path.Combine(root,"Wallpapers"),CoreWebView2HostResourceAccessKind.DenyCors);
- bar.Enabled=true;c.Navigate(site+"?collection=atomic");LoadShots();
+ bar.Enabled=true;c.Navigate(site);LoadShots();
  schedule.Start();CheckNow(false);
  }catch(Exception ex){MessageBox.Show("Check Microsoft Edge WebView2 Runtime installation.\n"+ex.Message);Close();}
  }
@@ -107,7 +113,7 @@ partial class Gallery : Form {
  string temp=target+"."+Guid.NewGuid().ToString("N")+".tmp";
  try{File.WriteAllBytes(temp,bytes);File.Move(temp,target);}finally{if(File.Exists(temp))File.Delete(temp);}
  });
- if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local))web.CoreWebView2.PostWebMessageAsString(name);
+ if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local+"index.html?atomic"))web.CoreWebView2.PostWebMessageAsString(name);
  }catch(Exception){missing++;}
  }
  if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local+"index.html?atomic"))web.CoreWebView2.PostWebMessageAsString(":shots:"+urls.Length+":"+missing);
