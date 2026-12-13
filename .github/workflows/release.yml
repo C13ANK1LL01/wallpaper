@@ -11,6 +11,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check merged Atomic Heart grid in Chrome
+        shell: powershell
+        run: |
+          $items=1..33 | ForEach-Object { $n=if($_ -le 6){"Art $_"}else{"Screenshot $_"}; '["'+$n+'","data:,","'+$_+'.jpg",""]' }
+          $js=[IO.File]::ReadAllText("$pwd\ui\atomic.js").Replace('/*LOCAL_ITEMS*/[]','['+($items -join ',')+']')
+          [IO.File]::WriteAllText("$pwd\test-atomic.js",$js)
+          $url=([uri](Resolve-Path .\gallery-test.html).Path).AbsoluteUri
+          $dom=& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --headless --disable-gpu "--user-data-dir=$env:RUNNER_TEMP\gallery-test" --virtual-time-budget=4000 --dump-dom $url | Out-String
+          if(!$dom.Contains('data-passed="yes"')){throw 'Merged gallery test failed'}
+          Write-Host 'Verified 40 cards, 27 screenshot matches and one heading after redraw'
       - name: Build and publish stable release
         shell: powershell
         env:

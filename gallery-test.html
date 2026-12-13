@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><input id="q"><select id="order"><option>Featured</option><option>A-Z</option></select><select id="sub"></select><h2 id="title">Atomic Heart</h2><span id="count">7</span><div id="grid"></div>
+<script>
+const original='<h3 class="game-heading">Atomic Heart (2023)</h3>'+'<article><b>Original</b></article>'.repeat(7)
+document.getElementById('grid').innerHTML=original
+</script>
+<script src="test-atomic.js"></script>
+<script>
+function verify(n){if(document.querySelectorAll('#grid article').length!==n||document.getElementById('count').textContent!==String(n)||document.querySelectorAll('#grid h3').length!==1)throw Error('Unexpected gallery layout '+n)}
+verify(40)
+const g=document.getElementById('grid')
+g.innerHTML=original
+setTimeout(()=>{
+ verify(40)
+ document.getElementById('q').value='Screenshot'
+ g.innerHTML=''
+ setTimeout(()=>{
+ verify(27)
+ document.getElementById('q').value=''
+ g.innerHTML=original
+ setTimeout(()=>{verify(40);document.body.dataset.passed='yes'},100)
+ },100)
+},100)
+</script>

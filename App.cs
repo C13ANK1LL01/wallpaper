@@ -28,7 +28,11 @@ partial class Gallery : Form {
  bar.Dock=DockStyle.Top;bar.AutoSize=true;bar.Padding=new Padding(10,6,10,6);bar.Enabled=false;
  bar.Controls.Add(new Label{Text="AFTERDARK   /   WALLPAPERS",AutoSize=true,Padding=new Padding(5,9,20,0),ForeColor=Color.Thistle,Font=new Font("Segoe UI",10,FontStyle.Bold)});
  online=Add("Live gallery",delegate{web.CoreWebView2.Navigate(site);});
- atomic=Add("Atomic Heart (2023)",delegate{web.CoreWebView2.Navigate(local+"index.html?atomic");});
+ atomic=Add("Atomic Heart (2023)",delegate{
+ if(web.CoreWebView2.Source.StartsWith(site))web.CoreWebView2.ExecuteScriptAsync("window.afterdarkAtomic && window.afterdarkAtomic()");
+ else web.CoreWebView2.Navigate(site+"?collection=atomic");
+ });
+ Add("Offline",delegate{web.CoreWebView2.Navigate(local+"index.html?atomic");});
  library=Add("On this PC",delegate{web.CoreWebView2.Navigate(local+"index.html");});
  Add("Refresh",delegate{web.Reload();});
  check=Add("Check for updates",delegate{CheckNow(true);});schedule.Tick+=delegate{CheckNow(false);};
@@ -48,9 +52,9 @@ partial class Gallery : Form {
  online.BackColor=disk?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  bool game=c.Source.StartsWith(local+"index.html?atomic");
  atomic.BackColor=game?Color.DarkSlateBlue:Color.FromArgb(40,35,53);
- if(e.IsSuccess&&c.Source.StartsWith(site))c.ExecuteScriptAsync(AtomicScript());
+ if(e.IsSuccess&&c.Source.StartsWith(site))c.ExecuteScriptAsync(AtomicScript()+(c.Source.Contains("?collection=atomic")?";window.afterdarkAtomic && window.afterdarkAtomic();":""));
  library.BackColor=!disk||game?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
- if(!e.IsSuccess&&!disk&&e.WebErrorStatus!=CoreWebView2WebErrorStatus.OperationCanceled)c.Navigate(local+"index.html");
+ if(!e.IsSuccess&&!disk&&e.WebErrorStatus!=CoreWebView2WebErrorStatus.OperationCanceled)c.Navigate(local+"index.html?atomic");
  };
  c.DownloadStarting+=(s,e)=>{
  downloads++;var active=e.DownloadOperation;bool counted=true;active.StateChanged+=delegate{if(counted&&active.State!=CoreWebView2DownloadState.InProgress){counted=false;downloads--;}}; 
@@ -65,7 +69,7 @@ partial class Gallery : Form {
  c.WebMessageReceived+=(s,e)=>{
  if(e.Source.StartsWith(site)){
  string request=e.WebMessageAsJson;
- for(int i=0;i<6;i++)if(request=="\"atomic:"+i+"\"")c.Navigate(local+"index.html?atomic#"+i);
+ for(int i=0;i<6+shotUrls.Length;i++)if(request=="\"export:"+i+"\"")ExportAtomic(i);
  return;
  }
  if(!e.Source.StartsWith(local))return;
@@ -83,7 +87,7 @@ partial class Gallery : Form {
  }catch(Exception ex){MessageBox.Show(ex.Message);}
  };
  c.SetVirtualHostNameToFolderMapping("pictures.invalid",Path.Combine(root,"Wallpapers"),CoreWebView2HostResourceAccessKind.DenyCors);
- bar.Enabled=true;c.Navigate(local+"index.html?atomic");
+ bar.Enabled=true;c.Navigate(site+"?collection=atomic");LoadShots();
  schedule.Start();CheckNow(false);
  }catch(Exception ex){MessageBox.Show("Check Microsoft Edge WebView2 Runtime installation.\n"+ex.Message);Close();}
  }
@@ -92,7 +96,7 @@ partial class Gallery : Form {
  if(loadingShots)return;
  loadingShots=true;downloads++;
  try{
- string[] urls=new string[]{/*STEAM_SCREENSHOTS*/};
+ string[] urls=shotUrls;
  int index=0,missing=0;
  foreach(string address in urls){
  if(IsDisposed)return;
@@ -115,11 +119,34 @@ partial class Gallery : Form {
  if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local+"index.html?atomic"))web.CoreWebView2.PostWebMessageAsString(":shots:"+urls.Length+":"+missing);
  }finally{downloads--;loadingShots=false;}
  }
+ readonly string[] shotUrls=new string[]{/*STEAM_SCREENSHOTS*/};
+ readonly string[] artNames={"Chelomey","Hedgie","Twins-Overlook","Twins-Theatre","Vavilov","Winter-Station"};
+ string AtomicFile(int i){return i<6?artNames[i]+".jpg":"Atomic Heart - Game Screenshot "+(i-5).ToString("00")+".jpg";}
+ async void ExportAtomic(int i){
+ string file=AtomicFile(i),path=Path.Combine(root,"Wallpapers",file);
+ using(var dialog=new SaveFileDialog{FileName=file,Filter="JPEG image|*.jpg",OverwritePrompt=true}){
+ if(dialog.ShowDialog(this)!=DialogResult.OK)return;
+ string dest=dialog.FileName;
+ try{
+ if(File.Exists(path)){
+ if(!String.Equals(path,dest,StringComparison.OrdinalIgnoreCase))File.Copy(path,dest,true);
+ }else if(i>=6){
+ byte[] bytes=await System.Threading.Tasks.Task.Run(()=>Fetch(shotUrls[i-6],16777216));
+ using(var dataStream=new MemoryStream(bytes))using(var image=System.Drawing.Image.FromStream(dataStream,true,true))File.WriteAllBytes(dest,bytes);
+ }else MessageBox.Show("The installed wallpaper is missing.");
+ }catch(Exception ex){MessageBox.Show(ex.Message);}
+ }
+ }
  string AtomicScript(){
  var items=new System.Collections.Generic.List<string[]>();
  foreach(string n in new[]{"Chelomey","Hedgie","Twins-Overlook","Twins-Theatre","Vavilov","Winter-Station"}){
  string path=Path.Combine(root,"ui","Thumbnails",n+".jpg");
- items.Add(new[]{n.Replace("-"," "),File.Exists(path)?"data:image/jpeg;base64,"+Convert.ToBase64String(File.ReadAllBytes(path)):""});
+ items.Add(new[]{n.Replace("-"," "),File.Exists(path)?"data:image/jpeg;base64,"+Convert.ToBase64String(File.ReadAllBytes(path)):"",n+".jpg",""});
+ }
+ for(int i=0;i<shotUrls.Length;i++){
+ string file=AtomicFile(i+6);
+ string src=File.Exists(Path.Combine(root,"Wallpapers",file))?"https://pictures.invalid/"+Uri.EscapeDataString(file):shotUrls[i];
+ items.Add(new[]{"Game Screenshot "+(i+1).ToString("00"),src,file,shotUrls[i]});
  }
  return File.ReadAllText(Path.Combine(root,"ui","atomic.js")).Replace("/*LOCAL_ITEMS*/[]",new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(items));
  }
