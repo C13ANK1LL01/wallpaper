@@ -72,17 +72,75 @@ partial class Gallery : Form {
  static bool Inside(string a,string b){
  return (Path.GetFullPath(a).TrimEnd('\\')+"\\").StartsWith(Path.GetFullPath(b).TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase);
  }
- string CopyCloud(string source,string dest,string batch){
+ class CopyReport {
+ public int copied,existing,ignored;
+ public List<string> errors=new List<string>();
+ public HashSet<string> seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+ public HashSet<string> known=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+ }
+ async void CopyAllFolders(){
+ if(cloudBusy)return;
+ try{
+ var sources=ReadFolders();
+ if(sources.Count==0){MessageBox.Show(this,"Add a wallpaper folder first.");return;}
+ string drive=DriveRoot;
+ if(drive==null||!Directory.Exists(drive)||(CloudState(drive)&2)==0){
+ MessageBox.Show(this,"Sign in to personal OneDrive on Windows and enable Files On-Demand, then restart Afterdark.");return;
+ }
+ cloudBusy=true;downloads++;
+ try{
+ var report=new CopyReport();
+ Text="Afterdark Wallpapers | Checking existing OneDrive copies…";
+ await System.Threading.Tasks.Task.Run(()=>{
+ Directory.CreateDirectory(CatalogDir);
+ foreach(string index in Directory.GetFiles(CatalogDir,"*.list")){
+ try{
+ foreach(var row in CloudRows(index,drive)){
+ if(row[2]=="Changed since import"||row[2]=="Unavailable")continue;
+ string rel=row[0].Substring(Path.Combine(drive,"Afterdark Wallpapers").Length+1);
+ int slash=rel.IndexOf('\\');
+ if(slash>8)report.known.Add(rel.Substring(0,slash-8)+rel.Substring(slash)+"|"+row[3]);
+ }
+ }catch(Exception ex){report.errors.Add(index+" - "+ex.Message);}
+ }
+ });
+ int current=0;
+ sources.Sort((a,b)=>a.Length.CompareTo(b.Length));
+ foreach(string source in sources){
+ Text="Afterdark Wallpapers | Copying folder "+(++current)+" of "+sources.Count;
+ try{
+ if(!Directory.Exists(source)||Inside(source,drive)||Inside(drive,source)||(File.GetAttributes(source)&FileAttributes.ReparsePoint)!=0){
+ report.errors.Add(source+" - unavailable, linked or overlaps OneDrive");continue;
+ }
+ string batch=Guid.NewGuid().ToString("N");
+ string dest=Path.Combine(drive,"Afterdark Wallpapers",new DirectoryInfo(source).Name+"-"+batch.Substring(0,8));
+ await System.Threading.Tasks.Task.Run(()=>CopyCloud(source,dest,batch,report));
+ }catch(Exception ex){report.errors.Add(source+" - "+ex.Message);}
+ }
+ string details="";
+ if(report.errors.Count>0){
+ string log=Path.Combine(data,"OneDrive-copy-errors.txt");
+ try{File.WriteAllLines(log,report.errors.ToArray());details="\nDetails in "+log;}
+ catch{details="\n"+report.errors[0];}
+ }
+ if(!IsDisposed){
+ MessageBox.Show(this,report.copied+" new copies verified on disk. "+report.existing+" already copied. "+report.ignored+" other or hidden items skipped. "+report.errors.Count+" errors."+details+"\n\nKeep originals until you verify your files on OneDrive.com. Skipped files and errors are not backed up.","OneDrive copy summary");
+ if(web.CoreWebView2.Source.StartsWith(local))web.Reload();
+ }
+ }finally{cloudBusy=false;downloads--;if(!IsDisposed)Text="Afterdark Wallpapers";}
+ }catch(Exception ex){MessageBox.Show(this,"Copy incomplete. Keep your originals. "+ex.Message);}
+ }
+ string CopyCloud(string source,string dest,string batch,CopyReport report=null){
  var dirs=new Stack<string>();dirs.Push(source);
  var rows=new List<string>();
  int ignored=0,failed=0;
  Directory.CreateDirectory(CatalogDir);
- Directory.CreateDirectory(dest);
+
  string index=Path.Combine(CatalogDir,batch+".list");
- File.WriteAllText(index,dest+Environment.NewLine);
+ bool started=false;
  while(dirs.Count>0){
  string[] entries;
- try{entries=Directory.GetFileSystemEntries(dirs.Pop());}catch{failed++;continue;}
+ string dir=dirs.Pop();try{entries=Directory.GetFileSystemEntries(dir);}catch(Exception ex){failed++;if(report!=null)report.errors.Add(dir+" - "+ex.Message);continue;}
  foreach(string file in entries){
  try{
  var attrs=File.GetAttributes(file);
@@ -90,18 +148,29 @@ partial class Gallery : Form {
  if((attrs&FileAttributes.Directory)!=0){dirs.Push(file);continue;}
  if(!ImageFile(file)){ignored++;continue;}
  string rel=file.Substring(source.TrimEnd('\\').Length+1);
+ if(report!=null&&report.seen.Contains(file))continue;
+ string digest=Fingerprint(file);
+ if(report!=null&&report.known.Contains(new DirectoryInfo(source).Name+"-"+Path.DirectorySeparatorChar+rel+"|"+digest)){
+ report.existing++;report.seen.Add(file);continue;
+ }
+ if(!started){
+ Directory.CreateDirectory(dest);
+ File.WriteAllText(index,dest+Environment.NewLine);
+ started=true;
+ }
  string target=Path.Combine(dest,rel);
  Directory.CreateDirectory(Path.GetDirectoryName(target));
  File.Copy(file,target,false);
- string digest=Fingerprint(file);
+
  if(digest!=Fingerprint(target))throw new IOException("Verification failed");
  TinyPreview(file,Path.Combine(CatalogDir,digest+".jpg"));
  string row=rel+"\t"+digest+"\t"+new FileInfo(target).Length+"\t"+File.GetLastWriteTimeUtc(target).Ticks;
  File.AppendAllText(index,row+Environment.NewLine);
- rows.Add(row);
- }catch{failed++;}
+ rows.Add(row);if(report!=null){report.copied++;report.seen.Add(file);}
+ }catch(Exception ex){failed++;if(report!=null)report.errors.Add(file+" - "+ex.Message);}
  }
  }
+ if(report!=null)report.ignored+=ignored;
  return rows.Count+" wallpaper copies verified on disk. "+ignored+" other items skipped. "+failed+" errors.\n\nKeep originals until OneDrive finishes syncing and you verify them online. Skipped items and failed copies are not backed up.\n\n"+dest;
  }
  async void CloudImport(string source){
@@ -325,6 +394,7 @@ partial class Gallery : Form {
  if(!e.Source.StartsWith(local))return;
  try{
  string msg=e.TryGetWebMessageAsString();
+ if(msg=="cloud-all"){CopyAllFolders();return;}
  if(msg.StartsWith("cloud-copy:")){CloudImport(msg.Substring(11));return;}
  if(msg=="cloud-free"){FreeCloud();return;}
  if(msg=="cloud-open"){
