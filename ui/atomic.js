@@ -34,13 +34,13 @@ function sync(){
  observer.disconnect()
  try{
  const active=title.textContent.trim(),term=by('q').value.trim().toLowerCase()
- const saUrl='https://afterdark-wallpaper-downloads.halecloud131.chatgpt.site/collections/#sa-realism'
+ const saUrl='https://afterdark-wallpaper-downloads.halecloud131.chatgpt.site/collections/?v=119#sa-realism'
  let shortcut=by('sa-realism-shortcut')
  if(!shortcut){
    shortcut=document.createElement('a')
    shortcut.id='sa-realism-shortcut'
    shortcut.href=saUrl
-   shortcut.textContent='GTA San Andreas  ·  Browse 52 new 4K wallpapers  →'
+   shortcut.textContent='GTA San Andreas  ·  52 screenshot remasters in 4K  →'
    shortcut.style.cssText='background:#c4a1ff;color:#1b122b;font-weight:700;padding:12px 18px;border-radius:22px;text-decoration:none;margin:4px 0 20px'
    grid.before(shortcut)
  }
