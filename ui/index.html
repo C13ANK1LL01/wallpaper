@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>Afterdark</title>
+<style>
+*{box-sizing:border-box}body{--a:#b795ff;margin:0;padding:3vw 5vw;background:radial-gradient(ellipse at 85% 0,color-mix(in srgb,var(--a) 15%,#0d0c14),#0d0c14 70%) fixed;color:#faf9ff;font:15px Segoe UI,sans-serif;color-scheme:dark}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}b{color:var(--a);font-size:12px;letter-spacing:3px}h1{font-size:38px;letter-spacing:-1px;margin:6px 0 22px}button,select,input{font:inherit;padding:10px 16px;border:1px solid #ffffff26;background:#211f2c;color:white;border-radius:9px}button,select{cursor:pointer}button:hover,button.active{background:var(--a);color:#111}input{width:300px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin-top:24px}article{overflow:hidden;border-radius:14px;background:#1c1927;border:1px solid #ffffff18}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}footer{padding:14px;justify-content:space-between}strong{overflow-wrap:anywhere;flex:1}footer button{padding:6px 11px}dialog{background:#100e17;border:0;width:100%;height:100%;max-width:none;max-height:none;padding:0}dialog img{object-fit:contain;height:calc(100% - 82px);cursor:zoom-out}i{position:fixed;top:-50px;color:var(--a);opacity:.17;z-index:-1;animation:fall 18s linear infinite;pointer-events:none;font:26px Segoe UI Symbol}@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}small{color:#c6bfd6}
+</style>
+<header><div><b id="brand">C13ANK1LL &nbsp; / &nbsp; ON THIS PC</b><h1 id="heading">My wallpapers</h1></div><nav><select id="theme"><option>Afterdark</option><option>Atomic Heart</option><option>Vice City</option><option>Liberty Night</option><option>Tactical</option></select><button id="motion">Effects</button></nav></header>
+<nav><input type="search" placeholder="Search local wallpapers" id="query"><button id="fav">♡ Favourites</button><small id="total"></small></nav>
+<main></main>
+<dialog><img id="preview"><footer><strong id="label"></strong><button id="apply">Set desktop background</button><button id="closeBtn">Close · Esc</button></footer></dialog>
+<script>
+const $=id=>document.getElementById(id),grid=document.querySelector('main'),d=document.querySelector('dialog'),files=[],saved=new Set(JSON.parse(localStorage.saved||'[]')),bridge=window.chrome.webview
+let selected,only=false
+const url=n=>'https://pictures.invalid/'+encodeURIComponent(n)
+function show(n){selected=n;$('preview').src=url(n);$('label').textContent=n;d.showModal()}
+$('closeBtn').onclick=$('preview').onclick=()=>d.close()
+$('apply').onclick=()=>bridge.postMessage(selected)
+function draw(){
+ grid.replaceChildren()
+ for(const n of files){
+ if(only&&!saved.has(n)||!n.toLowerCase().includes($('query').value.toLowerCase()))continue
+ const card=document.createElement('article')
+ card.innerHTML='<img loading="lazy" tabindex="0"><footer><strong></strong><button></button><button>Preview</button></footer>'
+ const img=card.querySelector('img'),[heart,view]=card.querySelectorAll('button')
+ img.src=/^(Chelomey|Hedgie|Twins-Overlook|Twins-Theatre|Vavilov|Winter-Station)\.jpg$/.test(n)?'Thumbnails/'+n:url(n)
+ img.alt=n;img.onclick=view.onclick=()=>show(n);img.onkeydown=e=>{if(e.key==='Enter')show(n)}
+ card.querySelector('strong').textContent=n.replace(/\.[^.]+$/,'').replaceAll('-',' ')
+ heart.textContent=saved.has(n)?'♥':'♡';heart.title='Favourite '+n;heart.classList.toggle('active',saved.has(n))
+ heart.onclick=()=>{saved.has(n)?saved.delete(n):saved.add(n);localStorage.saved=JSON.stringify([...saved]);draw()}
+ grid.append(card)
+ }
+ $('total').textContent=grid.childElementCount+' of '+files.length
+}
+$('fav').onclick=()=>{$('fav').classList.toggle('active',only=!only);draw()}
+$('query').oninput=draw
+function paint(){
+ const t=$('theme').selectedIndex
+ localStorage.theme=t;document.body.style.setProperty('--a',['#b795ff','#ff695e','#ff79bc','#71bfff','#acc782'][t])
+ document.querySelectorAll('i').forEach(i=>i.remove())
+ const on=localStorage.motion!=='off';$('motion').textContent=on?'Effects on':'Effects off'
+ if(on)for(let j=0;j<32;j++){let i=document.createElement('i');i.textContent=['✦','⚛','♥','★','✚'][t];i.style.left=Math.random()*98+'vw';i.style.animationDelay=-Math.random()*18+'s';document.body.append(i)}
+}
+$('theme').selectedIndex=Number(localStorage.theme||0);$('theme').onchange=paint
+$('motion').onclick=()=>{localStorage.motion=localStorage.motion==='off'?'on':'off';paint()};paint()
+const atomicNames=["Chelomey.jpg", "Hedgie.jpg", "Twins-Overlook.jpg", "Twins-Theatre.jpg", "Vavilov.jpg", "Winter-Station.jpg"]
+const atomicMode=location.search==='?atomic'
+if(atomicMode){$('heading').textContent='Atomic Heart';$('brand').textContent='C13ANK1LL   /   GAME COLLECTION';$('query').placeholder='Search Atomic Heart'}
+else $('total').textContent='No other downloads yet. Find the six bundled wallpapers in Atomic Heart.'
+let frame;bridge.addEventListener('message',e=>{if(atomicNames.includes(e.data)!==atomicMode)return;
+ files.push(e.data);files.sort();
+ if(atomicMode&&location.hash==='#'+atomicNames.indexOf(e.data))show(e.data);cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)});bridge.postMessage('list')
+</script>
