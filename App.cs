@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.IO;
 using System.Drawing;
@@ -34,6 +35,76 @@ partial class Gallery : Form {
  Add("Open folder",delegate{System.Diagnostics.Process.Start(Path.Combine(root,"Wallpapers"));});
  web.Dock=DockStyle.Fill;Controls.Add(web);Controls.Add(bar);Shown+=Start;
  }
+ readonly Dictionary<string,string> linkedFiles=new Dictionary<string,string>();
+ volatile int scanId;
+ string FolderList {get{return Path.Combine(data,"wallpaper-folders.txt");}}
+ List<string> ReadFolders(){
+ return File.Exists(FolderList)?new List<string>(File.ReadAllLines(FolderList)):new List<string>();
+ }
+ void EditFolders(string request){
+ var folders=ReadFolders();
+ if(request=="add-folder"){
+ using(var picker=new FolderBrowserDialog{Description="Choose a wallpaper folder. Subfolders are included.",ShowNewFolderButton=false}){
+ if(picker.ShowDialog(this)!=DialogResult.OK)return;
+ string path=picker.SelectedPath;
+ if(folders.Exists(x=>String.Equals(x,path,StringComparison.OrdinalIgnoreCase))){
+ MessageBox.Show(this,"That folder is already in your library.");return;
+ }
+ folders.Add(path);
+ }
+ }else{
+ string path=request.Substring("remove-folder:".Length);
+ if(!folders.Contains(path))return;
+ if(MessageBox.Show(this,"Remove "+path+" from On this PC? Your files will stay on disk.","Afterdark",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+ folders.Remove(path);
+ }
+ File.WriteAllLines(FolderList,folders.ToArray());
+ web.Reload();
+ }
+ List<string> ScanFolder(string folder,out int skipped,int id){
+ var found=new List<string>();
+ var pending=new Stack<string>();pending.Push(folder);skipped=0;
+ while(pending.Count>0&&scanId==id){
+ string dir=pending.Pop();
+ try{
+ foreach(var path in Directory.EnumerateFileSystemEntries(dir)){
+ if(scanId!=id)break;
+ try{
+ var flags=File.GetAttributes(path);
+ if((flags&(FileAttributes.ReparsePoint|FileAttributes.System|FileAttributes.Hidden))!=0)continue;
+ if((flags&FileAttributes.Directory)!=0)pending.Push(path);
+ else if(ImageFile(path))found.Add(path);
+ }catch(Exception){skipped++;}
+ }
+ }catch(Exception){skipped++;}
+ }
+ found.Sort(StringComparer.OrdinalIgnoreCase);
+ return found;
+ }
+ async void ShowFolders(CoreWebView2 c,List<string> folders){
+ int id=++scanId;
+ linkedFiles.Clear();
+ var json=new System.Web.Script.Serialization.JavaScriptSerializer();
+ try{
+ c.PostWebMessageAsJson(json.Serialize(new {kind="folders",folders=folders}));
+ foreach(string path in folders){
+ int skipped=0;
+ var files=await System.Threading.Tasks.Task.Run(()=>ScanFolder(path,out skipped,id));
+ if(IsDisposed||id!=scanId||!c.Source.StartsWith(local))return;
+ var rows=new List<string[]>();
+ foreach(string file in files){
+ string key=Guid.NewGuid().ToString("N");
+ linkedFiles[key]=file;
+ rows.Add(new[]{key,file});
+ if(rows.Count==150){
+ c.PostWebMessageAsJson(json.Serialize(new{kind="images",folder=path,rows=rows}));
+ rows.Clear();
+ }
+ }
+ c.PostWebMessageAsJson(json.Serialize(new{kind="images",folder=path,rows=rows,skipped=skipped,complete=true}));
+ }
+ }catch(Exception ex){if(!IsDisposed&&id==scanId)MessageBox.Show(this,ex.Message);}
+ }
  async void Start(object sender,EventArgs args){
  try{
  Directory.CreateDirectory(data);
@@ -41,6 +112,22 @@ partial class Gallery : Form {
  await web.EnsureCoreWebView2Async(env);
  var c=web.CoreWebView2;
  c.SetVirtualHostNameToFolderMapping("afterdark.invalid",Path.Combine(root,"ui"),CoreWebView2HostResourceAccessKind.DenyCors);
+ c.AddWebResourceRequestedFilter("https://linked.invalid/*",CoreWebView2WebResourceContext.Image);
+ c.WebResourceRequested+=(sender2,ev)=>{
+ string file;
+ const string prefix="https://linked.invalid/";
+ if(!ev.Request.Uri.StartsWith(prefix))return;
+ if(c.Source.StartsWith(local)&&linkedFiles.TryGetValue(ev.Request.Uri.Substring(prefix.Length),out file)){
+ try{
+ string ext=Path.GetExtension(file).Substring(1).ToLowerInvariant();
+ if(ext=="jpg")ext="jpeg";
+ ev.Response=env.CreateWebResourceResponse(File.Open(file,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete),200,"OK","Content-Type: image/"+ext+"\r\nCache-Control: no-store");
+ return;
+ }catch(Exception){}
+ }
+ ev.Response=env.CreateWebResourceResponse(null,404,"Unavailable","");
+ };
+ c.NavigationStarting+=delegate{scanId++;linkedFiles.Clear();};
  c.NavigationStarting+=(s,e)=>{if(!e.Uri.StartsWith(local)&&!e.Uri.StartsWith(site))e.Cancel=true;};
  c.NavigationCompleted+=(s,e)=>{
  bool disk=c.Source.StartsWith(local);
@@ -69,6 +156,7 @@ partial class Gallery : Form {
  if(!e.Source.StartsWith(local))return;
  try{
  string msg=e.TryGetWebMessageAsString();
+ if(msg=="add-folder"||msg.StartsWith("remove-folder:")){EditFolders(msg);return;}
  var list=new System.Collections.Generic.List<string>();
  foreach(string path in Directory.GetFiles(Path.Combine(root,"Wallpapers")))if(ImageFile(path))list.Add(Path.GetFileName(path));
  if(msg=="list"){if(e.Source.StartsWith(local+"index.html?atomic"))LoadShots();
@@ -76,10 +164,17 @@ partial class Gallery : Form {
  var bundled=new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
  for(int i=0;i<artNames.Length+shotNames.Length;i++)bundled.Add(AtomicFile(i));
  list.RemoveAll(n=>bundled.Contains(n));
+ ShowFolders(c,ReadFolders());
  }
  foreach(string n in list)c.PostWebMessageAsString(n);return;}
+ string file;
+ if(msg.StartsWith("linked:")){
+ if(!linkedFiles.TryGetValue(msg.Substring(7),out file))return;
+ msg=Path.GetFileName(file);
+ }else{
  if(!list.Contains(msg))return;
- string file=Path.Combine(root,"Wallpapers",msg);
+ file=Path.Combine(root,"Wallpapers",msg);
+ }
  if(MessageBox.Show(this,"Set "+msg+" as your desktop background?","Afterdark",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
  string bmp=Path.Combine(data,"Desktop.bmp");
  using(var image=System.Drawing.Image.FromFile(file))image.Save(bmp,System.Drawing.Imaging.ImageFormat.Bmp);

@@ -4,6 +4,7 @@
 header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}b{color:var(--a);font-size:12px;letter-spacing:3px}h1{font-size:38px;letter-spacing:-1px;margin:6px 0 22px}button,select,input{font:inherit;padding:10px 16px;border:1px solid #ffffff26;background:#211f2c;color:white;border-radius:9px}button,select{cursor:pointer}button:hover,button.active{background:var(--a);color:#111}input{width:300px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin-top:24px}article{overflow:hidden;border-radius:14px;background:#1c1927;border:1px solid #ffffff18}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}footer{padding:14px;justify-content:space-between}strong{overflow-wrap:anywhere;flex:1}footer button{padding:6px 11px}dialog{background:#100e17;border:0;width:100%;height:100%;max-width:none;max-height:none;padding:0}dialog img{object-fit:contain;height:calc(100% - 82px);cursor:zoom-out}i{position:fixed;top:-50px;color:var(--a);opacity:.17;z-index:-1;animation:fall 18s linear infinite;pointer-events:none;font:26px Segoe UI Symbol}@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}small{color:#c6bfd6}
 </style>
 <header><div><b id="brand">C13ANK1LL &nbsp; / &nbsp; ON THIS PC</b><h1 id="heading">My wallpapers</h1></div><nav><select id="theme"><option>Afterdark</option><option>Atomic Heart</option><option>Vice City</option><option>Liberty Night</option><option>Tactical</option></select><button id="motion">Effects</button></nav></header>
+<nav id="folders" style="margin-bottom:16px"><button id="addFolder" class="active">+ Add folder</button><select id="scope" aria-label="Wallpaper folder" style="max-width:60vw"><option value="">All folders</option><option value="downloads">App downloads</option></select><button hidden id="removeFolder">Remove folder</button><small id="scan" role="status"></small></nav>
 <nav><input type="search" placeholder="Search local wallpapers" id="query"><button id="fav">♡ Favourites</button><small id="total"></small></nav>
 <nav id="filters" style="display:none;margin-top:16px"><button id="all" class="active">All</button><button id="shots">Game screenshots</button><button id="art">Artwork</button><small id="status">Loading Steam screenshots…</small></nav><main></main>
 <dialog><img id="preview"><footer><strong id="label"></strong><button id="apply">Set desktop background</button><button id="closeBtn">Close · Esc</button></footer></dialog>
@@ -13,26 +14,52 @@ let selected,only=false,mode='all'
 const shot=n=>/^Atomic Heart - (?:Game|Annihilation Instinct|Trapped in Limbo|Enchantment Under the Sea|Blood on Crystal) Screenshot \d+\.jpg$/.test(n)
 for(const id of ['all','shots','art'])$(id).onclick=()=>{mode=id;for(const k of ['all','shots','art'])$(k).classList.toggle('active',k===id);draw()}
 $('preview').onload=()=>{$('label').textContent=selected+' · '+$('preview').naturalWidth+' × '+$('preview').naturalHeight}
-const url=n=>'https://pictures.invalid/'+encodeURIComponent(n)
-function show(n){selected=n;$('preview').src=url(n);$('label').textContent=n;d.showModal()}
+const linked=new Map(),folders=new Map(),done=new Map(),scope=$('scope')
+const nameOf=n=>n.split('\\').pop()
+const sourceOf=n=>linked.has(n)?'https://linked.invalid/'+linked.get(n):'https://pictures.invalid/'+encodeURIComponent(n)
+$('addFolder').onclick=()=>bridge.postMessage('add-folder')
+$('removeFolder').onclick=()=>{if(folders.has(scope.value))bridge.postMessage('remove-folder:'+scope.value)}
+scope.onchange=()=>{ $('removeFolder').hidden=!folders.has(scope.value); draw() }
+function receiveFolder(m){
+ if(m.kind==='folders'){
+  for(const path of m.folders){
+   folders.set(path,new Set())
+   scope.add(new Option(path,path))
+  }
+ }else if(m.kind==='images'&&folders.has(m.folder)){
+  for(const [key,path] of m.rows){
+   if(!linked.has(path))files.push(path)
+   linked.set(path,key)
+   folders.get(m.folder).add(path)
+  }
+  if(m.complete)done.set(m.folder,m.skipped)
+ }
+ cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)
+}
+
+function show(n){selected=n;$('preview').src=sourceOf(n);$('label').textContent=n;d.showModal()}
 $('closeBtn').onclick=$('preview').onclick=()=>d.close()
-$('apply').onclick=()=>bridge.postMessage(selected)
+$('apply').onclick=()=>bridge.postMessage(linked.has(selected)?'linked:'+linked.get(selected):selected)
 function draw(){
  grid.replaceChildren()
- for(const n of files){
+ const chosen=folders.get(scope.value)
+ const list=chosen?[...chosen]:scope.value==='downloads'?files.filter(n=>!linked.has(n)):files
+ const skipped=chosen?done.get(scope.value):[...done.values()].reduce((a,b)=>a+b,0)
+ $('scan').textContent=done.size<folders.size?'Scanning folders…':skipped?'Some files or folders are unavailable. Refresh to retry.':''
+ for(const n of list){
  if(mode==='shots'&&!shot(n)||mode==='art'&&shot(n))continue
  if(only&&!saved.has(n)||!n.toLowerCase().includes($('query').value.toLowerCase()))continue
  const card=document.createElement('article')
  card.innerHTML='<img loading="lazy" tabindex="0"><footer><strong></strong><button></button><button>Preview</button></footer>'
  const img=card.querySelector('img'),[heart,view]=card.querySelectorAll('button')
- img.src=/^(Chelomey|Hedgie|Twins-Overlook|Twins-Theatre|Vavilov|Winter-Station)\.jpg$/.test(n)?'Thumbnails/'+n:url(n)
+ img.src=/^(Chelomey|Hedgie|Twins-Overlook|Twins-Theatre|Vavilov|Winter-Station)\.jpg$/.test(n)?'Thumbnails/'+n:sourceOf(n)
  img.alt=n;img.onclick=view.onclick=()=>show(n);img.onkeydown=e=>{if(e.key==='Enter')show(n)}
- card.querySelector('strong').textContent=n.replace(/\.[^.]+$/,'').replaceAll('-',' ')
+ card.title=n;card.querySelector('strong').textContent=nameOf(n).replace(/\.[^.]+$/,'').replaceAll('-',' ')
  heart.textContent=saved.has(n)?'♥':'♡';heart.title='Favourite '+n;heart.classList.toggle('active',saved.has(n))
  heart.onclick=()=>{saved.has(n)?saved.delete(n):saved.add(n);localStorage.saved=JSON.stringify([...saved]);draw()}
  grid.append(card)
  }
- $('total').textContent=grid.childElementCount ? grid.childElementCount+' of '+files.length : only ? 'No matching favourites' : 'No matching wallpapers'
+ $('total').textContent=grid.childElementCount ? grid.childElementCount+' of '+list.length : only ? 'No matching favourites' : list.length?'No matching wallpapers':chosen?'No supported images in this folder':scope.value?'No downloads yet':'Add a wallpaper folder to get started.'
 }
 $('fav').onclick=()=>{$('fav').classList.toggle('active',only=!only);draw()}
 $('query').oninput=draw
@@ -47,9 +74,9 @@ $('theme').selectedIndex=Number(localStorage.theme||0);$('theme').onchange=paint
 $('motion').onclick=()=>{localStorage.motion=localStorage.motion==='off'?'on':'off';paint()};paint()
 const atomicNames=["Chelomey.jpg", "Hedgie.jpg", "Twins-Overlook.jpg", "Twins-Theatre.jpg", "Vavilov.jpg", "Winter-Station.jpg"]
 const atomicMode=location.search==='?atomic'
-if(atomicMode){$('filters').style.display='flex';$('heading').textContent='Atomic Heart (2023)';$('brand').textContent='C13ANK1LL   /   GAME COLLECTION';$('query').placeholder='Search Atomic Heart'}
+if(atomicMode){$('folders').style.display='none';$('filters').style.display='flex';$('heading').textContent='Atomic Heart (2023)';$('brand').textContent='C13ANK1LL   /   GAME COLLECTION';$('query').placeholder='Search Atomic Heart'}
 else $('total').textContent='Your downloaded wallpapers will appear here.'
-let frame;bridge.addEventListener('message',e=>{if(e.data.startsWith(':shots:')){const [, ,count,failed]=e.data.split(':').map(Number);$('status').textContent=(count-failed)+' of '+count+' Steam screenshots saved'+(failed?' · Refresh to retry':'');return}
+let frame;bridge.addEventListener('message',e=>{if(typeof e.data==='object'){receiveFolder(e.data);return}if(e.data.startsWith(':shots:')){const [, ,count,failed]=e.data.split(':').map(Number);$('status').textContent=(count-failed)+' of '+count+' Steam screenshots saved'+(failed?' · Refresh to retry':'');return}
  if((atomicNames.includes(e.data)||shot(e.data))!==atomicMode||files.includes(e.data))return;
  files.push(e.data);files.sort((a,b)=>Number(shot(b))-Number(shot(a))||a.localeCompare(b));
  if(atomicMode&&location.hash==='#'+atomicNames.indexOf(e.data))show(e.data);cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)});bridge.postMessage('list')
