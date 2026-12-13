@@ -4,7 +4,8 @@
 header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}b{color:var(--a);font-size:12px;letter-spacing:3px}h1{font-size:38px;letter-spacing:-1px;margin:6px 0 22px}button,select,input{font:inherit;padding:10px 16px;border:1px solid #ffffff26;background:#211f2c;color:white;border-radius:9px}button,select{cursor:pointer}button:hover,button.active{background:var(--a);color:#111}input{width:300px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin-top:24px}article{overflow:hidden;border-radius:14px;background:#1c1927;border:1px solid #ffffff18}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}footer{padding:14px;justify-content:space-between}strong{overflow-wrap:anywhere;flex:1}footer button{padding:6px 11px}dialog{background:#100e17;border:0;width:100%;height:100%;max-width:none;max-height:none;padding:0}dialog img{object-fit:contain;height:calc(100% - 82px);cursor:zoom-out}i{position:fixed;top:-50px;color:var(--a);opacity:.17;z-index:-1;animation:fall 18s linear infinite;pointer-events:none;font:26px Segoe UI Symbol}@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}small{color:#c6bfd6}
 </style>
 <header><div><b id="brand">C13ANK1LL &nbsp; / &nbsp; ON THIS PC</b><h1 id="heading">My wallpapers</h1></div><nav><select id="theme"><option>Afterdark</option><option>Atomic Heart</option><option>Vice City</option><option>Liberty Night</option><option>Tactical</option></select><button id="motion">Effects</button></nav></header>
-<nav id="folders" style="margin-bottom:16px"><button id="addFolder" class="active">+ Add folder</button><select id="scope" aria-label="Wallpaper folder" style="max-width:60vw"><option value="">All folders</option><option value="downloads">App downloads</option></select><button hidden id="removeFolder">Remove folder</button><small id="scan" role="status"></small></nav>
+<nav id="folders" style="margin-bottom:16px"><button id="addFolder" class="active">+ Add folder</button><select id="scope" aria-label="Wallpaper folder" style="max-width:60vw"><option value="">All folders</option><option value="cloud">OneDrive</option><option value="downloads">App downloads</option></select><button hidden id="removeFolder">Remove folder</button><small id="scan" role="status"></small></nav>
+<section id="cloudTools" style="margin-bottom:20px;padding:16px;border-radius:14px;background:#ffffff08"><nav><button id="copyCloud">Copy folder to OneDrive</button><button id="cloudView">OneDrive</button><button id="openCloud">Open OneDrive folder</button><button id="freeCloud" disabled>Free up space</button></nav><p id="cloudCount" role="status"></p><small>Refresh to check sync. Verify your files on OneDrive.com before deleting originals. Free up space applies only to synced copies. Full previews download the wallpaper again.</small></section>
 <nav><input type="search" placeholder="Search local wallpapers" id="query"><button id="fav">♡ Favourites</button><small id="total"></small></nav>
 <nav id="filters" style="display:none;margin-top:16px"><button id="all" class="active">All</button><button id="shots">Game screenshots</button><button id="art">Artwork</button><small id="status">Loading Steam screenshots…</small></nav><main></main>
 <dialog><img id="preview"><footer><strong id="label"></strong><button id="apply">Set desktop background</button><button id="closeBtn">Close · Esc</button></footer></dialog>
@@ -15,13 +16,26 @@ const shot=n=>/^Atomic Heart - (?:Game|Annihilation Instinct|Trapped in Limbo|En
 for(const id of ['all','shots','art'])$(id).onclick=()=>{mode=id;for(const k of ['all','shots','art'])$(k).classList.toggle('active',k===id);draw()}
 $('preview').onload=()=>{$('label').textContent=selected+' · '+$('preview').naturalWidth+' × '+$('preview').naturalHeight}
 const linked=new Map(),folders=new Map(),done=new Map(),scope=$('scope')
+const cloud=new Map()
+$('copyCloud').onclick=()=>bridge.postMessage('cloud-copy:'+(folders.has(scope.value)?scope.value:''))
+$('cloudView').onclick=()=>{scope.value='cloud';scope.onchange()}
+$('openCloud').onclick=()=>bridge.postMessage('cloud-open')
+$('freeCloud').onclick=()=>bridge.postMessage('cloud-free')
 const nameOf=n=>n.split('\\').pop()
 const sourceOf=n=>linked.has(n)?'https://linked.invalid/'+linked.get(n):'https://pictures.invalid/'+encodeURIComponent(n)
 $('addFolder').onclick=()=>bridge.postMessage('add-folder')
 $('removeFolder').onclick=()=>{if(folders.has(scope.value))bridge.postMessage('remove-folder:'+scope.value)}
-scope.onchange=()=>{ $('removeFolder').hidden=!folders.has(scope.value); draw() }
+scope.onchange=()=>{
+ $('copyCloud').textContent=folders.has(scope.value)?'Copy selected folder to OneDrive':'Copy folder to OneDrive'
+  $('removeFolder').hidden=!folders.has(scope.value); draw() }
 function receiveFolder(m){
- if(m.kind==='folders'){
+ if(m.kind==='cloud'){
+  for(const [key,path,thumb,status] of m.rows){
+   if(!linked.has(path))files.push(path)
+   linked.set(path,key)
+   cloud.set(path,{thumb,status})
+  }
+ }else if(m.kind==='folders'){
   for(const path of m.folders){
    folders.set(path,new Set())
    scope.add(new Option(path,path))
@@ -37,13 +51,18 @@ function receiveFolder(m){
  cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)
 }
 
-function show(n){selected=n;$('preview').src=sourceOf(n);$('label').textContent=n;d.showModal()}
+function show(n){if(cloud.get(n)?.status==='Unavailable'){alert('This OneDrive file is unavailable. Check OneDrive and refresh.');return}selected=n;$('preview').src=sourceOf(n);$('label').textContent=n;d.showModal()}
 $('closeBtn').onclick=$('preview').onclick=()=>d.close()
 $('apply').onclick=()=>bridge.postMessage(linked.has(selected)?'linked:'+linked.get(selected):selected)
 function draw(){
  grid.replaceChildren()
  const chosen=folders.get(scope.value)
- const list=chosen?[...chosen]:scope.value==='downloads'?files.filter(n=>!linked.has(n)):files
+ const states=[...cloud.values()]
+ const synced=states.filter(x=>x.status==='Synced').length
+ const online=states.filter(x=>x.status==='Online only').length
+ $('cloudCount').textContent=states.length?(synced+online)+' of '+states.length+' confirmed by OneDrive · '+online+' online only · '+(states.length-online-synced)+' to check':'Choose a folder to copy supported wallpapers into personal OneDrive.'
+ $('freeCloud').disabled=!synced
+ const list=scope.value==='cloud'?[...cloud.keys()]:chosen?[...chosen]:scope.value==='downloads'?files.filter(n=>!linked.has(n)):files
  const skipped=chosen?done.get(scope.value):[...done.values()].reduce((a,b)=>a+b,0)
  $('scan').textContent=done.size<folders.size?'Scanning folders…':skipped?'Some files or folders are unavailable. Refresh to retry.':''
  for(const n of list){
@@ -52,14 +71,24 @@ function draw(){
  const card=document.createElement('article')
  card.innerHTML='<img loading="lazy" tabindex="0"><footer><strong></strong><button></button><button>Preview</button></footer>'
  const img=card.querySelector('img'),[heart,view]=card.querySelectorAll('button')
- img.src=/^(Chelomey|Hedgie|Twins-Overlook|Twins-Theatre|Vavilov|Winter-Station)\.jpg$/.test(n)?'Thumbnails/'+n:sourceOf(n)
+ const item=cloud.get(n)
+ if(item){
+  if(item.thumb)img.src='https://linked.invalid/'+item.thumb
+  else img.style.background='linear-gradient(120deg,#25203b,#28466c)'
+  const badge=document.createElement('div')
+  badge.style.cssText='padding:8px 12px;color:var(--a)'
+  badge.textContent='OneDrive · '+item.status
+  card.append(badge)
+  if(item.status==='Unavailable')view.disabled=true
+ }
+ else img.src=/^(Chelomey|Hedgie|Twins-Overlook|Twins-Theatre|Vavilov|Winter-Station)\.jpg$/.test(n)?'Thumbnails/'+n:sourceOf(n)
  img.alt=n;img.onclick=view.onclick=()=>show(n);img.onkeydown=e=>{if(e.key==='Enter')show(n)}
  card.title=n;card.querySelector('strong').textContent=nameOf(n).replace(/\.[^.]+$/,'').replaceAll('-',' ')
  heart.textContent=saved.has(n)?'♥':'♡';heart.title='Favourite '+n;heart.classList.toggle('active',saved.has(n))
  heart.onclick=()=>{saved.has(n)?saved.delete(n):saved.add(n);localStorage.saved=JSON.stringify([...saved]);draw()}
  grid.append(card)
  }
- $('total').textContent=grid.childElementCount ? grid.childElementCount+' of '+list.length : only ? 'No matching favourites' : list.length?'No matching wallpapers':chosen?'No supported images in this folder':scope.value?'No downloads yet':'Add a wallpaper folder to get started.'
+ $('total').textContent=grid.childElementCount ? grid.childElementCount+' of '+list.length : only ? 'No matching favourites' : list.length?'No matching wallpapers':chosen?'No supported images in this folder':scope.value==='cloud'?'No OneDrive wallpapers shown':scope.value?'No downloads yet':'Add a wallpaper folder to get started.'
 }
 $('fav').onclick=()=>{$('fav').classList.toggle('active',only=!only);draw()}
 $('query').oninput=draw
@@ -74,7 +103,7 @@ $('theme').selectedIndex=Number(localStorage.theme||0);$('theme').onchange=paint
 $('motion').onclick=()=>{localStorage.motion=localStorage.motion==='off'?'on':'off';paint()};paint()
 const atomicNames=["Chelomey.jpg", "Hedgie.jpg", "Twins-Overlook.jpg", "Twins-Theatre.jpg", "Vavilov.jpg", "Winter-Station.jpg"]
 const atomicMode=location.search==='?atomic'
-if(atomicMode){$('folders').style.display='none';$('filters').style.display='flex';$('heading').textContent='Atomic Heart (2023)';$('brand').textContent='C13ANK1LL   /   GAME COLLECTION';$('query').placeholder='Search Atomic Heart'}
+if(atomicMode){$('cloudTools').style.display='none';$('folders').style.display='none';$('filters').style.display='flex';$('heading').textContent='Atomic Heart (2023)';$('brand').textContent='C13ANK1LL   /   GAME COLLECTION';$('query').placeholder='Search Atomic Heart'}
 else $('total').textContent='Your downloaded wallpapers will appear here.'
 let frame;bridge.addEventListener('message',e=>{if(typeof e.data==='object'){receiveFolder(e.data);return}if(e.data.startsWith(':shots:')){const [, ,count,failed]=e.data.split(':').map(Number);$('status').textContent=(count-failed)+' of '+count+' Steam screenshots saved'+(failed?' · Refresh to retry':'');return}
  if((atomicNames.includes(e.data)||shot(e.data))!==atomicMode||files.includes(e.data))return;

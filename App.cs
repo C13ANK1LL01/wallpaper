@@ -35,6 +35,174 @@ partial class Gallery : Form {
  Add("Open folder",delegate{System.Diagnostics.Process.Start(Path.Combine(root,"Wallpapers"));});
  web.Dock=DockStyle.Fill;Controls.Add(web);Controls.Add(bar);Shown+=Start;
  }
+ bool cloudBusy;
+ string DriveRoot {
+ get{
+ string p=Environment.GetEnvironmentVariable("OneDriveConsumer");
+ if(String.IsNullOrWhiteSpace(p))p=Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\OneDrive\Accounts\Personal","UserFolder",null) as string;
+ return String.IsNullOrWhiteSpace(p)?null:Path.GetFullPath(p);
+ }}
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode,EntryPoint="FindFirstFileW",ExactSpelling=true)]
+ static extern IntPtr FindCloudFile(string path,IntPtr buffer);
+ [DllImport("kernel32.dll")] static extern bool FindClose(IntPtr handle);
+ [DllImport("cldapi.dll")] static extern uint CfGetPlaceholderStateFromFindData(IntPtr info);
+ static uint CloudState(string path){
+ IntPtr buf=Marshal.AllocHGlobal(640);
+ try{
+ var handle=FindCloudFile(path,buf);
+ if(handle==new IntPtr(-1))return 0;
+ try{uint value=CfGetPlaceholderStateFromFindData(buf);return value==uint.MaxValue?0:value;}
+ finally{FindClose(handle);}
+ }catch(DllNotFoundException){return 0;}catch(EntryPointNotFoundException){return 0;}
+ finally{Marshal.FreeHGlobal(buf);}
+ }
+ string CatalogDir {get{return Path.Combine(data,"cloud-library");}}
+ static string Fingerprint(string file){
+ using(var stream=File.OpenRead(file))
+ using(var hash=System.Security.Cryptography.SHA256.Create())return BitConverter.ToString(hash.ComputeHash(stream));
+ }
+ void TinyPreview(string source,string target){
+ try{
+ using(var image=System.Drawing.Image.FromFile(source)){
+ double scale=Math.Min(1,360.0/Math.Max(image.Width,image.Height));
+ using(var thumb=new Bitmap(image,Math.Max(1,(int)(image.Width*scale)),Math.Max(1,(int)(image.Height*scale))))thumb.Save(target,System.Drawing.Imaging.ImageFormat.Jpeg);
+ }
+ }catch(Exception){}
+ }
+ static bool Inside(string a,string b){
+ return (Path.GetFullPath(a).TrimEnd('\\')+"\\").StartsWith(Path.GetFullPath(b).TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase);
+ }
+ string CopyCloud(string source,string dest,string batch){
+ var dirs=new Stack<string>();dirs.Push(source);
+ var rows=new List<string>();
+ int ignored=0,failed=0;
+ Directory.CreateDirectory(CatalogDir);
+ Directory.CreateDirectory(dest);
+ string index=Path.Combine(CatalogDir,batch+".list");
+ File.WriteAllText(index,dest+Environment.NewLine);
+ while(dirs.Count>0){
+ string[] entries;
+ try{entries=Directory.GetFileSystemEntries(dirs.Pop());}catch{failed++;continue;}
+ foreach(string file in entries){
+ try{
+ var attrs=File.GetAttributes(file);
+ if((attrs&(FileAttributes.Hidden|FileAttributes.System|FileAttributes.ReparsePoint))!=0){ignored++;continue;}
+ if((attrs&FileAttributes.Directory)!=0){dirs.Push(file);continue;}
+ if(!ImageFile(file)){ignored++;continue;}
+ string rel=file.Substring(source.TrimEnd('\\').Length+1);
+ string target=Path.Combine(dest,rel);
+ Directory.CreateDirectory(Path.GetDirectoryName(target));
+ File.Copy(file,target,false);
+ string digest=Fingerprint(file);
+ if(digest!=Fingerprint(target))throw new IOException("Verification failed");
+ TinyPreview(file,Path.Combine(CatalogDir,digest+".jpg"));
+ string row=rel+"\t"+digest+"\t"+new FileInfo(target).Length+"\t"+File.GetLastWriteTimeUtc(target).Ticks;
+ File.AppendAllText(index,row+Environment.NewLine);
+ rows.Add(row);
+ }catch{failed++;}
+ }
+ }
+ return rows.Count+" wallpaper copies verified on disk. "+ignored+" other items skipped. "+failed+" errors.\n\nKeep originals until OneDrive finishes syncing and you verify them online. Skipped items and failed copies are not backed up.\n\n"+dest;
+ }
+ async void CloudImport(string source){
+ if(cloudBusy)return;
+ try{
+ string drive=DriveRoot;
+ if(drive==null||!Directory.Exists(drive)||(CloudState(drive)&2)==0){
+ MessageBox.Show(this,"Sign in to personal OneDrive on Windows and enable Files On-Demand, then restart Afterdark.");return;
+ }
+ if(String.IsNullOrEmpty(source)){
+ using(var dlg=new FolderBrowserDialog{Description="Choose a wallpaper folder to copy to personal OneDrive",ShowNewFolderButton=false}){
+ if(dlg.ShowDialog(this)!=DialogResult.OK)return;
+ source=dlg.SelectedPath;
+ }
+ }else if(!ReadFolders().Contains(source))return;
+ if(Inside(source,drive)||Inside(drive,source)||!Directory.Exists(source)){
+ MessageBox.Show(this,"Choose an available folder outside OneDrive that does not contain your OneDrive folder.");return;
+ }
+ string batch=Guid.NewGuid().ToString("N");
+ string dest=Path.Combine(drive,"Afterdark Wallpapers",new DirectoryInfo(source).Name+"-"+batch.Substring(0,8));
+ if(MessageBox.Show(this,"Copy supported wallpapers and subfolders from "+source+" to personal OneDrive?\n\n"+dest+"\n\nThis uses OneDrive storage and local space while syncing. Originals will stay in place.","Copy to OneDrive",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+ cloudBusy=true;downloads++;
+ try{
+ Text="Afterdark Wallpapers | Copying and verifying wallpapers…";
+ string result=await System.Threading.Tasks.Task.Run(()=>CopyCloud(source,dest,batch));
+ if(!IsDisposed){
+ MessageBox.Show(this,result,"OneDrive import");
+ if(web.CoreWebView2.Source.StartsWith(local))web.Reload();
+ }
+ }finally{downloads--;cloudBusy=false;if(!IsDisposed)Text="Afterdark Wallpapers";}
+ }catch(Exception ex){if(!IsDisposed)MessageBox.Show(this,"Keep the originals. "+ex.Message);}
+ }
+ List<string[]> CloudRows(string index,string drive){
+ var rows=new List<string[]>();
+ var lines=File.ReadAllLines(index);
+ if(lines.Length==0||!Inside(lines[0],Path.Combine(drive,"Afterdark Wallpapers")))return rows;
+ foreach(string line in lines){
+ if(line==lines[0])continue;
+ var parts=line.Split('\t');
+ if(parts.Length!=4||parts[1].Length!=95||parts[1].IndexOfAny(new[]{'\\','/',':'})>=0)continue;
+ string path=Path.Combine(lines[0],parts[0]);
+ if(!Inside(path,lines[0])||!ImageFile(path))continue;
+ string status="Unavailable";
+ try{
+ var info=new FileInfo(path);
+ if(info.Exists){
+ uint state=CloudState(path);
+ status=info.Length.ToString()!=parts[2]||info.LastWriteTimeUtc.Ticks.ToString()!=parts[3]?"Changed since import":(state&9)!=9?"Sync unconfirmed":(state&16)!=0?"Online only":"Synced";
+ }
+ }catch{}
+ rows.Add(new[]{path,Path.Combine(CatalogDir,parts[1]+".jpg"),status,parts[1]});
+ }
+ return rows;
+ }
+ async void ShowCloud(CoreWebView2 c,int id){
+ try{
+ string drive=DriveRoot;
+ if(drive==null||!Directory.Exists(CatalogDir))return;
+ var json=new System.Web.Script.Serialization.JavaScriptSerializer();
+ foreach(string index in Directory.GetFiles(CatalogDir,"*.list")){
+ var rows=await System.Threading.Tasks.Task.Run(()=>CloudRows(index,drive));
+ if(IsDisposed||id!=scanId||!c.Source.StartsWith(local))return;
+ var chunk=new List<string[]>();
+ foreach(var row in rows){
+ string key=Guid.NewGuid().ToString("N");
+ linkedFiles[key]=row[0];
+ string thumb="";
+ if(File.Exists(row[1])){thumb=Guid.NewGuid().ToString("N");linkedFiles[thumb]=row[1];}
+ chunk.Add(new[]{key,row[0],thumb,row[2]});
+ if(chunk.Count==100){c.PostWebMessageAsJson(json.Serialize(new{kind="cloud",rows=chunk}));chunk.Clear();}
+ }
+ if(chunk.Count>0)c.PostWebMessageAsJson(json.Serialize(new{kind="cloud",rows=chunk}));
+ }
+ }catch(Exception ex){if(!IsDisposed)MessageBox.Show(this,"Could not read OneDrive library. "+ex.Message);}
+ }
+ async void FreeCloud(){
+ if(cloudBusy)return;
+ try{
+ string drive=DriveRoot;
+ if(drive==null||!Directory.Exists(CatalogDir)||(CloudState(drive)&2)==0)return;
+ if(MessageBox.Show(this,"Make synced Afterdark copies online-only? Opening a full wallpaper will download it again. Originals stay untouched.","OneDrive",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+ cloudBusy=true;downloads++;
+ try{
+ int requested=0,skipped=0;
+ await System.Threading.Tasks.Task.Run(()=>{
+ foreach(string index in Directory.GetFiles(CatalogDir,"*.list")){
+ foreach(var row in CloudRows(index,drive)){
+ if(row[2]=="Online only")continue;
+ if(row[2]!="Synced"){skipped++;continue;}
+ try{
+ if(Fingerprint(row[0])!=row[3]||(CloudState(row[0])&9)!=9){skipped++;continue;}
+ var start=new System.Diagnostics.ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"attrib.exe"),"+u -p \""+row[0]+"\""){UseShellExecute=false,CreateNoWindow=true};
+ using(var proc=System.Diagnostics.Process.Start(start)){proc.WaitForExit();if(proc.ExitCode==0)requested++;else skipped++;}
+ }catch{skipped++;}
+ }
+ }
+ });
+ if(!IsDisposed){MessageBox.Show(this,"Online-only requests sent for "+requested+" synced copies. "+skipped+" skipped. Refresh after OneDrive finishes.");if(web.CoreWebView2.Source.StartsWith(local))web.Reload();}
+ }finally{cloudBusy=false;downloads--;}
+ }catch(Exception ex){if(!IsDisposed)MessageBox.Show(this,ex.Message);}
+ }
  readonly Dictionary<string,string> linkedFiles=new Dictionary<string,string>();
  volatile int scanId;
  string FolderList {get{return Path.Combine(data,"wallpaper-folders.txt");}}
@@ -107,6 +275,7 @@ partial class Gallery : Form {
  }
  async void Start(object sender,EventArgs args){
  try{
+ FormClosing+=delegate(object o,FormClosingEventArgs ev){if(cloudBusy&&ev.CloseReason==CloseReason.UserClosing){ev.Cancel=true;MessageBox.Show(this,"Please wait for the OneDrive operation to finish.");}};
  Directory.CreateDirectory(data);
  var env=await CoreWebView2Environment.CreateAsync(null,data);
  await web.EnsureCoreWebView2Async(env);
@@ -156,6 +325,14 @@ partial class Gallery : Form {
  if(!e.Source.StartsWith(local))return;
  try{
  string msg=e.TryGetWebMessageAsString();
+ if(msg.StartsWith("cloud-copy:")){CloudImport(msg.Substring(11));return;}
+ if(msg=="cloud-free"){FreeCloud();return;}
+ if(msg=="cloud-open"){
+ string drive=DriveRoot;
+ if(drive!=null&&Directory.Exists(Path.Combine(drive,"Afterdark Wallpapers")))System.Diagnostics.Process.Start(Path.Combine(drive,"Afterdark Wallpapers"));
+ else MessageBox.Show(this,"Import a wallpaper folder into personal OneDrive first.");
+ return;
+ }
  if(msg=="add-folder"||msg.StartsWith("remove-folder:")){EditFolders(msg);return;}
  var list=new System.Collections.Generic.List<string>();
  foreach(string path in Directory.GetFiles(Path.Combine(root,"Wallpapers")))if(ImageFile(path))list.Add(Path.GetFileName(path));
@@ -164,7 +341,7 @@ partial class Gallery : Form {
  var bundled=new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
  for(int i=0;i<artNames.Length+shotNames.Length;i++)bundled.Add(AtomicFile(i));
  list.RemoveAll(n=>bundled.Contains(n));
- ShowFolders(c,ReadFolders());
+ ShowFolders(c,ReadFolders());ShowCloud(c,scanId);
  }
  foreach(string n in list)c.PostWebMessageAsString(n);return;}
  string file;
