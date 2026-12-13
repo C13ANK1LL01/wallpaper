@@ -5,11 +5,14 @@ header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header
 </style>
 <header><div><b id="brand">C13ANK1LL &nbsp; / &nbsp; ON THIS PC</b><h1 id="heading">My wallpapers</h1></div><nav><select id="theme"><option>Afterdark</option><option>Atomic Heart</option><option>Vice City</option><option>Liberty Night</option><option>Tactical</option></select><button id="motion">Effects</button></nav></header>
 <nav><input type="search" placeholder="Search local wallpapers" id="query"><button id="fav">♡ Favourites</button><small id="total"></small></nav>
-<main></main>
+<nav id="filters" style="display:none;margin-top:16px"><button id="all" class="active">All</button><button id="shots">Game screenshots</button><button id="art">Artwork</button><small id="status">Loading Steam screenshots…</small></nav><main></main>
 <dialog><img id="preview"><footer><strong id="label"></strong><button id="apply">Set desktop background</button><button id="closeBtn">Close · Esc</button></footer></dialog>
 <script>
 const $=id=>document.getElementById(id),grid=document.querySelector('main'),d=document.querySelector('dialog'),files=[],saved=new Set(JSON.parse(localStorage.saved||'[]')),bridge=window.chrome.webview
-let selected,only=false
+let selected,only=false,mode='all'
+const shot=n=>/^Atomic Heart - Game Screenshot \d+\.jpg$/.test(n)
+for(const id of ['all','shots','art'])$(id).onclick=()=>{mode=id;for(const k of ['all','shots','art'])$(k).classList.toggle('active',k===id);draw()}
+$('preview').onload=()=>{$('label').textContent=selected+' · '+$('preview').naturalWidth+' × '+$('preview').naturalHeight}
 const url=n=>'https://pictures.invalid/'+encodeURIComponent(n)
 function show(n){selected=n;$('preview').src=url(n);$('label').textContent=n;d.showModal()}
 $('closeBtn').onclick=$('preview').onclick=()=>d.close()
@@ -17,6 +20,7 @@ $('apply').onclick=()=>bridge.postMessage(selected)
 function draw(){
  grid.replaceChildren()
  for(const n of files){
+ if(mode==='shots'&&!shot(n)||mode==='art'&&shot(n))continue
  if(only&&!saved.has(n)||!n.toLowerCase().includes($('query').value.toLowerCase()))continue
  const card=document.createElement('article')
  card.innerHTML='<img loading="lazy" tabindex="0"><footer><strong></strong><button></button><button>Preview</button></footer>'
@@ -43,9 +47,10 @@ $('theme').selectedIndex=Number(localStorage.theme||0);$('theme').onchange=paint
 $('motion').onclick=()=>{localStorage.motion=localStorage.motion==='off'?'on':'off';paint()};paint()
 const atomicNames=["Chelomey.jpg", "Hedgie.jpg", "Twins-Overlook.jpg", "Twins-Theatre.jpg", "Vavilov.jpg", "Winter-Station.jpg"]
 const atomicMode=location.search==='?atomic'
-if(atomicMode){$('heading').textContent='Atomic Heart';$('brand').textContent='C13ANK1LL   /   GAME COLLECTION';$('query').placeholder='Search Atomic Heart'}
+if(atomicMode){$('filters').style.display='flex';$('heading').textContent='Atomic Heart (2023)';$('brand').textContent='C13ANK1LL   /   GAME COLLECTION';$('query').placeholder='Search Atomic Heart'}
 else $('total').textContent='No other downloads yet. Find the six bundled wallpapers in Atomic Heart.'
-let frame;bridge.addEventListener('message',e=>{if(atomicNames.includes(e.data)!==atomicMode)return;
- files.push(e.data);files.sort();
+let frame;bridge.addEventListener('message',e=>{if(e.data.startsWith(':shots:')){const [, ,count,failed]=e.data.split(':').map(Number);$('status').textContent=(count-failed)+' of '+count+' Steam screenshots saved'+(failed?' · Refresh to retry':'');return}
+ if((atomicNames.includes(e.data)||shot(e.data))!==atomicMode||files.includes(e.data))return;
+ files.push(e.data);files.sort((a,b)=>Number(shot(b))-Number(shot(a))||a.localeCompare(b));
  if(atomicMode&&location.hash==='#'+atomicNames.indexOf(e.data))show(e.data);cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)});bridge.postMessage('list')
 </script>

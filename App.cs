@@ -28,7 +28,7 @@ partial class Gallery : Form {
  bar.Dock=DockStyle.Top;bar.AutoSize=true;bar.Padding=new Padding(10,6,10,6);bar.Enabled=false;
  bar.Controls.Add(new Label{Text="AFTERDARK   /   WALLPAPERS",AutoSize=true,Padding=new Padding(5,9,20,0),ForeColor=Color.Thistle,Font=new Font("Segoe UI",10,FontStyle.Bold)});
  online=Add("Live gallery",delegate{web.CoreWebView2.Navigate(site);});
- atomic=Add("Atomic Heart",delegate{web.CoreWebView2.Navigate(local+"index.html?atomic");});
+ atomic=Add("Atomic Heart (2023)",delegate{web.CoreWebView2.Navigate(local+"index.html?atomic");});
  library=Add("On this PC",delegate{web.CoreWebView2.Navigate(local+"index.html");});
  Add("Refresh",delegate{web.Reload();});
  check=Add("Check for updates",delegate{CheckNow(true);});schedule.Tick+=delegate{CheckNow(false);};
@@ -73,7 +73,7 @@ partial class Gallery : Form {
  string msg=e.TryGetWebMessageAsString();
  var list=new System.Collections.Generic.List<string>();
  foreach(string path in Directory.GetFiles(Path.Combine(root,"Wallpapers")))if(ImageFile(path))list.Add(Path.GetFileName(path));
- if(msg=="list"){foreach(string n in list)c.PostWebMessageAsString(n);return;}
+ if(msg=="list"){if(e.Source.StartsWith(local+"index.html?atomic"))LoadShots();foreach(string n in list)c.PostWebMessageAsString(n);return;}
  if(!list.Contains(msg))return;
  string file=Path.Combine(root,"Wallpapers",msg);
  if(MessageBox.Show(this,"Set "+msg+" as your desktop background?","Afterdark",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
@@ -86,6 +86,34 @@ partial class Gallery : Form {
  bar.Enabled=true;c.Navigate(local+"index.html?atomic");
  schedule.Start();CheckNow(false);
  }catch(Exception ex){MessageBox.Show("Check Microsoft Edge WebView2 Runtime installation.\n"+ex.Message);Close();}
+ }
+ bool loadingShots;
+ async void LoadShots(){
+ if(loadingShots)return;
+ loadingShots=true;downloads++;
+ try{
+ string[] urls=new string[]{/*STEAM_SCREENSHOTS*/};
+ int index=0,missing=0;
+ foreach(string address in urls){
+ if(IsDisposed)return;
+ string name="Atomic Heart - Game Screenshot "+(++index).ToString("00")+".jpg";
+ string target=Path.Combine(root,"Wallpapers",name);
+ if(File.Exists(target))continue;
+ try{
+ await System.Threading.Tasks.Task.Run(()=>{
+ byte[] bytes=Fetch(address,16777216);
+ using(var stream=new MemoryStream(bytes))
+ using(var img=System.Drawing.Image.FromStream(stream,true,true)){
+ if(img.Width<960||img.Height<540)throw new InvalidDataException();
+ }
+ string temp=target+"."+Guid.NewGuid().ToString("N")+".tmp";
+ try{File.WriteAllBytes(temp,bytes);File.Move(temp,target);}finally{if(File.Exists(temp))File.Delete(temp);}
+ });
+ if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local+"index.html?atomic"))web.CoreWebView2.PostWebMessageAsString(name);
+ }catch(Exception){missing++;}
+ }
+ if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local+"index.html?atomic"))web.CoreWebView2.PostWebMessageAsString(":shots:"+urls.Length+":"+missing);
+ }finally{downloads--;loadingShots=false;}
  }
  string AtomicScript(){
  var items=new System.Collections.Generic.List<string[]>();
