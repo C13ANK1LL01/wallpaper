@@ -5,7 +5,7 @@ header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header
 </style>
 <header><div><b id="brand">C13ANK1LL &nbsp; / &nbsp; ON THIS PC</b><h1 id="heading">My wallpapers</h1></div><nav><select id="theme"><option>Afterdark</option><option>Atomic Heart</option><option>Vice City</option><option>Liberty Night</option><option>Tactical</option></select><button id="motion">Effects</button></nav></header>
 <nav id="folders" style="margin-bottom:16px"><button id="addFolder" class="active">+ Add folder</button><select id="scope" aria-label="Wallpaper folder" style="max-width:60vw"><option value="">All folders</option><option value="cloud">OneDrive</option><option value="downloads">App downloads</option></select><button hidden id="removeFolder">Remove folder</button><small id="scan" role="status"></small></nav>
-<section id="cloudTools" style="margin-bottom:20px;padding:16px;border-radius:14px;background:#ffffff08"><nav><button class="active" id="copyAll" disabled>Copy all folders to OneDrive</button><button id="copyCloud">Copy folder to OneDrive</button><button id="cloudView">OneDrive</button><button id="openCloud">Open OneDrive folder</button><button id="freeCloud" disabled>Free up space</button></nav><p id="cloudCount" role="status"></p><small>Refresh to check sync. Verify your files on OneDrive.com before deleting originals. Free up space applies only to synced copies. Full previews download the wallpaper again.</small></section>
+<section id="cloudTools" style="margin-bottom:20px;padding:16px;border-radius:14px;background:#ffffff08"><nav><button class="active" id="copyAll" disabled>Copy all folders to OneDrive</button><button id="copyCloud">Copy folder to OneDrive</button><button id="cloudView">OneDrive</button><button id="openCloud">Open OneDrive folder</button><button id="syncNow">Check sync</button><button id="freeCloud" disabled>Free up space</button></nav><p id="cloudCount" role="status"></p><small>Refresh to check sync. Verify your files on OneDrive.com before deleting originals. Free up space applies only to synced copies. Full previews download the wallpaper again.</small></section>
 <nav><input type="search" placeholder="Search local wallpapers" id="query"><button id="fav">♡ Favourites</button><small id="total"></small></nav>
 <nav id="filters" style="display:none;margin-top:16px"><button id="all" class="active">All</button><button id="shots">Game screenshots</button><button id="art">Artwork</button><small id="status">Loading Steam screenshots…</small></nav><main></main>
 <dialog><img id="preview"><footer><strong id="label"></strong><button id="apply">Set desktop background</button><button id="closeBtn">Close · Esc</button></footer></dialog>
@@ -17,6 +17,8 @@ for(const id of ['all','shots','art'])$(id).onclick=()=>{mode=id;for(const k of 
 $('preview').onload=()=>{$('label').textContent=selected+' · '+$('preview').naturalWidth+' × '+$('preview').naturalHeight}
 const linked=new Map(),folders=new Map(),done=new Map(),scope=$('scope')
 const cloud=new Map()
+let syncDone=false
+$('syncNow').onclick=()=>{sessionStorage.restoreScope=scope.value;bridge.postMessage('cloud-refresh')}
 $('copyAll').onclick=()=>bridge.postMessage('cloud-all')
 $('copyCloud').onclick=()=>bridge.postMessage('cloud-copy:'+(folders.has(scope.value)?scope.value:''))
 $('cloudView').onclick=()=>{scope.value='cloud';scope.onchange()}
@@ -30,7 +32,14 @@ scope.onchange=()=>{
  $('copyCloud').textContent=folders.has(scope.value)?'Copy selected folder to OneDrive':'Copy folder to OneDrive'
   $('removeFolder').hidden=!folders.has(scope.value); draw() }
 function receiveFolder(m){
- if(m.kind==='cloud'){
+ if(m.kind==='syncDone'){
+  syncDone=true
+  if(sessionStorage.restoreScope){
+   scope.value=sessionStorage.restoreScope
+   sessionStorage.removeItem('restoreScope')
+   scope.onchange()
+  }
+ }else if(m.kind==='cloud'){
   for(const [key,path,thumb,status] of m.rows){
    if(!linked.has(path))files.push(path)
    linked.set(path,key)
@@ -63,8 +72,11 @@ function draw(){
  const states=[...cloud.values()]
  const synced=states.filter(x=>x.status==='Synced').length
  const online=states.filter(x=>x.status==='Online only').length
- $('cloudCount').textContent=states.length?(synced+online)+' of '+states.length+' confirmed by OneDrive · '+online+' online only · '+(states.length-online-synced)+' to check':'Choose a folder to copy supported wallpapers into personal OneDrive.'
- $('freeCloud').disabled=!synced
+ const counts=new Map()
+ for(const state of states)counts.set(state.status,(counts.get(state.status)||0)+1)
+ const summary=[...counts].map(([status,n])=>n+' '+status.toLowerCase()).join(' · ')
+ $('cloudCount').textContent=!syncDone?'Checking OneDrive… '+states.length+' files read':states.length?(synced+online)+' of '+states.length+' confirmed by Windows · '+summary:'Choose a folder to copy supported wallpapers into personal OneDrive.'
+ $('freeCloud').disabled=!syncDone||!synced
  const list=scope.value==='cloud'?[...cloud.keys()]:chosen?[...chosen]:scope.value==='downloads'?files.filter(n=>!linked.has(n)):files
  const skipped=chosen?done.get(scope.value):[...done.values()].reduce((a,b)=>a+b,0)
  $('scan').textContent=done.size<folders.size?'Scanning folders…':skipped?'Some files or folders are unavailable. Refresh to retry.':''

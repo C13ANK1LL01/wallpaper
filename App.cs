@@ -203,6 +203,39 @@ partial class Gallery : Form {
  }finally{downloads--;cloudBusy=false;if(!IsDisposed)Text="Afterdark Wallpapers";}
  }catch(Exception ex){if(!IsDisposed)MessageBox.Show(this,"Keep the originals. "+ex.Message);}
  }
+ [DllImport("kernel32.dll",EntryPoint="CreateFileW",ExactSpelling=true,CharSet=CharSet.Unicode)]
+ static extern Microsoft.Win32.SafeHandles.SafeFileHandle OpenCloudMetadata(string path,uint access,uint share,IntPtr security,uint creation,uint flags,IntPtr template);
+ [DllImport("cldapi.dll",ExactSpelling=true)]
+ static extern int CfGetPlaceholderInfo(Microsoft.Win32.SafeHandles.SafeFileHandle file,int level,[Out] byte[] info,uint size,out uint returned);
+ static int SyncFlag(string path,uint state){
+ try{
+ using(var file=OpenCloudMetadata(path,0x80,7,IntPtr.Zero,3,0,IntPtr.Zero)){
+ if(!file.IsInvalid){
+ var info=new byte[8192];uint returned;
+ if(CfGetPlaceholderInfo(file,0,info,(uint)info.Length,out returned)==0&&returned>=8){
+ int value=BitConverter.ToInt32(info,4);
+ if(value==0||value==1)return value;
+ }
+ }
+ }
+ }catch(EntryPointNotFoundException){}catch(DllNotFoundException){}
+ return (state&9)==9?1:(state&1)!=0?0:-1;
+ }
+ static string CheckCopy(string path,string[] parts){
+ var info=new FileInfo(path);
+ if(!info.Exists)return "Unavailable";
+ if(info.Length.ToString()!=parts[2])return "Changed since import";
+ uint state=CloudState(path);
+ bool remote=(state&16)!=0||((uint)info.Attributes&0x401000)!=0;
+ int synced=SyncFlag(path,state);
+ if(synced<0)return "Status unavailable";
+ if(synced==0)return "Sync pending";
+ if(info.LastWriteTimeUtc.Ticks.ToString()!=parts[3]){
+ if(remote)return "Online - check version";
+ if(Fingerprint(path)!=parts[1])return "Changed since import";
+ }
+ return remote?"Online only":"Synced";
+ }
  List<string[]> CloudRows(string index,string drive){
  var rows=new List<string[]>();
  var lines=File.ReadAllLines(index);
@@ -215,11 +248,7 @@ partial class Gallery : Form {
  if(!Inside(path,lines[0])||!ImageFile(path))continue;
  string status="Unavailable";
  try{
- var info=new FileInfo(path);
- if(info.Exists){
- uint state=CloudState(path);
- status=info.Length.ToString()!=parts[2]||info.LastWriteTimeUtc.Ticks.ToString()!=parts[3]?"Changed since import":(state&9)!=9?"Sync unconfirmed":(state&16)!=0?"Online only":"Synced";
- }
+ status=CheckCopy(path,parts);
  }catch{}
  rows.Add(new[]{path,Path.Combine(CatalogDir,parts[1]+".jpg"),status,parts[1]});
  }
@@ -245,6 +274,7 @@ partial class Gallery : Form {
  if(chunk.Count>0)c.PostWebMessageAsJson(json.Serialize(new{kind="cloud",rows=chunk}));
  }
  }catch(Exception ex){if(!IsDisposed)MessageBox.Show(this,"Could not read OneDrive library. "+ex.Message);}
+ finally{if(!IsDisposed&&id==scanId&&c.Source.StartsWith(local))c.PostWebMessageAsJson("{\"kind\":\"syncDone\"}");}
  }
  async void FreeCloud(){
  if(cloudBusy)return;
@@ -261,7 +291,7 @@ partial class Gallery : Form {
  if(row[2]=="Online only")continue;
  if(row[2]!="Synced"){skipped++;continue;}
  try{
- if(Fingerprint(row[0])!=row[3]||(CloudState(row[0])&9)!=9){skipped++;continue;}
+ if(Fingerprint(row[0])!=row[3]||SyncFlag(row[0],CloudState(row[0]))!=1){skipped++;continue;}
  var start=new System.Diagnostics.ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"attrib.exe"),"+u -p \""+row[0]+"\""){UseShellExecute=false,CreateNoWindow=true};
  using(var proc=System.Diagnostics.Process.Start(start)){proc.WaitForExit();if(proc.ExitCode==0)requested++;else skipped++;}
  }catch{skipped++;}
@@ -394,6 +424,7 @@ partial class Gallery : Form {
  if(!e.Source.StartsWith(local))return;
  try{
  string msg=e.TryGetWebMessageAsString();
+ if(msg=="cloud-refresh"){web.Reload();return;}
  if(msg=="cloud-all"){CopyAllFolders();return;}
  if(msg.StartsWith("cloud-copy:")){CloudImport(msg.Substring(11));return;}
  if(msg=="cloud-free"){FreeCloud();return;}
