@@ -24,21 +24,7 @@ jobs:
           Add-Type -AssemblyName System.Drawing
           foreach($s in $catalog.'668580'.data.screenshots){
             $link=[string]$s.path_full
-            if($link -notmatch '^https://[a-z0-9.-]+\.(steamstatic\.com|akamaihd\.net)/[a-zA-Z0-9_./-]+/668580/[a-zA-Z0-9_./-]+\.jpg(\?[0-9a-zA-Z=&._-]+)? -BuildOnly
-          $app="$work\AfterdarkWallpapers.exe"
-          $version=[Reflection.AssemblyName]::GetAssemblyName($app).Version.ToString(3)
-          Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $zip=[IO.Compression.ZipFile]::Open("$pwd\Afterdark.zip",'Create')
-          try {
-            foreach($entry in 'AfterdarkWallpapers.exe','ui/index.html','ui/atomic.js'){
-              $inputPath=if($entry -like '*.exe'){$app}else{"$pwd\$entry"}
-              [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$inputPath,$entry) | Out-Null
-            }
-          }finally{$zip.Dispose()}
-          (Get-FileHash Afterdark.zip -Algorithm SHA256).Hash | Set-Content Afterdark.sha256 -Encoding ascii
-          gh release create "v$version" Afterdark.zip Afterdark.sha256 --target $env:GITHUB_SHA --title "Afterdark Wallpapers $version" --generate-notes
-          if($LASTEXITCODE){throw 'Publish failed'}
-){continue}
+            if($link -notmatch '^https://[a-z0-9.-]+\.(steamstatic\.com|akamaihd\.net)/[a-zA-Z0-9_./-]+/668580/[a-zA-Z0-9_./-]+\.jpg(\?[0-9a-zA-Z=&._-]+)?$'){continue}
             try{
               Invoke-WebRequest $link -UseBasicParsing -OutFile "$env:RUNNER_TEMP\shot.jpg" -TimeoutSec 20
               $hash=(Get-FileHash "$env:RUNNER_TEMP\shot.jpg").Hash
