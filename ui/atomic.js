@@ -36,6 +36,18 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    x.path+=' / 4K remaster'
    x.original=''
  }
+ const gtaV={"Alta": ["alta", "https://wikiassets.net/gta-wiki-aef1ab/images/ec4d7a7c3de211c4465e5be6c353e88f.webp"], "Banham Canyon": ["banham-canyon", "https://wikiassets.net/gta-wiki-aef1ab/images/780a4e4950f9109921d4bf4e85d46533.webp"], "Banning": ["banning", "https://wikiassets.net/gta-wiki-aef1ab/images/8f37abd6ba9c3cd90d4015b95dd5bf56.webp"], "Burton": ["burton", "https://wikiassets.net/gta-wiki-aef1ab/images/c4b64f41ba2f7a75e94345ade5e0e7cc.webp"], "Chamberlain Hills": ["chamberlain-hills", "https://wikiassets.net/gta-wiki-aef1ab/images/e1e17b24cd83c2630c62745201898b65.webp"], "Chumash": ["chumash", "https://wikiassets.net/gta-wiki-aef1ab/images/cd870c14c7947ba7c6214da143860bf0.webp"], "Cypress Flats": ["cypress-flats", "https://wikiassets.net/gta-wiki-aef1ab/images/8aa01612d203b63980e9329cf9931682.webp"], "Davis": ["davis", "https://wikiassets.net/gta-wiki-aef1ab/images/5d33b08e6d849e1d893f435d5659e970.webp"], "Del Perro": ["del-perro", "https://wikiassets.net/gta-wiki-aef1ab/images/388fa953c5f76f7cc3d1eaf19b416861.webp"], "Del Perro Beach": ["del-perro-beach", "https://wikiassets.net/gta-wiki-aef1ab/images/fb54b35cf82416c98c7f85fee7b99151.webp"]}
+ for(const x of data){
+   if(!x.path?.startsWith('GTA V / ')||!Object.hasOwn(gtaV,x.name))continue
+   const [file,source]=gtaV[x.name]
+   const base='https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/09d021a0415653700b6529da86253a8a7ca2c59e/los-santos/'+file
+   x.url=base+'.avif'
+   x.thumb=base+'-thumb.webp'
+   x.links=[source,...x.links.filter(link=>link!==source)]
+   x.remasterSlug='gta-v-'+file
+   x.original=''
+   x.path+=' / 4K remaster'
+ }
  const place=(title,name)=>data.find(x=>x.path?.startsWith(title+' / ')&&x.name===name)
  const saPlace=name=>place('GTA San Andreas',name)
  const vPlace=name=>place('GTA V',name)
@@ -149,7 +161,7 @@ const cards=items.map(([name,src,file,fallback],i)=>{
 })
 const filters=document.createElement('div')
 filters.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px'
-for(const [key,label] of [['GTA IV','GTA IV'],['GTA San Andreas','San Andreas']]){
+for(const [key,label] of [['GTA V / ','GTA V'],['GTA IV','GTA IV'],['GTA San Andreas','San Andreas']]){
  if(typeof data==='undefined'||!Array.isArray(data))break
  const group=data.filter(x=>x.remasterSlug&&!x.secondaryView&&x.path.startsWith(key))
  if(!group.length)continue
