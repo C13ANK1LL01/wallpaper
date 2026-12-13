@@ -96,6 +96,7 @@ const cards=items.map(([name,src,file,fallback],i)=>{
 const filters=document.createElement('div')
 filters.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px'
 for(const [key,label] of [['GTA IV','GTA IV'],['GTA San Andreas','San Andreas']]){
+ if(typeof data==='undefined'||!Array.isArray(data))break
  const group=data.filter(x=>x.remasterSlug&&x.path.startsWith(key))
  if(!group.length)continue
  const button=document.createElement('button')

@@ -97,4 +97,3 @@ partial class Gallery {
  }
  }
 }
-
