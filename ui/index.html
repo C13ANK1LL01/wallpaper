@@ -32,7 +32,7 @@ function draw(){
  heart.onclick=()=>{saved.has(n)?saved.delete(n):saved.add(n);localStorage.saved=JSON.stringify([...saved]);draw()}
  grid.append(card)
  }
- $('total').textContent=grid.childElementCount+' of '+files.length
+ $('total').textContent=grid.childElementCount ? grid.childElementCount+' of '+files.length : only ? 'No matching favourites' : 'No matching wallpapers'
 }
 $('fav').onclick=()=>{$('fav').classList.toggle('active',only=!only);draw()}
 $('query').oninput=draw
@@ -48,9 +48,10 @@ $('motion').onclick=()=>{localStorage.motion=localStorage.motion==='off'?'on':'o
 const atomicNames=["Chelomey.jpg", "Hedgie.jpg", "Twins-Overlook.jpg", "Twins-Theatre.jpg", "Vavilov.jpg", "Winter-Station.jpg"]
 const atomicMode=location.search==='?atomic'
 if(atomicMode){$('filters').style.display='flex';$('heading').textContent='Atomic Heart (2023)';$('brand').textContent='C13ANK1LL   /   GAME COLLECTION';$('query').placeholder='Search Atomic Heart'}
-else $('total').textContent='No other downloads yet. Find the six bundled wallpapers in Atomic Heart.'
+else $('total').textContent='Download a wallpaper from Live gallery to see it here.'
 let frame;bridge.addEventListener('message',e=>{if(e.data.startsWith(':shots:')){const [, ,count,failed]=e.data.split(':').map(Number);$('status').textContent=(count-failed)+' of '+count+' Steam screenshots saved'+(failed?' · Refresh to retry':'');return}
- if((atomicNames.includes(e.data)||shot(e.data))!==atomicMode||files.includes(e.data))return;
+ if((atomicMode&&!atomicNames.includes(e.data)&&!shot(e.data))||files.includes(e.data))return;
  files.push(e.data);files.sort((a,b)=>Number(shot(b))-Number(shot(a))||a.localeCompare(b));
  if(atomicMode&&location.hash==='#'+atomicNames.indexOf(e.data))show(e.data);cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)});bridge.postMessage('list')
 </script>
+

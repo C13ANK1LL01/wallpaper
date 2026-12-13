@@ -8,13 +8,12 @@ using Microsoft.Web.WebView2.WinForms;
 
 partial class Gallery : Form {
  const string site="https://c13ank1ll-afterdark-wallpapers.sublimeoleander9.chatgpt.site/";
- const string catalogue="https://afterdark-wallpaper-downloads.halecloud131.chatgpt.site/collections/";
  const string local="https://afterdark.invalid/";
  string root=AppDomain.CurrentDomain.BaseDirectory;
  string data=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"C13ANK1LL","WallpaperData");
  WebView2 web=new WebView2();
  FlowLayoutPanel bar=new FlowLayoutPanel();
- Button online,library,locations;
+ Button online,library;
  [DllImport("user32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
  static extern bool SystemParametersInfo(int action,int param,string path,int flags);
  [STAThread] static void Main(){ Application.EnableVisualStyles(); Application.Run(new Gallery()); }
@@ -29,7 +28,6 @@ partial class Gallery : Form {
  bar.Dock=DockStyle.Top;bar.AutoSize=true;bar.Padding=new Padding(10,6,10,6);bar.Enabled=false;
  bar.Controls.Add(new Label{Text="AFTERDARK   /   WALLPAPERS",AutoSize=true,Padding=new Padding(5,9,20,0),ForeColor=Color.Thistle,Font=new Font("Segoe UI",10,FontStyle.Bold)});
  online=Add("Live gallery",delegate{web.CoreWebView2.Navigate(site);});
- locations=Add("Location catalogue",delegate{web.CoreWebView2.Navigate(catalogue);});
  library=Add("On this PC",delegate{web.CoreWebView2.Navigate(local+"index.html");});
  Add("Refresh",delegate{web.Reload();});
  check=Add("Check for updates",delegate{CheckNow(true);});schedule.Tick+=delegate{CheckNow(false);};
@@ -43,12 +41,10 @@ partial class Gallery : Form {
  await web.EnsureCoreWebView2Async(env);
  var c=web.CoreWebView2;
  c.SetVirtualHostNameToFolderMapping("afterdark.invalid",Path.Combine(root,"ui"),CoreWebView2HostResourceAccessKind.DenyCors);
- c.NavigationStarting+=(s,e)=>{if(!e.Uri.StartsWith(local)&&!e.Uri.StartsWith(site)&&!e.Uri.StartsWith(catalogue,StringComparison.OrdinalIgnoreCase))e.Cancel=true;};
+ c.NavigationStarting+=(s,e)=>{if(!e.Uri.StartsWith(local)&&!e.Uri.StartsWith(site))e.Cancel=true;};
  c.NavigationCompleted+=(s,e)=>{
  bool disk=c.Source.StartsWith(local);
- bool inCatalogue=c.Source.StartsWith(catalogue,StringComparison.OrdinalIgnoreCase);
- locations.BackColor=inCatalogue?Color.DarkSlateBlue:Color.FromArgb(40,35,53);
- online.BackColor=inCatalogue||disk&&!c.Source.Contains("?atomic")?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
+ online.BackColor=disk&&!c.Source.Contains("?atomic")?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  bool game=c.Source.StartsWith(local+"index.html?atomic");
  if(e.IsSuccess&&c.Source.StartsWith(site))c.ExecuteScriptAsync(AtomicScript()+(c.Source.Contains("?collection=atomic")?";window.afterdarkAtomic && window.afterdarkAtomic();":""));
  library.BackColor=!disk||game?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
@@ -85,7 +81,7 @@ partial class Gallery : Form {
  }catch(Exception ex){MessageBox.Show(ex.Message);}
  };
  c.SetVirtualHostNameToFolderMapping("pictures.invalid",Path.Combine(root,"Wallpapers"),CoreWebView2HostResourceAccessKind.DenyCors);
- bar.Enabled=true;c.Navigate(site+"?collection=atomic");LoadShots();
+ bar.Enabled=true;c.Navigate(site);LoadShots();
  schedule.Start();CheckNow(false);
  }catch(Exception ex){MessageBox.Show("Check Microsoft Edge WebView2 Runtime installation.\n"+ex.Message);Close();}
  }
@@ -111,7 +107,7 @@ partial class Gallery : Form {
  string temp=target+"."+Guid.NewGuid().ToString("N")+".tmp";
  try{File.WriteAllBytes(temp,bytes);File.Move(temp,target);}finally{if(File.Exists(temp))File.Delete(temp);}
  });
- if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local+"index.html?atomic"))web.CoreWebView2.PostWebMessageAsString(name);
+ if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local))web.CoreWebView2.PostWebMessageAsString(name);
  }catch(Exception){missing++;}
  }
  if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local+"index.html?atomic"))web.CoreWebView2.PostWebMessageAsString(":shots:"+urls.Length+":"+missing);
