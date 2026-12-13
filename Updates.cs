@@ -7,8 +7,8 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
-[assembly:System.Reflection.AssemblyVersion("1.1.1.0")]
-[assembly:System.Reflection.AssemblyFileVersion("1.1.1.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.2.0")]
+[assembly:System.Reflection.AssemblyFileVersion("1.1.2.0")]
 partial class Gallery {
  const string Repo="C13ANK1LL01/wallpaper";
  const string Api="https://api.github.com/repos/"+Repo;
@@ -72,23 +72,25 @@ partial class Gallery {
  string dir=null;
  try{
  Version current=new Version(typeof(Gallery).Assembly.GetName().Version.ToString(3));
+ Text="Afterdark Wallpapers  v"+current+"  |  Checking for updates...";
  Version latest=await Task.Run(()=>LatestVersion());
  if(IsDisposed)return;
- Text="Afterdark Wallpapers  v"+current; if(latest<=current){
+ schedule.Interval=21600000;
+ Text="Afterdark Wallpapers  v"+current+"  |  Last checked "+DateTime.Now.ToString("HH:mm"); if(latest<=current){
  if(manual)MessageBox.Show(this,"Installed version "+current+" is up to date.","Afterdark Wallpapers");
  return;
  }
- if(downloads>0){if(manual)MessageBox.Show(this,"Finish your downloads before installing "+latest+".");return;}
+ if(downloads>0){schedule.Interval=60000;Text="Afterdark Wallpapers  v"+current+"  |  Update queued until downloads finish";if(manual)MessageBox.Show(this,"Finish your downloads before installing "+latest+".");return;}
  check.Text="Downloading "+latest;
  string id=Guid.NewGuid().ToString("N");dir=Path.Combine(root,"update-"+id);
  await Task.Run(()=>Prepare(latest,dir));
  if(IsDisposed)return;
- if(downloads>0){MessageBox.Show(this,"Finish your downloads and check again.");return;}
+ if(downloads>0){schedule.Interval=60000;Text="Afterdark Wallpapers  v"+current+"  |  Update queued until downloads finish";return;}
  Process.Start(Path.Combine(root,"Apply.exe"),Process.GetCurrentProcess().Id+" "+id);
  dir=null;schedule.Stop();Close();
  }catch(Exception ex){
- if(!IsDisposed){if(manual)MessageBox.Show(this,"Could not check or install the update. Your existing files are unchanged.\n"+ex.Message+"\nCheck the connection and whether a public release is available.","Afterdark Wallpapers");
- else Text="Afterdark Wallpapers  /  Update check failed - click Check for updates to retry";}
+ if(!IsDisposed){schedule.Interval=21600000;Text="Afterdark Wallpapers  v"+typeof(Gallery).Assembly.GetName().Version.ToString(3)+"  |  Update failed - click Check for updates to retry";if(manual)MessageBox.Show(this,"Could not check or install the update. Your existing files are unchanged.\n"+ex.Message+"\nCheck the connection and whether a public release is available.","Afterdark Wallpapers");
+ }
  }finally{
  if(dir!=null&&Directory.Exists(dir))try{Directory.Delete(dir,true);}catch(IOException){}catch(UnauthorizedAccessException){}
  checking=false;if(!IsDisposed){check.Enabled=true;check.Text="Check for updates";}
