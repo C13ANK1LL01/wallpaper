@@ -27,7 +27,7 @@ partial class Gallery : Form {
  BackColor=Color.FromArgb(17,14,26);Font=new Font("Segoe UI",10);
  bar.Dock=DockStyle.Top;bar.AutoSize=true;bar.Padding=new Padding(10,6,10,6);bar.Enabled=false;
  bar.Controls.Add(new Label{Text="AFTERDARK   /   WALLPAPERS",AutoSize=true,Padding=new Padding(5,9,20,0),ForeColor=Color.Thistle,Font=new Font("Segoe UI",10,FontStyle.Bold)});
- online=Add("Live gallery",delegate{web.CoreWebView2.Navigate(site);});
+ online=Add("Live gallery",delegate{web.CoreWebView2.Navigate(site+"?collection=atomic");});
  library=Add("On this PC",delegate{web.CoreWebView2.Navigate(local+"index.html");});
  Add("Refresh",delegate{web.Reload();});
  check=Add("Check for updates",delegate{CheckNow(true);});schedule.Tick+=delegate{CheckNow(false);};
@@ -81,7 +81,7 @@ partial class Gallery : Form {
  }catch(Exception ex){MessageBox.Show(ex.Message);}
  };
  c.SetVirtualHostNameToFolderMapping("pictures.invalid",Path.Combine(root,"Wallpapers"),CoreWebView2HostResourceAccessKind.DenyCors);
- bar.Enabled=true;c.Navigate(site);LoadShots();
+ bar.Enabled=true;c.Navigate(site+"?collection=atomic");LoadShots();
  schedule.Start();CheckNow(false);
  }catch(Exception ex){MessageBox.Show("Check Microsoft Edge WebView2 Runtime installation.\n"+ex.Message);Close();}
  }

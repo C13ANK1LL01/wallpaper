@@ -119,7 +119,8 @@ function sync(){
  const group=[...grid.querySelectorAll('h3')].find(h=>h.textContent.trim()===game)
  const atomic=active==='Atomic Heart'||active===game||by('sub').value===game
  const fav=/saved/i.test(active)
- if(!atomic&&!fav&&!group){cards.forEach(a=>a.remove());return}
+ const searchAll=active==='All wallpapers'&&!by('sub').value&&term.length>0
+ if(!atomic&&!fav&&!group&&!searchAll){cards.forEach(a=>a.remove());return}
  const chosen=cards.filter((a,i)=>(!fav||saved.has(items[i][2]))&&(items[i][0]+' '+game).toLowerCase().includes(term))
  cards.forEach(a=>a.remove())
  grid.querySelectorAll('[data-atomic-heading]').forEach(h=>h.remove())
@@ -140,6 +141,7 @@ function sync(){
    if(title.textContent!==game)title.textContent=game
    if(heading)heading.style.display='none'
  }else if(heading)heading.style.removeProperty('display')
+ if(searchAll&&typeof results!=='undefined')count.textContent=String(results.length+chosen.length)
  if(atomic||fav)count.textContent=String(grid.querySelectorAll('article').length)
  }finally{observer.observe(grid,{childList:true});observer.observe(title,{childList:true,subtree:true})}
 }
