@@ -10,7 +10,7 @@ header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header
 <script>
 const $=id=>document.getElementById(id),grid=document.querySelector('main'),d=document.querySelector('dialog'),files=[],saved=new Set(JSON.parse(localStorage.saved||'[]')),bridge=window.chrome.webview
 let selected,only=false,mode='all'
-const shot=n=>/^Atomic Heart - Game Screenshot \d+\.jpg$/.test(n)
+const shot=n=>/^Atomic Heart - (?:Game|Annihilation Instinct|Trapped in Limbo|Enchantment Under the Sea|Blood on Crystal) Screenshot \d+\.jpg$/.test(n)
 for(const id of ['all','shots','art'])$(id).onclick=()=>{mode=id;for(const k of ['all','shots','art'])$(k).classList.toggle('active',k===id);draw()}
 $('preview').onload=()=>{$('label').textContent=selected+' · '+$('preview').naturalWidth+' × '+$('preview').naturalHeight}
 const url=n=>'https://pictures.invalid/'+encodeURIComponent(n)

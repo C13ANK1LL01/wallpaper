@@ -94,7 +94,7 @@ partial class Gallery : Form {
  int index=0,missing=0;
  foreach(string address in urls){
  if(IsDisposed)return;
- string name="Atomic Heart - Game Screenshot "+(++index).ToString("00")+".jpg";
+ string name=AtomicFile(6+index++);
  string target=Path.Combine(root,"Wallpapers",name);
  if(File.Exists(target))continue;
  try{
@@ -113,9 +113,10 @@ partial class Gallery : Form {
  if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local+"index.html?atomic"))web.CoreWebView2.PostWebMessageAsString(":shots:"+urls.Length+":"+missing);
  }finally{downloads--;loadingShots=false;}
  }
+ readonly string[] shotNames=new string[]{/*SHOT_NAMES*/};
  readonly string[] shotUrls=new string[]{/*STEAM_SCREENSHOTS*/};
  readonly string[] artNames={"Chelomey","Hedgie","Twins-Overlook","Twins-Theatre","Vavilov","Winter-Station"};
- string AtomicFile(int i){return i<6?artNames[i]+".jpg":"Atomic Heart - Game Screenshot "+(i-5).ToString("00")+".jpg";}
+ string AtomicFile(int i){return i<6?artNames[i]+".jpg":"Atomic Heart - "+shotNames[i-6]+".jpg";}
  async void ExportAtomic(int i){
  string file=AtomicFile(i),path=Path.Combine(root,"Wallpapers",file);
  using(var dialog=new SaveFileDialog{FileName=file,Filter="JPEG image|*.jpg",OverwritePrompt=true}){
@@ -140,7 +141,7 @@ partial class Gallery : Form {
  for(int i=0;i<shotUrls.Length;i++){
  string file=AtomicFile(i+6);
  string src=File.Exists(Path.Combine(root,"Wallpapers",file))?"https://pictures.invalid/"+Uri.EscapeDataString(file):shotUrls[i];
- items.Add(new[]{"Game Screenshot "+(i+1).ToString("00"),src,file,shotUrls[i]});
+ items.Add(new[]{shotNames[i],src,file,shotUrls[i]});
  }
  return File.ReadAllText(Path.Combine(root,"ui","atomic.js")).Replace("/*LOCAL_ITEMS*/[]",new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(items));
  }

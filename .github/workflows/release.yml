@@ -11,16 +11,6 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check merged Atomic Heart grid in Chrome
-        shell: powershell
-        run: |
-          $items=1..33 | ForEach-Object { $n=if($_ -le 6){"Art $_"}else{"Screenshot $_"}; '["'+$n+'","data:,","'+$_+'.jpg",""]' }
-          $js=[IO.File]::ReadAllText("$pwd\ui\atomic.js").Replace('/*LOCAL_ITEMS*/[]','['+($items -join ',')+']')
-          [IO.File]::WriteAllText("$pwd\test-atomic.js",$js)
-          $url=([uri](Resolve-Path .\gallery-test.html).Path).AbsoluteUri
-          $dom=& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --headless --disable-gpu "--user-data-dir=$env:RUNNER_TEMP\gallery-test" --virtual-time-budget=4000 --dump-dom $url | Out-String
-          if(!$dom.Contains('data-passed="yes"')){throw 'Merged gallery test failed'}
-          Write-Host 'Verified 40 cards, 27 screenshot matches and one heading after redraw'
       - name: Build and publish stable release
         shell: powershell
         env:
@@ -28,13 +18,17 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $ProgressPreference='SilentlyContinue'
-          $catalog=Invoke-RestMethod 'https://store.steampowered.com/api/appdetails?appids=668580&filters=screenshots&cc=gb&l=english'
           $urls=@()
           $seen=@{}
           Add-Type -AssemblyName System.Drawing
-          foreach($s in $catalog.'668580'.data.screenshots){
+          $names=@()
+          $packs=[ordered]@{'668580'='Game';'2214821'='Annihilation Instinct';'2214822'='Trapped in Limbo';'2214823'='Enchantment Under the Sea';'2214824'='Blood on Crystal'}
+          foreach($id in $packs.Keys){
+          $catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"
+          $n=0
+          foreach($s in $catalog.$id.data.screenshots){
             $link=[string]$s.path_full
-            if($link -notmatch '^https://[a-z0-9.-]+\.(steamstatic\.com|akamaihd\.net)/[a-zA-Z0-9_./-]+/668580/[a-zA-Z0-9_./-]+\.jpg(\?[0-9a-zA-Z=&._-]+)?$'){continue}
+            if($link -notmatch '^https://[a-z0-9.-]+\.(steamstatic\.com|akamaihd\.net)/[a-zA-Z0-9_./-]+/(668580|221482[1-4])/[a-zA-Z0-9_./-]+\.jpg(\?[0-9a-zA-Z=&._-]+)?$'){continue}
             try{
               Invoke-WebRequest $link -UseBasicParsing -OutFile "$env:RUNNER_TEMP\shot.jpg" -TimeoutSec 20
               $hash=(Get-FileHash "$env:RUNNER_TEMP\shot.jpg").Hash
@@ -43,14 +37,28 @@ jobs:
               try{
                 if($img.Width -lt 960 -or $img.Height -lt 540){continue}
                 Write-Host "Screenshot $($img.Width)x$($img.Height) $hash"
+                $n++
+                $names+='"'+$packs[$id]+' Screenshot '+$n.ToString('00')+'"'
                 $seen[$hash]=$true
                 $urls+='"'+$link+'"'
               }finally{$img.Dispose()}
             }catch{Write-Warning $_.Exception.Message}
           }
+          Write-Host "Pack $id verified $n"
+          if(($id -eq '668580' -and $n -ne 27) -or $n -lt 1){throw "Incomplete screenshot list for $id"}
+          }
+          $items=1..(6+$urls.Count) | ForEach-Object { $n=if($_ -le 6){"Art $_"}else{"Screenshot $_"}; '["'+$n+'","data:,","'+$_+'.jpg",""]' }
+          $js=[IO.File]::ReadAllText("$pwd\ui\atomic.js").Replace('/*LOCAL_ITEMS*/[]','['+($items -join ',')+']')
+          [IO.File]::WriteAllText("$pwd\test-atomic.js",$js)
+          $html=[IO.File]::ReadAllText("$pwd\gallery-test.html").Replace('verify(40)',"verify($($urls.Count+13))").Replace('verify(27)',"verify($($urls.Count))")
+          [IO.File]::WriteAllText("$pwd\gallery-test.html",$html)
+          $url=([uri](Resolve-Path .\gallery-test.html).Path).AbsoluteUri
+          $dom=& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --headless --disable-gpu "--user-data-dir=$env:RUNNER_TEMP\gallery-test" --virtual-time-budget=4000 --dump-dom $url | Out-String
+          if(!$dom.Contains('data-passed="yes"')){throw 'Merged gallery test failed'}
+          Write-Host "Merged gallery verified: $($urls.Count+13)"
           Write-Host "Verified screenshots: $($urls.Count)"
           if($urls.Count -lt 2){throw 'Missing Steam screenshots'}
-          $source=[IO.File]::ReadAllText("$pwd\App.cs").Replace('/*STEAM_SCREENSHOTS*/',($urls -join ','))
+          $source=[IO.File]::ReadAllText("$pwd\App.cs").Replace('/*STEAM_SCREENSHOTS*/',($urls -join ',')).Replace('/*SHOT_NAMES*/',($names -join ','))
           [IO.File]::WriteAllText("$pwd\App.cs",$source)
           . .\Setup.ps1 -BuildOnly
           $app="$work\AfterdarkWallpapers.exe"
