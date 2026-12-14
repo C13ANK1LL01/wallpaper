@@ -57,7 +57,7 @@ partial class Gallery {
  }
  Directory.CreateDirectory(Path.Combine(dir,"ui"));
  using(var zip=new ZipArchive(new MemoryStream(payload),ZipArchiveMode.Read)){
- foreach(string path in new[]{"AfterdarkWallpapers.exe","ui/index.html","ui/atomic.js","ui/batch1.js","ui/batch1.json"}){
+ foreach(string path in new[]{"AfterdarkWallpapers.exe","ui/index.html","ui/atomic.js","ui/batch1.js","ui/batch1.json","Apply.exe"}){
  var item=zip.GetEntry(path);
  if(item==null||item.Length==0||item.Length>33554432)throw new InvalidDataException("Missing or invalid "+path);
  using(var src=item.Open())using(var dst=File.Create(Path.Combine(dir,path)))src.CopyTo(dst);
@@ -86,7 +86,8 @@ partial class Gallery {
  await Task.Run(()=>Prepare(latest,dir));
  if(IsDisposed)return;
  if(downloads>0){schedule.Interval=60000;Text="Afterdark Wallpapers  v"+current+"  |  Update queued until downloads finish";return;}
- Process.Start(Path.Combine(root,"Apply.exe"),Process.GetCurrentProcess().Id+" "+id);
+ File.Copy(Path.Combine(dir,"Apply.exe"),Path.Combine(dir,"ApplyRunner.exe"),true);
+ Process.Start(Path.Combine(dir,"ApplyRunner.exe"),Process.GetCurrentProcess().Id+" "+id);
  dir=null;schedule.Stop();Close();
  }catch(Exception ex){
  if(!IsDisposed){schedule.Interval=21600000;Text="Afterdark Wallpapers  v"+typeof(Gallery).Assembly.GetName().Version.ToString(3)+"  |  Update failed - click Check for updates to retry";if(manual)MessageBox.Show(this,"Could not check or install the update. Your existing files are unchanged.\n"+ex.Message+"\nCheck the connection and whether a public release is available.","Afterdark Wallpapers");
