@@ -131,6 +131,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
  const direct=x=>!x.remasterSlug && /^(GTA III|GTA Vice City|GTA San Andreas) \/ /.test(x.path) &&
    x.url?.startsWith(assetRoot) && /^[a-zA-Z0-9-]+\.(webp|jpg)$/.test(x.url.slice(assetRoot.length))
  // Bind reviews to the exact artwork so a future replacement cannot inherit one.
+ let riseFM
  const gtaIIIReferences=new Map([
   [
     "Aspatria",
@@ -435,12 +436,96 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
       "bfb1db1f8f31.webp",
       "https://gtwfilesie.grandtheftwiki.com/LibertyTreeBuilding-GTAIII-exterior.jpg"
     ]
+  ],
+  [
+    "Newport Multistorey Car Park",
+    [
+      "f4b067df8fdc.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Newportmultistorycarpark-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Old School Hall",
+    [
+      "b83562b671d5.webp",
+      "https://gtwfilesie.grandtheftwiki.com/OldSchoolHall-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Porter Tunnel",
+    [
+      "66d5eb463aa2.webp",
+      "https://gtwfilesie.grandtheftwiki.com/PorterTunnel-GTAIII-tunnel.jpg"
+    ]
+  ],
+  [
+    "Portland Hideout",
+    [
+      "b97e697a8f06.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Portlandhideout-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Rise FM Headquarters",
+    [
+      "444235ba4c7c.webp",
+      "https://gtwfilesie.grandtheftwiki.com/RiseFM-GTAIII-Headquarters.jpg"
+    ]
+  ],
+  [
+    "Salvatore’s Mansion",
+    [
+      "000000000051.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Salvatore%27sGentlemen%27sClub-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Shoreside Vale Hideout",
+    [
+      "94eafc804c1e.webp",
+      "https://gtwfilesie.grandtheftwiki.com/ShoresideValehideout-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Staunton Island Hideout",
+    [
+      "c38f09e62d21.webp",
+      "https://gtwfilesie.grandtheftwiki.com/StauntonIslandhideout-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "The Shopping Mall",
+    [
+      "5963aa13b55d.webp",
+      "https://gtwfilesie.grandtheftwiki.com/ShoppingMall-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Torrington Apartments",
+    [
+      "342f5292a612.webp",
+      "https://gtwfilesie.grandtheftwiki.com/TorringtonSkyscraper-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Town Hall",
+    [
+      "1cb41580e034.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Townhall-GTAIII-exterior.jpg"
+    ]
   ]
 ])
  for(const x of data){
    if(!x.path?.startsWith('GTA III / ')||!direct(x))continue
    const ref=gtaIIIReferences.get(x.name)
    if(!ref||x.url!==assetRoot+ref[0])continue
+   if(x.id===44&&x.name==='Rise FM Headquarters'){
+     riseFM=x
+     const root='https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/451f66cee73d8c74255fe4ec5be5fd097287db3e/gta-iii/rise-fm'
+     x.thumb=root+'-thumb.webp'
+     x.url=root+'.webp'
+     x.remasterHash='b7685fa851b22a2c6e286cedbf15ef8ce8761dfc04e450427f87348cd7528925'
+   }
    x.gameplayReference=ref[1]
    x.referencePanel=ref[2]
    x.links=[ref[1],...x.links.filter(link=>link!==ref[1])]
@@ -456,7 +541,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
      detail.querySelector('button[data-dl]').textContent='Download 4K JPG'
      return
    }
-   if(direct(x)){
+   if(x===riseFM||direct(x)){
      const detail=by('detail')
      detail.querySelector('img').src=x.url
      const button=detail.querySelector('button[data-dl]')
@@ -464,7 +549,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
      if(x.gameplayReference){
        const img=detail.querySelector('img'),compare=detail.querySelector('a')
        const description=detail.querySelector('p')
-       const caption=x.path+' · AI remaster from gameplay · 3840 × 2160'
+       const caption=x.path+' · AI remaster from gameplay · '+(x===riseFM?'Upscaled to ':'')+'3840 × 2160'
        description.textContent=caption
        button.textContent='Download 4K wallpaper'
        const toggle=document.createElement('button')
@@ -526,6 +611,15 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    detail.querySelector('p').textContent+=' · AI remaster from gameplay · Upscaled to 3840 × 2160'
  }
  download=async x=>{
+   if(riseFM&&x===riseFM){
+     const response=await fetch(x.url,{signal:AbortSignal.timeout(60000),credentials:'omit'})
+     if(!response.ok)throw Error('Rise FM wallpaper unavailable')
+     const bytes=await response.arrayBuffer()
+     const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+     if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==x.remasterHash)
+       throw Error('Unexpected Rise FM wallpaper content')
+     return save(new Blob([bytes],{type:'image/webp'}),'GTA III - Rise FM Headquarters - 4K.webp')
+   }
    if(x.zoneHash){
      const response=await fetch(x.url,{signal:AbortSignal.timeout(60000),credentials:'omit'})
      if(!response.ok)throw Error('Screenshot unavailable')

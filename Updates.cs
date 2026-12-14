@@ -7,8 +7,8 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
-[assembly:System.Reflection.AssemblyVersion("1.1.41.0")]
-[assembly:System.Reflection.AssemblyFileVersion("1.1.41.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.42.0")]
+[assembly:System.Reflection.AssemblyFileVersion("1.1.42.0")]
 partial class Gallery {
  const string Repo="C13ANK1LL01/wallpaper";
  const string Api="https://api.github.com/repos/"+Repo;
