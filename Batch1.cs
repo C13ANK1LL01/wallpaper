@@ -27,7 +27,7 @@ partial class Gallery {
     var path=Path.Combine(root,"ui","batch1.json");
     var rows=new JavaScriptSerializer().Deserialize<List<BatchOneShot>>(File.ReadAllText(path));
     if(rows==null||rows.Count==0||rows.Any(x=>x.id>=0||String.IsNullOrWhiteSpace(x.sha256)||x.sha256.Length!=64||
-      !Uri.IsWellFormedUriString(x.url,UriKind.Absolute)||!x.url.StartsWith("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/",StringComparison.Ordinal)||
+      !Uri.IsWellFormedUriString(x.url,UriKind.Absolute)||!(x.url.StartsWith("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/",StringComparison.Ordinal)||x.url.StartsWith("https://gmedia.playstation.com/is/image/SIEPDC/",StringComparison.Ordinal))||
       x.width<960||x.height<540))
       throw new InvalidDataException("Invalid Batch 1 screenshot manifest.");
     batchOne=rows;
