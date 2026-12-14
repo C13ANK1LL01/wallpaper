@@ -9,6 +9,37 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
  locations['Tudor Bridge']=['bridge','https://wikiassets.net/gta-wiki-aef1ab/images/f3467350dcd4c2690192c719470810a0.webp','gta-iv-tudor-bridge']
  const sanAndreas={"Los Santos Storm Drain": [null, "https://static.wikia.nocookie.net/gtawiki/images/d/df/JustBusiness-GTASA-SS77.png/revision/latest?cb=20190407092617", "gtasa-los-santos-storm-drain"], "Easter Tunnel": [null, "https://gtwfilesie.grandtheftwiki.com/EasterTunnel-GTASA-mouth.jpg", "gtasa-easter-tunnel"], "El Castillo del Diablo": [null, "https://gtwfilesie.grandtheftwiki.com/ElCastillodelDiablo-GTASA.jpg", "gtasa-el-castillo-del-diablo"], "El Quebrados": [null, "https://gtwfilesie.grandtheftwiki.com/ElQuebrados-GTASA-southwestwards.jpg", "gtasa-el-quebrados"], "Fallen Tree": [null, "https://gtwfilesie.grandtheftwiki.com/FallenTree-GTASA-freightdepot.jpg", "gtasa-fallen-tree"], "Fern Ridge": [null, "https://gtwfilesie.grandtheftwiki.com/FernRidge-GTASA-northwestwards.jpg", "gtasa-fern-ridge"], "Fisher's Lagoon": [null, "https://gtwfilesie.grandtheftwiki.com/Fisher%27sLagoon-GTASA.jpg", "gtasa-fisher-s-lagoon"], "Flint County": [null, "https://gtwfilesie.grandtheftwiki.com/FlintCounty-GTASA.jpg", "gtasa-flint-county"], "Flint Intersection": [null, "https://gtwfilesie.grandtheftwiki.com/FlintIntersection-GTASA.jpg", "gtasa-flint-intersection"], "Flint Range": [null, "https://gtwfilesie.grandtheftwiki.com/FlintRange-GTASA-northwards.jpg", "gtasa-flint-range"], "Flint Water": [null, "https://gtwfilesie.grandtheftwiki.com/FlintWater-GTASA.jpg", "gtasa-flint-water"], "Fort Carson": [null, "https://gtwfilesie.grandtheftwiki.com/FortCarson-GTASA-aerial-southeastwards.jpg", "gtasa-fort-carson"], "Green Palms": [null, "https://gtwfilesie.grandtheftwiki.com/GreenPalms-GTASA.jpg", "gtasa-green-palms"], "Hampton Barns": [null, "https://gtwfilesie.grandtheftwiki.com/HamptonBarns-GTASA.jpg", "gtasa-hampton-barns"], "Hanky Panky Point": [null, "https://gtwfilesie.grandtheftwiki.com/HankypankyPoint-GTASA-westwards.jpg", "gtasa-hanky-panky-point"], "Hilltop Farms": [null, "https://gtwfilesie.grandtheftwiki.com/HilltopFarm-GTASA-northeastwards.jpg", "gtasa-hilltop-farms"], "Hunter Quarry": [null, "https://gtwfilesie.grandtheftwiki.com/HunterQuarry-GTASA.jpg", "gtasa-hunter-quarry"], "Las Barrancas": [null, "https://gtwfilesie.grandtheftwiki.com/LasBarrancas-GTASA.jpg", "gtasa-las-barrancas"], "Las Brujas": [null, "https://gtwfilesie.grandtheftwiki.com/LasBrujas-GTASA-southwestwards.jpg", "gtasa-las-brujas"], "Las Payasadas": [null, "https://gtwfilesie.grandtheftwiki.com/LasPayasadas-GTASA.jpg", "gtasa-las-payasadas"], "Leafy Hollow": [null, "https://gtwfilesie.grandtheftwiki.com/LeafyHollow-GTASA.jpg", "gtasa-leafy-hollow"], "Lil' Probe'Inn": [null, "https://gtwfilesie.grandtheftwiki.com/Lil%27Probe%27Inn-GTASA-exterior.jpg", "gtasa-lil-probe-inn"], "Los Santos Inlet": [null, "https://gtwfilesie.grandtheftwiki.com/LosSantosInlet-GTASA-northwestwards.jpg", "gtasa-los-santos-inlet"], "Montgomery": [null, "https://gtwfilesie.grandtheftwiki.com/Montgomery-GTASA.jpg", "gtasa-montgomery"], "Montgomery Intersection": [null, "https://gtwfilesie.grandtheftwiki.com/MontgomeryIntersection-GTASA.jpg", "gtasa-montgomery-intersection"], "Mount Chiliad": [null, "https://gtwfilesie.grandtheftwiki.com/MountChiliad-GTASA.jpg", "gtasa-mount-chiliad"], "No Fly Zone (Area 69)": [null, "https://gtwfilesie.grandtheftwiki.com/Area69-GTASA.jpg", "gtasa-no-fly-zone-area-69"], "North Rock": [null, "https://gtwfilesie.grandtheftwiki.com/NorthstarRock-GTASA-westwards.jpg", "gtasa-north-rock"], "Octane Springs": [null, "https://gtwfilesie.grandtheftwiki.com/OctaneSprings-GTASA.jpg", "gtasa-octane-springs"], "Palomino Creek": [null, "https://gtwfilesie.grandtheftwiki.com/PalominoCreek-GTASA.jpg", "gtasa-palomino-creek"], "RC Battle Ground": [null, "https://gtwfilesie.grandtheftwiki.com/NewModelArmy-GTASA2.png", "gtasa-rc-battle-ground"], "Red County": [null, "https://gtwfilesie.grandtheftwiki.com/RedCounty-GTASA.jpg", "gtasa-red-county"], "Regular Tom": [null, "https://gtwfilesie.grandtheftwiki.com/RegularTom-GTASA.jpg", "gtasa-regular-tom"], "Robada Intersection": [null, "https://gtwfilesie.grandtheftwiki.com/RobadaIntersection-GTASA.jpg", "gtasa-robada-intersection"], "San Andreas": [null, "https://gtwfilesie.grandtheftwiki.com/LosSantos-GTASA-sunrise.jpg", "gtasa-san-andreas"], "San Andreas Sound": [null, "https://gtwfilesie.grandtheftwiki.com/SanAndreasSound-GTASA-FallowBridge.jpg", "gtasa-san-andreas-sound"], "San Fierro Bay": [null, "https://gtwfilesie.grandtheftwiki.com/SanFierroBay-GTASA.jpg", "gtasa-san-fierro-bay"], "Shady Cabin": [null, "https://gtwfilesie.grandtheftwiki.com/ShadyCabin-GTASA.jpg", "gtasa-shady-cabin"], "Shady Creeks": [null, "https://gtwfilesie.grandtheftwiki.com/ShadyCreeks-GTASA.jpg", "gtasa-shady-creeks"], "Sherman Dam": [null, "https://gtwfilesie.grandtheftwiki.com/ShermanDam-GTASA.jpg", "gtasa-sherman-dam"], "Sherman Reservoir": [null, "https://gtwfilesie.grandtheftwiki.com/ShermanReservoir-GTASA.jpg", "gtasa-sherman-reservoir"], "Snake Farm": [null, "https://gtwfilesie.grandtheftwiki.com/SnakeFarm-GTA-SA.jpg", "gtasa-snake-farm"], "The Big Ear": [null, "https://gtwfilesie.grandtheftwiki.com/TheBigEar-GTASA.jpg", "gtasa-the-big-ear"], "The Farm": [null, "https://gtwfilesie.grandtheftwiki.com/TheFarm-GTASA-farmhouse.jpg", "gtasa-the-farm"], "The Panopticon": [null, "https://gtwfilesie.grandtheftwiki.com/ThePanopticon-GTASA-southwards.jpg", "gtasa-the-panopticon"], "The Sherman Dam": [null, "https://gtwfilesie.grandtheftwiki.com/ShermanDam-GTASA.jpg", "gtasa-the-sherman-dam"], "Tierra Robada": [null, "https://gtwfilesie.grandtheftwiki.com/TierraRobada-GTASA.jpg", "gtasa-tierra-robada"], "Valle Ocultado": [null, "https://gtwfilesie.grandtheftwiki.com/ValleOcultado-GTASA.jpg", "gtasa-valle-ocultado"], "Verdant Meadows": [null, "https://gtwfilesie.grandtheftwiki.com/VerdantMeadows-GTASA-aircraftgarage.jpg", "gtasa-verdant-meadows"], "Verdant Meadows Aircraft Graveyard": [null, "https://gtwfilesie.grandtheftwiki.com/VerdantMeadows-GTASA-westward.jpg", "gtasa-verdant-meadows-aircraft-graveyard"], "Whetstone": [null, "https://gtwfilesie.grandtheftwiki.com/ShadyCreeks-GTASA.jpg", "gtasa-whetstone"], "World's Largest Cock": [null, "https://gtwfilesie.grandtheftwiki.com/Pecker%27sFeed%26Seed-GTASA-chicken.jpg", "gtasa-world-s-largest-cock"]}
  const priorDownload=download,priorPreview=preview
+ const zoneTab='S.T.A.L.K.E.R. 2'
+ const zoneGame=zoneTab+': Heart of Chornobyl (2024)'
+ // Original Steam screenshots. Negative IDs keep saved items independent of catalogue growth.
+ const zoneShots=[
+   [-164332000, "Forest Ambush", "6467b08ef0929424e016dc9ac613656f2119f9a0", "83243cb9cb01dc208e1559cfc6e4edbf488034fc4696035f54a9b750e4564220"],
+   [-164332001, "Duga at Sunset", "dc84227622e39f7af2595cddcab10f131b3640c3", "f1d5c013fa9f8dfe21766cfe5f4e0be291072b61a55d05249896e257d017764d"],
+   [-164332002, "Underground Encounter", "343b6833c0c0e565c92db8d73a4863ceece7d450", "c88e3bd50298b309ce4aea0b08e032ce895ae17a56374a7541ba7851bf2f21e7"],
+   [-164332003, "The Monitor Room", "17db0dd4dd94dc4ae9a6cf142f6ec75365ad42d5", "1157f6a55411125876d74203d67325719146f3098f91fa9caff7bdf59040cb5a"],
+   [-164332004, "Abandoned Classroom", "f3c2e3184bce5e28d930f4a02df37065c4094d1a", "d540b050dfbdde718ee1f5aecc6a68dfff829244ee72bb1c7608c4e2a9ea04b2"],
+   [-164332005, "Rail Yard at Dusk", "6c2eb259419a9c1c07fcfa80fc92b89545d919e8", "126a8c25b2c8ccfcdb343603f70c861ff03ff237f83c065cc75c3fe8386462f5"],
+   [-164332006, "Emerald Glow", "c66c2891f7e896b7b3669a97010e78d7efb36ffa", "cede5ef543501dbfb067a4ed98663005f5141ccdb44e487694cc053f7a23a825"],
+   [-164332007, "Sunlit Ruins", "6dd918e8d8fd9697b281cffa9ca3d8935f5d870d", "8b03a0a19a8428f0866a97dd9d69628753efe1fccc0704c7aefe3c81715f8b3d"],
+   [-164332008, "Campfire in the Zone", "28348ef8b3778e997c3577420063fef4a06c2c6b", "02dfdac9e7fa08c5ab597cca785520dfab72a02aa80d89af2a77279552d4392b"],
+   [-164332009, "Gravity Storm", "54b6c2abef1f91cdcfae36dc707da28034ee239d", "5d3ed3e96552b747e4aa2c43767d3419188dfb4b059b794bced197da8f07ff95"]
+ ]
+ if(typeof groups!=='undefined' && typeof change==='function'){
+   // Keep Saved last, as the gallery renders it separately.
+   const savedGroup=groups.Saved
+   delete groups.Saved
+   groups[zoneTab]=x=>x.group===zoneGame
+   groups.Saved=savedGroup
+   for(const [id,name,key,sha256] of zoneShots){
+     const base='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1643320/'+key+'/ss_'+key
+     const x={id,name,group:zoneGame,path:zoneGame+' / STALKER 2 / 3840 × 2160',
+       thumb:base+'.600x338.jpg?t=1793009305',url:base+'.jpg?t=1793009305',
+       links:[],pack:'',fresh:true,zoneHash:sha256}
+     data.push(x)
+     // Gallery click handlers look up data[id] directly.
+     Object.defineProperty(data,id,{value:x})
+   }
+ }
  // Preserve numeric positions used by downloads and saved favourites.
  const hiddenPlaces=new Set()
  const retired=new Set(['Guernsey City','The Matterhorn'])
@@ -166,6 +197,13 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
  preview=x=>{
 
    priorPreview(x)
+   if(x.zoneHash){
+     const detail=by('detail')
+     detail.querySelector('img').src=x.url
+     detail.querySelector('p').textContent=zoneGame+' · Official screenshot · 3840 × 2160'
+     detail.querySelector('button[data-dl]').textContent='Download 4K JPG'
+     return
+   }
    if(direct(x)){
      const detail=by('detail')
      detail.querySelector('img').src=x.url
@@ -212,6 +250,15 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    detail.querySelector('p').textContent+=' · AI remaster from gameplay · Upscaled to 3840 × 2160'
  }
  download=async x=>{
+   if(x.zoneHash){
+     const response=await fetch(x.url,{signal:AbortSignal.timeout(60000),credentials:'omit'})
+     if(!response.ok)throw Error('Screenshot unavailable')
+     const bytes=await response.arrayBuffer()
+     const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+     if(Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==x.zoneHash)
+       throw Error('Unexpected screenshot content')
+     return save(new Blob([bytes],{type:'image/jpeg'}),'STALKER 2 - '+x.name+' - 4K.jpg')
+   }
    if(direct(x)){
      window.chrome.webview.postMessage('wallpaper:'+x.url.slice(assetRoot.length))
      return
@@ -250,7 +297,8 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    }finally{bitmap.close()}
    save(await new Promise(resolve=>canvas.toBlob(resolve,'image/png')),x.remasterSlug+'-remastered-4k.png')
  }
- render()
+ if(typeof change==='function'&&typeof mode!=='undefined'&&mode==='Explore'&&!by('q').value&&!by('sub').value)change(mode)
+ else render()
 }
 const saved=new Set(JSON.parse(localStorage.getItem('afterdark.atomic.saved')||'[]'))
 const cards=items.map(([name,src,file,fallback],i)=>{
