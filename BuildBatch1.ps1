@@ -6,17 +6,36 @@ $games=[ordered]@{
   '360430'='Mafia III: Definitive Edition'
   '243470'='Watch Dogs'
   '2239550'='Watch Dogs: Legion'
+  '220240'='Far Cry 3'
+  '298110'='Far Cry 4'
+  '2369390'='Far Cry 6'
+  '239140'='Dying Light'
+  '534380'='Dying Light 2: Stay Human'
 }
 $manifest=@()
 foreach($id in $games.Keys){
   $catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"
-  if(!$catalog.$id.success){
-    if($id -ne '2239550'){throw "Steam screenshots missing for $id"}
-    # Steam's API sometimes omits Legion screenshots; verify an official CDN screenshot instead.
+  if($id -eq '2239550'){
     $legionHash='34defa8d443c27fd4c925b37841e4d3f8c08895b'
     $legionBase="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_$legionHash"
     $screens=@([pscustomobject]@{path_full=$legionBase+'.1920x1080.jpg';path_thumbnail=$legionBase+'.600x338.jpg'})
-  }else{$screens=$catalog.$id.data.screenshots}
+    if($catalog.$id.success){$screens+=@($catalog.$id.data.screenshots)}
+    $session=New-Object Microsoft.PowerShell.Commands.WebRequestSession
+    foreach($cookie in @('birthtime=0','lastagecheckage=1-January-1980','wants_mature_content=1')){
+      $pair=$cookie.Split('=',2)
+      $session.Cookies.Add((New-Object System.Net.Cookie($pair[0],$pair[1],'/','store.steampowered.com')))
+    }
+    $page=Invoke-WebRequest "https://store.steampowered.com/app/2239550/Watch_Dogs_Legion/?curator_clanid=37762973&l=english" -WebSession $session -UseBasicParsing -TimeoutSec 30
+    $matchesFound=[regex]::Matches($page.Content,'ss_[a-f0-9]{40}')
+    foreach($m in $matchesFound){
+      $base="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/"+$m.Value
+      $screens+=@([pscustomobject]@{path_full=$base+'.1920x1080.jpg';path_thumbnail=$base+'.600x338.jpg'})
+    }
+  }else{
+    if(!$catalog.$id.success){throw "Steam screenshots missing for $id"}
+    $screens=$catalog.$id.data.screenshots
+  }
+  $seen=@{}
   $index=0
   foreach($shot in $screens){
     if($index -ge 4){break}
@@ -35,6 +54,9 @@ foreach($id in $games.Keys){
       $img=[Drawing.Image]::FromFile($dest)
       try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
       if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
+      $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
+      if($seen.ContainsKey($digest)){continue}
+      $seen[$digest]=$true
       $index++
       $manifest+=@{id=-([int]$id*100+$index);name="Screenshot $($index.ToString('00'))";
         game=$games[$id];thumb=$thumb;url=$url;
@@ -42,7 +64,7 @@ foreach($id in $games.Keys){
       Write-Host "$($games[$id]) Screenshot $index verified: $w x $h"
     }catch{Write-Warning $_.Exception.Message}
   }
-  $required=if($id -eq '2239550'){1}else{2}
+  $required=if($id -eq '2239550'){4}else{2}
   if($index -lt $required){throw "Incomplete verified screenshots for $($games[$id]): $index"}
 }
 if($manifest.Count -lt 10){throw "Expected at least ten verified Batch 1 screenshots"}
@@ -56,4 +78,4 @@ node --check test-batch1.js
 if($LASTEXITCODE){throw 'Batch 1 gallery script failed syntax test'}
 $roundtrip=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
 if($roundtrip.Count -ne $manifest.Count){throw "Manifest verification failed"}
-Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 5 games"
+Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 10 games"
