@@ -427,6 +427,7 @@ partial class Gallery : Form {
    return;
  }
  for(int i=0;i<6+shotUrls.Length;i++)if(request=="\"export:"+i+"\"")ExportAtomic(i);
+ if(request.StartsWith("\"batch1:",StringComparison.Ordinal)){int batchId;if(int.TryParse(e.TryGetWebMessageAsString().Substring(7),out batchId))SaveBatchOne(batchId);return;}
  return;
  }
  if(!e.Source.StartsWith(local))return;
