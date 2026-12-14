@@ -398,11 +398,15 @@ partial class Gallery : Form {
  };
  c.NavigationStarting+=delegate{scanId++;linkedFiles.Clear();};
  c.NavigationStarting+=(s,e)=>{if(!e.Uri.StartsWith(local)&&!e.Uri.StartsWith(site))e.Cancel=true;};
- c.NavigationCompleted+=(s,e)=>{
+ c.NavigationCompleted+=async (s,e)=>{
  bool disk=c.Source.StartsWith(local);
  online.BackColor=disk&&!c.Source.Contains("?atomic")?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  bool game=c.Source.StartsWith(local+"index.html?atomic");
- if(e.IsSuccess&&c.Source.StartsWith(site))c.ExecuteScriptAsync(AtomicScript()+File.ReadAllText(Path.Combine(root,"ui","batch1.js")).Replace("/*BATCH1_SHOTS*/[]",File.ReadAllText(Path.Combine(root,"ui","batch1.json")))+(c.Source.Contains("?collection=atomic")?";window.afterdarkAtomic && window.afterdarkAtomic();":""));
+ if(e.IsSuccess&&c.Source.StartsWith(site)){
+ var atomic=AtomicScript();
+ var batch=File.ReadAllText(Path.Combine(root,"ui","batch1.js")).Replace("/*BATCH1_SHOTS*/[]",File.ReadAllText(Path.Combine(root,"ui","batch1.json")));
+ await c.ExecuteScriptAsync("(()=>{let n=0;function load(){if(!document.getElementById('grid')||!document.getElementById('title')||typeof render!=='function'){if(++n<120)setTimeout(load,250);return;}try{"+atomic+"}catch(e){console.error('Afterdark legacy gallery',e);}try{"+batch+"}catch(e){console.error('Afterdark batch gallery',e);}}load();})()");
+ }
  library.BackColor=!disk||game?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  if(!e.IsSuccess&&!disk&&e.WebErrorStatus!=CoreWebView2WebErrorStatus.OperationCanceled)c.Navigate(local+"index.html?atomic");
  };
