@@ -18,14 +18,27 @@ $games=[ordered]@{
   '286690'='Metro 2033 Redux'
   '287390'='Metro: Last Light Redux'
   '2215430'='Ghost of Tsushima'
+  '9000002'='Ghost of Yōtei'
   '2420110'='Horizon Forbidden West'
   '460930'='Ghost Recon Wildlands'
   '2231380'='Ghost Recon Breakpoint'
 }
 $manifest=@()
 foreach($id in $games.Keys){
-  if($id -ne '9000001'){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
-  if($id -eq '9000001'){
+  if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
+  if($id -eq '9000002'){
+    $screens=@()
+    foreach($pageUrl in @('https://www.playstation.com/en-gb/games/ghost-of-yotei/characters-and-combat/','https://www.playstation.com/en-gb/games/ghost-of-yotei/')){
+      $page=Invoke-WebRequest $pageUrl -UseBasicParsing -TimeoutSec 30
+      foreach($m in [regex]::Matches($page.Content,'https://gmedia\.playstation\.com/is/image/SIEPDC/[^"''\s<>?]+')){
+        $u=$m.Value
+        if($u -match '(?i)yotei.*(screen|gameplay)' -and $u -notmatch '(?i)(logo|hero|packshot)'){
+          $u+='?fmt=jpg&wid=1920'
+          $screens+=@([pscustomobject]@{path_full=$u;path_thumbnail=$u})
+        }
+      }
+    }
+  }elseif($id -eq '9000001'){
     $page=Invoke-WebRequest 'https://www.remedygames.com/games/alan-wake-2' -UseBasicParsing -TimeoutSec 30
     $screens=@()
     foreach($m in [regex]::Matches($page.Content,'https://[^"\s<>]+\.(?:jpg|jpeg|png|webp)')){
@@ -62,7 +75,9 @@ foreach($id in $games.Keys){
     $thumb=[string]$shot.path_thumbnail
     $uri=[uri]$url
     $tu=[uri]$thumb
-    if($id -eq '9000001'){
+    if($id -eq '9000002'){
+      if($uri.Scheme -ne 'https' -or $uri.Host -ne 'gmedia.playstation.com'){continue}
+    }elseif($id -eq '9000001'){
       if($uri.Scheme -ne 'https' -or $uri.Host -notmatch '(^|\.)(website-files\.com|webflow\.com)$'){continue}
     }elseif($uri.Scheme -ne 'https' -or $uri.Host -ne 'shared.akamai.steamstatic.com' -or
        !$uri.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/") -or
