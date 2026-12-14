@@ -1851,6 +1851,166 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   "dbdHash": "16c0727afa69cb934b7d668546da3709b3b6baf4594d89aadfcab4b100ed4009",
   "resolution": "3840 \u00d7 2160",
   "native4k": true
+ },
+ {
+  "id": -2169000,
+  "name": "Sheva - Hold the Line",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_88c3dc8ebcdc75b1bfc588f9db597604110741a3.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_88c3dc8ebcdc75b1bfc588f9db597604110741a3.1920x1080.jpg?t=1768960574",
+  "dbdHash": "83022bdc818ae8a26a05d9abcdad62520198106a5f015ca43f09510930cacdb5",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -2169011,
+  "name": "Chris - Looking Back",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_f6e37ef0a13f3f05af58e21d0849551f08540981.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_f6e37ef0a13f3f05af58e21d0849551f08540981.1920x1080.jpg?t=1768960574",
+  "dbdHash": "26fce5a92865ce260c8d35d1e09f7984b4c64118c225c290242b11b56d43aff7",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -2169021,
+  "name": "Sheva - High Ground",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_2fc322e4062feb9b4af03ef44037a88900d976f3.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_2fc322e4062feb9b4af03ef44037a88900d976f3.1920x1080.jpg?t=1768960574",
+  "dbdHash": "24e1c4ad0a18776c818d47b4bb14b1bb6ec44c43229a1278d679c843cb0e0e21",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -2169029,
+  "name": "Partners in Kijuju",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_56fdcd375409ea7c90b343c783d5b15df42b3274.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_56fdcd375409ea7c90b343c783d5b15df42b3274.1920x1080.jpg?t=1768960574",
+  "dbdHash": "4406734e173be419104bdc69a3d222bc47ae8deec5da0a9ef593dde7b1cf5872",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -2169037,
+  "name": "Dust Trail",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_de344affc19fefea13fd09b74ecae6d1303c243b.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_de344affc19fefea13fd09b74ecae6d1303c243b.1920x1080.jpg?t=1768960574",
+  "dbdHash": "a87b16705e7f3870f9b72666c6f04bacaf78f60d4cc0f8ab36ea8e3e7e2ab38f",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -2169039,
+  "name": "Desert Convoy",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_2b324ae9a6526067bb9e852927b7a9c8c4a135d3.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_2b324ae9a6526067bb9e852927b7a9c8c4a135d3.1920x1080.jpg?t=1768960574",
+  "dbdHash": "1c4886ecbb74000b99e173beaae1090222b4af285fb364e7722d3d7a080e06e4",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -2169042,
+  "name": "Winged Nightmare",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_14ed7b74f4f0c22990428b75bf1435619dba4452.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_14ed7b74f4f0c22990428b75bf1435619dba4452.1920x1080.jpg?t=1768960574",
+  "dbdHash": "b670a99701ff150b4c8f1476c32cfa3a7680c91907fab1d032e993dbef4b036b",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -2169049,
+  "name": "Kijuju Skyline",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_0988cd053e75c50be7cd10fbae8171330e27b18e.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_0988cd053e75c50be7cd10fbae8171330e27b18e.1920x1080.jpg?t=1768960574",
+  "dbdHash": "1790b0a060e35996f8fd4c952e305d2d41222db67c9f6027548c43c6d9e0f49f",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -2169051,
+  "name": "Marshlands",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_ab076ce727252cf2ee304f2de27eea6dd6f10681.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_ab076ce727252cf2ee304f2de27eea6dd6f10681.1920x1080.jpg?t=1768960574",
+  "dbdHash": "83133c54473483e6e89d7815a8f34e1f54fc7a87865685f861beaa66a9c9e6e1",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -2169045,
+  "name": "Back to Back",
+  "game": "Resident Evil 5",
+  "path": "Resident Evil 5 / RE5 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_55651109238293b1b0fa2c2056b1d287800a9fe2.600x338.jpg?t=1768960574",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/ss_55651109238293b1b0fa2c2056b1d287800a9fe2.1920x1080.jpg?t=1768960574",
+  "dbdHash": "81e139620017a7feaa49aad5bc4c057a57cb49ee92f86cf88ae02dfeddc50efd",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -22104018,
+  "name": "Leon - Window Light",
+  "game": "Resident Evil 6",
+  "path": "Resident Evil 6 / RE6 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_a560cb2f86a618b45e4e075f8728b17fac382ef9.600x338.jpg?t=1768960676",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_a560cb2f86a618b45e4e075f8728b17fac382ef9.1920x1080.jpg?t=1768960676",
+  "dbdHash": "025ec325a9e8579ab9e2c8d8c109317f51eac6015da84109a9e57e6023d5b4c6",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -22104020,
+  "name": "Ada - Cold Light",
+  "game": "Resident Evil 6",
+  "path": "Resident Evil 6 / RE6 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_61c5bec67eff1e486e12730afc9c39cb04eb43b3.600x338.jpg?t=1768960676",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_61c5bec67eff1e486e12730afc9c39cb04eb43b3.1920x1080.jpg?t=1768960676",
+  "dbdHash": "c139b9616d4cdd20d68b7b79ba0fbc30bf4ff2164790b93f0d42229490b995dd",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -22104022,
+  "name": "Winter Patrol",
+  "game": "Resident Evil 6",
+  "path": "Resident Evil 6 / RE6 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_affa148e14d7993f0d60d015406ebaf1e9a19932.600x338.jpg?t=1768960676",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_affa148e14d7993f0d60d015406ebaf1e9a19932.1920x1080.jpg?t=1768960676",
+  "dbdHash": "b556eced9744b1dafd2106a859adc1044b861c56cd7b21f3d68cdae47c8b4670",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -22104023,
+  "name": "Sherry and Jake",
+  "game": "Resident Evil 6",
+  "path": "Resident Evil 6 / RE6 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_3b8620c28828d160fa4ad13456bd6ef71f43cdf3.600x338.jpg?t=1768960676",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_3b8620c28828d160fa4ad13456bd6ef71f43cdf3.1920x1080.jpg?t=1768960676",
+  "dbdHash": "7caf05a323d64ec0e1665def1fcaf7b34a3dba7bfc2ffeaa77f795e19f90077b",
+  "resolution": "1920 × 1080"
+ },
+ {
+  "id": -22104008,
+  "name": "Fire in the Square",
+  "game": "Resident Evil 6",
+  "path": "Resident Evil 6 / RE6 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_5630e41dccd4dd2626258ab1311b88d4f98d8a51.600x338.jpg?t=1768960676",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_5630e41dccd4dd2626258ab1311b88d4f98d8a51.1920x1080.jpg?t=1768960676",
+  "dbdHash": "a8648cd6c6d37b6a778c3978e482c0d3937dbe6d8ff51ccdbd3fcfb02b45af5b",
+  "resolution": "1280 × 720"
+ },
+ {
+  "id": -22104006,
+  "name": "Behind Cover",
+  "game": "Resident Evil 6",
+  "path": "Resident Evil 6 / RE6 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_5af4efe16655a71e622136c7d8534e412f1f6f0c.600x338.jpg?t=1768960676",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_5af4efe16655a71e622136c7d8534e412f1f6f0c.1920x1080.jpg?t=1768960676",
+  "dbdHash": "f8c3af52bbae2aced62c27a8e0ee9a92ee48cb83e097896c82c7393d5568f7c2",
+  "resolution": "1280 × 720"
  }
 ]){
      const x={...shot,group:resident,links:[],pack:'',fresh:true}
