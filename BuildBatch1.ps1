@@ -1,5 +1,6 @@
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
+Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
   '2668510'='Red Dead Redemption'
   '1030830'='Mafia II: Definitive Edition'
@@ -67,8 +68,16 @@ foreach($id in $games.Keys){
     $dest=Join-Path $env:RUNNER_TEMP "batch-$id-$index.jpg"
     try{
       Invoke-WebRequest $url -UseBasicParsing -OutFile $dest -TimeoutSec 30
-      $img=[Drawing.Image]::FromFile($dest)
-      try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
+      if($id -eq '9000001'){
+        $stream=[IO.File]::OpenRead($dest)
+        try{
+          $decoder=[Windows.Media.Imaging.BitmapDecoder]::Create($stream,[Windows.Media.Imaging.BitmapCreateOptions]::PreservePixelFormat,[Windows.Media.Imaging.BitmapCacheOption]::OnLoad)
+          $w=$decoder.Frames[0].PixelWidth;$h=$decoder.Frames[0].PixelHeight
+        }finally{$stream.Dispose()}
+      }else{
+        $img=[Drawing.Image]::FromFile($dest)
+        try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
+      }
       if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
       $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
       if($seen.ContainsKey($digest)){continue}
