@@ -82,13 +82,119 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
  const assetRoot='https://afterdark-wallpaper-downloads.halecloud131.chatgpt.site/assets/'
  const direct=x=>!x.remasterSlug && /^(GTA III|GTA Vice City|GTA San Andreas) \/ /.test(x.path) &&
    x.url?.startsWith(assetRoot) && /^[a-zA-Z0-9-]+\.(webp|jpg)$/.test(x.url.slice(assetRoot.length))
+ // Bind reviews to the exact artwork so a future replacement cannot inherit one.
+ const gtaIIIReferences=new Map([
+  [
+    "Aspatria",
+    [
+      "f1e0b3f72dd4.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Aspatria-GTAIII.jpg"
+    ]
+  ],
+  [
+    "Atlantic Quays",
+    [
+      "b98456dbc476.webp",
+      "https://gtwfilesie.grandtheftwiki.com/AtlanticQuays-GTAIII-panorama.jpg"
+    ]
+  ],
+  [
+    "Bedford Point",
+    [
+      "ed0d41818df0.webp",
+      "https://gtwfilesie.grandtheftwiki.com/BedfordPoint-GTAIII-TimesSquarespoof.jpg"
+    ]
+  ],
+  [
+    "Belleville Park",
+    [
+      "92b808c2854d.webp",
+      "https://gtwfilesie.grandtheftwiki.com/BellevillePark-GTAIII-southwards.jpg"
+    ]
+  ],
+  [
+    "Callahan Point",
+    [
+      "b7b683841aa2.webp",
+      "https://gtwfilesie.grandtheftwiki.com/CallahanPoint-GTAIII-eastwards.jpg"
+    ]
+  ],
+  [
+    "Cedar Grove",
+    [
+      "4dd973b99a83.webp",
+      "https://gtwfilesie.grandtheftwiki.com/CedarGrove-GTAIII-eastwards.jpg"
+    ]
+  ],
+  [
+    "Chinatown",
+    [
+      "e4bd5f235fc3.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Chinatown-GTAIII-westarch.jpg"
+    ]
+  ],
+  [
+    "Cochrane Dam",
+    [
+      "61e2e341f615.webp",
+      "https://gtwfilesie.grandtheftwiki.com/CochraneDam-GTAIII-northwards.jpg"
+    ]
+  ],
+  [
+    "Fort Staunton",
+    [
+      "e1388bf1a006.webp",
+      "https://gtwfilesie.grandtheftwiki.com/FortStaunton-GTAIII-southwards.jpg"
+    ]
+  ],
+  [
+    "Francis International Airport",
+    [
+      "8fd41136178e.webp",
+      "https://gtwfilesie.grandtheftwiki.com/FrancisInternationalAirport-GTAIII-mainterminal.jpg"
+    ]
+  ]
+])
+ for(const x of data){
+   if(!x.path?.startsWith('GTA III / ')||!direct(x))continue
+   const ref=gtaIIIReferences.get(x.name)
+   if(!ref||x.url!==assetRoot+ref[0])continue
+   x.gameplayReference=ref[1]
+   x.links=[ref[1],...x.links.filter(link=>link!==ref[1])]
+   x.path+=' / 4K remaster'
+ }
  preview=x=>{
 
    priorPreview(x)
    if(direct(x)){
      const detail=by('detail')
      detail.querySelector('img').src=x.url
-     detail.querySelector('button[data-dl]').textContent='Download 4K'
+     const button=detail.querySelector('button[data-dl]')
+     button.textContent='Download 4K'
+     if(x.gameplayReference){
+       const img=detail.querySelector('img'),compare=detail.querySelector('a')
+       const description=detail.querySelector('p')
+       const caption=x.path+' · AI remaster from gameplay · 3840 × 2160'
+       description.textContent=caption
+       button.textContent='Download 4K wallpaper'
+       const toggle=document.createElement('button')
+       compare.replaceWith(toggle)
+       let original=false
+       function showReference(show){
+         original=show
+         img.src=show?x.gameplayReference:x.url
+         img.alt=x.name+(show?' · GTA III screenshot':' · 4K wallpaper')
+         toggle.textContent=show?'Show wallpaper':'Original screenshot'
+         description.textContent=show?'GTA III · Original gameplay screenshot':caption
+       }
+       toggle.textContent='Original screenshot'
+       toggle.onclick=()=>showReference(!original)
+       img.onerror=()=>{
+         if(!original)return
+         showReference(false)
+         description.textContent=caption+' · Screenshot unavailable'
+       }
+     }
      return
    }
    if(x.otherView!==undefined){
