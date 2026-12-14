@@ -703,6 +703,8 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    if(Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==x.dbdHash)throw Error('Screenshot changed')
    const blob=new Blob([bytes],{type:'image/jpeg'})
    const name=(x.game||'Dead by Daylight')+' - '+x.name
+   if(x.native4k)return save(blob,name+' - 4K original.jpg')
+   if(original&&x.largeSource)return save(blob,name+' - 7000x3938.jpg')
    if(original)return save(blob,name+(x.resolution==='1280 × 720'?' - 720p.jpg':x.fanArt?(x.game?' - fan art.jpg':' - Ghost Face fan art.jpg'):' - 1080p.jpg'))
    const image=await createImageBitmap(blob)
    const canvas=document.createElement('canvas')
@@ -714,7 +716,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    const jpg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.97))
    canvas.width=0
    if(!jpg)throw Error('4K export failed')
-   save(jpg,name+' - 4K upscale.jpg')
+   save(jpg,name+(x.largeSource?' - 4K.jpg':' - 4K upscale.jpg'))
  }
  const zoneTab='S.T.A.L.K.E.R. 2'
  const zoneGame=zoneTab+': Heart of Chornobyl (2024)'
@@ -946,8 +948,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   "dbdHash": "64be2d5256627f44f20eeb0c95449a79c384469b36d517486d1316e1bc641fc8",
   "fanArt": true,
   "resolution": "1672 \u00d7 941"
- }
-,
+ },
  {
   "id": -119659080,
   "name": "Lady Dimitrescu - Grand Staircase",
@@ -985,14 +986,14 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   "id": -119659083,
   "name": "Lady Dimitrescu - Family Portrait",
   "game": "Resident Evil Village",
-  "path": "Resident Evil Village / RE8 / Alcina / Official screenshot / 4K upscale",
+  "path": "Resident Evil Village / RE8 / Alcina / Official screenshot / 4K original",
   "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d6c5bfb48d7fda343ed583750372b0d3e513ae17.600x338.jpg?t=1776927117",
-  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d6c5bfb48d7fda343ed583750372b0d3e513ae17.1920x1080.jpg?t=1776927117",
-  "dbdHash": "7f36a9249f7f25f2ebe90804cdcc4beb7244c6ed0cd4b568791e13eac8172e7b",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d6c5bfb48d7fda343ed583750372b0d3e513ae17.jpg?t=1776927117",
+  "dbdHash": "53fc041cfb93af897aebb577b1d296a3db005ebe9d938dd917e4624bf4813c98",
   "fanArt": false,
-  "resolution": "1920 \u00d7 1080"
- }
-,
+  "resolution": "3840 \u00d7 2160",
+  "native4k": true
+ },
  {
   "id": -88371000,
   "name": "Outside the RPD",
@@ -1237,51 +1238,56 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   "id": -119659000,
   "name": "Winter Valley",
   "game": "Resident Evil Village",
-  "path": "Resident Evil Village / RE8 / Official screenshot / 4K upscale",
+  "path": "Resident Evil Village / RE8 / Official screenshot / 4K original",
   "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d25704b01be292d1337df4fea0fba2aab322b58a.600x338.jpg?t=1776927117",
-  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d25704b01be292d1337df4fea0fba2aab322b58a.1920x1080.jpg?t=1776927117",
-  "dbdHash": "996d8a368f41a76196e583453278f04380227049752c4882fedc5c8855c08104",
-  "resolution": "1920 \u00d7 1080"
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d25704b01be292d1337df4fea0fba2aab322b58a.jpg?t=1776927117",
+  "dbdHash": "40b0bb660f1f39d520a0793e01d72ae7b0a429e536c8146c0bc8972d321439ac",
+  "resolution": "3840 \u00d7 2160",
+  "native4k": true
  },
  {
   "id": -119659001,
   "name": "Lycan",
   "game": "Resident Evil Village",
-  "path": "Resident Evil Village / RE8 / Official screenshot / 4K upscale",
+  "path": "Resident Evil Village / RE8 / Official screenshot / 4K original",
   "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_8113ec993ec474055c4cdce5ee86f91f7cf6663f.600x338.jpg?t=1776927117",
-  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_8113ec993ec474055c4cdce5ee86f91f7cf6663f.1920x1080.jpg?t=1776927117",
-  "dbdHash": "c54e34845783159703fbde4b3a6d0d92373aafe75da15f01dee2773173c89e5b",
-  "resolution": "1920 \u00d7 1080"
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_8113ec993ec474055c4cdce5ee86f91f7cf6663f.jpg?t=1776927117",
+  "dbdHash": "a69b0ccadf67fed85efb6ee9f5aecc46ab376e1675b46c981bc585bd1f7d3ae4",
+  "resolution": "3840 \u00d7 2160",
+  "native4k": true
  },
  {
   "id": -119659002,
   "name": "Chris Redfield",
   "game": "Resident Evil Village",
-  "path": "Resident Evil Village / RE8 / Official screenshot / 4K upscale",
+  "path": "Resident Evil Village / RE8 / Official screenshot / 4K original",
   "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_50283e6df9d2f3f24ff4a1a36a94ae307e21cee8.600x338.jpg?t=1776927117",
-  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_50283e6df9d2f3f24ff4a1a36a94ae307e21cee8.1920x1080.jpg?t=1776927117",
-  "dbdHash": "7c7e92d146eef5e5b425a6b8e97dde67dffd6ea0813fb827ad20aeb7d2b2cc59",
-  "resolution": "1920 \u00d7 1080"
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_50283e6df9d2f3f24ff4a1a36a94ae307e21cee8.jpg?t=1776927117",
+  "dbdHash": "76e3c6f376fcc201bb0f46485584e6f337d1e80f0bf0dfedcdd957cff83fd316",
+  "resolution": "3840 \u00d7 2160",
+  "native4k": true
  },
  {
   "id": -119659003,
   "name": "Castle Dimitrescu",
   "game": "Resident Evil Village",
-  "path": "Resident Evil Village / RE8 / Official screenshot / 4K upscale",
+  "path": "Resident Evil Village / RE8 / Official screenshot / 4K original",
   "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_363d9c05ee0a974b766938610a3352e7a89b9c92.600x338.jpg?t=1776927117",
-  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_363d9c05ee0a974b766938610a3352e7a89b9c92.1920x1080.jpg?t=1776927117",
-  "dbdHash": "9fbaf1962290b148663ee9550635c58b2d2d485ad55ac7581d0d034157999b47",
-  "resolution": "1920 \u00d7 1080"
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_363d9c05ee0a974b766938610a3352e7a89b9c92.jpg?t=1776927117",
+  "dbdHash": "0b148ffef62bfe73953648f5bf7024949dda8f2f176313789b78c13250bdb2eb",
+  "resolution": "3840 \u00d7 2160",
+  "native4k": true
  },
  {
   "id": -119659005,
   "name": "Riders in the Snow",
   "game": "Resident Evil Village",
-  "path": "Resident Evil Village / RE8 / Official screenshot / 4K upscale",
+  "path": "Resident Evil Village / RE8 / Official screenshot / 4K original",
   "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d296efbc9a5d87bf20b2ea19134f35ba203ae813.600x338.jpg?t=1776927117",
-  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d296efbc9a5d87bf20b2ea19134f35ba203ae813.1920x1080.jpg?t=1776927117",
-  "dbdHash": "44ab198774f6a8b14c6cc533cb9b024f1e4cedca98f1c856d7e747b64334eb22",
-  "resolution": "1920 \u00d7 1080"
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d296efbc9a5d87bf20b2ea19134f35ba203ae813.jpg?t=1776927117",
+  "dbdHash": "2a8522bd2f184014416d53fc894b8accbc962d726bec6e2fc94c42fa24fc4b59",
+  "resolution": "3840 \u00d7 2160",
+  "native4k": true
  },
  {
   "id": -376420000,
@@ -1332,6 +1338,211 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/e4508c17151714d5d4f80cd31bdcacf0caf5559c/ss_e4508c17151714d5d4f80cd31bdcacf0caf5559c.1920x1080.jpg?t=1779840172",
   "dbdHash": "12c0383e5c99a2c7cd6f815252f282ec636898be294a9c07a630abd5e89971ee",
   "resolution": "1920 \u00d7 1080"
+ },
+ {
+  "id": -119659004,
+  "name": "The Village Elder",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Official screenshot / 4K original",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_e2bdaa9a0eeae714b3ad3ba49c9ae83a3930f08e.600x338.jpg?t=1776927117",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_e2bdaa9a0eeae714b3ad3ba49c9ae83a3930f08e.jpg?t=1776927117",
+  "resolution": "3840 \u00d7 2160",
+  "dbdHash": "464cf7361ada061ab2cc8afca710a06ffa4edd88346ef8c707aaaca7ae5e669a",
+  "native4k": true
+ },
+ {
+  "id": -119659007,
+  "name": "Sunlit Nursery",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Official screenshot / 4K original",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_b790b617004b92423a855d5526a1eb29e05b6c78.600x338.jpg?t=1776927117",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_b790b617004b92423a855d5526a1eb29e05b6c78.jpg?t=1776927117",
+  "resolution": "3840 \u00d7 2160",
+  "dbdHash": "ec38f1f5f9b3a0d4601667b3855504303d3b8de4403d2f7c26465686f9aeef97",
+  "native4k": true
+ },
+ {
+  "id": -119659008,
+  "name": "Daughters of the Castle",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Official screenshot / 4K original",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_7579d4a7916fb16607eae522844b307a74bd95ec.600x338.jpg?t=1776927117",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_7579d4a7916fb16607eae522844b307a74bd95ec.jpg?t=1776927117",
+  "resolution": "3840 \u00d7 2160",
+  "dbdHash": "52302782b833676d1b2336198844eb06b2c1432f230e3b7c90754ed24d8c23f9",
+  "native4k": true
+ },
+ {
+  "id": -119659009,
+  "name": "Snowbound Chapel",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Official screenshot / 4K original",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_5cba45b96c65e0209c269e8d1d8865537927af33.600x338.jpg?t=1776927117",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_5cba45b96c65e0209c269e8d1d8865537927af33.jpg?t=1776927117",
+  "resolution": "3840 \u00d7 2160",
+  "dbdHash": "48c95830710002f267db653bcb0b7bb6f36a62afda6d400dd86f84f2707ec795",
+  "native4k": true
+ },
+ {
+  "id": -88371005,
+  "name": "Out of the Shadows",
+  "game": "Resident Evil 2",
+  "path": "Resident Evil 2 / RE2 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/ss_2a5d36713b40b27d1b8ed68ddcbf408af76ec1a1.600x338.jpg?t=1779433152",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/ss_2a5d36713b40b27d1b8ed68ddcbf408af76ec1a1.jpg?t=1779433152",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "adb72fb4e92f5766f8a7207f94fca586fed5da9faf62a5214bbd17979444eeb2"
+ },
+ {
+  "id": -88371007,
+  "name": "Police Station Siege",
+  "game": "Resident Evil 2",
+  "path": "Resident Evil 2 / RE2 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/ss_a4adb597c2d4387df495fd997a3636d58ffeeac1.600x338.jpg?t=1779433152",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/ss_a4adb597c2d4387df495fd997a3636d58ffeeac1.jpg?t=1779433152",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "a4aee8991e4ebf2e990f898d22be4d15e0b6bc431b54c426532ea3c796988e71"
+ },
+ {
+  "id": -88371009,
+  "name": "Claire Redfield",
+  "game": "Resident Evil 2",
+  "path": "Resident Evil 2 / RE2 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/ss_90cc41d4c52d56f5ab26ad64223922a93b60eba6.600x338.jpg?t=1779433152",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/ss_90cc41d4c52d56f5ab26ad64223922a93b60eba6.jpg?t=1779433152",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "847b2a847d6223a572d6d68b50630e827045bed947a1c733b2f5a073bb937d0c"
+ },
+ {
+  "id": -95206001,
+  "name": "Jill at the Corner",
+  "game": "Resident Evil 3",
+  "path": "Resident Evil 3 / RE3 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952060/ss_ef618256720e6e665f4b8b5dd11726a561e0b16e.600x338.jpg?t=1790215956",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952060/ss_ef618256720e6e665f4b8b5dd11726a561e0b16e.jpg?t=1790215956",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "637fd40c4931cbab4dec9efa3e905c80da003d71114f55b04296dfb00f2f8bc2"
+ },
+ {
+  "id": -95206006,
+  "name": "Laboratory Encounter",
+  "game": "Resident Evil 3",
+  "path": "Resident Evil 3 / RE3 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952060/ss_43b2e9f4a8ae4669bba7aec19c5c05abcbfa61da.600x338.jpg?t=1790215956",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952060/ss_43b2e9f4a8ae4669bba7aec19c5c05abcbfa61da.jpg?t=1790215956",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "9755b6a8937f20d938228c5d7cf4db22663da8f9aec0f9fa1e7ae68cc5613a69"
+ },
+ {
+  "id": -95206008,
+  "name": "Green Light",
+  "game": "Resident Evil 3",
+  "path": "Resident Evil 3 / RE3 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952060/ss_94878f724d6c81ae94aedde4da81e964801c013f.600x338.jpg?t=1790215956",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952060/ss_94878f724d6c81ae94aedde4da81e964801c013f.jpg?t=1790215956",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "fb32fb40bf5db415bcd323fcf7f6ffa7c9a1bbbab0ec2d91bc57ee5722ec3f5c"
+ },
+ {
+  "id": -205065007,
+  "name": "The Village Chief",
+  "game": "Resident Evil 4",
+  "path": "Resident Evil 4 / RE4 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_22d21ef8c4e54cc5f8418f9b233178bf7869ee01.600x338.jpg?t=1772502922",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_22d21ef8c4e54cc5f8418f9b233178bf7869ee01.jpg?t=1772502922",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "82775d256097cdf306b3c33753ec8dad3cf2d4400d7a8e9cae274d171d8f422d"
+ },
+ {
+  "id": -205065008,
+  "name": "Chainsaw at Dawn",
+  "game": "Resident Evil 4",
+  "path": "Resident Evil 4 / RE4 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_5a4297e594297a13f1f4c665966eb3d88d37b58d.600x338.jpg?t=1772502922",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_5a4297e594297a13f1f4c665966eb3d88d37b58d.jpg?t=1772502922",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "125b3c2f23aa67920830aa073fc4d2547d03afea2138f83a587cf528e79b0755"
+ },
+ {
+  "id": -205065009,
+  "name": "Lantern Light",
+  "game": "Resident Evil 4",
+  "path": "Resident Evil 4 / RE4 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_440756cbcb0231dd325991d38b85d3b60d976b95.600x338.jpg?t=1772502922",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_440756cbcb0231dd325991d38b85d3b60d976b95.jpg?t=1772502922",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "151333250166a5a8f4be90d9b3508d9078015c27a58d24b0e8e0d1579e2d59f9"
+ },
+ {
+  "id": -205065010,
+  "name": "Ashley - Close Up",
+  "game": "Resident Evil 4",
+  "path": "Resident Evil 4 / RE4 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_72888d13c9e3995f05a2886a51f0dc8791e28afa.600x338.jpg?t=1772502922",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_72888d13c9e3995f05a2886a51f0dc8791e28afa.jpg?t=1772502922",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "1653d1102e697ad48867ee60f0e97bab1e51e87b963743cdf94a2fcbea06f0fd"
+ },
+ {
+  "id": -205065015,
+  "name": "Luis Serra",
+  "game": "Resident Evil 4",
+  "path": "Resident Evil 4 / RE4 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_82cef99075c8e19ec71d2aae8b0a19815695c5a7.600x338.jpg?t=1772502922",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_82cef99075c8e19ec71d2aae8b0a19815695c5a7.jpg?t=1772502922",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "27d93c8653a0dad529973f35127d83d53cc006063d18d9da52985ffc047fdb13"
+ },
+ {
+  "id": -205065016,
+  "name": "Ada Wong",
+  "game": "Resident Evil 4",
+  "path": "Resident Evil 4 / RE4 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_2f026b10ab2facd11820737453512b3b88c5a863.600x338.jpg?t=1772502922",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_2f026b10ab2facd11820737453512b3b88c5a863.jpg?t=1772502922",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "a8a726d1dd9a9c1496ab520be7939aec62907ee82aa9e508e5d68b0139b0bcfb"
+ },
+ {
+  "id": -376420002,
+  "name": "City in Ruins",
+  "game": "Resident Evil Requiem",
+  "path": "Resident Evil Requiem / RE9 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/e7b791b703759aebe774b813eb29a364008552b8/ss_e7b791b703759aebe774b813eb29a364008552b8.600x338.jpg?t=1779840172",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/e7b791b703759aebe774b813eb29a364008552b8/ss_e7b791b703759aebe774b813eb29a364008552b8.jpg?t=1779840172",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "3bdf0001a4b63b96c27325c1fd7da7c6ba5074c2821acfe0cf82ae61692d0793"
+ },
+ {
+  "id": -376420007,
+  "name": "Behind the Glass",
+  "game": "Resident Evil Requiem",
+  "path": "Resident Evil Requiem / RE9 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/b61e78a244aef7a12cf08f9dc7e7fc7ead6eeddb/ss_b61e78a244aef7a12cf08f9dc7e7fc7ead6eeddb.600x338.jpg?t=1779840172",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/b61e78a244aef7a12cf08f9dc7e7fc7ead6eeddb/ss_b61e78a244aef7a12cf08f9dc7e7fc7ead6eeddb.jpg?t=1779840172",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "e125e6805b59db36d81ef3ec2fd68ff6eb98ec037ae7b65e924555601dd4d3d1"
+ },
+ {
+  "id": -376420009,
+  "name": "Care Centre Atrium",
+  "game": "Resident Evil Requiem",
+  "path": "Resident Evil Requiem / RE9 / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/9e35202b6c8262496e1c57275c51bcead7232249/ss_9e35202b6c8262496e1c57275c51bcead7232249.600x338.jpg?t=1779840172",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/9e35202b6c8262496e1c57275c51bcead7232249/ss_9e35202b6c8262496e1c57275c51bcead7232249.jpg?t=1779840172",
+  "resolution": "1920 \u00d7 1080",
+  "dbdHash": "c65cdba6e58e1498cfefdda7d0800824e3230fbb1f9ee2c18af124fa6f0cc2ca"
+ },
+ {
+  "id": -41837000,
+  "name": "Dinner with the Bakers",
+  "game": "Resident Evil 7 Biohazard",
+  "path": "Resident Evil 7 Biohazard / RE7 / Official screenshot / 4K export",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/ss_d07fd9fca3644350782356667ce78d436c574680.600x338.jpg?t=1778464947",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/ss_d07fd9fca3644350782356667ce78d436c574680.jpg?t=1778464947",
+  "resolution": "7000 \u00d7 3938",
+  "dbdHash": "c40b00c3f926e551c27ac609b0874d45c8f4b16904f1051dd62c7043c6f0dd5b",
+  "largeSource": true
  }
 ]){
      const x={...shot,group:resident,links:[],pack:'',fresh:true}
@@ -2125,9 +2336,10 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
      detail.querySelector('img').src=x.url
      detail.querySelector('p').textContent=x.game?x.game+(x.fanArt?' · AI fan art · ':' · Official Steam screenshot · ')+x.resolution:x.fanArt?'Ghost Face · AI fan art · 1672 × 941':'Dead by Daylight · Official Steam screenshot · 1920 × 1080'
      const button=detail.querySelector('button[data-dl]')
-     button.textContent='Download 4K upscale'
+     button.textContent=x.native4k?'Download original 4K JPG':x.largeSource?'Download 4K JPG':'Download 4K upscale'
+     if(x.native4k)return
      const original=document.createElement('button')
-     original.textContent=x.resolution==='1280 × 720'?'Original 720p':x.fanArt?'Original JPG':'Original 1080p'
+     original.textContent=x.largeSource?'Original 7000 × 3938':x.resolution==='1280 × 720'?'Original 720p':x.fanArt?'Original JPG':'Original 1080p'
      original.onclick=()=>saveFog(x,true).catch(()=>{original.textContent='Unavailable · Retry'})
      button.after(original)
      return
