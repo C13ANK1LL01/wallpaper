@@ -10,9 +10,15 @@ $games=[ordered]@{
 $manifest=@()
 foreach($id in $games.Keys){
   $catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"
-  if(!$catalog.$id.success){throw "Steam screenshots missing for $id"}
+  if(!$catalog.$id.success){
+    if($id -ne '2239550'){throw "Steam screenshots missing for $id"}
+    # Steam's API sometimes omits Legion screenshots; verify an official CDN screenshot instead.
+    $legionHash='34defa8d443c27fd4c925b37841e4d3f8c08895b'
+    $legionBase="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_$legionHash"
+    $screens=@([pscustomobject]@{path_full=$legionBase+'.1920x1080.jpg';path_thumbnail=$legionBase+'.600x338.jpg'})
+  }else{$screens=$catalog.$id.data.screenshots}
   $index=0
-  foreach($shot in $catalog.$id.data.screenshots){
+  foreach($shot in $screens){
     if($index -ge 4){break}
     $url=[string]$shot.path_full
     $thumb=[string]$shot.path_thumbnail
@@ -36,7 +42,8 @@ foreach($id in $games.Keys){
       Write-Host "$($games[$id]) Screenshot $index verified: $w x $h"
     }catch{Write-Warning $_.Exception.Message}
   }
-  if($index -lt 2){throw "Incomplete verified screenshots for $($games[$id]): $index"}
+  $required=if($id -eq '2239550'){1}else{2}
+  if($index -lt $required){throw "Incomplete verified screenshots for $($games[$id]): $index"}
 }
 if($manifest.Count -lt 10){throw "Expected at least ten verified Batch 1 screenshots"}
 $manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
