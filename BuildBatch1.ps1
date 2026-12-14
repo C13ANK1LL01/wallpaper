@@ -20,7 +20,12 @@ foreach($id in $games.Keys){
     $legionBase="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_$legionHash"
     $screens=@([pscustomobject]@{path_full=$legionBase+'.1920x1080.jpg';path_thumbnail=$legionBase+'.600x338.jpg'})
     if($catalog.$id.success){$screens+=@($catalog.$id.data.screenshots)}
-    $page=Invoke-WebRequest "https://store.steampowered.com/app/2239550/Watch_Dogs_Legion/?cc=gb&l=english&agecheck=1&birthtime=0" -UseBasicParsing -TimeoutSec 30
+    $session=New-Object Microsoft.PowerShell.Commands.WebRequestSession
+    foreach($cookie in @('birthtime=0','lastagecheckage=1-January-1980','wants_mature_content=1')){
+      $pair=$cookie.Split('=',2)
+      $session.Cookies.Add((New-Object System.Net.Cookie($pair[0],$pair[1],'/','store.steampowered.com')))
+    }
+    $page=Invoke-WebRequest "https://store.steampowered.com/app/2239550/Watch_Dogs_Legion/?curator_clanid=37762973&l=english" -WebSession $session -UseBasicParsing -TimeoutSec 30
     $matchesFound=[regex]::Matches($page.Content,'ss_[a-f0-9]{40}')
     foreach($m in $matchesFound){
       $base="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/"+$m.Value
