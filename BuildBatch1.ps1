@@ -6,6 +6,11 @@ $games=[ordered]@{
   '360430'='Mafia III: Definitive Edition'
   '243470'='Watch Dogs'
   '2239550'='Watch Dogs: Legion'
+  '220240'='Far Cry 3'
+  '298110'='Far Cry 4'
+  '2369390'='Far Cry 6'
+  '239140'='Dying Light'
+  '534380'='Dying Light 2: Stay Human'
 }
 $manifest=@()
 foreach($id in $games.Keys){
@@ -56,4 +61,4 @@ node --check test-batch1.js
 if($LASTEXITCODE){throw 'Batch 1 gallery script failed syntax test'}
 $roundtrip=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
 if($roundtrip.Count -ne $manifest.Count){throw "Manifest verification failed"}
-Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 5 games"
+Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 10 games"
