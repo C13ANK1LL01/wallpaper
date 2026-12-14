@@ -549,6 +549,18 @@
  const style=document.createElement('style')
  style.textContent=`
  #more{display:none!important}
+ /* Keep game tabs visible at desktop zoom levels and narrow window sizes. */
+ main #nav,main #nav+.bar{background:linear-gradient(105deg,#100f19,color-mix(in srgb,var(--adShade) 44%,#100f19));margin:0;padding:16px;gap:8px}
+ main #nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;border-radius:16px 16px 0 0;border-bottom:1px solid #ffffff18}
+ main #hero+#nav{margin-top:16px}
+ main #nav button{min-width:0;min-height:38px;padding:8px 5px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;border-radius:12px}
+ main #nav button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+ main #nav+.bar{border-radius:0 0 16px 16px;margin-bottom:18px;flex-wrap:wrap;column-gap:12px}
+ main #nav+.bar select{max-width:100%;min-width:0;text-overflow:ellipsis}
+ main #nav+.bar #count{width:auto}
+ @media(max-width:1100px){main #nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+ @media(max-width:740px){main #nav{grid-template-columns:repeat(3,minmax(0,1fr))}main #nav+.bar #sub:not([hidden]){flex:1 1 50%}}
+ @media(max-width:540px){main #nav{grid-template-columns:repeat(2,minmax(0,1fr))}main #nav+.bar #sub:not([hidden]){flex-basis:100%}}
  body{isolation:isolate;background:radial-gradient(ellipse at 85% 0,var(--adShade),#0c0c11 78%) fixed;color-scheme:dark}
  body .active,body .accent,body #saved.active,body button.active:hover,#adLook #adMotion[aria-pressed=true]{background:var(--a);color:#100e17;border-color:transparent}
  body label:focus-within,body button:hover,body select:hover{border-color:var(--a)}
