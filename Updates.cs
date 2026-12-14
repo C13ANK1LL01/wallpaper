@@ -7,8 +7,8 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
-[assembly:System.Reflection.AssemblyVersion("1.1.72.0")]
-[assembly:System.Reflection.AssemblyFileVersion("1.1.72.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.73.0")]
+[assembly:System.Reflection.AssemblyFileVersion("1.1.73.0")]
 partial class Gallery {
  const string Repo="C13ANK1LL01/wallpaper";
  const string Api="https://api.github.com/repos/"+Repo;
@@ -57,7 +57,7 @@ partial class Gallery {
  }
  Directory.CreateDirectory(Path.Combine(dir,"ui"));
  using(var zip=new ZipArchive(new MemoryStream(payload),ZipArchiveMode.Read)){
- foreach(string path in new[]{"AfterdarkWallpapers.exe","ui/index.html","ui/atomic.js"}){
+ foreach(string path in new[]{"AfterdarkWallpapers.exe","ui/index.html","ui/atomic.js","ui/batch1.js","ui/batch1.json"}){
  var item=zip.GetEntry(path);
  if(item==null||item.Length==0||item.Length>33554432)throw new InvalidDataException("Missing or invalid "+path);
  using(var src=item.Open())using(var dst=File.Create(Path.Combine(dir,path)))src.CopyTo(dst);

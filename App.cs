@@ -402,7 +402,7 @@ partial class Gallery : Form {
  bool disk=c.Source.StartsWith(local);
  online.BackColor=disk&&!c.Source.Contains("?atomic")?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  bool game=c.Source.StartsWith(local+"index.html?atomic");
- if(e.IsSuccess&&c.Source.StartsWith(site))c.ExecuteScriptAsync(AtomicScript()+(c.Source.Contains("?collection=atomic")?";window.afterdarkAtomic && window.afterdarkAtomic();":""));
+ if(e.IsSuccess&&c.Source.StartsWith(site))c.ExecuteScriptAsync(AtomicScript()+File.ReadAllText(Path.Combine(root,"ui","batch1.js")).Replace("/*BATCH1_SHOTS*/[]",File.ReadAllText(Path.Combine(root,"ui","batch1.json")))+(c.Source.Contains("?collection=atomic")?";window.afterdarkAtomic && window.afterdarkAtomic();":""));
  library.BackColor=!disk||game?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  if(!e.IsSuccess&&!disk&&e.WebErrorStatus!=CoreWebView2WebErrorStatus.OperationCanceled)c.Navigate(local+"index.html?atomic");
  };
@@ -427,6 +427,7 @@ partial class Gallery : Form {
    return;
  }
  for(int i=0;i<6+shotUrls.Length;i++)if(request=="\"export:"+i+"\"")ExportAtomic(i);
+ if(request.StartsWith("\"batch1:",StringComparison.Ordinal)){int batchId;if(int.TryParse(e.TryGetWebMessageAsString().Substring(7),out batchId))SaveBatchOne(batchId);return;}
  return;
  }
  if(!e.Source.StartsWith(local))return;

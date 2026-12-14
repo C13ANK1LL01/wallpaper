@@ -1,5 +1,6 @@
 name: Windows wallpaper release
 on:
+  pull_request:
   push:
     branches: [main]
     paths: [Updates.cs, .github/workflows/release.yml]
@@ -60,17 +61,20 @@ jobs:
           if($urls.Count -lt 2){throw 'Missing Steam screenshots'}
           $source=[IO.File]::ReadAllText("$pwd\App.cs").Replace('/*STEAM_SCREENSHOTS*/',($urls -join ',')).Replace('/*SHOT_NAMES*/',($names -join ','))
           [IO.File]::WriteAllText("$pwd\App.cs",$source)
+          . .\BuildBatch1.ps1
           . .\Setup.ps1 -BuildOnly
           $app="$work\AfterdarkWallpapers.exe"
           $version=[Reflection.AssemblyName]::GetAssemblyName($app).Version.ToString(3)
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           $zip=[IO.Compression.ZipFile]::Open("$pwd\Afterdark.zip",'Create')
           try {
-            foreach($entry in 'AfterdarkWallpapers.exe','ui/index.html','ui/atomic.js'){
+            foreach($entry in 'AfterdarkWallpapers.exe','ui/index.html','ui/atomic.js','ui/batch1.js','ui/batch1.json'){
               $inputPath=if($entry -like '*.exe'){$app}else{"$pwd\$entry"}
               [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$inputPath,$entry) | Out-Null
             }
           }finally{$zip.Dispose()}
           (Get-FileHash Afterdark.zip -Algorithm SHA256).Hash | Set-Content Afterdark.sha256 -Encoding ascii
-          gh release create "v$version" Afterdark.zip Afterdark.sha256 --target $env:GITHUB_SHA --title "Afterdark Wallpapers $version" --generate-notes
-          if($LASTEXITCODE){throw 'Publish failed'}
+          if($env:GITHUB_EVENT_NAME -eq "push" -or $env:GITHUB_EVENT_NAME -eq "workflow_dispatch"){
+            gh release create "v$version" Afterdark.zip Afterdark.sha256 --target $env:GITHUB_SHA --title "Afterdark Wallpapers $version" --generate-notes
+            if($LASTEXITCODE){throw 'Publish failed'}
+          }
