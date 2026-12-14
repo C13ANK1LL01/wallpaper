@@ -283,6 +283,88 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
       "a29ace92e764.webp",
       "https://gtwfilesie.grandtheftwiki.com/PortlandView-GTAIII-northwards.jpg"
     ]
+  ],
+  [
+    "Red Light District",
+    [
+      "2825c6993816.webp",
+      "https://gtwfilesie.grandtheftwiki.com/RedLightDistrict-GTAIII-northwards.jpg"
+    ]
+  ],
+  [
+    "Rockford",
+    [
+      "aab875cdb1af.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Rockford-GTAIII-northwestwards.jpg"
+    ]
+  ],
+  [
+    "Saint Mark's",
+    [
+      "27059feb13d4.webp",
+      "https://gtwfilesie.grandtheftwiki.com/SaintMark%27s-GTAIII-aerialview.jpg"
+    ]
+  ],
+  [
+    "Shoreside Vale",
+    [
+      "5fd0fc2ad1d2.webp",
+      "https://gtwfilesie.grandtheftwiki.com/ShoresideVale-GTAIII-montage.png",
+      [
+        0,
+        0,
+        815,
+        521
+      ]
+    ]
+  ],
+  [
+    "Staunton Island",
+    [
+      "16cdf71786ac.webp",
+      "https://gtwfilesie.grandtheftwiki.com/StauntonIsland-GTAIII-montage.png",
+      [
+        0,
+        475,
+        218,
+        645
+      ]
+    ]
+  ],
+  [
+    "Torrington",
+    [
+      "3e1c448465a8.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Torrington-GTAIII-southwards.jpg"
+    ]
+  ],
+  [
+    "Trenton",
+    [
+      "0b4a5a5e992f.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Trenton-GTAIII-Aerialview.JPEG"
+    ]
+  ],
+  [
+    "Wichita Gardens",
+    [
+      "4eea5bba54f9.webp",
+      "https://gtwfilesie.grandtheftwiki.com/WichitaGardens-GTAIII-southwestwards.jpg"
+    ]
+  ],
+  [
+    "AmCo Headquarters",
+    [
+      "7dda393a2f0a.webp",
+      "https://gtwfilesie.grandtheftwiki.com/AmCo-GTAIII-HQ.jpg"
+    ]
+  ],
+  [
+    "Bedford Point Art Gallery",
+    [
+      "f20ea69f3f2f.webp",
+      "https://gtwfilesie.grandtheftwiki.com/BedfordPointartgallery-GTAIII-exterior.jpg"
+    ]
   ]
 ])
  for(const x of data){
@@ -317,7 +399,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
        button.textContent='Download 4K wallpaper'
        const toggle=document.createElement('button')
        compare.replaceWith(toggle)
-       // Two source pages combine multiple gameplay views in one image.
+       // Some source pages combine multiple gameplay views in one image.
        // Display only the panel corresponding to this wallpaper.
        let panel
        if(x.referencePanel){
