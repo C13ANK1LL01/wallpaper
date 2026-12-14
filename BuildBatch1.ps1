@@ -18,7 +18,7 @@ $games=[ordered]@{
   '286690'='Metro 2033 Redux'
   '287390'='Metro: Last Light Redux'
   '2215430'='Ghost of Tsushima'
-  '9000002'='Ghost of Yōtei'
+  '9000002'=('Ghost of Y'+[char]0x014D+'tei')
   '2420110'='Horizon Forbidden West'
   '460930'='Ghost Recon Wildlands'
   '2231380'='Ghost Recon Breakpoint'
@@ -47,20 +47,21 @@ foreach($id in $games.Keys){
         $screens+=@([pscustomobject]@{path_full=$u;path_thumbnail=$u})
       }
     }
-  }elseif($id -eq '2239550'){
+  }elseif($id -in @('2239550','2420110','460930','2231380')){
     $legionHash='34defa8d443c27fd4c925b37841e4d3f8c08895b'
     $legionBase="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_$legionHash"
-    $screens=@([pscustomobject]@{path_full=$legionBase+'.1920x1080.jpg';path_thumbnail=$legionBase+'.600x338.jpg'})
+    $screens=@()
+    if($id -eq '2239550'){$screens+=@([pscustomobject]@{path_full=$legionBase+'.1920x1080.jpg';path_thumbnail=$legionBase+'.600x338.jpg'})}
     if($catalog.$id.success){$screens+=@($catalog.$id.data.screenshots)}
     $session=New-Object Microsoft.PowerShell.Commands.WebRequestSession
     foreach($cookie in @('birthtime=0','lastagecheckage=1-January-1980','wants_mature_content=1')){
       $pair=$cookie.Split('=',2)
       $session.Cookies.Add((New-Object System.Net.Cookie($pair[0],$pair[1],'/','store.steampowered.com')))
     }
-    $page=Invoke-WebRequest "https://store.steampowered.com/app/2239550/Watch_Dogs_Legion/?curator_clanid=37762973&l=english" -WebSession $session -UseBasicParsing -TimeoutSec 30
+    $page=Invoke-WebRequest "https://store.steampowered.com/app/$id/?curator_clanid=37762973&l=english" -WebSession $session -UseBasicParsing -TimeoutSec 30
     $matchesFound=[regex]::Matches($page.Content,'ss_[a-f0-9]{40}')
     foreach($m in $matchesFound){
-      $base="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/"+$m.Value
+      $base="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/$id/"+$m.Value
       $screens+=@([pscustomobject]@{path_full=$base+'.1920x1080.jpg';path_thumbnail=$base+'.600x338.jpg'})
     }
   }else{
