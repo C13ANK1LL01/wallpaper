@@ -131,7 +131,6 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
  const direct=x=>!x.remasterSlug && /^(GTA III|GTA Vice City|GTA San Andreas) \/ /.test(x.path) &&
    x.url?.startsWith(assetRoot) && /^[a-zA-Z0-9-]+\.(webp|jpg)$/.test(x.url.slice(assetRoot.length))
  // Bind reviews to the exact artwork so a future replacement cannot inherit one.
- let riseFM
  const gtaIIIReferences=new Map([
   [
     "Aspatria",
@@ -591,6 +590,76 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
         508
       ]
     ]
+  ],
+  [
+    "Vice City Beach",
+    [
+      "58c2a42807e6.webp",
+      "https://gtwfilesie.grandtheftwiki.com/ViceCityBeach-GTAVC.jpg"
+    ]
+  ],
+  [
+    "Vice City Mainland",
+    [
+      "d5b84d1f74e9.webp",
+      "https://gtwfilesie.grandtheftwiki.com/ViceCity-GTAVC-Mainland.jpg"
+    ]
+  ],
+  [
+    "Vice Point",
+    [
+      "3df99dcfdc81.webp",
+      "https://gtwfilesie.grandtheftwiki.com/VicePoint-GTAVC-northwards.jpg"
+    ]
+  ],
+  [
+    "Viceport",
+    [
+      "b07eb6e674f2.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Viceport-GTAVC-northeastwards.jpg"
+    ]
+  ],
+  [
+    "Washington Beach",
+    [
+      "c7dbea1df154.webp",
+      "https://gtwfilesie.grandtheftwiki.com/WashingtonBeach-GTAVC-northwestwards.jpg"
+    ]
+  ],
+  [
+    "Avery's Construction Site",
+    [
+      "b63bfab51051.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Avery%27sConstructionSite-GTAVC-eastwards.jpg"
+    ]
+  ],
+  [
+    "Bayshore Avenue",
+    [
+      "73fcf3aa843e.webp",
+      "https://gtwfilesie.grandtheftwiki.com/BayshoreAvenue-GTAVC.png"
+    ]
+  ],
+  [
+    "City Scrap",
+    [
+      "224b3e2f7405.webp",
+      "https://gtwfilesie.grandtheftwiki.com/JunkYard-GTAVC-aerialview.jpg"
+    ]
+  ],
+  [
+    "Downtown Fire Station",
+    [
+      "2b73947e5072.webp",
+      "https://gtwfilesie.grandtheftwiki.com/FDVCstation-GTAVC-Downtown-exterior.jpg"
+    ]
+  ],
+  [
+    "Hoarmount Avenue",
+    [
+      "41368732736b.webp",
+      "https://gtwfilesie.grandtheftwiki.com/HoarmountAvenue-GTAVC-southwards.png"
+    ]
   ]
 ])
  for(const x of data){
@@ -600,11 +669,16 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    const ref=references.get(x.name)
    if(!ref||x.url!==assetRoot+ref[0])continue
    if(x.id===44&&x.name==='Rise FM Headquarters'){
-     riseFM=x
      const root='https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/451f66cee73d8c74255fe4ec5be5fd097287db3e/gta-iii/rise-fm'
      x.thumb=root+'-thumb.webp'
      x.url=root+'.webp'
      x.remasterHash='b7685fa851b22a2c6e286cedbf15ef8ce8761dfc04e450427f87348cd7528925'
+   }
+   if(x.id===67&&x.name==='Bayshore Avenue'&&references===viceCityReferences){
+     const root='https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/50c50ad7cca3ae28c510f692ee9ab8edfa2660ea/vice-city/bayshore'
+     x.thumb=root+'-thumb.webp'
+     x.url=root+'.webp'
+     x.remasterHash='2747cc3d1ebcb2d3397beeab37e8e6879d6ce7e3e22aecc36d485528bf5f915d'
    }
    x.gameplayReference=ref[1]
    x.referencePanel=ref[2]
@@ -621,7 +695,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
      detail.querySelector('button[data-dl]').textContent='Download 4K JPG'
      return
    }
-   if(x===riseFM||direct(x)){
+   if(x.remasterHash||direct(x)){
      const detail=by('detail')
      detail.querySelector('img').src=x.url
      const button=detail.querySelector('button[data-dl]')
@@ -630,7 +704,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
        const gameName=x.path.split(' / ')[0]
        const img=detail.querySelector('img'),compare=detail.querySelector('a')
        const description=detail.querySelector('p')
-       const caption=x.path+' · AI remaster from gameplay · '+(x===riseFM?'Upscaled to ':'')+'3840 × 2160'
+       const caption=x.path+' · AI remaster from gameplay · '+(x.remasterHash?'Upscaled to ':'')+'3840 × 2160'
        description.textContent=caption
        button.textContent='Download 4K wallpaper'
        const toggle=document.createElement('button')
@@ -692,14 +766,14 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    detail.querySelector('p').textContent+=' · AI remaster from gameplay · Upscaled to 3840 × 2160'
  }
  download=async x=>{
-   if(riseFM&&x===riseFM){
+   if(x.remasterHash){
      const response=await fetch(x.url,{signal:AbortSignal.timeout(60000),credentials:'omit'})
-     if(!response.ok)throw Error('Rise FM wallpaper unavailable')
+     if(!response.ok)throw Error('remastered wallpaper unavailable')
      const bytes=await response.arrayBuffer()
      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
      if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==x.remasterHash)
-       throw Error('Unexpected Rise FM wallpaper content')
-     return save(new Blob([bytes],{type:'image/webp'}),'GTA III - Rise FM Headquarters - 4K.webp')
+       throw Error('Unexpected remastered wallpaper content')
+     return save(new Blob([bytes],{type:'image/webp'}),x.path.split(' / ')[0]+' - '+x.name+' - 4K.webp')
    }
    if(x.zoneHash){
      const response=await fetch(x.url,{signal:AbortSignal.timeout(60000),credentials:'omit'})
