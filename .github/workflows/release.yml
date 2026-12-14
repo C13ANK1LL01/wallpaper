@@ -1,5 +1,6 @@
 name: Windows wallpaper release
 on:
+  pull_request:
   push:
     branches: [main]
     paths: [Updates.cs, .github/workflows/release.yml]
@@ -92,8 +93,10 @@ jobs:
             }
           }finally{$zip.Dispose()}
           (Get-FileHash Afterdark.zip -Algorithm SHA256).Hash | Set-Content Afterdark.sha256 -Encoding ascii
-          gh release create "v$version" Afterdark.zip Afterdark.sha256 --target $env:GITHUB_SHA --title "Afterdark Wallpapers $version" --generate-notes
-          if($LASTEXITCODE){throw 'Publish failed'}
+          if($env:GITHUB_EVENT_NAME -eq "push" -or $env:GITHUB_EVENT_NAME -eq "workflow_dispatch"){
+            gh release create "v$version" Afterdark.zip Afterdark.sha256 --target $env:GITHUB_SHA --title "Afterdark Wallpapers $version" --generate-notes
+            if($LASTEXITCODE){throw 'Publish failed'}
+          } else { Write-Host "PR verification passed. Publication restricted to main." }
 ){continue}
               $thumbUri=[uri]$thumb
               if($thumbUri.Scheme -ne 'https' -or $thumbUri.Host -ne $uri.Host -or
@@ -117,6 +120,8 @@ jobs:
           $manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
           $js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',([IO.File]::ReadAllText("$pwd\ui\batch1.json").Trim([char]0xFEFF)))
           [IO.File]::WriteAllText("$pwd\test-batch1.js",$js)
+          node --check ui/atomic.js
+          if($LASTEXITCODE){throw 'Core Live Gallery JavaScript validation failed'}
           node --check test-batch1.js
           if($LASTEXITCODE){throw 'Batch 1 JavaScript validation failed'}
           $loaded=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
