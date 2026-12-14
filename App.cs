@@ -404,7 +404,9 @@ partial class Gallery : Form {
  bool game=c.Source.StartsWith(local+"index.html?atomic");
  if(e.IsSuccess&&c.Source.StartsWith(site)){
  var atomic=AtomicScript();
- var batch=File.ReadAllText(Path.Combine(root,"ui","batch1.js")).Replace("/*BATCH1_SHOTS*/[]",File.ReadAllText(Path.Combine(root,"ui","batch1.json")));
+ var scriptPath=Path.Combine(root,"ui","batch1.js");
+ var manifestPath=Path.Combine(root,"ui","batch1.json");
+ var batch=File.Exists(scriptPath)&&File.Exists(manifestPath)?File.ReadAllText(scriptPath).Replace("/*BATCH1_SHOTS*/[]",File.ReadAllText(manifestPath)):"";
  await c.ExecuteScriptAsync("(()=>{let n=0;function load(){if(!document.getElementById('grid')||!document.getElementById('title')||typeof render!=='function'){if(++n<120)setTimeout(load,250);return;}try{"+atomic+"}catch(e){console.error('Afterdark legacy gallery',e);}try{"+batch+"}catch(e){console.error('Afterdark batch gallery',e);}}load();})()");
  }
  library.BackColor=!disk||game?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
