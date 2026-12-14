@@ -58,7 +58,8 @@ foreach($id in $games.Keys){
     $uri=[uri]$url
     $tu=[uri]$thumb
     if($id -eq '9000001'){
-      if($uri.Scheme -ne 'https' -or $uri.Host -notmatch '(^|\.)(website-files\.com|webflow\.com) -ne 'https' -or $uri.Host -ne 'shared.akamai.steamstatic.com' -or
+      if($uri.Scheme -ne 'https' -or $uri.Host -notmatch '(^|\.)(website-files\.com|webflow\.com)$'){continue}
+    }elseif($uri.Scheme -ne 'https' -or $uri.Host -ne 'shared.akamai.steamstatic.com' -or
        !$uri.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/") -or
        !$uri.AbsolutePath.EndsWith('.jpg') -or
        $tu.Scheme -ne 'https' -or $tu.Host -ne $uri.Host -or
@@ -94,40 +95,3 @@ if($LASTEXITCODE){throw 'Batch 1 gallery script failed syntax test'}
 $roundtrip=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
 if($roundtrip.Count -ne $manifest.Count){throw "Manifest verification failed"}
 Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 15 games"
-){continue}
-    }elseif($uri.Scheme -ne 'https' -or $uri.Host -ne 'shared.akamai.steamstatic.com' -or
-       !$uri.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/") -or
-       !$uri.AbsolutePath.EndsWith('.jpg') -or
-       $tu.Scheme -ne 'https' -or $tu.Host -ne $uri.Host -or
-       !$tu.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/")){continue}
-    $dest=Join-Path $env:RUNNER_TEMP "batch-$id-$index.jpg"
-    try{
-      Invoke-WebRequest $url -UseBasicParsing -OutFile $dest -TimeoutSec 30
-      $img=[Drawing.Image]::FromFile($dest)
-      try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
-      if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
-      $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
-      if($seen.ContainsKey($digest)){continue}
-      $seen[$digest]=$true
-      $index++
-      $manifest+=@{id=-([int]$id*100+$index);name="Screenshot $($index.ToString('00'))";
-        game=$games[$id];thumb=$thumb;url=$url;
-        sha256=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant();width=$w;height=$h}
-      Write-Host "$($games[$id]) Screenshot $index verified: $w x $h"
-    }catch{Write-Warning $_.Exception.Message}
-  }
-  $required=if($id -eq '2239550'){4}else{2}
-  if($index -lt $required){throw "Incomplete verified screenshots for $($games[$id]): $index"}
-}
-if($manifest.Count -lt 10){throw "Expected at least ten verified Batch 1 screenshots"}
-$manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
-$js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',
-  [IO.File]::ReadAllText("$pwd\ui\batch1.json").Trim([char]0xFEFF))
-[IO.File]::WriteAllText("$pwd\test-batch1.js",$js)
-node --check ui/atomic.js
-if($LASTEXITCODE){throw 'Base gallery script failed syntax test'}
-node --check test-batch1.js
-if($LASTEXITCODE){throw 'Batch 1 gallery script failed syntax test'}
-$roundtrip=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
-if($roundtrip.Count -ne $manifest.Count){throw "Manifest verification failed"}
-Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 10 games"
