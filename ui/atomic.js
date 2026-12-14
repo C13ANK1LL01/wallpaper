@@ -79,9 +79,18 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   const x=vPlace(oldName)
   if(x){x.name=label;x.links=x.remasterSlug?[x.links[0],source]:[source]}
  }
+ const assetRoot='https://afterdark-wallpaper-downloads.halecloud131.chatgpt.site/assets/'
+ const direct=x=>!x.remasterSlug && /^(GTA III|GTA Vice City|GTA San Andreas) \/ /.test(x.path) &&
+   x.url?.startsWith(assetRoot) && /^[a-zA-Z0-9-]+\.(webp|jpg)$/.test(x.url.slice(assetRoot.length))
  preview=x=>{
 
    priorPreview(x)
+   if(direct(x)){
+     const detail=by('detail')
+     detail.querySelector('img').src=x.url
+     detail.querySelector('button[data-dl]').textContent='Download 4K'
+     return
+   }
    if(x.otherView!==undefined){
      const other=data[x.otherView]
      const toggle=document.createElement('button')
@@ -97,6 +106,10 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    detail.querySelector('p').textContent+=' · AI remaster from gameplay · Upscaled to 3840 × 2160'
  }
  download=async x=>{
+   if(direct(x)){
+     window.chrome.webview.postMessage('wallpaper:'+x.url.slice(assetRoot.length))
+     return
+   }
    if(!x.remasterSlug)return priorDownload(x)
    if(x.saView){
      const file=x.remasterSlug+'.avif',url=new URL('download.html#'+file,x.url)
