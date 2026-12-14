@@ -515,9 +515,89 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
     ]
   ]
 ])
+ const viceCityReferences=new Map([
+  [
+    "Downtown",
+    [
+      "39308548e80b.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Downtown-GTAVC-westwards.jpg"
+    ]
+  ],
+  [
+    "Escobar International",
+    [
+      "46cab1c07d6e.webp",
+      "https://gtwfilesie.grandtheftwiki.com/EscobarInternational-GTAVC-southwards.jpg"
+    ]
+  ],
+  [
+    "Fort Baxter",
+    [
+      "92849c0fd1c1.webp",
+      "https://gtwfilesie.grandtheftwiki.com/FortBaxter-GTAVC.jpg"
+    ]
+  ],
+  [
+    "Leaf Links",
+    [
+      "47a6f715dd03.webp",
+      "https://gtwfilesie.grandtheftwiki.com/LeafLinks-GTAVC-northwestwards.jpg"
+    ]
+  ],
+  [
+    "Little Haiti",
+    [
+      "4c8d9790f55d.webp",
+      "https://gtwfilesie.grandtheftwiki.com/LittleHaiti-GTAVC-northeastwards.jpg"
+    ]
+  ],
+  [
+    "Little Havana",
+    [
+      "b8b96db50bad.webp",
+      "https://gtwfilesie.grandtheftwiki.com/LittleHavana-GTAVC-southeastwards.jpg"
+    ]
+  ],
+  [
+    "Ocean Beach",
+    [
+      "a7351becc32e.webp",
+      "https://gtwfilesie.grandtheftwiki.com/OceanBeach-GTAVC-southwestwards.jpg"
+    ]
+  ],
+  [
+    "Prawn Island",
+    [
+      "85f641d7e5a6.webp",
+      "https://gtwfilesie.grandtheftwiki.com/PrawnIsland-GTAVC-aerialview.jpg"
+    ]
+  ],
+  [
+    "Starfish Island",
+    [
+      "c178438dec2b.webp",
+      "https://gtwfilesie.grandtheftwiki.com/StarfishIsland-GTAVC.jpg"
+    ]
+  ],
+  [
+    "Vice City",
+    [
+      "e5b5cc3041b1.webp",
+      "https://gtwfilesie.grandtheftwiki.com/ViceCity-GTAVC-montage.jpg",
+      [
+        0,
+        364,
+        288,
+        508
+      ]
+    ]
+  ]
+])
  for(const x of data){
-   if(!x.path?.startsWith('GTA III / ')||!direct(x))continue
-   const ref=gtaIIIReferences.get(x.name)
+   const references=x.path?.startsWith('GTA III / ')?gtaIIIReferences:
+     x.path?.startsWith('GTA Vice City / ')?viceCityReferences:null
+   if(!references||!direct(x))continue
+   const ref=references.get(x.name)
    if(!ref||x.url!==assetRoot+ref[0])continue
    if(x.id===44&&x.name==='Rise FM Headquarters'){
      riseFM=x
@@ -547,6 +627,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
      const button=detail.querySelector('button[data-dl]')
      button.textContent='Download 4K'
      if(x.gameplayReference){
+       const gameName=x.path.split(' / ')[0]
        const img=detail.querySelector('img'),compare=detail.querySelector('a')
        const description=detail.querySelector('p')
        const caption=x.path+' · AI remaster from gameplay · '+(x===riseFM?'Upscaled to ':'')+'3840 × 2160'
@@ -564,7 +645,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
          panel.height=height
          panel.style.cssText='display:none;width:100%;max-height:66vh;object-fit:contain;background:black'
          panel.setAttribute('role','img')
-         panel.setAttribute('aria-label',x.name+' · GTA III screenshot')
+         panel.setAttribute('aria-label',x.name+' · '+gameName+' screenshot')
          img.after(panel)
          img.onload=()=>{
            if(!original||img.src!==x.gameplayReference)return
@@ -582,9 +663,9 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
            img.style.display=''
          }
          img.src=show?x.gameplayReference:x.url
-         img.alt=x.name+(show?' · GTA III screenshot':' · 4K wallpaper')
+         img.alt=x.name+(show?' · '+gameName+' screenshot':' · 4K wallpaper')
          toggle.textContent=show?'Show wallpaper':'Original screenshot'
-         description.textContent=show?'GTA III · Original gameplay screenshot':caption
+         description.textContent=show?gameName+' · Original gameplay screenshot':caption
        }
        toggle.textContent='Original screenshot'
        toggle.onclick=()=>showReference(!original)
