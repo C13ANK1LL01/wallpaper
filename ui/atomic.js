@@ -201,6 +201,88 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
       "8fd41136178e.webp",
       "https://gtwfilesie.grandtheftwiki.com/FrancisInternationalAirport-GTAIII-mainterminal.jpg"
     ]
+  ],
+  [
+    "Harwood",
+    [
+      "b2a87695ff49.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Harwood-GTAIII-westwards.jpg"
+    ]
+  ],
+  [
+    "Hepburn Heights",
+    [
+      "fc091b464fe5.webp",
+      "https://gtwfilesie.grandtheftwiki.com/HepburnHeights-GTAIII.jpg"
+    ]
+  ],
+  [
+    "Liberty Campus",
+    [
+      "62ec263f3ffd.webp",
+      "https://gtwfilesie.grandtheftwiki.com/LibertyCampus-GTAIII-northwestwards.jpg"
+    ]
+  ],
+  [
+    "Liberty City",
+    [
+      "c4f40dc870ba.webp",
+      "https://gtwfilesie.grandtheftwiki.com/LibertyCity-GTAIII-montage.png",
+      [
+        0,
+        426,
+        290,
+        452
+      ]
+    ]
+  ],
+  [
+    "Newport",
+    [
+      "0395426fbbc1.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Newport-GTAIII-northwestwards.jpg"
+    ]
+  ],
+  [
+    "Pike Creek",
+    [
+      "9f2f1442cc71.webp",
+      "https://gtwfilesie.grandtheftwiki.com/PikeCreek-GTAIII-southwestwards.jpg"
+    ]
+  ],
+  [
+    "Portland",
+    [
+      "f8eaca18297f.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Portland-GTAIII-montage.png",
+      [
+        0,
+        0,
+        775,
+        420
+      ]
+    ]
+  ],
+  [
+    "Portland Beach",
+    [
+      "a251d4c86650.webp",
+      "https://gtwfilesie.grandtheftwiki.com/PortlandBeach-GTAIII-panorama.jpg"
+    ]
+  ],
+  [
+    "Portland Harbor",
+    [
+      "Portland-Harbor-4K.jpg",
+      "https://gtwfilesie.grandtheftwiki.com/PortlandHarbor-GTAIII-northeastwards.jpg"
+    ]
+  ],
+  [
+    "Portland View",
+    [
+      "a29ace92e764.webp",
+      "https://gtwfilesie.grandtheftwiki.com/PortlandView-GTAIII-northwards.jpg"
+    ]
   ]
 ])
  for(const x of data){
@@ -208,6 +290,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    const ref=gtaIIIReferences.get(x.name)
    if(!ref||x.url!==assetRoot+ref[0])continue
    x.gameplayReference=ref[1]
+   x.referencePanel=ref[2]
    x.links=[ref[1],...x.links.filter(link=>link!==ref[1])]
    x.path+=' / 4K remaster'
  }
@@ -234,9 +317,33 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
        button.textContent='Download 4K wallpaper'
        const toggle=document.createElement('button')
        compare.replaceWith(toggle)
+       // Two source pages combine multiple gameplay views in one image.
+       // Display only the panel corresponding to this wallpaper.
+       let panel
+       if(x.referencePanel){
+         panel=document.createElement('canvas')
+         const [left,top,width,height]=x.referencePanel
+         panel.width=width
+         panel.height=height
+         panel.style.cssText='display:none;width:100%;max-height:66vh;object-fit:contain;background:black'
+         panel.setAttribute('role','img')
+         panel.setAttribute('aria-label',x.name+' · GTA III screenshot')
+         img.after(panel)
+         img.onload=()=>{
+           if(!original||img.src!==x.gameplayReference)return
+           if(img.naturalWidth<left+width||img.naturalHeight<top+height)return
+           panel.getContext('2d').drawImage(img,left,top,width,height,0,0,width,height)
+           img.style.display='none'
+           panel.style.display='block'
+         }
+       }
        let original=false
        function showReference(show){
          original=show
+         if(panel){
+           panel.style.display='none'
+           img.style.display=''
+         }
          img.src=show?x.gameplayReference:x.url
          img.alt=x.name+(show?' · GTA III screenshot':' · 4K wallpaper')
          toggle.textContent=show?'Show wallpaper':'Original screenshot'
