@@ -6,6 +6,9 @@ document.getElementById('grid').innerHTML=original
 <script src="test-atomic.js"></script>
 <script>
 function verify(n){if(document.querySelectorAll('#grid article').length!==n||document.getElementById('count').textContent!==String(n)||document.querySelectorAll('#grid h3').length!==1||document.querySelector('#grid h3').style.display!=='none'||document.getElementById('title').textContent!=='Atomic Heart (2023)')throw Error('Unexpected gallery layout '+n)}
+if(document.getElementById('order').selectedIndex!==1)throw Error('A-Z must be the default')
+const names=[...document.querySelectorAll('#grid article b')].map(b=>b.textContent)
+if(names.some((name,i)=>i&&names[i-1].localeCompare(name,undefined,{numeric:true})>0))throw Error('Titles out of order')
 verify(40)
 const g=document.getElementById('grid')
 g.innerHTML=original
