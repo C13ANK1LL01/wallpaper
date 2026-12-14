@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Windows.Forms;
 using System.Collections.Generic;
 class Apply {
- static string root=AppDomain.CurrentDomain.BaseDirectory;
+ static string root=Path.GetFileName(AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar)).StartsWith("update-")?Directory.GetParent(AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar)).FullName:AppDomain.CurrentDomain.BaseDirectory;
  static void Launch(){Process.Start(new ProcessStartInfo(Path.Combine(root,"AfterdarkWallpapers.exe")){WorkingDirectory=root});}
  [STAThread] static void Main(string[] args){
  if(args.Length!=2)return;
