@@ -379,6 +379,7 @@ partial class Gallery : Form {
  var env=await CoreWebView2Environment.CreateAsync(null,data);
  await web.EnsureCoreWebView2Async(env);
  var c=web.CoreWebView2;
+ await c.AddScriptToExecuteOnDocumentCreatedAsync("document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('more');if(b)b.style.display='none';},{once:true})");
  c.SetVirtualHostNameToFolderMapping("afterdark.invalid",Path.Combine(root,"ui"),CoreWebView2HostResourceAccessKind.DenyCors);
  c.AddWebResourceRequestedFilter("https://linked.invalid/*",CoreWebView2WebResourceContext.Image);
  c.WebResourceRequested+=(sender2,ev)=>{
