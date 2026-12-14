@@ -365,6 +365,76 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
       "f20ea69f3f2f.webp",
       "https://gtwfilesie.grandtheftwiki.com/BedfordPointartgallery-GTAIII-exterior.jpg"
     ]
+  ],
+  [
+    "Belleville Park Fire Station",
+    [
+      "997b2b96770a.webp",
+      "https://gtwfilesie.grandtheftwiki.com/BellevilleParkfirestation-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Callahan Bridge",
+    [
+      "Callahan-Bridge-4K.jpg",
+      "https://gtwfilesie.grandtheftwiki.com/CallahanBridge-GTAIII.jpg"
+    ]
+  ],
+  [
+    "City Hall (Staunton Island)",
+    [
+      "a2a0b816559c.webp",
+      "https://gtwfilesie.grandtheftwiki.com/CityHall-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Empire State Building",
+    [
+      "b95226a63697.webp",
+      "https://gtwfilesie.grandtheftwiki.com/EmpireStateBuilding-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Francis International Airport Fire Station",
+    [
+      "226fa74067e6.webp",
+      "https://gtwfilesie.grandtheftwiki.com/FIAfirestation-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Harwood Fire Station",
+    [
+      "1c9d792ce9f5.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Harwoodfirestation-GTAIII-exterior.jpg"
+    ]
+  ],
+  [
+    "Jefferson St. Credit Union building",
+    [
+      "a02be81d0cf7.webp",
+      "https://gtwfilesie.grandtheftwiki.com/JeffersonSt.Creditbuilding-GTAIII.jpg"
+    ]
+  ],
+  [
+    "Les Cargo",
+    [
+      "d8896e116b53.webp",
+      "https://gtwfilesie.grandtheftwiki.com/LesCargo-GTAIII.jpg"
+    ]
+  ],
+  [
+    "Liberty City Cathedral",
+    [
+      "28f6d8fed78b.webp",
+      "https://gtwfilesie.grandtheftwiki.com/BedfordPointcathedral-GTAIII-westside.jpg"
+    ]
+  ],
+  [
+    "Liberty Tree Building",
+    [
+      "bfb1db1f8f31.webp",
+      "https://gtwfilesie.grandtheftwiki.com/LibertyTreeBuilding-GTAIII-exterior.jpg"
+    ]
   ]
 ])
  for(const x of data){
