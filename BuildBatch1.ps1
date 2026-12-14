@@ -17,11 +17,27 @@ $games=[ordered]@{
   '1693980'='Dead Space Remake'
   '286690'='Metro 2033 Redux'
   '287390'='Metro: Last Light Redux'
+  '2215430'='Ghost of Tsushima'
+  '9000002'=('Ghost of Y'+[char]0x014D+'tei')
+  '460930'='Ghost Recon Wildlands'
+  '2231380'='Ghost Recon Breakpoint'
 }
 $manifest=@()
 foreach($id in $games.Keys){
-  if($id -ne '9000001'){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
-  if($id -eq '9000001'){
+  if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
+  if($id -eq '9000002'){
+    $screens=@()
+    foreach($pageUrl in @('https://www.playstation.com/en-gb/games/ghost-of-yotei/characters-and-combat/','https://www.playstation.com/en-gb/games/ghost-of-yotei/')){
+      $page=Invoke-WebRequest $pageUrl -UseBasicParsing -TimeoutSec 30
+      foreach($m in [regex]::Matches($page.Content,'https://gmedia\.playstation\.com/is/image/SIEPDC/[^"''\s<>?]+')){
+        $u=$m.Value
+        if($u -match '(?i)yotei.*(screen|gameplay)' -and $u -notmatch '(?i)(logo|hero|packshot)'){
+          $u+='?fmt=jpg&wid=1920'
+          $screens+=@([pscustomobject]@{path_full=$u;path_thumbnail=$u})
+        }
+      }
+    }
+  }elseif($id -eq '9000001'){
     $page=Invoke-WebRequest 'https://www.remedygames.com/games/alan-wake-2' -UseBasicParsing -TimeoutSec 30
     $screens=@()
     foreach($m in [regex]::Matches($page.Content,'https://[^"\s<>]+\.(?:jpg|jpeg|png|webp)')){
@@ -30,20 +46,21 @@ foreach($id in $games.Keys){
         $screens+=@([pscustomobject]@{path_full=$u;path_thumbnail=$u})
       }
     }
-  }elseif($id -eq '2239550'){
+  }elseif($id -in @('2239550','460930','2231380')){
     $legionHash='34defa8d443c27fd4c925b37841e4d3f8c08895b'
     $legionBase="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_$legionHash"
-    $screens=@([pscustomobject]@{path_full=$legionBase+'.1920x1080.jpg';path_thumbnail=$legionBase+'.600x338.jpg'})
+    $screens=@()
+    if($id -eq '2239550'){$screens+=@([pscustomobject]@{path_full=$legionBase+'.1920x1080.jpg';path_thumbnail=$legionBase+'.600x338.jpg'})}
     if($catalog.$id.success){$screens+=@($catalog.$id.data.screenshots)}
     $session=New-Object Microsoft.PowerShell.Commands.WebRequestSession
     foreach($cookie in @('birthtime=0','lastagecheckage=1-January-1980','wants_mature_content=1')){
       $pair=$cookie.Split('=',2)
       $session.Cookies.Add((New-Object System.Net.Cookie($pair[0],$pair[1],'/','store.steampowered.com')))
     }
-    $page=Invoke-WebRequest "https://store.steampowered.com/app/2239550/Watch_Dogs_Legion/?curator_clanid=37762973&l=english" -WebSession $session -UseBasicParsing -TimeoutSec 30
+    $page=Invoke-WebRequest "https://store.steampowered.com/app/$id/?curator_clanid=37762973&l=english" -WebSession $session -UseBasicParsing -TimeoutSec 30
     $matchesFound=[regex]::Matches($page.Content,'ss_[a-f0-9]{40}')
     foreach($m in $matchesFound){
-      $base="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/"+$m.Value
+      $base="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/$id/"+$m.Value
       $screens+=@([pscustomobject]@{path_full=$base+'.1920x1080.jpg';path_thumbnail=$base+'.600x338.jpg'})
     }
   }else{
@@ -58,7 +75,9 @@ foreach($id in $games.Keys){
     $thumb=[string]$shot.path_thumbnail
     $uri=[uri]$url
     $tu=[uri]$thumb
-    if($id -eq '9000001'){
+    if($id -eq '9000002'){
+      if($uri.Scheme -ne 'https' -or $uri.Host -ne 'gmedia.playstation.com'){continue}
+    }elseif($id -eq '9000001'){
       if($uri.Scheme -ne 'https' -or $uri.Host -notmatch '(^|\.)(website-files\.com|webflow\.com)$'){continue}
     }elseif($uri.Scheme -ne 'https' -or $uri.Host -ne 'shared.akamai.steamstatic.com' -or
        !$uri.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/") -or
@@ -103,4 +122,4 @@ node --check test-batch1.js
 if($LASTEXITCODE){throw 'Batch 1 gallery script failed syntax test'}
 $roundtrip=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
 if($roundtrip.Count -ne $manifest.Count){throw "Manifest verification failed"}
-Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 14 games"
+Write-Host "Batch 1 verified: $($manifest.Count) screenshots / $($games.Count) games"
