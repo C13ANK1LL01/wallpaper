@@ -21,6 +21,8 @@ $games=[ordered]@{
   '9000002'=('Ghost of Y'+[char]0x014D+'tei')
   '460930'='Ghost Recon Wildlands'
   '2231380'='Ghost Recon Breakpoint'
+  '582160'="Assassin's Creed Origins"
+  '812140'="Assassin's Creed Odyssey"
 }
 $manifest=@()
 foreach($id in $games.Keys){
