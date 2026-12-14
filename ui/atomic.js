@@ -24,21 +24,38 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    [-164332008, "Campfire in the Zone", "28348ef8b3778e997c3577420063fef4a06c2c6b", "02dfdac9e7fa08c5ab597cca785520dfab72a02aa80d89af2a77279552d4392b"],
    [-164332009, "Gravity Storm", "54b6c2abef1f91cdcfae36dc707da28034ee239d", "5d3ed3e96552b747e4aa2c43767d3419188dfb4b059b794bced197da8f07ff95"]
  ]
+ const hopeShots=[
+   [-376502009, "Reactor Skyline", "22b35c823c6522c48ca5a8b8ec21c0e340ca16aa", "e6887ef1c7e56d5421ccce0c6f0c19d4db0b16b6d949ae60ac2cb1182eb6069b"],
+   [-376502003, "Sunset over the Plant", "7d097799c4ccbfaee5ecee2edbbec0c2f9e8d3e8", "fadeab79db46323e4641bc6cc1a44a445e36a02de73d194360d46ece85edcb61"],
+   [-376502010, "Red Flare", "d0d3db76e88b0af4c6d04a770957083b2fec23f1", "1285b141c44d09b18852f81eb26d167f2d93fac42b495f727ca2a46cbcbd1bd9"],
+   [-376502012, "Beneath the Dome", "afae29a057fb2e89ae56ae5872e45bc37e19acb6", "4f815addc20789860d3f27a7d22933008d7cad072fea1e5827fccedb2dcb7622"],
+   [-376502013, "Frozen Anomaly", "bb1ccd01f96bc9284e43e97f2efbf4acacd0a983", "88a66fe19a89f4b1b8862cd8aa869e81378e5564f09124768d1e7c18b0c2e8df"],
+   [-376502002, "Night Watch", "903712b97d2dc8317e22dc935381ab4020b92e21", "30a0a6dfd72ae8671cb8d29ad00ba9ae1fed1329494f83e5180d8a8d2b37c40f"],
+   [-376502007, "Yellow Haze", "795118cd58ef8ecc6021baab0ad7f25e90e33262", "c17f7739974ae2c1706b8c3c963d961e0db00bf83635525fb183c6571aadabe7"],
+   [-376502011, "Storm over the Towers", "263a0b3480e8cea53121b35109c86913a8cfedf5", "52d9c59bedcb422ef0bf737203019f3fa24d0fe9ae98f8c971e8842c4b00e634"],
+   [-376502015, "The Flooded Passage", "3f9e174dd80db71f592245b85916ff4fe77fdc2b", "d61bdc3d0656f8af5ab83d06445c7571f37c57e48a012c280c2b1ba951fa083a"],
+   [-376502018, "The Broken Hall", "421515b74d2a9a6f1fa1e1b27761308cfb20af6a", "50868b30692f422582940b1fb8d088cd25d492b2d2e5338c1e53df744197c2fd"]
+ ]
  if(typeof groups!=='undefined' && typeof change==='function'){
    // Keep Saved last, as the gallery renders it separately.
    const savedGroup=groups.Saved
    delete groups.Saved
    groups[zoneTab]=x=>x.group===zoneGame
    groups.Saved=savedGroup
-   for(const [id,name,key,sha256] of zoneShots){
-     const base='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1643320/'+key+'/ss_'+key
-     const x={id,name,group:zoneGame,path:zoneGame+' / STALKER 2 / 3840 × 2160',
-       thumb:base+'.600x338.jpg?t=1793009305',url:base+'.jpg?t=1793009305',
-       links:[],pack:'',fresh:true,zoneHash:sha256}
-     data.push(x)
-     // Gallery click handlers look up data[id] directly.
-     Object.defineProperty(data,id,{value:x})
+   function addShots(shots,app,revision,expansion=''){
+     for(const [id,name,key,sha256] of shots){
+       const base='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'+app+'/'+key+'/ss_'+key
+       const x={id,name,group:zoneGame,path:zoneGame+' / STALKER 2 / '+(expansion?expansion+' / ':'')+'3840 × 2160',
+         thumb:base+'.600x338.jpg?t='+revision,url:base+'.jpg?t='+revision,
+         links:[],pack:'',fresh:true,zoneHash:sha256,expansion}
+       data.push(x)
+       // Gallery click handlers look up data[id] directly.
+       Object.defineProperty(data,id,{value:x})
+     }
    }
+   addShots(zoneShots,1643320,1793009305)
+   addShots(hopeShots,3765020,1790322021,'Cost of Hope')
+
  }
  // Preserve numeric positions used by downloads and saved favourites.
  const hiddenPlaces=new Set()
@@ -200,7 +217,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    if(x.zoneHash){
      const detail=by('detail')
      detail.querySelector('img').src=x.url
-     detail.querySelector('p').textContent=zoneGame+' · Official screenshot · 3840 × 2160'
+     detail.querySelector('p').textContent=(x.expansion?zoneTab+': '+x.expansion:zoneGame)+' · Official screenshot · 3840 × 2160'
      detail.querySelector('button[data-dl]').textContent='Download 4K JPG'
      return
    }
