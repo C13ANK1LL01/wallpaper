@@ -14,7 +14,6 @@ $games=[ordered]@{
   '534380'='Dying Light 2: Stay Human'
   '1888930'='The Last of Us Part I'
   '2531310'='The Last of Us Part II Remastered'
-  '9000001'='Alan Wake 2'
   '1693980'='Dead Space Remake'
   '286690'='Metro 2033 Redux'
 }
@@ -103,4 +102,4 @@ node --check test-batch1.js
 if($LASTEXITCODE){throw 'Batch 1 gallery script failed syntax test'}
 $roundtrip=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
 if($roundtrip.Count -ne $manifest.Count){throw "Manifest verification failed"}
-Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 15 games"
+Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 14 games"
