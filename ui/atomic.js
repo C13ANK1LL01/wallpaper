@@ -683,6 +683,27 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    }
  }
  const priorDownload=download,priorPreview=preview
+ async function saveFog(x,original=false){
+   const response=await fetch(x.url,{signal:AbortSignal.timeout(60000),credentials:'omit'})
+   if(!response.ok)throw Error('Screenshot unavailable')
+   const bytes=await response.arrayBuffer()
+   const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+   if(Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==x.dbdHash)throw Error('Screenshot changed')
+   const blob=new Blob([bytes],{type:'image/jpeg'})
+   const name='Dead by Daylight - '+x.name
+   if(original)return save(blob,name+' - 1080p.jpg')
+   const image=await createImageBitmap(blob)
+   const canvas=document.createElement('canvas')
+   canvas.width=3840;canvas.height=2160
+   const ctx=canvas.getContext('2d')
+   ctx.imageSmoothingQuality='high'
+   ctx.drawImage(image,0,0,3840,2160)
+   image.close()
+   const jpg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.97))
+   canvas.width=0
+   if(!jpg)throw Error('4K export failed')
+   save(jpg,name+' - 4K upscale.jpg')
+ }
  const zoneTab='S.T.A.L.K.E.R. 2'
  const zoneGame=zoneTab+': Heart of Chornobyl (2024)'
  // Original Steam screenshots. Negative IDs keep saved items independent of catalogue growth.
@@ -715,6 +736,56 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    const savedGroup=groups.Saved
    delete groups.Saved
    groups[zoneTab]=x=>x.group===zoneGame
+   const fog='Dead by Daylight'
+   groups[fog]=x=>x.group===fog
+   for(const shot of [
+  {
+    "id": -38121000,
+    "name": "Neon Crossroads",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/5355ac410e985cac27f04b877280a984be4d28a6/ss_5355ac410e985cac27f04b877280a984be4d28a6.600x338.jpg?t=1796752952",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/5355ac410e985cac27f04b877280a984be4d28a6/ss_5355ac410e985cac27f04b877280a984be4d28a6.1920x1080.jpg?t=1796752952",
+    "dbdHash": "561bab8ac8bfe0ebbb0d8c67e104ed207cfe0ff4974a688673bab410bbc21ae0"
+  },
+  {
+    "id": -38121001,
+    "name": "Backstreet Hook",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/76776660827b2b6b73afc4a506c1267462cc70ff/ss_76776660827b2b6b73afc4a506c1267462cc70ff.600x338.jpg?t=1796752952",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/76776660827b2b6b73afc4a506c1267462cc70ff/ss_76776660827b2b6b73afc4a506c1267462cc70ff.1920x1080.jpg?t=1796752952",
+    "dbdHash": "c9d4fb9765fe6df6c9c2e74dcfd017bb7a35db957a92fea1b79b9dd4cd3a5ed6"
+  },
+  {
+    "id": -38121002,
+    "name": "Exit Gate",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/141a099b39afb31b864e8eda9570c344ad0c70f5/ss_141a099b39afb31b864e8eda9570c344ad0c70f5.600x338.jpg?t=1796752952",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/141a099b39afb31b864e8eda9570c344ad0c70f5/ss_141a099b39afb31b864e8eda9570c344ad0c70f5.1920x1080.jpg?t=1796752952",
+    "dbdHash": "ebfb7884e4ccb015d17bf77fac740c79ec1ee07cccb80bc8fb3d23e328466843"
+  },
+  {
+    "id": -38121003,
+    "name": "Pallet Escape",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/30fa7d276001c8b33a60dc1cd8683c6aae5c20b6/ss_30fa7d276001c8b33a60dc1cd8683c6aae5c20b6.600x338.jpg?t=1796752952",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/30fa7d276001c8b33a60dc1cd8683c6aae5c20b6/ss_30fa7d276001c8b33a60dc1cd8683c6aae5c20b6.1920x1080.jpg?t=1796752952",
+    "dbdHash": "12204d476b02da1e0a7d09b7a637551510e41745dfc5b189350bae246a5f48d5"
+  },
+  {
+    "id": -38121004,
+    "name": "The Red Locker",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/49c6658339950517b19f36fb49e6922cfaec8ef0/ss_49c6658339950517b19f36fb49e6922cfaec8ef0.600x338.jpg?t=1796752952",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/49c6658339950517b19f36fb49e6922cfaec8ef0/ss_49c6658339950517b19f36fb49e6922cfaec8ef0.1920x1080.jpg?t=1796752952",
+    "dbdHash": "357487b9a19b0b9046c50fd4ca651353edd726e6c29a54d75bc5287758c64873"
+  },
+  {
+    "id": -38121005,
+    "name": "Generator Repair",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/7a898338890f6e0aabf1c8c424a4f33c56c4e1e1/ss_7a898338890f6e0aabf1c8c424a4f33c56c4e1e1.600x338.jpg?t=1796752952",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/7a898338890f6e0aabf1c8c424a4f33c56c4e1e1/ss_7a898338890f6e0aabf1c8c424a4f33c56c4e1e1.1920x1080.jpg?t=1796752952",
+    "dbdHash": "24592382164e8c7c8e4b39fd76abb0085436cd95a7dd8241a83272a7d53144dc"
+  }
+]){
+     const x={...shot,group:fog,path:fog+' / Official screenshots / 1080p · 4K upscale',links:[],pack:'',fresh:true}
+     data.push(x)
+     Object.defineProperty(data,x.id,{value:x})
+   }
    groups.Saved=savedGroup
    function addShots(shots,app,revision,expansion=''){
      for(const [id,name,key,sha256] of shots){
@@ -1497,6 +1568,18 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
  preview=x=>{
 
    priorPreview(x)
+   if(x.dbdHash){
+     const detail=by('detail')
+     detail.querySelector('img').src=x.url
+     detail.querySelector('p').textContent='Dead by Daylight · Official Steam screenshot · 1920 × 1080'
+     const button=detail.querySelector('button[data-dl]')
+     button.textContent='Download 4K upscale'
+     const original=document.createElement('button')
+     original.textContent='Original 1080p'
+     original.onclick=()=>saveFog(x,true).catch(()=>{original.textContent='Unavailable · Retry'})
+     button.after(original)
+     return
+   }
    if(x.zoneHash){
      const detail=by('detail')
      detail.querySelector('img').src=x.url
@@ -1584,6 +1667,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
        throw Error('Unexpected remastered wallpaper content')
      return save(new Blob([bytes],{type:'image/webp'}),x.path.split(' / ')[0]+' - '+x.name+' - 4K.webp')
    }
+   if(x.dbdHash)return saveFog(x)
    if(x.zoneHash){
      const response=await fetch(x.url,{signal:AbortSignal.timeout(60000),credentials:'omit'})
      if(!response.ok)throw Error('Screenshot unavailable')
