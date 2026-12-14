@@ -703,7 +703,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    if(Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==x.dbdHash)throw Error('Screenshot changed')
    const blob=new Blob([bytes],{type:'image/jpeg'})
    const name='Dead by Daylight - '+x.name
-   if(original)return save(blob,name+' - 1080p.jpg')
+   if(original)return save(blob,name+(x.fanArt?' - Ghost Face fan art.jpg':' - 1080p.jpg'))
    const image=await createImageBitmap(blob)
    const canvas=document.createElement('canvas')
    canvas.width=3840;canvas.height=2160
@@ -796,7 +796,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
 
   {
     "id": -108927000,
-    "name": "Ghost Face - Among the Trees",
+    "name": "Among the Trees",
     "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_e052a2791adea02992e4941a8a6c000a94446fbb.600x338.jpg?t=1682024598",
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_e052a2791adea02992e4941a8a6c000a94446fbb.1920x1080.jpg?t=1682024598",
     "dbdHash": "4d748e7a18ddefeb8b63bfaa8dfea73e0bff00a40c312b8ae687ded674406650",
@@ -804,7 +804,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   },
   {
     "id": -108927001,
-    "name": "Ghost Face - Close Behind",
+    "name": "Close Behind",
     "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_7ab8bf582c5d52236546e3142289c6340c04e754.600x338.jpg?t=1682024598",
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_7ab8bf582c5d52236546e3142289c6340c04e754.1920x1080.jpg?t=1682024598",
     "dbdHash": "d44215ae7cf998b1180722090917574452f1964717daf5a87175454eb7594b48",
@@ -812,7 +812,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   },
   {
     "id": -108927002,
-    "name": "Ghost Face - Down the Stairs",
+    "name": "Down the Stairs",
     "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_84f3ccd7038a9a750318dcc9b65a17a6eff34c76.600x338.jpg?t=1682024598",
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_84f3ccd7038a9a750318dcc9b65a17a6eff34c76.1920x1080.jpg?t=1682024598",
     "dbdHash": "9eb24531dbd9c28b2e2ce9551c8e8a2100f1de854293fbcefe387eeff54757e7",
@@ -820,7 +820,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   },
   {
     "id": -108927003,
-    "name": "Ghost Face - Face to Face",
+    "name": "Face to Face",
     "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_d0a8ccbf91daaeeb713b7fa8779a2c78b9039e94.600x338.jpg?t=1682024598",
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_d0a8ccbf91daaeeb713b7fa8779a2c78b9039e94.1920x1080.jpg?t=1682024598",
     "dbdHash": "b46a0406f268f3650e6460be2f51a0225d103c6d1de775688a0217b2e47d7ede",
@@ -828,7 +828,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   },
   {
     "id": -108927004,
-    "name": "Ghost Face - Run Through the Fog",
+    "name": "Run Through the Fog",
     "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_9dbc8faa846897804fdfa1df5bc8d85dac738323.600x338.jpg?t=1682024598",
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_9dbc8faa846897804fdfa1df5bc8d85dac738323.1920x1080.jpg?t=1682024598",
     "dbdHash": "c92adc12593cf2d211a2d39ac10ad994ff31a4a7b543ca32a81471e2176fad1b",
@@ -836,7 +836,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   },
   {
     "id": -108927005,
-    "name": "Ghost Face - Moonlit Mask",
+    "name": "Moonlit Mask",
     "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_745660251afceb4233990d937c9325ae2221f0cb.600x338.jpg?t=1682024598",
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_745660251afceb4233990d937c9325ae2221f0cb.1920x1080.jpg?t=1682024598",
     "dbdHash": "697892b1bda9fdef0e0bd5a4835b1d1fda51a730017e1b97c571ad78b7e7d70c",
@@ -844,7 +844,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   },
   {
     "id": -108927006,
-    "name": "Ghost Face - Through the Ruins",
+    "name": "Through the Ruins",
     "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_d3b91e011ee6ecbf6e54997a402dcbda2111a739.600x338.jpg?t=1682024598",
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_d3b91e011ee6ecbf6e54997a402dcbda2111a739.1920x1080.jpg?t=1682024598",
     "dbdHash": "2490fc2779829515d75d88c9b61e03244f08de033e4aa62780eeda4ba11c069e",
@@ -852,15 +852,44 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   },
   {
     "id": -108927007,
-    "name": "Ghost Face - Red Light Chase",
+    "name": "Red Light Chase",
     "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_9d1244760a71691138dcba9fd1b48ff5f795b042.600x338.jpg?t=1682024598",
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_9d1244760a71691138dcba9fd1b48ff5f795b042.1920x1080.jpg?t=1682024598",
     "dbdHash": "62f2e7e40cfbc32fcc79059a1fd758169a762655de867b5178f997e22586ec3c",
     "chapter": "Ghost Face"
   }
+,
+
+  {
+    "id": -108927100,
+    "name": "Arcade After Hours",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/dcf37565-t.jpg",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/dcf37565.jpg",
+    "dbdHash": "339972d4cee2cd1e7b7777f5f827a5f1705c4761be1c1ca4fbbdf4bbe8f142f3",
+    "chapter": "Ghost Face",
+    "fanArt": true
+  },
+  {
+    "id": -108927101,
+    "name": "Locker Peek",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/7dbae5c1-t.jpg",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/7dbae5c1.jpg",
+    "dbdHash": "530305b5432a6216eaed6ea1298a2bb46236e088cf7b3a7102062a7652de8d8e",
+    "chapter": "Ghost Face",
+    "fanArt": true
+  },
+  {
+    "id": -108927102,
+    "name": "Moonlit Snapshot",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/ef93d168-t.jpg",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/ef93d168.jpg",
+    "dbdHash": "26befa45769d336e0cd298ad882d0fd7eac37a95ab48f65c36ff985f0430fc56",
+    "chapter": "Ghost Face",
+    "fanArt": true
+  }
 
 ]){
-     const x={...shot,group:fog,path:(shot.chapter?fog+' · Ghost Face / Ghostface':fog)+' / Official screenshots / 1080p · 4K upscale',links:[],pack:'',fresh:true}
+     const x={...shot,group:fog,path:fog+(shot.chapter?' / Ghost Face / Ghostface':'')+(shot.fanArt?' / AI fan art · 4K upscale':' / Official screenshots / 1080p · 4K upscale'),links:[],pack:'',fresh:true}
      data.push(x)
      Object.defineProperty(data,x.id,{value:x})
    }
@@ -1649,11 +1678,11 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    if(x.dbdHash){
      const detail=by('detail')
      detail.querySelector('img').src=x.url
-     detail.querySelector('p').textContent='Dead by Daylight · Official Steam screenshot · 1920 × 1080'
+     detail.querySelector('p').textContent=x.fanArt?'Ghost Face · AI fan art · 1672 × 941':'Dead by Daylight · Official Steam screenshot · 1920 × 1080'
      const button=detail.querySelector('button[data-dl]')
      button.textContent='Download 4K upscale'
      const original=document.createElement('button')
-     original.textContent='Original 1080p'
+     original.textContent=x.fanArt?'Original JPG':'Original 1080p'
      original.onclick=()=>saveFog(x,true).catch(()=>{original.textContent='Unavailable · Retry'})
      button.after(original)
      return
