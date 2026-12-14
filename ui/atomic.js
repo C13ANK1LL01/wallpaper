@@ -660,6 +660,76 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
       "41368732736b.webp",
       "https://gtwfilesie.grandtheftwiki.com/HoarmountAvenue-GTAVC-southwards.png"
     ]
+  ],
+  [
+    "Hyman Memorial Stadium",
+    [
+      "a661664e9b48.webp",
+      "https://gtwfilesie.grandtheftwiki.com/HymanMemorialStadium-GTAVC-exterior.jpg"
+    ]
+  ],
+  [
+    "InterGlobal Films",
+    [
+      "425886a2f04a.webp",
+      "https://gtwfilesie.grandtheftwiki.com/InterglobalStudios-GTAVC-overview.jpg"
+    ]
+  ],
+  [
+    "Kaufman Cabs",
+    [
+      "f5e1cc426fdf.webp",
+      "https://gtwfilesie.grandtheftwiki.com/KaufmanCabs-GTAVC-exterior.jpg"
+    ]
+  ],
+  [
+    "Malibu Club",
+    [
+      "c3be0df15e35.webp",
+      "https://gtwfilesie.grandtheftwiki.com/MalibuClub-GTAVC-nighttime-exterior.jpg"
+    ]
+  ],
+  [
+    "Miamta Cinema",
+    [
+      "ac017a0ca9b9.webp",
+      "https://wikiassets.net/gta-wiki-aef1ab/images/bb3b0df47c3a6722073cc17a3f1533cf.webp"
+    ]
+  ],
+  [
+    "North Point Mall",
+    [
+      "12b65f95bb3c.webp",
+      "https://gtwfilesie.grandtheftwiki.com/NorthPointMall-GTAVC-exterior.jpg"
+    ]
+  ],
+  [
+    "Northern Terminal Fire Station",
+    [
+      "b62e94827e1f.webp",
+      "https://gtwfilesie.grandtheftwiki.com/FDVCstation-GTAVC-northEIA-exterior.jpg"
+    ]
+  ],
+  [
+    "Ocean Bay Marina",
+    [
+      "a011e0d7a5b3.webp",
+      "https://gtwfilesie.grandtheftwiki.com/OceanBayMarina-GTAVC-piers.jpg"
+    ]
+  ],
+  [
+    "Ocean Drive",
+    [
+      "4f3716308826.webp",
+      "https://gtwfilesie.grandtheftwiki.com/OceanDrive-GTAVC-northwards.jpg"
+    ]
+  ],
+  [
+    "Ocean View Hotel",
+    [
+      "970f2ac5563f.webp",
+      "https://gtwfilesie.grandtheftwiki.com/OceanViewHotel-GTAVC-exterior.jpg"
+    ]
   ]
 ])
  for(const x of data){
@@ -680,6 +750,8 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
      x.url=root+'.webp'
      x.remasterHash='2747cc3d1ebcb2d3397beeab37e8e6879d6ce7e3e22aecc36d485528bf5f915d'
    }
+   if(x.id===75&&x.name==='Miamta Cinema'&&references===viceCityReferences)
+     x.path+=' / Former Miamta Cinema site · Bakery & Cafeteria (1986)'
    x.gameplayReference=ref[1]
    x.referencePanel=ref[2]
    x.links=[ref[1],...x.links.filter(link=>link!==ref[1])]
