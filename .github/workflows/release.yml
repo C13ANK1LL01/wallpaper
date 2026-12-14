@@ -61,27 +61,8 @@ jobs:
           if($urls.Count -lt 2){throw 'Missing Steam screenshots'}
           $source=[IO.File]::ReadAllText("$pwd\App.cs").Replace('/*STEAM_SCREENSHOTS*/',($urls -join ',')).Replace('/*SHOT_NAMES*/',($names -join ','))
           [IO.File]::WriteAllText("$pwd\App.cs",$source)
-          # Batch 1: official Steam game screenshots. Fail closed before publishing.
-          $games=[ordered]@{
-            '2668510'='Red Dead Redemption'
-            '1030830'='Mafia II: Definitive Edition'
-            '360430'='Mafia III: Definitive Edition'
-            '243470'='Watch Dogs'
-            '2239550'='Watch Dogs: Legion'
-          }
-          $manifest=@()
-          foreach($id in $games.Keys){
-            $catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"
-            if(!$catalog.$id.success){throw "Steam screenshot catalog unavailable: $id"}
-            $index=0
-            foreach($shot in $catalog.$id.data.screenshots){
-              if($index -ge 4){break}
-              $url=[string]$shot.path_full
-              $thumb=[string]$shot.path_thumbnail
-              $uri=[uri]$url
-              if($uri.Scheme -ne 'https' -or $uri.Host -ne 'shared.akamai.steamstatic.com' -or
-                !$uri.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/") -or
-                $uri.AbsolutePath -notmatch '\.jpg
+          . .\BuildBatch1.ps1
+          . .\Setup.ps1 -BuildOnly
           $app="$work\AfterdarkWallpapers.exe"
           $version=[Reflection.AssemblyName]::GetAssemblyName($app).Version.ToString(3)
           Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -96,47 +77,4 @@ jobs:
           if($env:GITHUB_EVENT_NAME -eq "push" -or $env:GITHUB_EVENT_NAME -eq "workflow_dispatch"){
             gh release create "v$version" Afterdark.zip Afterdark.sha256 --target $env:GITHUB_SHA --title "Afterdark Wallpapers $version" --generate-notes
             if($LASTEXITCODE){throw 'Publish failed'}
-          } else { Write-Host "PR verification passed. Publication restricted to main." }
-){continue}
-              $thumbUri=[uri]$thumb
-              if($thumbUri.Scheme -ne 'https' -or $thumbUri.Host -ne $uri.Host -or
-                !$thumbUri.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/")){continue}
-              $shotPath=Join-Path $env:RUNNER_TEMP "batch-$id-$index.jpg"
-              try {
-                Invoke-WebRequest $url -UseBasicParsing -OutFile $shotPath -TimeoutSec 30
-                $image=[Drawing.Image]::FromFile($shotPath)
-                try{$w=$image.Width;$h=$image.Height}finally{$image.Dispose()}
-                if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
-                $hash=(Get-FileHash $shotPath -Algorithm SHA256).Hash.ToLowerInvariant()
-                $index++
-                $manifest+=@{id=-([int]$id*100+$index);name="Screenshot $($index.ToString('00'))";game=$games[$id];
-                  thumb=$thumb;url=$url;sha256=$hash;width=$w;height=$h}
-                Write-Host "$($games[$id]) verified $w x $h / $hash"
-              }catch{Write-Warning $_.Exception.Message}
-            }
-            if($index -lt 2){throw "Only $index verified screenshots for $($games[$id]); not releasing."}
           }
-          if($manifest.Count -lt 10){throw 'Batch 1 incomplete'}
-          $manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
-          $js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',([IO.File]::ReadAllText("$pwd\ui\batch1.json").Trim([char]0xFEFF)))
-          [IO.File]::WriteAllText("$pwd\test-batch1.js",$js)
-          node --check ui/atomic.js
-          if($LASTEXITCODE){throw 'Core Live Gallery JavaScript validation failed'}
-          node --check test-batch1.js
-          if($LASTEXITCODE){throw 'Batch 1 JavaScript validation failed'}
-          $loaded=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
-          if($loaded.Count -ne $manifest.Count){throw 'Batch 1 manifest did not round-trip'}
-          . .\Setup.ps1 -BuildOnly
-          $app="$work\AfterdarkWallpapers.exe"
-          $version=[Reflection.AssemblyName]::GetAssemblyName($app).Version.ToString(3)
-          Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $zip=[IO.Compression.ZipFile]::Open("$pwd\Afterdark.zip",'Create')
-          try {
-            foreach($entry in 'AfterdarkWallpapers.exe','ui/index.html','ui/atomic.js'){
-              $inputPath=if($entry -like '*.exe'){$app}else{"$pwd\$entry"}
-              [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$inputPath,$entry) | Out-Null
-            }
-          }finally{$zip.Dispose()}
-          (Get-FileHash Afterdark.zip -Algorithm SHA256).Hash | Set-Content Afterdark.sha256 -Encoding ascii
-          gh release create "v$version" Afterdark.zip Afterdark.sha256 --target $env:GITHUB_SHA --title "Afterdark Wallpapers $version" --generate-notes
-          if($LASTEXITCODE){throw 'Publish failed'}
