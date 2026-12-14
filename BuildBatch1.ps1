@@ -16,6 +16,7 @@ $games=[ordered]@{
   '2531310'='The Last of Us Part II Remastered'
   '1693980'='Dead Space Remake'
   '286690'='Metro 2033 Redux'
+  '287390'='Metro: Last Light Redux'
 }
 $manifest=@()
 foreach($id in $games.Keys){
