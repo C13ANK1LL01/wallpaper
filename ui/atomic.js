@@ -953,7 +953,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
 ]){
      const x={...shot,group:fog,path:fog+(shot.chapter?' / Ghost Face / Ghostface':'')+(shot.fanArt?' / AI fan art · 4K upscale':' / Official screenshots / 1080p · 4K upscale'),links:[],pack:'',fresh:true}
      data.push(x)
-     Object.defineProperty(data,x.id,{value:x})
+     if(!Object.hasOwn(data,x.id))Object.defineProperty(data,x.id,{value:x})
    }
    const resident='Resident Evil'
    groups[resident]=x=>x.group===resident
@@ -2189,7 +2189,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
 ]){
      const x={...shot,group:resident,links:[],pack:'',fresh:true}
      data.push(x)
-     Object.defineProperty(data,x.id,{value:x})
+     if(!Object.hasOwn(data,x.id))Object.defineProperty(data,x.id,{value:x})
    }
    const collections=[
  {
@@ -3638,7 +3638,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    for(const shot of collections){
      const item={...shot,group:shot.game,links:[],pack:'',fresh:true}
      data.push(item)
-     Object.defineProperty(data,item.id,{value:item})
+     if(!Object.hasOwn(data,item.id))Object.defineProperty(data,item.id,{value:item})
    }
    groups.Saved=savedGroup
    function addShots(shots,app,revision,expansion=''){
@@ -3649,7 +3649,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
          links:[],pack:'',fresh:true,zoneHash:sha256,expansion}
        data.push(x)
        // Gallery click handlers look up data[id] directly.
-       Object.defineProperty(data,id,{value:x})
+       if(!Object.hasOwn(data,id))Object.defineProperty(data,id,{value:x})
      }
    }
    addShots(zoneShots,1643320,1793009305)
@@ -3669,6 +3669,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
  const retired=new Set(['Guernsey City','The Matterhorn'])
  if(typeof groups!=='undefined'){
    for(const [name,match] of Object.entries(groups)){
+     if(typeof match!=='function')continue
      groups[name]=x=>(!hiddenPlaces.has(x)||name==='Saved'&&x.otherView)&&!(x.path?.startsWith('GTA IV')&&retired.has(x.name))&&match(x)
    }
  }

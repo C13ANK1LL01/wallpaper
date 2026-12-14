@@ -42,4 +42,13 @@ download=async item=>{
   window.chrome.webview.postMessage('batch1:'+item.id);
 };
 render();
+const nav=document.createElement('div');
+nav.style.cssText='display:flex;flex-wrap:wrap;gap:6px;padding:8px 0';
+nav.setAttribute('aria-label','Game collections');
+for(const name of Object.keys(groups).filter(n=>typeof groups[n]==='function'&&n!=='Saved')){
+ if([...document.querySelectorAll('button')].some(b=>b.textContent.trim()===name))continue;
+ const button=document.createElement('button');button.textContent=name;
+ button.onclick=()=>change(name);nav.append(button);
+}
+if(nav.childElementCount)document.querySelector('header')?.after(nav);
 })();
