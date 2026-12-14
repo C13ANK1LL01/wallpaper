@@ -17,6 +17,10 @@ $games=[ordered]@{
   '1693980'='Dead Space Remake'
   '286690'='Metro 2033 Redux'
   '287390'='Metro: Last Light Redux'
+  '2215430'='Ghost of Tsushima'
+  '2420110'='Horizon Forbidden West'
+  '460930'='Ghost Recon Wildlands'
+  '2231380'='Ghost Recon Breakpoint'
 }
 $manifest=@()
 foreach($id in $games.Keys){
@@ -103,4 +107,4 @@ node --check test-batch1.js
 if($LASTEXITCODE){throw 'Batch 1 gallery script failed syntax test'}
 $roundtrip=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
 if($roundtrip.Count -ne $manifest.Count){throw "Manifest verification failed"}
-Write-Host "Batch 1 verified: $($manifest.Count) screenshots / 14 games"
+Write-Host "Batch 1 verified: $($manifest.Count) screenshots / $($games.Count) games"
