@@ -18,7 +18,6 @@ $games=[ordered]@{
   '286690'='Metro 2033 Redux'
   '287390'='Metro: Last Light Redux'
   '2215430'='Ghost of Tsushima'
-  '2561580'='Horizon Zero Dawn Remastered'
   '9000002'=('Ghost of Y'+[char]0x014D+'tei')
   '460930'='Ghost Recon Wildlands'
   '2231380'='Ghost Recon Breakpoint'
