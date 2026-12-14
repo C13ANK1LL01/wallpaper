@@ -730,6 +730,69 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
       "970f2ac5563f.webp",
       "https://gtwfilesie.grandtheftwiki.com/OceanViewHotel-GTAVC-exterior.jpg"
     ]
+  ],
+  [
+    "Phil's Depot",
+    [
+      "018be5ca7df5.webp",
+      "https://wikiassets.net/gta-wiki-aef1ab/images/39c7a20d51b7c921f950dd4d857fcfe6.webp"
+    ]
+  ],
+  [
+    "Southern Terminal Fire Station",
+    [
+      "94ae6413356a.webp",
+      "https://gtwfilesie.grandtheftwiki.com/FDVCstation-GTAVC-southEIA-exterior.jpg"
+    ]
+  ],
+  [
+    "Sunshine Autos",
+    [
+      "49a0438ab8f0.webp",
+      "https://gtwfilesie.grandtheftwiki.com/SunshineAutos-GTAVC-exterior.jpg"
+    ]
+  ],
+  [
+    "Vercetti Estate",
+    [
+      "b93d42af7607.webp",
+      "https://gtwfilesie.grandtheftwiki.com/VercettiEstate-GTAVC-exterior.jpg"
+    ]
+  ],
+  [
+    "Vice City Concert Hall",
+    [
+      "10ebf3931793.webp",
+      "https://gtwfilesie.grandtheftwiki.com/ViceCityConcertHall-GTAVC-interior.jpg"
+    ]
+  ],
+  [
+    "Vice Point Sand Track",
+    [
+      "0e6652c7dce4.webp",
+      "https://gtwfilesie.grandtheftwiki.com/VicePointSandTrack-GTAVC.jpg"
+    ]
+  ],
+  [
+    "Washington Avenue",
+    [
+      "17711e94543d.webp",
+      "https://gtwfilesie.grandtheftwiki.com/WashingtonAvenue-GTAVC-aerialview.jpg"
+    ]
+  ],
+  [
+    "Washington Beach Going Station",
+    [
+      "f959305f02da.webp",
+      "https://gtwfilesie.grandtheftwiki.com/Carwash-GTAVC-OceanBeach.jpg"
+    ]
+  ],
+  [
+    "Washington Mall",
+    [
+      "4b072a9841cb.webp",
+      "https://gtwfilesie.grandtheftwiki.com/WashingtonMall-GTAVC-exterior.jpg"
+    ]
   ]
 ])
  for(const x of data){
