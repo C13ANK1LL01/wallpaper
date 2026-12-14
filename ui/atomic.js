@@ -926,6 +926,29 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    groups[resident]=x=>x.group===resident
    for(const shot of [
  {
+  "id": -119659090,
+  "name": "Lady Dimitrescu - Velvet Lounge",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Alcina / AI fan art / 4K upscale",
+  "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/892cb23c-t.jpg",
+  "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/892cb23c.jpg",
+  "dbdHash": "64b0e05c876229b83a31616ceb7fb933aa459cff514a63d5b53b367ecfdf8a0f",
+  "fanArt": true,
+  "resolution": "1672 \u00d7 941"
+ },
+ {
+  "id": -119659091,
+  "name": "Lady Dimitrescu - Moonlight Sonata",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Alcina / AI fan art / 4K upscale",
+  "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/d7f9d0ce-t.jpg",
+  "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/d7f9d0ce.jpg",
+  "dbdHash": "02691ab128b359f0ef378ef37694b177a53aede326b9c99feb931710d1af5492",
+  "fanArt": true,
+  "resolution": "1672 \u00d7 941"
+ }
+,
+ {
   "id": -119659080,
   "name": "Lady Dimitrescu - Grand Staircase",
   "game": "Resident Evil Village",
