@@ -2011,6 +2011,149 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/ss_5af4efe16655a71e622136c7d8534e412f1f6f0c.1920x1080.jpg?t=1768960676",
   "dbdHash": "f8c3af52bbae2aced62c27a8e0ee9a92ee48cb83e097896c82c7393d5568f7c2",
   "resolution": "1280 × 720"
+ },
+ {
+  "id": -28729001,
+  "name": "Crimson Floor",
+  "game": "Resident Evil Revelations 2",
+  "path": "Resident Evil Revelations 2 /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_93b6fcbb5eeb239f61ed344996210cbaa08923d3.600x338.jpg?t=1769125412",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_93b6fcbb5eeb239f61ed344996210cbaa08923d3.1920x1080.jpg?t=1769125412",
+  "dbdHash": "b9d4a09902dd5e9efc3f35a5a7bad55196d463ef9b648e7804a8ad7791347151",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -28729002,
+  "name": "Corridor Crossfire",
+  "game": "Resident Evil Revelations 2",
+  "path": "Resident Evil Revelations 2 /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_2ba8c62586daf4cdd750aba8dc936cee01f2bef9.600x338.jpg?t=1769125412",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_2ba8c62586daf4cdd750aba8dc936cee01f2bef9.1920x1080.jpg?t=1769125412",
+  "dbdHash": "66e7cf50f42463ce434a5fae87948937437acc8599f84b3451a92173ab6223e1",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -28729003,
+  "name": "Window Breach",
+  "game": "Resident Evil Revelations 2",
+  "path": "Resident Evil Revelations 2 /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_4977dc5b787f0818b06d1f3589858dce1ad358eb.600x338.jpg?t=1769125412",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_4977dc5b787f0818b06d1f3589858dce1ad358eb.1920x1080.jpg?t=1769125412",
+  "dbdHash": "e1e65a10db7fe6271697ae327d556e1e3f0aad2d40a34c5a11cdef2cf1b3b1f9",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -28729006,
+  "name": "Barry - Last Strike",
+  "game": "Resident Evil Revelations 2",
+  "path": "Resident Evil Revelations 2 /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_1056b02d563e3a596a242ac931edaa47441a1a01.600x338.jpg?t=1769125412",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_1056b02d563e3a596a242ac931edaa47441a1a01.1920x1080.jpg?t=1769125412",
+  "dbdHash": "3ce92e572ce12aeb491ba3fa8a739c0351c259065de7d10fbdc165fe6667d603",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -28729007,
+  "name": "Barry - In the Shadows",
+  "game": "Resident Evil Revelations 2",
+  "path": "Resident Evil Revelations 2 /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_4decb0b3d8169c694bf18319d3374b4f4ab5102c.600x338.jpg?t=1769125412",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/ss_4decb0b3d8169c694bf18319d3374b4f4ab5102c.1920x1080.jpg?t=1769125412",
+  "dbdHash": "1fa0b3513d92a6345d22f7194a20e065fc72f49d80e60cc04f5c871f72f31d14",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -30424001,
+  "name": "The Ambush",
+  "game": "Resident Evil HD Remaster",
+  "path": "Resident Evil HD Remaster /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/ss_d27983bb8176325d81cf0ca83dfb30ec247e6f23.600x338.jpg?t=1790560874",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/ss_d27983bb8176325d81cf0ca83dfb30ec247e6f23.1920x1080.jpg?t=1790560874",
+  "dbdHash": "bea59ec9878c879826546d47664da88aad928a5954e08f47e8976f51c47614e3",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -30424004,
+  "name": "Mansion - Last Light",
+  "game": "Resident Evil HD Remaster",
+  "path": "Resident Evil HD Remaster /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/ss_8ff9a328bbfa668034356554ceb3d29a7dc7262f.600x338.jpg?t=1790560874",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/ss_8ff9a328bbfa668034356554ceb3d29a7dc7262f.1920x1080.jpg?t=1790560874",
+  "dbdHash": "e9d3f717e0366e5aae8b412963662cc373a0c969bebec153cebfd15ae62200ee",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -30424005,
+  "name": "The Study",
+  "game": "Resident Evil HD Remaster",
+  "path": "Resident Evil HD Remaster /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/ss_063bf03851cd3e8bc9746fb4735e1aed2c3843c2.600x338.jpg?t=1790560874",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/ss_063bf03851cd3e8bc9746fb4735e1aed2c3843c2.1920x1080.jpg?t=1790560874",
+  "dbdHash": "bf2b034ff9440f1bdb38d70cc4305aeccd9599d56bfb5f0c68219d3bed4ccac9",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -30424007,
+  "name": "A Faded Photograph",
+  "game": "Resident Evil HD Remaster",
+  "path": "Resident Evil HD Remaster /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/ss_f962f2ae74d759e6b99c6e7627e36a630a086abd.600x338.jpg?t=1790560874",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/ss_f962f2ae74d759e6b99c6e7627e36a630a086abd.1920x1080.jpg?t=1790560874",
+  "dbdHash": "cce972666eff1ffef04b6b5b04e8cba982deab6192011733adf80be6e4f3f4d0",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -33934001,
+  "name": "Billy - Close Quarters",
+  "game": "Resident Evil 0",
+  "path": "Resident Evil 0 /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_b0199743726c2c5a2ce61069dce8e106a80add04.600x338.jpg?t=1768953920",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_b0199743726c2c5a2ce61069dce8e106a80add04.1920x1080.jpg?t=1768953920",
+  "dbdHash": "3cb86479e7d18ec65c1144db0b25548123408c884c90ad6b3856451fa5a83887",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -33934002,
+  "name": "Rebecca - Night Train",
+  "game": "Resident Evil 0",
+  "path": "Resident Evil 0 /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_07f1cd2e785c0fc107727d7d3a87c6bfa8a2a14f.600x338.jpg?t=1768953920",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_07f1cd2e785c0fc107727d7d3a87c6bfa8a2a14f.1920x1080.jpg?t=1768953920",
+  "dbdHash": "141ac775ee0a3ea63e4f4d438794153176b9ec1572bbd5509ecee71dc57ccb3d",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -33934003,
+  "name": "First Class Firelight",
+  "game": "Resident Evil 0",
+  "path": "Resident Evil 0 /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_118273fd3c8aec4e98fc90e257cc01e30a133687.600x338.jpg?t=1768953920",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_118273fd3c8aec4e98fc90e257cc01e30a133687.1920x1080.jpg?t=1768953920",
+  "dbdHash": "65572f93e7c62483465a76210469b25b8100ca95c548eee968d7b9f76b53e37b",
+  "resolution": "1920 × 1080",
+  "native4k": false
+ },
+ {
+  "id": -33934005,
+  "name": "Dining Car",
+  "game": "Resident Evil 0",
+  "path": "Resident Evil 0 /  / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_828ec43ddc35054f07f86c26d3f7bce2a1a0a618.600x338.jpg?t=1768953920",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_828ec43ddc35054f07f86c26d3f7bce2a1a0a618.1920x1080.jpg?t=1768953920",
+  "dbdHash": "328eb10511f8c628f881c13e0a77da3353a622887214aa13267a73ffad90f590",
+  "resolution": "1920 × 1080",
+  "native4k": false
  }
 ]){
      const x={...shot,group:resident,links:[],pack:'',fresh:true}
