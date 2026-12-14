@@ -930,9 +930,9 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   "name": "Lady Dimitrescu - Velvet Lounge",
   "game": "Resident Evil Village",
   "path": "Resident Evil Village / RE8 / Alcina / AI fan art / 4K upscale",
-  "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/892cb23c-t.jpg",
-  "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/892cb23c.jpg",
-  "dbdHash": "64b0e05c876229b83a31616ceb7fb933aa459cff514a63d5b53b367ecfdf8a0f",
+  "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/3f3ac87c-t.jpg",
+  "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/3f3ac87c.jpg",
+  "dbdHash": "b76f4ed885fdb65affd7ca812a8f3f62b10e900edbc9ad256daa22c2653d9db8",
   "fanArt": true,
   "resolution": "1672 \u00d7 941"
  },
@@ -941,9 +941,9 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
   "name": "Lady Dimitrescu - Moonlight Sonata",
   "game": "Resident Evil Village",
   "path": "Resident Evil Village / RE8 / Alcina / AI fan art / 4K upscale",
-  "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/d7f9d0ce-t.jpg",
-  "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/d7f9d0ce.jpg",
-  "dbdHash": "02691ab128b359f0ef378ef37694b177a53aede326b9c99feb931710d1af5492",
+  "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/94cf504f-t.jpg",
+  "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/94cf504f.jpg",
+  "dbdHash": "64be2d5256627f44f20eeb0c95449a79c384469b36d517486d1316e1bc641fc8",
   "fanArt": true,
   "resolution": "1672 \u00d7 941"
  }
