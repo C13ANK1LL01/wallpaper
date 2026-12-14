@@ -402,7 +402,7 @@ partial class Gallery : Form {
  bool disk=c.Source.StartsWith(local);
  online.BackColor=disk&&!c.Source.Contains("?atomic")?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  bool game=c.Source.StartsWith(local+"index.html?atomic");
- if(e.IsSuccess&&c.Source.StartsWith(site))c.ExecuteScriptAsync(AtomicScript()+(c.Source.Contains("?collection=atomic")?";window.afterdarkAtomic && window.afterdarkAtomic();":""));
+ if(e.IsSuccess&&c.Source.StartsWith(site))c.ExecuteScriptAsync(AtomicScript()+File.ReadAllText(Path.Combine(root,"ui","batch1.js")).Replace("/*BATCH1_SHOTS*/[]",File.ReadAllText(Path.Combine(root,"ui","batch1.json")))+(c.Source.Contains("?collection=atomic")?";window.afterdarkAtomic && window.afterdarkAtomic();":""));
  library.BackColor=!disk||game?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  if(!e.IsSuccess&&!disk&&e.WebErrorStatus!=CoreWebView2WebErrorStatus.OperationCanceled)c.Navigate(local+"index.html?atomic");
  };
