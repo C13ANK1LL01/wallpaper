@@ -887,6 +887,35 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
     "chapter": "Ghost Face",
     "fanArt": true
   }
+,
+
+  {
+    "id": -108927110,
+    "name": "Campfire Break",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/21859188-t.jpg",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/21859188.jpg",
+    "dbdHash": "14e7a0befc5d0043746e75ae93bae410084746346e2b597f742c6c98fbdcc8d1",
+    "chapter": "Ghost Face",
+    "fanArt": true
+  },
+  {
+    "id": -108927111,
+    "name": "Autohaven Sunset",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/6a731e8d-t.jpg",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/6a731e8d.jpg",
+    "dbdHash": "47a8e1e68029500098cb170b165b5eacdfe485f8b50781f273b7c88fcfa9447e",
+    "chapter": "Ghost Face",
+    "fanArt": true
+  },
+  {
+    "id": -108927112,
+    "name": "Midnight Mix",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/335eabb6-t.jpg",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/dbd/335eabb6.jpg",
+    "dbdHash": "9354c747ad8795e874a9fb487c1c3753145c5af9a5328d4a41eb91fc1980113c",
+    "chapter": "Ghost Face",
+    "fanArt": true
+  }
 
 ]){
      const x={...shot,group:fog,path:fog+(shot.chapter?' / Ghost Face / Ghostface':'')+(shot.fanArt?' / AI fan art · 4K upscale':' / Official screenshots / 1080p · 4K upscale'),links:[],pack:'',fresh:true}
