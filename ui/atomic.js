@@ -703,7 +703,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    if(Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==x.dbdHash)throw Error('Screenshot changed')
    const blob=new Blob([bytes],{type:'image/jpeg'})
    const name=(x.game||'Dead by Daylight')+' - '+x.name
-   if(original)return save(blob,name+(x.resolution==='1280 × 720'?' - 720p.jpg':x.fanArt?' - Ghost Face fan art.jpg':' - 1080p.jpg'))
+   if(original)return save(blob,name+(x.resolution==='1280 × 720'?' - 720p.jpg':x.fanArt?(x.game?' - fan art.jpg':' - Ghost Face fan art.jpg'):' - 1080p.jpg'))
    const image=await createImageBitmap(blob)
    const canvas=document.createElement('canvas')
    canvas.width=3840;canvas.height=2160
@@ -925,6 +925,51 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    const resident='Resident Evil'
    groups[resident]=x=>x.group===resident
    for(const shot of [
+ {
+  "id": -119659080,
+  "name": "Lady Dimitrescu - Grand Staircase",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Alcina / AI fan art / 4K upscale",
+  "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/eb5ebb8e-t.jpg",
+  "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/eb5ebb8e.jpg",
+  "dbdHash": "9b84edc8c91469597b64172472d86445bba6983f1987651e6e768de215920deb",
+  "fanArt": true,
+  "resolution": "1672 \u00d7 941"
+ },
+ {
+  "id": -119659081,
+  "name": "Lady Dimitrescu - Winter Balcony",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Alcina / AI fan art / 4K upscale",
+  "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/c4ef9d76-t.jpg",
+  "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/c4ef9d76.jpg",
+  "dbdHash": "4be95e1d02adcd4f50c41e04d03b10300df5fa49c887a944a0f6c345b6b3e6ee",
+  "fanArt": true,
+  "resolution": "1672 \u00d7 941"
+ },
+ {
+  "id": -119659082,
+  "name": "Lady Dimitrescu - Fireside Toast",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Alcina / AI fan art / 4K upscale",
+  "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/e78682e7-t.jpg",
+  "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/re/e78682e7.jpg",
+  "dbdHash": "48aebed87273ffbf5fe6f1759888e2334086beb4bae4f9fe71c6217b7fe7e466",
+  "fanArt": true,
+  "resolution": "1672 \u00d7 941"
+ },
+ {
+  "id": -119659083,
+  "name": "Lady Dimitrescu - Family Portrait",
+  "game": "Resident Evil Village",
+  "path": "Resident Evil Village / RE8 / Alcina / Official screenshot / 4K upscale",
+  "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d6c5bfb48d7fda343ed583750372b0d3e513ae17.600x338.jpg?t=1776927117",
+  "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d6c5bfb48d7fda343ed583750372b0d3e513ae17.1920x1080.jpg?t=1776927117",
+  "dbdHash": "7f36a9249f7f25f2ebe90804cdcc4beb7244c6ed0cd4b568791e13eac8172e7b",
+  "fanArt": false,
+  "resolution": "1920 \u00d7 1080"
+ }
+,
  {
   "id": -88371000,
   "name": "Outside the RPD",
@@ -2055,7 +2100,7 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
    if(x.dbdHash){
      const detail=by('detail')
      detail.querySelector('img').src=x.url
-     detail.querySelector('p').textContent=x.game?x.game+' · Official Steam screenshot · '+x.resolution:x.fanArt?'Ghost Face · AI fan art · 1672 × 941':'Dead by Daylight · Official Steam screenshot · 1920 × 1080'
+     detail.querySelector('p').textContent=x.game?x.game+(x.fanArt?' · AI fan art · ':' · Official Steam screenshot · ')+x.resolution:x.fanArt?'Ghost Face · AI fan art · 1672 × 941':'Dead by Daylight · Official Steam screenshot · 1920 × 1080'
      const button=detail.querySelector('button[data-dl]')
      button.textContent='Download 4K upscale'
      const original=document.createElement('button')
