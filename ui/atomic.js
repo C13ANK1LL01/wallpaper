@@ -792,9 +792,75 @@ if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='functi
     "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/7a898338890f6e0aabf1c8c424a4f33c56c4e1e1/ss_7a898338890f6e0aabf1c8c424a4f33c56c4e1e1.600x338.jpg?t=1796752952",
     "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/7a898338890f6e0aabf1c8c424a4f33c56c4e1e1/ss_7a898338890f6e0aabf1c8c424a4f33c56c4e1e1.1920x1080.jpg?t=1796752952",
     "dbdHash": "24592382164e8c7c8e4b39fd76abb0085436cd95a7dd8241a83272a7d53144dc"
+  },
+
+  {
+    "id": -108927000,
+    "name": "Ghost Face - Among the Trees",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_e052a2791adea02992e4941a8a6c000a94446fbb.600x338.jpg?t=1682024598",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_e052a2791adea02992e4941a8a6c000a94446fbb.1920x1080.jpg?t=1682024598",
+    "dbdHash": "4d748e7a18ddefeb8b63bfaa8dfea73e0bff00a40c312b8ae687ded674406650",
+    "chapter": "Ghost Face"
+  },
+  {
+    "id": -108927001,
+    "name": "Ghost Face - Close Behind",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_7ab8bf582c5d52236546e3142289c6340c04e754.600x338.jpg?t=1682024598",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_7ab8bf582c5d52236546e3142289c6340c04e754.1920x1080.jpg?t=1682024598",
+    "dbdHash": "d44215ae7cf998b1180722090917574452f1964717daf5a87175454eb7594b48",
+    "chapter": "Ghost Face"
+  },
+  {
+    "id": -108927002,
+    "name": "Ghost Face - Down the Stairs",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_84f3ccd7038a9a750318dcc9b65a17a6eff34c76.600x338.jpg?t=1682024598",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_84f3ccd7038a9a750318dcc9b65a17a6eff34c76.1920x1080.jpg?t=1682024598",
+    "dbdHash": "9eb24531dbd9c28b2e2ce9551c8e8a2100f1de854293fbcefe387eeff54757e7",
+    "chapter": "Ghost Face"
+  },
+  {
+    "id": -108927003,
+    "name": "Ghost Face - Face to Face",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_d0a8ccbf91daaeeb713b7fa8779a2c78b9039e94.600x338.jpg?t=1682024598",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_d0a8ccbf91daaeeb713b7fa8779a2c78b9039e94.1920x1080.jpg?t=1682024598",
+    "dbdHash": "b46a0406f268f3650e6460be2f51a0225d103c6d1de775688a0217b2e47d7ede",
+    "chapter": "Ghost Face"
+  },
+  {
+    "id": -108927004,
+    "name": "Ghost Face - Run Through the Fog",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_9dbc8faa846897804fdfa1df5bc8d85dac738323.600x338.jpg?t=1682024598",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_9dbc8faa846897804fdfa1df5bc8d85dac738323.1920x1080.jpg?t=1682024598",
+    "dbdHash": "c92adc12593cf2d211a2d39ac10ad994ff31a4a7b543ca32a81471e2176fad1b",
+    "chapter": "Ghost Face"
+  },
+  {
+    "id": -108927005,
+    "name": "Ghost Face - Moonlit Mask",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_745660251afceb4233990d937c9325ae2221f0cb.600x338.jpg?t=1682024598",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_745660251afceb4233990d937c9325ae2221f0cb.1920x1080.jpg?t=1682024598",
+    "dbdHash": "697892b1bda9fdef0e0bd5a4835b1d1fda51a730017e1b97c571ad78b7e7d70c",
+    "chapter": "Ghost Face"
+  },
+  {
+    "id": -108927006,
+    "name": "Ghost Face - Through the Ruins",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_d3b91e011ee6ecbf6e54997a402dcbda2111a739.600x338.jpg?t=1682024598",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_d3b91e011ee6ecbf6e54997a402dcbda2111a739.1920x1080.jpg?t=1682024598",
+    "dbdHash": "2490fc2779829515d75d88c9b61e03244f08de033e4aa62780eeda4ba11c069e",
+    "chapter": "Ghost Face"
+  },
+  {
+    "id": -108927007,
+    "name": "Ghost Face - Red Light Chase",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_9d1244760a71691138dcba9fd1b48ff5f795b042.600x338.jpg?t=1682024598",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1089270/ss_9d1244760a71691138dcba9fd1b48ff5f795b042.1920x1080.jpg?t=1682024598",
+    "dbdHash": "62f2e7e40cfbc32fcc79059a1fd758169a762655de867b5178f997e22586ec3c",
+    "chapter": "Ghost Face"
   }
+
 ]){
-     const x={...shot,group:fog,path:fog+' / Official screenshots / 1080p · 4K upscale',links:[],pack:'',fresh:true}
+     const x={...shot,group:fog,path:(shot.chapter?fog+' · Ghost Face / Ghostface':fog)+' / Official screenshots / 1080p · 4K upscale',links:[],pack:'',fresh:true}
      data.push(x)
      Object.defineProperty(data,x.id,{value:x})
    }
