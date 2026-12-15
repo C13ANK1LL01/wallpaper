@@ -46,4 +46,31 @@ render();
 if(typeof change==='function'&&typeof mode!=='undefined'){
   change(mode);
 }
+
+// Keep the original navigation handlers, replacing only their presentation.
+const explore=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Explore');
+const original=explore?.parentElement;
+if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.trim()==='Grand Theft Auto')){
+ const panel=document.createElement('aside');panel.id='adSteamLibrary';
+ panel.innerHTML='<div class="adLibTitle">LIBRARY</div><input type="search" aria-label="Filter game library" placeholder="Find a game…"><div class="adLibList"></div>';
+ const list=panel.querySelector('.adLibList'), search=panel.querySelector('input');
+ const style=document.createElement('style');style.textContent=`
+ #adSteamLibrary{position:fixed;left:12px;top:92px;bottom:14px;width:245px;z-index:20;display:flex;flex-direction:column;gap:10px;padding:12px;box-sizing:border-box;background:rgba(20,28,42,.52);backdrop-filter:blur(20px);border:1px solid rgba(190,215,255,.18);border-radius:9px;box-shadow:0 12px 35px #0004;color:inherit}
+ #adSteamLibrary .adLibTitle{font-size:12px;letter-spacing:2px;font-weight:700;opacity:.8}
+ #adSteamLibrary input{width:100%;box-sizing:border-box;background:#10182766;color:inherit;border:1px solid #ffffff22;border-radius:5px;padding:9px}
+ #adSteamLibrary .adLibList{overflow:auto;display:flex;flex-direction:column;gap:3px;min-height:0}
+ #adSteamLibrary button{display:block;text-align:left;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font-size:13px;cursor:pointer}
+ #adSteamLibrary button:hover{background:#ffffff15;border-color:#ffffff22}
+ #adSteamLibrary button[aria-current=true]{background:#76a9e633;border-color:#91b9f555;color:inherit}
+ @media(min-width:760px){body{padding-left:270px!important;box-sizing:border-box}}
+ @media(max-width:759px){#adSteamLibrary{position:relative;top:auto;left:auto;bottom:auto;width:auto;max-height:300px;margin:12px}}
+ `;document.head.append(style);
+ original.style.display='none';document.body.append(panel);
+ const fixed=['Explore','Saved','Grand Theft Auto','Campaigns','Multiplayer','Warzone & Zombies','Real world','Artwork','ZIP packs','References'];
+ const names=[...new Set([...fixed.filter(n=>n==='Saved'||n==='Explore'||typeof groups[n]==='function'),...Object.keys(groups).filter(n=>!fixed.includes(n)&&typeof groups[n]==='function').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))])];
+ function refresh(){for(const b of list.children)b.setAttribute('aria-current',String(b.textContent===mode));}
+ for(const name of names){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{change(name);refresh()};list.append(b)}
+ search.oninput=()=>{for(const b of list.children)b.hidden=!b.textContent.toLowerCase().includes(search.value.toLowerCase());for(const b of list.children)b.style.display=b.hidden?'none':''};
+ refresh();
+}
 })();
