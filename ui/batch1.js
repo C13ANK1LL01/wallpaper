@@ -14,8 +14,8 @@ for(const shot of batch){
   const native=shot.width===3840&&shot.height===2160;
   const item={
     id:shot.id,name:shot.name,group:shot.game,
-    path:shot.game+' / Official Steam screenshot / '+
-      (native?'Native 3840 × 2160':'3840 × 2160 upscale from '+shot.width+' × '+shot.height),
+    path:shot.game+' / Official screenshot / '+
+      (native?'Native 3840 × 2160 source':'3840 × 2160 export from '+shot.width+' × '+shot.height),
     thumb:shot.thumb,url:shot.url,links:[],pack:'',fresh:true,
     batchOne:true,resolution:shot.width+' × '+shot.height,native4k:native
   };
@@ -31,8 +31,8 @@ preview=item=>{
   if(!detail)return;
   const photo=detail.querySelector('img'),description=detail.querySelector('p'),button=detail.querySelector('button[data-dl]');
   if(photo){photo.src=item.url;photo.alt=item.name+' · '+item.group;}
-  if(description)description.textContent=item.path+' · Publisher-supplied Steam image';
-  if(button)button.textContent=item.native4k?'Download native 4K JPG':'Download 3840 × 2160 upscale';
+  if(description)description.textContent=item.path+' · Enhanced 4K export available';
+  if(button)button.textContent='Download enhanced 4K JPG';
 };
 const previousDownload=download;
 download=async item=>{
@@ -196,4 +196,14 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    window.chrome.webview.postMessage('toolbar:ready');
  }
 }
+
+// Make the enhancement option explicit while retaining the original preview.
+const basePreview4k=preview;
+preview=item=>{
+  basePreview4k(item);
+  const detail=document.getElementById('detail');
+  if(!detail||!window.chrome?.webview)return;
+  const btn=detail.querySelector('button[data-dl]');
+  if(btn)btn.textContent='Download enhanced 4K';
+};
 })();

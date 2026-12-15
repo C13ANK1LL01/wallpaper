@@ -19,6 +19,7 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $ProgressPreference='SilentlyContinue'
+          . .\TestWallpaper4k.ps1
           $urls=@()
           $seen=@{}
           Add-Type -AssemblyName System.Drawing

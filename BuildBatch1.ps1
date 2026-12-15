@@ -3,6 +3,10 @@ Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
   '2215200'='LEGO Batman: Legacy of the Dark Knight'
+  '911400'="Assassin's Creed III Remastered"
+  '260210'="Assassin's Creed Liberation HD"
+  '242050'="Assassin's Creed IV Black Flag"
+  '277590'="Assassin's Creed Freedom Cry"
   '15100'="Assassin's Creed"
   '33230'="Assassin's Creed II"
   '48190'="Assassin's Creed Brotherhood"
@@ -63,7 +67,7 @@ $games=[ordered]@{
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
-$newGames=@('2215200','15100','33230','48190','201870','498240','675260','21000','213330','313690','35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
+$newGames=@('2215200','911400','260210','242050','277590','15100','33230','48190','201870','498240','675260','21000','213330','313690','35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
@@ -89,7 +93,7 @@ foreach($id in $games.Keys){
         $screens+=@([pscustomobject]@{path_full=$u;path_thumbnail=$u})
       }
     }
-  }elseif($id -in @('2239550','460930','2231380','35140','200260','209000','267490')){
+  }elseif($id -in @('2239550','460930','2231380','260210','277590','35140','200260','209000','267490')){
     $legionHash='34defa8d443c27fd4c925b37841e4d3f8c08895b'
     $legionBase="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_$legionHash"
     $screens=@()
@@ -140,8 +144,8 @@ foreach($id in $games.Keys){
         $img=[Drawing.Image]::FromFile($dest)
         try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
       }
-      if($id -in $newGames -and $id -notin @('15100','33230','48190','201870','35140','200260','209000','267490','498240','675260','21000','213330','313690') -and ($w -lt 1920 -or $h -lt 1080)){continue}
-      if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
+      if($id -in $newGames -and $id -notin @('911400','260210','242050','277590','15100','33230','48190','201870','35140','200260','209000','267490','498240','675260','21000','213330','313690') -and ($w -lt 1920 -or $h -lt 1080)){continue}
+      if($w -lt 960 -or $h -lt 540 -or ([math]::Abs($w/$h-16.0/9.0) -gt 0.035 -and $id -notin @('260210','277590'))){continue}
       $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
       if($seen.ContainsKey($digest)){continue}
       $seen[$digest]=$true
