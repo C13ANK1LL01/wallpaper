@@ -2,6 +2,24 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '292030'='The Witcher 3: Wild Hunt'
+  '379720'='DOOM (2016)'
+  '782330'='DOOM Eternal'
+  '870780'='Control'
+  '1151640'='Horizon Zero Dawn'
+  '1237970'='Titanfall 2'
+  '1238810'='Battlefield V'
+  '1238820'='Battlefield 3'
+  '1238840'='Battlefield 1'
+  '1238860'='Battlefield 4'
+  '1517290'='Battlefield 2042'
+  '1593500'='God of War'
+  '1716740'='Starfield'
+  '1850570'='Death Stranding'
+  '2322010'='God of War Ragnarök'
+  '2420110'='Horizon Forbidden West'
+  '3017860'='DOOM: The Dark Ages'
+  '9000001'='Alan Wake 2'
   '2668510'='Red Dead Redemption'
   '1030830'='Mafia II: Definitive Edition'
   '360430'='Mafia III: Definitive Edition'
@@ -23,6 +41,7 @@ $games=[ordered]@{
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
+$newGames=@('292030','379720','782330','870780','1151640','1237970','1238810','1238820','1238840','1238860','1517290','1593500','1716740','1850570','2322010','2420110','3017860','9000001')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
@@ -71,7 +90,8 @@ foreach($id in $games.Keys){
   $seen=@{}
   $index=0
   foreach($shot in $screens){
-    if($index -ge 4){break}
+    $limit=if($id -in $newGames){5}else{4}
+    if($index -ge $limit){break}
     $url=[string]$shot.path_full
     $thumb=[string]$shot.path_thumbnail
     $uri=[uri]$url
@@ -98,6 +118,7 @@ foreach($id in $games.Keys){
         $img=[Drawing.Image]::FromFile($dest)
         try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
       }
+      if($id -in $newGames -and ($w -lt 1920 -or $h -lt 1080)){continue}
       if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
       $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
       if($seen.ContainsKey($digest)){continue}
@@ -109,7 +130,7 @@ foreach($id in $games.Keys){
       Write-Host "$($games[$id]) Screenshot $index verified: $w x $h"
     }catch{Write-Warning $_.Exception.Message}
   }
-  $required=if($id -in @('2239550','1888930','2531310','9000001','1693980','286690')){4}else{2}
+  $required=if($id -in $newGames){5}elseif($id -in @('2239550','1888930','2531310','9000001','1693980','286690')){4}else{2}
   if($index -lt $required){throw "Incomplete verified screenshots for $($games[$id]): $index"}
 }
 if($manifest.Count -lt 10){throw "Expected at least ten verified Batch 1 screenshots"}
