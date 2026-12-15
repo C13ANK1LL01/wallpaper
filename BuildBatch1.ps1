@@ -113,11 +113,11 @@ foreach($id in $games.Keys){
       if($uri.Scheme -ne 'https' -or $uri.Host -ne 'gmedia.playstation.com'){continue}
     }elseif($id -eq '9000001'){
       if($uri.Scheme -ne 'https' -or $uri.Host -notmatch '(^|\.)(website-files\.com|webflow\.com)$'){continue}
-    }elseif($uri.Scheme -ne 'https' -or $uri.Host -ne 'shared.akamai.steamstatic.com' -or
-       !$uri.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/") -or
+    }elseif($uri.Scheme -ne 'https' -or $uri.Host -notin @('shared.akamai.steamstatic.com','cdn.akamai.steamstatic.com','cdn.cloudflare.steamstatic.com','shared.fastly.steamstatic.com') -or
+       ($uri.AbsolutePath -notmatch "^/(store_item_assets/steam/)?apps/$id/") -or
        !$uri.AbsolutePath.EndsWith('.jpg') -or
        $tu.Scheme -ne 'https' -or $tu.Host -ne $uri.Host -or
-       !$tu.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/")){continue}
+       ($tu.AbsolutePath -notmatch "^/(store_item_assets/steam/)?apps/$id/")){continue}
     $dest=Join-Path $env:RUNNER_TEMP "batch-$id-$index.jpg"
     try{
       Invoke-WebRequest $url -UseBasicParsing -OutFile $dest -TimeoutSec 30
@@ -130,7 +130,7 @@ foreach($id in $games.Keys){
         $img=[Drawing.Image]::FromFile($dest)
         try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
       }
-      if($id -in $newGames -and ($w -lt 1920 -or $h -lt 1080)){continue}
+      if($id -in $newGames -and $id -notin @('35140','200260','209000','267490') -and ($w -lt 1920 -or $h -lt 1080)){continue}
       if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
       $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
       if($seen.ContainsKey($digest)){continue}
