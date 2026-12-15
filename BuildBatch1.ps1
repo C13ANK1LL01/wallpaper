@@ -2,6 +2,10 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '208650'='Batman: Arkham Knight'
+  '1659420'='Uncharted: Legacy of Thieves Collection'
+  '391220'='Rise of the Tomb Raider'
+  '750920'='Shadow of the Tomb Raider'
   '2358720'='Black Myth: Wukong'
   '990080'='Hogwarts Legacy'
   '1771300'='Kingdom Come: Deliverance II'
@@ -45,7 +49,7 @@ $games=[ordered]@{
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
-$newGames=@('2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
+$newGames=@('208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
