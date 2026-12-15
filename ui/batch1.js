@@ -174,5 +174,25 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adCinemaTabs button:hover{background:#a9002333;border-color:#ff334f}
  @media(max-width:900px){.adPolishedHeader{flex-wrap:wrap;justify-content:flex-start}.adPolishedHeader>*{max-width:100%!important}#adCinemaTabs{justify-content:flex-start;padding:8px!important}}
  `;document.head.append(cinematicStyle);const idleHidden=new Set();if(gallery){for(let el=gallery;el&&el!==document.body;el=el.parentElement){if(el===gallery||el===collectionHeading)idleHidden.add(el);for(const sibling of el.parentElement?.children||[]){if(sibling===welcome||sibling===collectionHeading||sibling.contains(gallery)||sibling.contains(panel)||sibling.contains(toolbar)||sibling.contains(rail)||sibling.matches('header,script,style,#adCinemaBackdrop'))continue;if(sibling.querySelector('select')&&sibling.textContent.includes('All collections'))idleHidden.add(sibling);}}}idleHidden.add(collectionHeading);for(const el of idleHidden)el.hidden=true;document.body.classList.add('adIdle');cinema();for(const b of list.children)b.setAttribute('aria-current','false');nextSlide();slideTimer=setInterval(nextSlide,15000);
+ if(window.chrome?.webview && header && document.getElementById('adLook')){
+   const look=document.getElementById('adLook');
+   const combined=document.createElement('div');combined.id='adUnifiedToolbar';
+   const desktop=document.createElement('div');desktop.id='adDesktopActions';
+   for(const [label,command] of [['Live gallery','live'],['On this PC','local'],['Refresh','refresh'],['Check for updates','update'],['Open folder','folder']]){
+     action(label,label,()=>window.chrome.webview.postMessage('toolbar:'+command),desktop);
+   }
+   desktop.firstElementChild.setAttribute('aria-current','page');
+   header.after(combined);combined.append(desktop,toolbar,look);
+   const unifiedStyle=document.createElement('style');unifiedStyle.textContent=`
+     #adUnifiedToolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin:0 0 10px;box-sizing:border-box;background:rgba(9,12,19,.85);border:1px solid #ffffff19;border-top:0;border-radius:0 0 14px 14px}
+     #adDesktopActions,#adUnifiedToolbar #adCinemaTabs,#adUnifiedToolbar #adLook{display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;gap:6px;width:auto!important;min-width:0;max-width:100%;padding:0!important;margin:0!important;border:0;background:none;backdrop-filter:none;justify-content:flex-start}
+     #adUnifiedToolbar #adLook{margin-left:auto!important}
+     #adUnifiedToolbar button,#adUnifiedToolbar select{font:600 13px 'Segoe UI',sans-serif;padding:8px 12px;border-radius:8px;max-width:100%;white-space:normal;min-height:36px;box-sizing:border-box}
+     #adDesktopActions button{background:#ffffff0b;color:inherit;border:1px solid #ffffff22;cursor:pointer}
+     #adDesktopActions button[aria-current=page]{background:var(--a,#6550a0);color:#100e17}
+     #adDesktopActions button:hover{border-color:var(--a,#6550a0)}
+   `;document.head.append(unifiedStyle);
+   window.chrome.webview.postMessage('toolbar:ready');
+ }
 }
 })();
