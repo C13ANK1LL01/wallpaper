@@ -21,6 +21,10 @@ async function download(item){downloadCalls++}
 <script>
 (async()=>{
   const expected={
+    "Assassin's Creed Valhalla":2208920,
+    "Assassin's Creed Mirage":3035570,
+    "Assassin's Creed Shadows":3159330,
+    "Assassin's Creed Black Flag Resynced":3751950,
     "Assassin's Creed Chronicles: India":359610,
     "Assassin's Creed Chronicles: Russia":359600,
     "Assassin's Creed Origins":582160,
@@ -43,10 +47,10 @@ async function download(item){downloadCalls++}
       verify(messages.at(-1)==='batch1:'+item.id,'Wrong native download message');
     }
   }
-  verify(messages.length===20,'Expected 20 download messages');
+  verify(messages.length===5*Object.keys(expected).length,'Expected five download messages per game');
   verify(groups.Saved===savedGroup&&groups.Saved(data[0]),'Existing saved group changed');
   await download(data[0]);
-  verify(downloadCalls===1&&messages.length===20,'Existing download handler changed');
+  verify(downloadCalls===1&&messages.length===5*Object.keys(expected).length,'Existing download handler changed');
   verify(renderCalls>0,'Gallery was not refreshed');
   document.body.dataset.passed='yes';
 })().catch(error=>{document.body.dataset.error=String(error);console.error(error)});
