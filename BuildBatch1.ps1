@@ -236,7 +236,7 @@ foreach($id in $games.Keys){
   $required=if($id -in $newGames){5}elseif($id -in @('2239550','1888930','2531310','9000001','1693980','286690')){4}else{2}
   if($index -lt $required){throw "Incomplete verified screenshots for $($games[$id]): $index"}
 }
-if(@($manifest | Group-Object id | Where-Object Count -ne 1).Count -ne 0){throw 'Duplicate wallpaper IDs'}
+if(@($manifest | Group-Object { [int]$_.id } | Where-Object Count -ne 1).Count -ne 0){throw 'Duplicate wallpaper IDs'}
 if($manifest.Count -lt 10){throw "Expected at least ten verified Batch 1 screenshots"}
 $manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
 $js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',
