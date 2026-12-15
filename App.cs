@@ -449,6 +449,9 @@ partial class Gallery : Form {
  }
  if(!e.Source.StartsWith(local))return;
  try{
+ string toolbarMessage=e.TryGetWebMessageAsString();
+ switch(toolbarMessage){case "toolbar:ready": if(c.Source.StartsWith(local+"index.html")&&!c.Source.Contains("?atomic"))bar.Visible=false;return;case "toolbar:live":c.Navigate(site);return;case "toolbar:local":c.Navigate(local+"index.html");return;case "toolbar:refresh":web.Reload();return;case "toolbar:update":CheckNow(true);return;case "toolbar:folder":System.Diagnostics.Process.Start(Path.Combine(root,"Wallpapers"));return;}
+
  string msg=e.TryGetWebMessageAsString();
  if(msg=="cloud-refresh"){web.Reload();return;}
  if(msg=="cloud-all"){CopyAllFolders();return;}

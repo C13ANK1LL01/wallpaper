@@ -68,6 +68,7 @@ $('closeBtn').onclick=$('preview').onclick=()=>d.close()
 $('apply').onclick=()=>bridge.postMessage(linked.has(selected)?'linked:'+linked.get(selected):selected)
 function draw(){
  grid.replaceChildren()
+ if(window.adLocalRefresh)window.adLocalRefresh()
  const chosen=folders.get(scope.value)
  const states=[...cloud.values()]
  const synced=states.filter(x=>x.status==='Synced').length
@@ -119,6 +120,38 @@ let frame;bridge.addEventListener('message',e=>{if(typeof e.data==='object'){rec
 
 
 <script src="atomic.js"></script>
+<script>
+if(!atomicMode){
+ const sidebar=document.createElement('aside');sidebar.id='adLocalSidebar';sidebar.innerHTML='<b>LIBRARY</b><div id="adLocalFolders"></div>';document.body.prepend(sidebar);
+ const header=document.querySelector('header'), tools=document.createElement('nav');tools.id='adLocalToolbar';header.after(tools);
+ for(const [label,cmd] of [['Live gallery','live'],['On this PC','local'],['Refresh','refresh'],['Check for updates','update'],['Open folder','folder']]){
+ const b=document.createElement('button');b.textContent=label;b.classList.toggle('active',cmd==='local');b.onclick=()=>bridge.postMessage('toolbar:'+cmd);tools.append(b)}
+ tools.append($('fav'));const settings=document.createElement('button');settings.textContent='OneDrive & folders';tools.append(settings);
+ const folderTools=$('folders'),cloudTools=$('cloudTools');folderTools.hidden=true;cloudTools.hidden=true;settings.onclick=()=>{folderTools.hidden=!folderTools.hidden;cloudTools.hidden=folderTools.hidden};
+ const look=$('adLook');if(look)tools.append(look);
+ $('heading').textContent='Afterdark Wallpapers';$('brand').textContent='ON THIS PC';
+ const hero=document.createElement('section');hero.id='adLocalHero';hero.innerHTML='<img alt=""><div><b>AFTERDARK / WALLPAPER SHOWCASE</b><h2>My wallpapers</h2></div>';grid.before(hero);
+ let idle=true,last='',signature='',timer;
+ function showcase(){if(!idle)return;const choices=files.filter(n=>!cloud.has(n)||cloud.get(n).thumb);if(!choices.length)return;const n=choices[Math.floor(Math.random()*choices.length)];const image=hero.querySelector('img');image.src=cloud.has(n)?'https://linked.invalid/'+cloud.get(n).thumb:sourceOf(n);hero.querySelector('h2').textContent=nameOf(n).replace(/\.[^.]+$/,'').replaceAll('_',' ');}
+ function selectFolder(value){idle=false;hero.hidden=true;grid.hidden=false;scope.value=value;scope.onchange()}
+ window.adLocalRefresh=()=>{const sig=Array.from(scope.options).map(o=>o.value+'|'+o.text).join(';');if(sig!==signature){signature=sig;const list=$('adLocalFolders');list.replaceChildren();for(const o of scope.options){const b=document.createElement('button');b.textContent=o.value&&folders.has(o.value)?nameOf(o.text):o.text;b.title=o.text;b.onclick=()=>selectFolder(o.value);list.append(b)}}
+ if(idle&&!last&&files.length){last='started';showcase()}};
+ const home=document.createElement('button');home.textContent='Wallpaper showcase';sidebar.insertBefore(home,$('adLocalFolders'));home.onclick=()=>{idle=true;hero.hidden=false;grid.hidden=true;showcase()};
+ const add=document.createElement('button');add.textContent='+ Add folder';add.onclick=()=>$('addFolder').click();sidebar.append(add);
+ grid.hidden=true;timer=setInterval(showcase,15000);$('query').oninput=()=>{idle=false;hero.hidden=true;grid.hidden=false;draw()};const favHandler=$('fav').onclick;$('fav').onclick=()=>{idle=false;hero.hidden=true;grid.hidden=false;favHandler()};
+ window.adLocalRefresh();bridge.postMessage('toolbar:ready');
+}
+</script>
+<style>
+.adLocal{padding:12px 12px 24px 286px!important}.adLocal [hidden]{display:none!important}
+#adLocalSidebar{position:fixed;left:12px;top:12px;bottom:12px;width:260px;overflow:auto;padding:12px;background:rgba(9,12,19,.88);border:1px solid #ffffff20;border-radius:14px;display:flex;flex-direction:column;gap:8px}
+#adLocalSidebar button{width:100%;text-align:left;overflow-wrap:anywhere;background:transparent;border-color:transparent}#adLocalSidebar button:hover{background:var(--a);color:#111}
+#adLocalToolbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:rgba(9,12,19,.85);border:1px solid #ffffff19;border-radius:0 0 14px 14px;margin-bottom:12px}
+#adLocalToolbar #adLook{margin-left:auto;display:flex;flex-wrap:wrap}
+#adLocalHero{position:relative;overflow:hidden;border-radius:14px;background:#14141e;min-height:260px;height:clamp(260px,62vh,850px);margin-top:12px}
+#adLocalHero img{width:100%;height:100%;object-fit:cover;cursor:default}#adLocalHero div{position:absolute;bottom:0;left:0;right:0;padding:48px 24px 24px;background:linear-gradient(transparent,#090b12e8)}#adLocalHero h2{font-size:clamp(22px,3vw,42px);margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:900px){.adLocal{padding-left:192px!important}#adLocalSidebar{width:168px}}
+</style>
 <style>
 body.adLocal{padding:16px clamp(12px,2vw,32px);background:radial-gradient(ellipse at 85% 0,var(--adShade,#252035),#0c0c11 78%) fixed}
 .adLocal header{padding:16px 18px;border:1px solid #ffffff19;border-radius:14px 14px 0 0;background:rgba(9,12,19,.72);backdrop-filter:blur(18px)}
