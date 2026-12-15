@@ -75,5 +75,36 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  for(const name of names){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{change(name);refresh()};list.append(b)}
  search.oninput=()=>{for(const b of list.children)b.hidden=!b.textContent.toLowerCase().includes(search.value.toLowerCase());for(const b of list.children)b.style.display=b.hidden?'none':''};
  refresh();
+ const rail=document.createElement('nav');rail.id='adCinemaRail';
+ const toolbar=document.createElement('nav');toolbar.id='adCinemaTabs';
+ const backdrop=document.createElement('div');backdrop.id='adCinemaBackdrop';document.body.prepend(backdrop);
+ function cinema(){
+   const selected=typeof mode==='undefined'?'Explore':mode;
+   const shot=data.find(x=>x.group===selected&&x.thumb)||data.find(x=>x.thumb);
+   if(shot){const u=String(shot.url||shot.thumb);if(/^https:\/\//i.test(u))backdrop.style.backgroundImage='linear-gradient(180deg,rgba(8,12,20,.30),rgba(8,12,20,.92)),url('+JSON.stringify(u)+')';}
+   refresh();
+ }
+ function action(label, glyph, fn, target){const b=document.createElement('button');b.textContent=glyph;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;target.append(b);}
+ action('Game library','☷',()=>{panel.classList.toggle('adExpanded');},rail);
+ action('Explore','⌂',()=>{change('Explore');cinema()},rail);
+ action('Favourites','♥',()=>{change('Saved');cinema()},rail);
+ action('Search games','⌕',()=>{panel.classList.add('adExpanded');search.focus()},rail);
+ for(const [label,name] of [['All games','Explore'],['Favourites','Saved'],['ZIP packs','ZIP packs']])action(label,label,()=>{change(name);cinema()},toolbar);
+ document.body.prepend(rail);const header=document.querySelector('header');if(header)header.after(toolbar);else document.body.prepend(toolbar);
+ list.addEventListener('click',()=>{cinema();panel.classList.remove('adExpanded')});
+ const cinematicStyle=document.createElement('style');cinematicStyle.textContent=`
+ #adCinemaBackdrop{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;pointer-events:none}
+ body{isolation:isolate;background-color:#101620!important}
+ #adCinemaRail{position:fixed;top:12px;bottom:12px;left:12px;width:62px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0;background:rgba(12,20,32,.40);backdrop-filter:blur(20px);border:1px solid #ffffff24;border-radius:16px;z-index:31}
+ #adCinemaRail button{width:44px;height:44px;border-radius:12px;border:1px solid transparent;background:#ffffff0c;color:inherit;font-size:23px;cursor:pointer}
+ #adCinemaRail button:hover{background:#ffffff26;border-color:#ffffff44}
+ #adSteamLibrary{left:86px;top:12px;bottom:12px;z-index:30;background:rgba(15,24,38,.72);display:none}
+ #adSteamLibrary.adExpanded{display:flex}
+ #adCinemaTabs{display:flex;justify-content:center;gap:10px;padding:10px 0 18px}
+ #adCinemaTabs button{padding:9px 22px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff30;color:inherit;backdrop-filter:blur(12px);cursor:pointer}
+ #adCinemaTabs button:hover{background:#ffffff30}
+ @media(min-width:760px){body{padding-left:92px!important;padding-right:18px!important}}
+ @media(max-width:759px){body{padding-left:82px!important}#adSteamLibrary{position:fixed;width:min(300px,70vw)}}
+ `;document.head.append(cinematicStyle);cinema();
 }
 })();
