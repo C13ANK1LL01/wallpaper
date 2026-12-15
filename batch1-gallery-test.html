@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<div id="detail"></div>
+<script>
+// Exercise the same injected script as the desktop app against a minimal
+// representation of the hosted gallery's public data and preview interfaces.
+const data=[{id:7,group:'Existing game',name:'Existing wallpaper'}];
+const savedGroup=item=>item.id===7;
+const groups={Explore:()=>true,Saved:savedGroup};
+let renderCalls=0,downloadCalls=0;
+const messages=[];
+window.chrome=window.chrome||{};
+window.chrome.webview={postMessage:message=>messages.push(message)};
+function render(){renderCalls++}
+function preview(item){
+  document.getElementById('detail').innerHTML='<img><p></p><button data-dl>Download</button>';
+}
+async function download(item){downloadCalls++}
+</script>
+<script src="test-batch1.js"></script>
+<script>
+(async()=>{
+  const expected={
+    "Assassin's Creed Chronicles: India":359610,
+    "Assassin's Creed Chronicles: Russia":359600,
+    "Assassin's Creed Origins":582160,
+    "Assassin's Creed Odyssey":812140
+  };
+  function verify(condition,message){if(!condition)throw Error(message)}
+  for(const [game,appId] of Object.entries(expected)){
+    const items=data.filter(groups[game]);
+    verify(items.length===5,game+' must have five wallpapers');
+    verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
+    verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
+    for(const item of items){
+      verify(data[item.id]===item,'Broken item ID lookup');
+      verify(item.batchOne&&item.thumb.startsWith('https://')&&item.url.startsWith('https://'),'Missing wallpaper URLs');
+      preview(item);
+      verify(document.querySelector('#detail img').src===item.url,'Full preview is not wired');
+      verify(document.querySelector('#detail p').textContent.includes('Enhanced 4K'),'Missing 4K description');
+      verify(document.querySelector('#detail button').textContent==='Download enhanced 4K','Wrong download action');
+      await download(item);
+      verify(messages.at(-1)==='batch1:'+item.id,'Wrong native download message');
+    }
+  }
+  verify(messages.length===20,'Expected 20 download messages');
+  verify(groups.Saved===savedGroup&&groups.Saved(data[0]),'Existing saved group changed');
+  await download(data[0]);
+  verify(downloadCalls===1&&messages.length===20,'Existing download handler changed');
+  verify(renderCalls>0,'Gallery was not refreshed');
+  document.body.dataset.passed='yes';
+})().catch(error=>{document.body.dataset.error=String(error);console.error(error)});
+</script>
