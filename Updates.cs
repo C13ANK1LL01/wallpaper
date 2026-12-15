@@ -7,14 +7,14 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
-[assembly:System.Reflection.AssemblyVersion("1.1.108.0")]
-[assembly:System.Reflection.AssemblyFileVersion("1.1.108.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.109.0")]
+[assembly:System.Reflection.AssemblyFileVersion("1.1.109.0")]
 partial class Gallery {
  const string Repo="C13ANK1LL01/wallpaper";
  const string Api="https://api.github.com/repos/"+Repo;
  const string Releases="https://github.com/"+Repo+"/releases/download/";
  Button check;
- Timer schedule=new Timer{Interval=21600000};
+ Timer schedule=new Timer{Interval=900000};
  bool checking;
  int downloads;
  public class OwnerInfo{public long id{get;set;}}
@@ -75,7 +75,7 @@ partial class Gallery {
  Text="Afterdark Wallpapers  v"+current+"  |  Checking for updates...";
  Version latest=await Task.Run(()=>LatestVersion());
  if(IsDisposed)return;
- schedule.Interval=21600000;
+ schedule.Interval=900000;
  Text="Afterdark Wallpapers  v"+current+"  |  Last checked "+DateTime.Now.ToString("HH:mm"); if(latest<=current){
  if(manual)MessageBox.Show(this,"Installed version "+current+" is up to date.","Afterdark Wallpapers");
  return;
@@ -90,7 +90,7 @@ partial class Gallery {
  Process.Start(Path.Combine(dir,"ApplyRunner.exe"),Process.GetCurrentProcess().Id+" "+id);
  dir=null;schedule.Stop();Close();
  }catch(Exception ex){
- if(!IsDisposed){schedule.Interval=21600000;Text="Afterdark Wallpapers  v"+typeof(Gallery).Assembly.GetName().Version.ToString(3)+"  |  Update failed - click Check for updates to retry";if(manual)MessageBox.Show(this,"Could not check or install the update. Your existing files are unchanged.\n"+ex.Message+"\nCheck the connection and whether a public release is available.","Afterdark Wallpapers");
+ if(!IsDisposed){schedule.Interval=900000;Text="Afterdark Wallpapers  v"+typeof(Gallery).Assembly.GetName().Version.ToString(3)+"  |  Update failed - click Check for updates to retry";if(manual)MessageBox.Show(this,"Could not check or install the update. Your existing files are unchanged.\n"+ex.Message+"\nCheck the connection and whether a public release is available.","Afterdark Wallpapers");
  }
  }finally{
  if(dir!=null&&Directory.Exists(dir))try{Directory.Delete(dir,true);}catch(IOException){}catch(UnauthorizedAccessException){}
