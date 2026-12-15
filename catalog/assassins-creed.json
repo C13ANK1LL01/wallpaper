@@ -398,5 +398,205 @@
     "sha256": "a8f60f1ea38e5ddd79ed6130043482f532fc8ed7b213ebbb23e1a8db9c8aade0",
     "width": 3840,
     "height": 2160
+  },
+  {
+    "id": -66235001,
+    "game": "Assassin's Creed Origins: The Hidden Ones",
+    "name": "Council of Rome",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_0fe279a75709202dd443cb86768245bb790769d3.1920x1080.jpg?t=1682005841",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_0fe279a75709202dd443cb86768245bb790769d3.600x338.jpg?t=1682005841",
+    "sha256": "ab155dc5f47967ff9f0739c50f2c69cf084c4e9b33906222baf9ca36ae46697e",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66235002,
+    "game": "Assassin's Creed Origins: The Hidden Ones",
+    "name": "Dust and Steel",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_7fc236a58e02026b23c6e0a00c1cf186db45f4b9.1920x1080.jpg?t=1682005841",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_7fc236a58e02026b23c6e0a00c1cf186db45f4b9.600x338.jpg?t=1682005841",
+    "sha256": "1a814d4e7da0bd18034fd811ff31e7e86800488eaccbcee6ab93e80cbe373055",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66235003,
+    "game": "Assassin's Creed Origins: The Hidden Ones",
+    "name": "Embers in the Dark",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_a7af32bf116c6a78c19aedebc2babd9f7fadef5e.1920x1080.jpg?t=1682005841",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_a7af32bf116c6a78c19aedebc2babd9f7fadef5e.600x338.jpg?t=1682005841",
+    "sha256": "efe0cafa5a2d454ec72205730038bf622510ae9b1aecea89a823d135c6bc1fc2",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66235004,
+    "game": "Assassin's Creed Origins: The Hidden Ones",
+    "name": "Heights of Sinai",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_402fdd5166ebf5dd8abb92fae9b470ee53fb2c14.1920x1080.jpg?t=1682005841",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_402fdd5166ebf5dd8abb92fae9b470ee53fb2c14.600x338.jpg?t=1682005841",
+    "sha256": "4bb7ca452e509e4e6ef2b02b16fea69a6d894c71ef0ae2c5f7ffad1f17cdde12",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66235005,
+    "game": "Assassin's Creed Origins: The Hidden Ones",
+    "name": "Overlooking the Quarry",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_d1b90c84c0c70a64560feee5c805a8321572b4a5.1920x1080.jpg?t=1682005841",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_d1b90c84c0c70a64560feee5c805a8321572b4a5.600x338.jpg?t=1682005841",
+    "sha256": "7e615d06bed000bb56cfad20b1150f120d73c00039a22559111973afcef260b0",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66235101,
+    "game": "Assassin's Creed Origins: The Curse of the Pharaohs",
+    "name": "Fields of Gold",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_98f02e60c2211b493b8a24f5587437be5c423d89.1920x1080.jpg?t=1682005885",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_98f02e60c2211b493b8a24f5587437be5c423d89.600x338.jpg?t=1682005885",
+    "sha256": "0539786af92358f1d3ae7ce84475a14b4b5ca62b313b566f9872ca13105c08f0",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66235102,
+    "game": "Assassin's Creed Origins: The Curse of the Pharaohs",
+    "name": "Golden Mask",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_134b9d0e0e53b1d8a72d4ce9135b4e6c52487cd2.1920x1080.jpg?t=1682005885",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_134b9d0e0e53b1d8a72d4ce9135b4e6c52487cd2.600x338.jpg?t=1682005885",
+    "sha256": "048305ba4702abf98dcf6a03c1a3ad376a0ff0c4bcd31d934ef44146567b07d2",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66235103,
+    "game": "Assassin's Creed Origins: The Curse of the Pharaohs",
+    "name": "Guardians of the Afterlife",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_107f1b26e565d2e382f7f6fe52dfefb67b69fb85.1920x1080.jpg?t=1682005885",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_107f1b26e565d2e382f7f6fe52dfefb67b69fb85.600x338.jpg?t=1682005885",
+    "sha256": "2fa2611af63d5d6b564559bb889c1e9231103da25dc7a0f36088213f01d6af66",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66235104,
+    "game": "Assassin's Creed Origins: The Curse of the Pharaohs",
+    "name": "Return of the Pharaoh",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_ef9ff663541486682f0cafabbfdb5f5d44d9679e.1920x1080.jpg?t=1682005885",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_ef9ff663541486682f0cafabbfdb5f5d44d9679e.600x338.jpg?t=1682005885",
+    "sha256": "da48a2d75b687cdf7fe0c0b95ca493a52649947011b0b5eda2f2e9f6b8c77849",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66235105,
+    "game": "Assassin's Creed Origins: The Curse of the Pharaohs",
+    "name": "Temple Beneath the Cliffs",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_47ad60a4e1eb80a082932ab5fcee7e33f65571c6.1920x1080.jpg?t=1682005885",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662351/ss_47ad60a4e1eb80a082932ab5fcee7e33f65571c6.600x338.jpg?t=1682005885",
+    "sha256": "1c3c99c2b7cf2606b7fa35a800f914ad4fa1d4a94428b9dffbb71c907076342b",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -93789101,
+    "game": "Assassin's Creed Odyssey: Legacy of the First Blade",
+    "name": "Into the Mist",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_6b349fd3d16e860eb882353c4d7caae56c603e24.1920x1080.jpg?t=1544632052",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_6b349fd3d16e860eb882353c4d7caae56c603e24.1920x1080.jpg?t=1544632052",
+    "sha256": "d83bab210bbf388001183a0cadbbca42fff0c352fd0365f32bea27492b3ae8f7",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789102,
+    "game": "Assassin's Creed Odyssey: Legacy of the First Blade",
+    "name": "Midnight Duel",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_5698ae6a47e926597a140d064d1a619f800fa8b5.1920x1080.jpg?t=1544632052",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_5698ae6a47e926597a140d064d1a619f800fa8b5.600x338.jpg?t=1544632052",
+    "sha256": "1530f958c137df0a948f13c471c4a63603b72c835915618d240e365892afa42a",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789103,
+    "game": "Assassin's Creed Odyssey: Legacy of the First Blade",
+    "name": "Oath by Firelight",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_192ba8710f121eea15d07c44c49cb440bdda2ff8.1920x1080.jpg?t=1544632052",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_192ba8710f121eea15d07c44c49cb440bdda2ff8.600x338.jpg?t=1544632052",
+    "sha256": "8a4a84baf8c44bb82243b176bc7da81ce02939679cce07ab07bb2ed2f5a9cfbc",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789104,
+    "game": "Assassin's Creed Odyssey: Legacy of the First Blade",
+    "name": "Shadow of the Blade",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_d57b1dcd001aadb1c6600bd0c212b0471ac32edc.1920x1080.jpg?t=1544632052",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_d57b1dcd001aadb1c6600bd0c212b0471ac32edc.600x338.jpg?t=1544632052",
+    "sha256": "ff945787267ca122af9c4548808c7e13b8f741e4c421c7392a74df895d80cf97",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789105,
+    "game": "Assassin's Creed Odyssey: Legacy of the First Blade",
+    "name": "The Masked Order",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_26251130091283c559ca69fa55611e3d16071b8d.1920x1080.jpg?t=1544632052",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_26251130091283c559ca69fa55611e3d16071b8d.600x338.jpg?t=1544632052",
+    "sha256": "4890ec0362141a381dfafa9eaa47f26e717c4b2e6adbc73ad01074d9fc4e03f1",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789201,
+    "game": "Assassin's Creed Odyssey: The Fate of Atlantis",
+    "name": "Battle in Elysium",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_37116e5ec7c25af8edc0f80c0d89fd569c60b9d1.1920x1080.jpg?t=1567527628",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_37116e5ec7c25af8edc0f80c0d89fd569c60b9d1.600x338.jpg?t=1567527628",
+    "sha256": "26b8d6f445dad5e7094297d1a285ca330e398a551d23cd1e1504457d2df4ced2",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789202,
+    "game": "Assassin's Creed Odyssey: The Fate of Atlantis",
+    "name": "Echoes of Atlantis",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_d493b5f9fee97605136a39d8b6605ecc41c966dc.1920x1080.jpg?t=1567527628",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_d493b5f9fee97605136a39d8b6605ecc41c966dc.600x338.jpg?t=1567527628",
+    "sha256": "7fa520e603cc7a00d89cfcf939f891b42e3723af0e9df911db0818900c10e7c8",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789203,
+    "game": "Assassin's Creed Odyssey: The Fate of Atlantis",
+    "name": "Guardians of the Temple",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_f7f17df45adee62603f64801169f64bac6ecd2d8.1920x1080.jpg?t=1567527628",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_f7f17df45adee62603f64801169f64bac6ecd2d8.600x338.jpg?t=1567527628",
+    "sha256": "388efc67f0fd75090ca46171d96e446287c5273c0364f607259448907fc1b44e",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789204,
+    "game": "Assassin's Creed Odyssey: The Fate of Atlantis",
+    "name": "River of Light",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_193fb2934282800750562ed08d51d5008749cc06.1920x1080.jpg?t=1567527628",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_193fb2934282800750562ed08d51d5008749cc06.600x338.jpg?t=1567527628",
+    "sha256": "9c26d5e6b299138dd6c0d3e6f9cf20456d31622c6800d3549860734cdbe286ad",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789205,
+    "game": "Assassin's Creed Odyssey: The Fate of Atlantis",
+    "name": "Waterfalls of Elysium",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_c34d6f1ea958152160b6a2b4f2702911251c37e5.1920x1080.jpg?t=1567527628",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_c34d6f1ea958152160b6a2b4f2702911251c37e5.1920x1080.jpg?t=1567527628",
+    "sha256": "47d0a802acd27f956aac9f9466a744453a51682c03d5a653de823e55723bcdcc",
+    "width": 1920,
+    "height": 1080
   }
 ]
