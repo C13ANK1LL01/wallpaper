@@ -69,10 +69,10 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const grid=document.getElementById('grid');
  for(let el=grid;el&&el!==document.body;el=el.parentElement){if(el.contains(original)||el===grid)el.classList.add('adSteamContent');}
  for(let el=original.parentElement;el&&el!==document.body;el=el.parentElement)el.classList.add('adSteamContent');
- const fixed=['Explore','Saved','Grand Theft Auto','Campaigns','Multiplayer','Warzone & Zombies','Real world','Artwork','ZIP packs','References'];
- const names=[...new Set([...fixed.filter(n=>n==='Saved'||n==='Explore'||typeof groups[n]==='function'),...Object.keys(groups).filter(n=>!fixed.includes(n)&&typeof groups[n]==='function').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))])];
- function refresh(){for(const b of list.children)b.setAttribute('aria-current',String(b.textContent===mode));}
- for(const name of names){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{change(name);refresh()};list.append(b)}
+ const fixed=['Saved','Grand Theft Auto','Campaigns','Multiplayer','Warzone & Zombies','Real world','Artwork','ZIP packs','References'];
+ const names=[...new Set([...fixed.filter(n=>n==='Saved'||n==='Explore'||typeof groups[n]==='function'),...Object.keys(groups).filter(n=>n!=='Explore'&&!fixed.includes(n)&&typeof groups[n]==='function').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))])];
+ function refresh(){for(const b of list.children)b.setAttribute('aria-current',String(b.dataset.game===mode));}
+ for(const name of names){const b=document.createElement('button');b.dataset.game=name;b.textContent=name;b.onclick=()=>{openCollection(name)};list.append(b);const shot=data.find(x=>x.group===name&&x.thumb);if(shot&&/^https?:\/\//i.test(shot.thumb)){const img=document.createElement('img');img.src=shot.thumb;img.alt='';img.loading='lazy';img.style.cssText='width:25px;height:25px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:9px';b.prepend(img)}}
  search.oninput=()=>{for(const b of list.children)b.hidden=!b.textContent.toLowerCase().includes(search.value.toLowerCase());for(const b of list.children)b.style.display=b.hidden?'none':''};
  refresh();
  const rail=document.createElement('nav');rail.id='adCinemaRail';
@@ -90,10 +90,17 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  }
  function action(label, glyph, fn, target){const b=document.createElement('button');b.textContent=glyph;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;target.append(b);}
  action('Game library','☷',()=>{search.focus();},rail);
- action('Explore','⌂',()=>{change('Explore');cinema()},rail);
- action('Favourites','♥',()=>{change('Saved');cinema()},rail);
+
+ action('Favourites','♥',()=>{openCollection('Saved')},rail);
  action('Search games','⌕',()=>{panel.classList.add('adExpanded');search.focus()},rail);
- for(const [label,name] of [['All games','Explore'],['Favourites','Saved'],['ZIP packs','ZIP packs']])action(label,label,()=>{change(name);cinema()},toolbar);
+ for(const [label,name] of [['Favourites','Saved'],['ZIP packs','ZIP packs']])action(label,label,()=>{openCollection(name)},toolbar);
+ const collectionHeading=document.createElement('div');collectionHeading.id='adCollectionHeading';
+ const gallery=document.getElementById('grid');
+ if(gallery)gallery.before(collectionHeading);
+ // Hide the hosted featured carousel by locating its dedicated download and preview controls.
+ const featured=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Download 4K'&& !gallery?.contains(b));
+ if(featured){for(let el=featured.parentElement;el&&el!==document.body;el=el.parentElement){if(el.contains(original)||el.contains(gallery))break;if(el.querySelector('h1,h2')&&[...el.querySelectorAll('button')].some(b=>b.textContent.trim()==='Preview')){el.style.display='none';break}}}
+ function openCollection(name){change(name);collectionHeading.textContent=name;const shot=data.find(x=>bgUrl(x)&&(x.group===name||(typeof groups[name]==='function'&&groups[name](x))));collectionHeading.style.backgroundImage=shot?'linear-gradient(90deg,#080b12e8,#080b1233),url('+JSON.stringify(bgUrl(shot))+')':'none';cinema();window.scrollTo(0,0);try{localStorage.setItem('afterdark.library.selection',name)}catch{}}
  const galleryPreview=preview;
  preview=item=>{galleryPreview(item);const detail=document.getElementById('detail');if(!detail)return;detail.querySelector('#adUseBackground')?.remove();const b=document.createElement('button');b.id='adUseBackground';b.textContent='Set as app background';b.onclick=()=>{const u=bgUrl(item);if(/^https:\/\//i.test(u)){setBackground(u);b.textContent='Background selected'}};detail.append(b)};
  action('Change background','Change background',()=>{const d=document.createElement('dialog');d.style.cssText='color:white;background:#182331;border:1px solid #ffffff44;border-radius:14px;padding:20px;max-width:90vw';const title=document.createElement('h3');title.textContent='App background';d.append(title);const filter=document.createElement('input');filter.placeholder='Search wallpapers';d.append(filter);const game=document.createElement('select');game.setAttribute('aria-label','Game collection');for(const name of ['All games',...new Set(data.filter(x=>bgUrl(x)).map(x=>x.group).filter(Boolean).sort((a,b)=>a.localeCompare(b)))]){const o=document.createElement('option');o.value=name;o.textContent=name;game.append(o)}d.append(game);const choices=document.createElement('select');choices.size=8;choices.style.cssText='display:block;width:100%;margin:12px 0';d.append(choices);function fill(){choices.replaceChildren();for(const item of data.filter(x=>bgUrl(x)&&(game.value==='All games'||x.group===game.value)&&String(x.group+' '+x.name).toLowerCase().includes(filter.value.toLowerCase()))){const o=document.createElement('option');o.value=bgUrl(item);o.textContent=item.group+' — '+item.name;choices.append(o)}}filter.oninput=fill;game.onchange=fill;fill();action('Apply','Apply',()=>{if(choices.value)setBackground(choices.value);d.close()},d);action('Follow game','Follow game',()=>{setBackground('');d.close()},d);action('Cancel','Cancel',()=>d.close(),d);d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal()},toolbar);
@@ -110,8 +117,23 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adCinemaTabs{display:flex;justify-content:center;gap:10px;padding:10px 0 18px}
  #adCinemaTabs button{padding:9px 22px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff30;color:inherit;backdrop-filter:blur(12px);cursor:pointer}
  #adCinemaTabs button:hover{background:#ffffff30}
+ #adCollectionHeading{font-size:26px;font-weight:650;letter-spacing:-.5px;padding:20px 0 12px}
+ #adSteamLibrary{background:rgba(12,20,32,.48);border-color:#ffffff20}
+ #adSteamLibrary button{padding:10px 12px;font-weight:500}
+ #adCinemaTabs{justify-content:flex-end;padding:8px 0 12px}
+ #adCinemaRail{background:rgba(12,20,32,.48)}
  @media(min-width:760px){body{padding-left:364px!important;padding-right:18px!important}}
  @media(max-width:759px){body{padding-left: min(45vw, 300px)!important}#adSteamLibrary{position:fixed;left:76px;width:calc(min(45vw, 300px) - 90px);padding:6px}}
- `;document.head.append(cinematicStyle);cinema();
+ #adSteamLibrary,#adCinemaRail{background:rgba(8,10,16,.64);border:1px solid #ffffff30;border-radius:16px;box-shadow:0 12px 40px #0005}
+ #adSteamLibrary .adLibTitle{font-size:15px;letter-spacing:1px;color:white}
+ #adSteamLibrary button[aria-current=true]{background:linear-gradient(90deg,#a90023aa,#e7002633);border-color:#ff334f;box-shadow:0 0 12px #ff002b55;color:white}
+ #adSteamLibrary button{border-radius:8px;min-height:38px}
+ #adSteamLibrary .adLibList{scrollbar-color:#d91c39 #15151b}
+ #adCinemaTabs button{border-radius:10px;background:#10131dcc;padding:12px 22px}
+ #adCinemaTabs button:hover,#adCinemaRail button:hover{border-color:#ff334f;box-shadow:0 0 12px #ff002b55}
+ #adCollectionHeading{min-height:130px;display:flex;align-items:flex-end;padding:24px;border:1px solid #ffffff24;border-radius:16px;background-size:cover;background-position:center;font-size:32px;color:white;margin:12px 0 18px}
+ #grid img{border-radius:12px}
+ #grid{gap:16px}
+ `;document.head.append(cinematicStyle);let initial='Grand Theft Auto';try{const saved=localStorage.getItem('afterdark.library.selection');if(names.includes(saved))initial=saved}catch{}openCollection(initial);
 }
 })();
