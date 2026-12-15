@@ -110,11 +110,9 @@ foreach($id in $games.Keys){
       Invoke-WebRequest $url -UseBasicParsing -OutFile $dest -TimeoutSec 30
       if($id -eq '9000001'){
         $probe=& magick identify -ping -format '%w %h' $dest 2>$null
-        if($LASTEXITCODE -ne 0 -or $probe -notmatch '^\d+ \d+[IO.File]::OpenRead($dest)
-        try{
-          $decoder=[Windows.Media.Imaging.BitmapDecoder]::Create($stream,[Windows.Media.Imaging.BitmapCreateOptions]::PreservePixelFormat,[Windows.Media.Imaging.BitmapCacheOption]::OnLoad)
-          $w=$decoder.Frames[0].PixelWidth;$h=$decoder.Frames[0].PixelHeight
-        }finally{$stream.Dispose()}
+        if($LASTEXITCODE -ne 0 -or $probe -notmatch '^\d+ \d+$'){continue}
+        $dimensions=$probe.Split(' ')
+        $w=[int]$dimensions[0];$h=[int]$dimensions[1]
       }else{
         $img=[Drawing.Image]::FromFile($dest)
         try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
