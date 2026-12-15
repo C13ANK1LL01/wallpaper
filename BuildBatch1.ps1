@@ -2,6 +2,10 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '35140'='Batman: Arkham Asylum'
+  '200260'='Batman: Arkham City'
+  '209000'='Batman: Arkham Origins'
+  '267490'='Batman: Arkham Origins Blackgate'
   '208650'='Batman: Arkham Knight'
   '1659420'='Uncharted: Legacy of Thieves Collection'
   '391220'='Rise of the Tomb Raider'
@@ -49,7 +53,7 @@ $games=[ordered]@{
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
-$newGames=@('208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
+$newGames=@('35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
@@ -75,7 +79,7 @@ foreach($id in $games.Keys){
         $screens+=@([pscustomobject]@{path_full=$u;path_thumbnail=$u})
       }
     }
-  }elseif($id -in @('2239550','460930','2231380')){
+  }elseif($id -in @('2239550','460930','2231380','35140','200260','209000','267490')){
     $legionHash='34defa8d443c27fd4c925b37841e4d3f8c08895b'
     $legionBase="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_$legionHash"
     $screens=@()
@@ -109,11 +113,11 @@ foreach($id in $games.Keys){
       if($uri.Scheme -ne 'https' -or $uri.Host -ne 'gmedia.playstation.com'){continue}
     }elseif($id -eq '9000001'){
       if($uri.Scheme -ne 'https' -or $uri.Host -notmatch '(^|\.)(website-files\.com|webflow\.com)$'){continue}
-    }elseif($uri.Scheme -ne 'https' -or $uri.Host -ne 'shared.akamai.steamstatic.com' -or
-       !$uri.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/") -or
+    }elseif($uri.Scheme -ne 'https' -or $uri.Host -notin @('shared.akamai.steamstatic.com','cdn.akamai.steamstatic.com','cdn.cloudflare.steamstatic.com','shared.fastly.steamstatic.com') -or
+       ($uri.AbsolutePath -notmatch "^/(store_item_assets/steam/)?apps/$id/") -or
        !$uri.AbsolutePath.EndsWith('.jpg') -or
        $tu.Scheme -ne 'https' -or $tu.Host -ne $uri.Host -or
-       !$tu.AbsolutePath.StartsWith("/store_item_assets/steam/apps/$id/")){continue}
+       ($tu.AbsolutePath -notmatch "^/(store_item_assets/steam/)?apps/$id/")){continue}
     $dest=Join-Path $env:RUNNER_TEMP "batch-$id-$index.jpg"
     try{
       Invoke-WebRequest $url -UseBasicParsing -OutFile $dest -TimeoutSec 30
@@ -126,7 +130,7 @@ foreach($id in $games.Keys){
         $img=[Drawing.Image]::FromFile($dest)
         try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
       }
-      if($id -in $newGames -and ($w -lt 1920 -or $h -lt 1080)){continue}
+      if($id -in $newGames -and $id -notin @('35140','200260','209000','267490') -and ($w -lt 1920 -or $h -lt 1080)){continue}
       if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
       $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
       if($seen.ContainsKey($digest)){continue}
