@@ -138,7 +138,7 @@ if(!atomicMode){
  if(idle&&!last&&files.length){last='started';showcase()}};
  const home=document.createElement('button');home.textContent='Wallpaper showcase';sidebar.insertBefore(home,$('adLocalFolders'));home.onclick=()=>{idle=true;hero.hidden=false;grid.hidden=true;showcase()};
  const add=document.createElement('button');add.textContent='+ Add folder';add.onclick=()=>$('addFolder').click();sidebar.append(add);
- grid.hidden=true;timer=setInterval(showcase,15000);$('query').oninput=()=>{idle=false;hero.hidden=true;grid.hidden=false;draw()};const favHandler=$('fav').onclick;$('fav').onclick=()=>{idle=false;hero.hidden=true;grid.hidden=false;favHandler()};
+ const fitHero=()=>{if(hero.hidden)return;hero.style.minHeight='0';hero.style.height=Math.max(220,window.innerHeight-hero.getBoundingClientRect().top-window.scrollY-12)+'px'};window.addEventListener('resize',fitHero);new ResizeObserver(fitHero).observe(document.body);requestAnimationFrame(fitHero);grid.hidden=true;timer=setInterval(showcase,15000);$('query').oninput=()=>{idle=false;hero.hidden=true;grid.hidden=false;draw()};const favHandler=$('fav').onclick;$('fav').onclick=()=>{idle=false;hero.hidden=true;grid.hidden=false;favHandler()};
  window.adLocalRefresh();bridge.postMessage('toolbar:ready');
 }
 </script>
