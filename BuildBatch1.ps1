@@ -2,6 +2,9 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '1238840'='Battlefield 1'
+  '1238820'='Battlefield 3'
+  '1238860'='Battlefield 4'
   '379720'='DOOM (2016)'
   '782330'='DOOM Eternal'
   '3017860'='DOOM: The Dark Ages'
@@ -33,7 +36,7 @@ $games=[ordered]@{
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
-$newGames=@('2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
+$newGames=@('1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
