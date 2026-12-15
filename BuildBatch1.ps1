@@ -4,6 +4,7 @@ Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
   '1238810'='Battlefield V'
   '1517290'='Battlefield 2042'
+  '9000001'='Alan Wake 2'
   '1716740'='Starfield'
   '1238840'='Battlefield 1'
   '1238820'='Battlefield 3'
@@ -39,7 +40,7 @@ $games=[ordered]@{
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
-$newGames=@('1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
+$newGames=@('9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
@@ -56,6 +57,7 @@ foreach($id in $games.Keys){
       }
     }
   }elseif($id -eq '9000001'){
+    if(!(Get-Command magick -ErrorAction SilentlyContinue)){choco install imagemagick -y --no-progress; $env:Path=[Environment]::GetEnvironmentVariable('Path','Machine')+';'+$env:Path}
     $page=Invoke-WebRequest 'https://www.remedygames.com/games/alan-wake-2' -UseBasicParsing -TimeoutSec 30
     $screens=@()
     foreach($m in [regex]::Matches($page.Content,'https://[^"\s<>]+\.(?:jpg|jpeg|png|webp)')){
@@ -107,6 +109,46 @@ foreach($id in $games.Keys){
     try{
       Invoke-WebRequest $url -UseBasicParsing -OutFile $dest -TimeoutSec 30
       if($id -eq '9000001'){
+        $probe=& magick identify -ping -format '%w %h' $dest 2>$null
+        if($LASTEXITCODE -ne 0 -or $probe -notmatch '^\d+ \d+[IO.File]::OpenRead($dest)
+        try{
+          $decoder=[Windows.Media.Imaging.BitmapDecoder]::Create($stream,[Windows.Media.Imaging.BitmapCreateOptions]::PreservePixelFormat,[Windows.Media.Imaging.BitmapCacheOption]::OnLoad)
+          $w=$decoder.Frames[0].PixelWidth;$h=$decoder.Frames[0].PixelHeight
+        }finally{$stream.Dispose()}
+      }else{
+        $img=[Drawing.Image]::FromFile($dest)
+        try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
+      }
+      if($id -in $newGames -and ($w -lt 1920 -or $h -lt 1080)){continue}
+      if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
+      $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
+      if($seen.ContainsKey($digest)){continue}
+      $seen[$digest]=$true
+      $index++
+      $manifest+=@{id=-([int]$id*100+$index);name="Screenshot $($index.ToString('00'))";
+        game=$games[$id];thumb=$thumb;url=$url;
+        sha256=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant();width=$w;height=$h}
+      Write-Host "$($games[$id]) Screenshot $index verified: $w x $h"
+    }catch{Write-Warning $_.Exception.Message}
+  }
+  $required=if($id -in $newGames){5}elseif($id -in @('2239550','1888930','2531310','9000001','1693980','286690')){4}else{2}
+  if($index -lt $required){throw "Incomplete verified screenshots for $($games[$id]): $index"}
+}
+if($manifest.Count -lt 10){throw "Expected at least ten verified Batch 1 screenshots"}
+$manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
+$js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',
+  [IO.File]::ReadAllText("$pwd\ui\batch1.json").Trim([char]0xFEFF))
+[IO.File]::WriteAllText("$pwd\test-batch1.js",$js)
+node --check ui/atomic.js
+if($LASTEXITCODE){throw 'Base gallery script failed syntax test'}
+node --check test-batch1.js
+if($LASTEXITCODE){throw 'Batch 1 gallery script failed syntax test'}
+$roundtrip=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
+if($roundtrip.Count -ne $manifest.Count){throw "Manifest verification failed"}
+Write-Host "Batch 1 verified: $($manifest.Count) screenshots / $($games.Count) games"
+){continue}
+        $dimensions=$probe.Split(' ');$w=[int]$dimensions[0];$h=[int]$dimensions[1]
+      }elseif($false){
         $stream=[IO.File]::OpenRead($dest)
         try{
           $decoder=[Windows.Media.Imaging.BitmapDecoder]::Create($stream,[Windows.Media.Imaging.BitmapCreateOptions]::PreservePixelFormat,[Windows.Media.Imaging.BitmapCacheOption]::OnLoad)
