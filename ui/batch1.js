@@ -59,7 +59,8 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adSteamLibrary .adLibTitle{font-size:12px;letter-spacing:2px;font-weight:700;opacity:.8}
  #adSteamLibrary input{width:100%;box-sizing:border-box;background:#10182766;color:inherit;border:1px solid #ffffff22;border-radius:5px;padding:9px}
  #adSteamLibrary .adLibList{overflow:auto;display:flex;flex-direction:column;gap:3px;min-height:0}
- #adSteamLibrary button{display:block;text-align:left;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font-size:15px;cursor:pointer}
+ /* Hosted slideshow controls style all aside buttons as fixed-size circles. */
+ #adSteamLibrary button{display:block;height:auto;font-size:14px;text-align:left;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font-size:15px;cursor:pointer}
  #adSteamLibrary button:hover{background:#ffffff15;border-color:#ffffff22}
  #adSteamLibrary button[aria-current=true]{background:#76a9e633;border-color:#91b9f555;color:inherit}
  @media(min-width:760px){body{padding-left:326px!important;box-sizing:border-box} .adSteamContent{max-width:none!important;width:100%!important;margin-inline:0!important;box-sizing:border-box}}
@@ -151,7 +152,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adWelcome .adSlideCaption small{color:#ff4055;letter-spacing:.12em}
  #adWelcome h1{font-size:clamp(26px,5vw,76px);letter-spacing:.12em;margin:0;color:white}#adWelcome div{color:#ff4055;letter-spacing:.24em;font-weight:700}
  #adSteamLibrary button{display:flex;align-items:center;gap:9px;flex-shrink:0;min-height:42px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
- #adSteamLibrary button span{min-width:0;flex:1}#adSteamLibrary button img{flex:0 0 25px;margin:0!important}
+ #adSteamLibrary button span{min-width:0;flex:1}#adSteamLibrary button span:not(:last-child){flex:0 0 25px}#adSteamLibrary button img{flex:0 0 25px;margin:0!important}
  #adSteamLibrary button[hidden]{display:none!important}
  #adCinemaTabs,header{flex-wrap:wrap;min-width:0;gap:8px}header>*{min-width:0;max-width:100%}header input{min-width:0!important;max-width:100%}
  #adCinemaTabs button{padding:10px 14px;white-space:normal}

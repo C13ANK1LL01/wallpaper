@@ -1,5 +1,8 @@
 <!doctype html>
 <meta charset="utf-8">
+<!-- The hosted gallery applies its slideshow control sizing to all aside buttons. -->
+<style>aside button{width:41px;height:41px;font-size:21px}</style>
+<nav><button>Explore</button><button>Grand Theft Auto</button></nav>
 <div id="detail"></div>
 <script>
 // Exercise the same injected script as the desktop app against a minimal
@@ -7,6 +10,7 @@
 const data=[{id:7,group:'Existing game',name:'Existing wallpaper'}];
 const savedGroup=item=>item.id===7;
 const groups={Explore:()=>true,Saved:savedGroup};
+let mode="Explore";
 let renderCalls=0,downloadCalls=0;
 const messages=[];
 window.chrome=window.chrome||{};
@@ -35,6 +39,14 @@ async function download(item){downloadCalls++}
     "Assassin's Creed Odyssey":812140
   };
   function verify(condition,message){if(!condition)throw Error(message)}
+  const library=document.getElementById('adSteamLibrary');
+  verify(library,'Missing game library');
+  library.style.setProperty('width','184px','important');
+  for(const label of library.querySelectorAll('button span:last-child')){
+    const button=label.parentElement.getBoundingClientRect();
+    const text=label.getBoundingClientRect();
+    verify(text.top>=button.top && text.bottom<=button.bottom,'Overflowing library title '+label.textContent);
+  }
   for(const [game,appId] of Object.entries(expected)){
     const items=data.filter(groups[game]);
     verify(items.length===5,game+' must have five wallpapers');
