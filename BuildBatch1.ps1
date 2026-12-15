@@ -77,7 +77,7 @@ $newGames=@('359610','359600','582160','812140','289650','311560','368500','3543
 # These four curated collections have fixed titles and IDs. The full-size originals
 # are pinned by SHA256; Origins uses the publisher's native 4K originals.
 $curatedIds=@('359610','359600','582160','812140')
-$curated=@(Get-Content (Join-Path $PSScriptRoot 'catalog/assassins-creed.json') -Raw | ConvertFrom-Json)
+$curated=Get-Content (Join-Path $PSScriptRoot 'catalog/assassins-creed.json') -Raw | ConvertFrom-Json
 if($curated.Count -ne 20 -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
    @($curated | Group-Object sha256 | Where-Object Count -ne 1).Count -ne 0){throw "Invalid curated Assassin's Creed catalog"}
 if(-not ('Wallpaper4k' -as [type])){
