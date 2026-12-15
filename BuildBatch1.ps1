@@ -145,6 +145,8 @@ foreach($id in $games.Keys){
     $limit=if($id -in $newGames){5}else{4}
     if($index -ge $limit){break}
     $url=[string]$shot.path_full
+    # Use the uncapped publisher originals for these legacy titles.
+    if($id -in @('289650','311560','354380')){$url=$url -replace '\.1920x1080\.jpg$','.jpg'}
     $thumb=[string]$shot.path_thumbnail
     $uri=[uri]$url
     $tu=[uri]$thumb
@@ -169,7 +171,7 @@ foreach($id in $games.Keys){
         $img=[Drawing.Image]::FromFile($dest)
         try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
       }
-      if($id -in $newGames -and $id -notin @('289650','311560','354380','911400','260210','242050','277590','15100','33230','48190','201870','35140','200260','209000','267490','498240','675260','21000','213330','313690') -and ($w -lt 1920 -or $h -lt 1080)){continue}
+      if($id -in $newGames -and $id -notin @('311560','911400','260210','242050','277590','15100','33230','48190','201870','35140','200260','209000','267490','498240','675260','21000','213330','313690') -and ($w -lt 1920 -or $h -lt 1080)){continue}
       if($w -lt 960 -or $h -lt 540 -or ([math]::Abs($w/$h-16.0/9.0) -gt 0.035 -and $id -notin @('260210','277590'))){continue}
       $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
       if($seen.ContainsKey($digest)){continue}
