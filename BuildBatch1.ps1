@@ -79,7 +79,7 @@ foreach($id in $games.Keys){
         $screens+=@([pscustomobject]@{path_full=$u;path_thumbnail=$u})
       }
     }
-  }elseif($id -in @('2239550','460930','2231380')){
+  }elseif($id -in @('2239550','460930','2231380','35140','200260','209000','267490')){
     $legionHash='34defa8d443c27fd4c925b37841e4d3f8c08895b'
     $legionBase="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_$legionHash"
     $screens=@()
