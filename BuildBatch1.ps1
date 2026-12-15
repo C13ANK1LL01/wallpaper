@@ -2,6 +2,10 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '2208920'="Assassin's Creed Valhalla"
+  '3035570'="Assassin's Creed Mirage"
+  '3159330'="Assassin's Creed Shadows"
+  '3751950'="Assassin's Creed Black Flag Resynced"
   '359610'="Assassin's Creed Chronicles: India"
   '359600'="Assassin's Creed Chronicles: Russia"
   '289650'="Assassin's Creed Unity"
@@ -74,11 +78,11 @@ $games=[ordered]@{
   '812140'="Assassin's Creed Odyssey"
 }
 $newGames=@('359610','359600','582160','812140','289650','311560','368500','354380','2215200','911400','260210','242050','277590','15100','33230','48190','201870','498240','675260','21000','213330','313690','35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
-# These four curated collections have fixed titles and IDs. The full-size originals
-# are pinned by SHA256; Origins uses the publisher's native 4K originals.
-$curatedIds=@('359610','359600','582160','812140')
+# These curated collections have fixed titles and IDs. The full-size originals
+# are pinned by SHA256; native 4K sources are preferred when available.
+$curatedIds=@('2208920','3035570','3159330','3751950','359610','359600','582160','812140')
 $curated=Get-Content (Join-Path $PSScriptRoot 'catalog/assassins-creed.json') -Raw | ConvertFrom-Json
-if($curated.Count -ne 20 -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
+if($curated.Count -ne (5*$curatedIds.Count) -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
    @($curated | Group-Object sha256 | Where-Object Count -ne 1).Count -ne 0){throw "Invalid curated Assassin's Creed catalog"}
 if(-not ('Wallpaper4k' -as [type])){
   Add-Type -Path (Join-Path $PSScriptRoot 'Wallpaper4k.cs') -ReferencedAssemblies System.Drawing,System.Core

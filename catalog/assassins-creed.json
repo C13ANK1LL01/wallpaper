@@ -198,5 +198,205 @@
     "sha256": "7fac14e5b5e9276ac60ceb3923dd2670dcd6d4d5bb45db3594ada6217e0dc77c",
     "width": 3840,
     "height": 2160
+  },
+  {
+    "id": -220892001,
+    "game": "Assassin's Creed Valhalla",
+    "name": "Council by Candlelight",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_5e527e1e063ef041ca6680f503081274dcc5513a.jpg?t=1795528347",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_5e527e1e063ef041ca6680f503081274dcc5513a.600x338.jpg?t=1795528347",
+    "sha256": "2585a038dd8e5b9109cff8c2a09d7a35eb70cb98b6dd5fbc30f5b726c9da46e8",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -220892002,
+    "game": "Assassin's Creed Valhalla",
+    "name": "Longship at Dawn",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_c3bff917ead50268eb7708ef3bf30e07b58929e9.jpg?t=1795528347",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_c3bff917ead50268eb7708ef3bf30e07b58929e9.600x338.jpg?t=1795528347",
+    "sha256": "71723d6ee1d5d191dc63e28f22fb626d11ae0a1c72b3d05744932020c14f6db7",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -220892003,
+    "game": "Assassin's Creed Valhalla",
+    "name": "Siege by Firelight",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_e7310b36689ec722d2ea4643efc15bd8fa720c67.jpg?t=1795528347",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_e7310b36689ec722d2ea4643efc15bd8fa720c67.600x338.jpg?t=1795528347",
+    "sha256": "c3da3f56ada09d9657b1c95389113b456e6ac4eab60939597901cc24aab425a0",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -220892004,
+    "game": "Assassin's Creed Valhalla",
+    "name": "Warriors of the North",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_83a5e49815eed62911f27240390c6735b898c13e.jpg?t=1795528347",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_83a5e49815eed62911f27240390c6735b898c13e.600x338.jpg?t=1795528347",
+    "sha256": "ed49f303029c5e0d2f272a03c81dd611671177b52d728403bb5066bd84fe622b",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -220892005,
+    "game": "Assassin's Creed Valhalla",
+    "name": "Winter Duel",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_103481084a59b34837113daf27c04679caf743f3.jpg?t=1795528347",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/ss_103481084a59b34837113daf27c04679caf743f3.600x338.jpg?t=1795528347",
+    "sha256": "bd1425b0e0966c2621802d89d8979288d54f2949cf6ed145ca827b591feb3b69",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -303557001,
+    "game": "Assassin's Creed Mirage",
+    "name": "Ambush in the Alley",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/94c88c2c51d78930b4f1a9307eb92c3687e2eda8/ss_94c88c2c51d78930b4f1a9307eb92c3687e2eda8.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/94c88c2c51d78930b4f1a9307eb92c3687e2eda8/ss_94c88c2c51d78930b4f1a9307eb92c3687e2eda8.600x338.jpg?t=1792777978",
+    "sha256": "69bb5a942d320722fd3554db4805979a4716313dc206af4cc381bacff4d5007c",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -303557002,
+    "game": "Assassin's Creed Mirage",
+    "name": "Beyond the Oasis",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/c57033e45330656cda1316de6dbd67bec7a8bcdd/ss_c57033e45330656cda1316de6dbd67bec7a8bcdd.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/c57033e45330656cda1316de6dbd67bec7a8bcdd/ss_c57033e45330656cda1316de6dbd67bec7a8bcdd.600x338.jpg?t=1792777978",
+    "sha256": "7c7d87f1284cc20f6b7395bd25c428a2ad3142e8b87dac3af4184e5fb8342cbf",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -303557003,
+    "game": "Assassin's Creed Mirage",
+    "name": "Lanterns After Dark",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/90df410e5b13c07af4127eaca50d8da6bfa294ce/ss_90df410e5b13c07af4127eaca50d8da6bfa294ce.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/90df410e5b13c07af4127eaca50d8da6bfa294ce/ss_90df410e5b13c07af4127eaca50d8da6bfa294ce.600x338.jpg?t=1792777978",
+    "sha256": "dea4a87e313c05312b7acf8c0182a6e050f23e1bd60afc49835a28347cf7faae",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -303557004,
+    "game": "Assassin's Creed Mirage",
+    "name": "Leap at the Archway",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/e38065007ff279e10e74d0509dc85c3c517211fe/ss_e38065007ff279e10e74d0509dc85c3c517211fe.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/e38065007ff279e10e74d0509dc85c3c517211fe/ss_e38065007ff279e10e74d0509dc85c3c517211fe.600x338.jpg?t=1792777978",
+    "sha256": "2f55a1e7d2fe452f0b2d9cf5b3f37ed947c357123b3f868f1e8f08989b8f1f07",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -303557005,
+    "game": "Assassin's Creed Mirage",
+    "name": "Rooftop Chase",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/7333a21ec2f874f5b5a09064b1770852bb269b86/ss_7333a21ec2f874f5b5a09064b1770852bb269b86.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/7333a21ec2f874f5b5a09064b1770852bb269b86/ss_7333a21ec2f874f5b5a09064b1770852bb269b86.600x338.jpg?t=1792777978",
+    "sha256": "fd40313b9e0a2f5e63261bf5c1b2a61e3f0bce62c37aa38a2885c81f64a4ec73",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -315933001,
+    "game": "Assassin's Creed Shadows",
+    "name": "Above the Forest",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/2e74c5442faa027ea699dcfa15be173b43a8d37a/ss_2e74c5442faa027ea699dcfa15be173b43a8d37a.jpg?t=1792778493",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/2e74c5442faa027ea699dcfa15be173b43a8d37a/ss_2e74c5442faa027ea699dcfa15be173b43a8d37a.600x338.jpg?t=1792778493",
+    "sha256": "45fe4799ffaa6231edf9d0b1dca2f04eb2473940b094670a41ec138e4079f649",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -315933002,
+    "game": "Assassin's Creed Shadows",
+    "name": "Among the Embers",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/81bbd04dae05b0a52dc62818dc5219abeb849f8d/ss_81bbd04dae05b0a52dc62818dc5219abeb849f8d.jpg?t=1792778493",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/81bbd04dae05b0a52dc62818dc5219abeb849f8d/ss_81bbd04dae05b0a52dc62818dc5219abeb849f8d.600x338.jpg?t=1792778493",
+    "sha256": "c4ad076a0638200685da5eccbcadc38c4d9162ac05ddd7d17969ff434529f374",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -315933003,
+    "game": "Assassin's Creed Shadows",
+    "name": "Crimson Castle",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/e53dc9ec73e3de9b8e680472898de775f0dc1cae/ss_e53dc9ec73e3de9b8e680472898de775f0dc1cae.jpg?t=1792778493",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/e53dc9ec73e3de9b8e680472898de775f0dc1cae/ss_e53dc9ec73e3de9b8e680472898de775f0dc1cae.600x338.jpg?t=1792778493",
+    "sha256": "61d48d4742c039c7799283921fd7cee7204a03da844e060f42e4d112c78027e7",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -315933004,
+    "game": "Assassin's Creed Shadows",
+    "name": "Samurai by the Sea",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/3e587ce8e677f7381748fdc0a61e4938b76625ba/ss_3e587ce8e677f7381748fdc0a61e4938b76625ba.jpg?t=1792778493",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/3e587ce8e677f7381748fdc0a61e4938b76625ba/ss_3e587ce8e677f7381748fdc0a61e4938b76625ba.600x338.jpg?t=1792778493",
+    "sha256": "455c965418af8c84e323a0c967d860d8133cedcc24c31c591fbd78b0bf462af5",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -315933005,
+    "game": "Assassin's Creed Shadows",
+    "name": "Valley of Gold",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/86653e3e54574cb65155452fa6657b7214a8d877/ss_86653e3e54574cb65155452fa6657b7214a8d877.jpg?t=1792778493",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/86653e3e54574cb65155452fa6657b7214a8d877/ss_86653e3e54574cb65155452fa6657b7214a8d877.600x338.jpg?t=1792778493",
+    "sha256": "822d643f176de7db48eb52922f9174becde2356061ffbdda732ce4a5094c9af6",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -375195001,
+    "game": "Assassin's Creed Black Flag Resynced",
+    "name": "At the Helm",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/a79f6dada7c7ca555c1be440793ee46813acf9ca/ss_a79f6dada7c7ca555c1be440793ee46813acf9ca.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/a79f6dada7c7ca555c1be440793ee46813acf9ca/ss_a79f6dada7c7ca555c1be440793ee46813acf9ca.600x338.jpg?t=1795534981",
+    "sha256": "335bea7b1c40c1f0f46da3bba35432cfa568f02fbe5d7fc2cb13745f5af56cb6",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -375195002,
+    "game": "Assassin's Creed Black Flag Resynced",
+    "name": "Beneath the Waves",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/2fc01441720a7f301b3f0abced79b7d9159cb105/ss_2fc01441720a7f301b3f0abced79b7d9159cb105.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/2fc01441720a7f301b3f0abced79b7d9159cb105/ss_2fc01441720a7f301b3f0abced79b7d9159cb105.600x338.jpg?t=1795534981",
+    "sha256": "02dde75b43f40b9308d25356ef15d81b0bfc3870e55384a765b2c2e7ff9c110b",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -375195003,
+    "game": "Assassin's Creed Black Flag Resynced",
+    "name": "Havana Rooftops",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/fdb76ad33ab570b0768f0d3c0ce4f879ceb467d5/ss_fdb76ad33ab570b0768f0d3c0ce4f879ceb467d5.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/fdb76ad33ab570b0768f0d3c0ce4f879ceb467d5/ss_fdb76ad33ab570b0768f0d3c0ce4f879ceb467d5.600x338.jpg?t=1795534981",
+    "sha256": "07afb332fad5e3a4e0a9b7646e1c7704bc271c205aa71544c7950b6d77abea14",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -375195004,
+    "game": "Assassin's Creed Black Flag Resynced",
+    "name": "Sails at Sunset",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/9553ccbfadad58974d31817949373ce1ac0d8fbf/ss_9553ccbfadad58974d31817949373ce1ac0d8fbf.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/9553ccbfadad58974d31817949373ce1ac0d8fbf/ss_9553ccbfadad58974d31817949373ce1ac0d8fbf.600x338.jpg?t=1795534981",
+    "sha256": "b00d9a462f1e3fd262fac4d9348de8ccd3d94af6577a058f4d34eb5d4f127c5d",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -375195005,
+    "game": "Assassin's Creed Black Flag Resynced",
+    "name": "Steel in the Rain",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/3a0de67fdb133b4b21c53cc23a813b766f0c612c/ss_3a0de67fdb133b4b21c53cc23a813b766f0c612c.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/3a0de67fdb133b4b21c53cc23a813b766f0c612c/ss_3a0de67fdb133b4b21c53cc23a813b766f0c612c.600x338.jpg?t=1795534981",
+    "sha256": "a8f60f1ea38e5ddd79ed6130043482f532fc8ed7b213ebbb23e1a8db9c8aade0",
+    "width": 3840,
+    "height": 2160
   }
 ]
