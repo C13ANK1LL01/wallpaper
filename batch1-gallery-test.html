@@ -43,6 +43,10 @@ async function download(item){downloadCalls++}
     "Assassin's Creed Odyssey":812140
   };
   function verify(condition,message){if(!condition)throw Error(message)}
+  for(const [title,appId] of [['God of War',1593500],['God of War Ragnarök',2322010]]){
+    const shots=data.filter(item=>Math.floor(-item.id/100)===appId);
+    verify(shots.length===5 && shots.every(item=>item.group===title),'Incorrect title for '+title);
+  }
   const library=document.getElementById('adSteamLibrary');
   verify(library,'Missing game library');
   library.style.setProperty('width','184px','important');
