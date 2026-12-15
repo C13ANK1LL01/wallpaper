@@ -2,6 +2,11 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '498240'='Batman: The Telltale Series'
+  '675260'='Batman: The Enemy Within'
+  '21000'='LEGO Batman'
+  '213330'='LEGO Batman 2'
+  '313690'='LEGO Batman 3'
   '35140'='Batman: Arkham Asylum'
   '200260'='Batman: Arkham City'
   '209000'='Batman: Arkham Origins'
@@ -53,7 +58,7 @@ $games=[ordered]@{
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
-$newGames=@('35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
+$newGames=@('498240','675260','21000','213330','313690','35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
@@ -130,7 +135,7 @@ foreach($id in $games.Keys){
         $img=[Drawing.Image]::FromFile($dest)
         try{$w=$img.Width;$h=$img.Height}finally{$img.Dispose()}
       }
-      if($id -in $newGames -and $id -notin @('35140','200260','209000','267490') -and ($w -lt 1920 -or $h -lt 1080)){continue}
+      if($id -in $newGames -and $id -notin @('35140','200260','209000','267490','498240','675260','21000','213330','313690') -and ($w -lt 1920 -or $h -lt 1080)){continue}
       if($w -lt 960 -or $h -lt 540 -or [math]::Abs($w/$h-16.0/9.0) -gt 0.035){continue}
       $digest=(Get-FileHash $dest -Algorithm SHA256).Hash.ToLowerInvariant()
       if($seen.ContainsKey($digest)){continue}
