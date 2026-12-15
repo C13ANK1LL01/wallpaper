@@ -2,6 +2,9 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '1151640'='Horizon Zero Dawn'
+  '2420110'='Horizon Forbidden West'
+  '1716740'='Starfield'
   '1593500'='God of War'
   '2322010'='God of War Ragnarök'
   '292030'='The Witcher 3: Wild Hunt'
@@ -29,7 +32,7 @@ $games=[ordered]@{
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
-$newGames=@('1593500','2322010','292030','870780','1850570','1237970')
+$newGames=@('1151640','2420110','1716740','1593500','2322010','292030','870780','1850570','1237970')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
