@@ -2,8 +2,6 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
-  '1151640'='Horizon Zero Dawn'
-  '2420110'='Horizon Forbidden West'
   '1716740'='Starfield'
   '1593500'='God of War'
   '2322010'='God of War Ragnarök'
@@ -32,7 +30,7 @@ $games=[ordered]@{
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
-$newGames=@('1151640','2420110','1716740','1593500','2322010','292030','870780','1850570','1237970')
+$newGames=@('1716740','1593500','2322010','292030','870780','1850570','1237970')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
@@ -57,7 +55,7 @@ foreach($id in $games.Keys){
         $screens+=@([pscustomobject]@{path_full=$u;path_thumbnail=$u})
       }
     }
-  }elseif($id -in @('2239550','460930','2231380','2420110')){
+  }elseif($id -in @('2239550','460930','2231380')){
     $legionHash='34defa8d443c27fd4c925b37841e4d3f8c08895b'
     $legionBase="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_$legionHash"
     $screens=@()
