@@ -27,12 +27,13 @@ $games=[ordered]@{
   '286690'='Metro 2033 Redux'
   '287390'='Metro: Last Light Redux'
   '2215430'='Ghost of Tsushima'
+  '9000002'='Ghost of Yotei'
   '460930'='Ghost Recon Wildlands'
   '2231380'='Ghost Recon Breakpoint'
   '582160'="Assassin's Creed Origins"
   '812140'="Assassin's Creed Odyssey"
 }
-$newGames=@('379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
+$newGames=@('2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 $manifest=@()
 foreach($id in $games.Keys){
   if($id -notin @('9000001','9000002')){$catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"}
