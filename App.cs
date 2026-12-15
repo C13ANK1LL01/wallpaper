@@ -15,6 +15,12 @@ partial class Gallery : Form {
  WebView2 web=new WebView2();
  FlowLayoutPanel bar=new FlowLayoutPanel();
  Button online,library;
+ FlowLayoutPanel galleryTools=new FlowLayoutPanel();
+ ComboBox themePicker=new ComboBox();
+ bool syncingThemes;
+ async void GalleryCommand(string js){if(web.CoreWebView2==null||!web.CoreWebView2.Source.StartsWith(site))return;try{await web.CoreWebView2.ExecuteScriptAsync(js);}catch{}}
+ async void SyncThemes(){if(web.CoreWebView2==null||!web.CoreWebView2.Source.StartsWith(site))return;try{var raw=await web.CoreWebView2.ExecuteScriptAsync("(()=>{const s=document.querySelector('#adLook select');return s?{names:Array.from(s.options,o=>o.text),index:s.selectedIndex}:null})()");var info=new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Dictionary<string,object>>(raw);if(info==null)return;syncingThemes=true;themePicker.Items.Clear();foreach(var n in (System.Collections.ArrayList)info["names"])themePicker.Items.Add(n);themePicker.SelectedIndex=(int)info["index"];}catch{}finally{syncingThemes=false;}}
+
  [DllImport("user32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
  static extern bool SystemParametersInfo(int action,int param,string path,int flags);
  [STAThread] static void Main(){ Application.EnableVisualStyles(); Application.Run(new Gallery()); }
@@ -33,6 +39,9 @@ partial class Gallery : Form {
  Add("Refresh",delegate{web.Reload();});
  check=Add("Check for updates",delegate{CheckNow(true);});schedule.Tick+=delegate{CheckNow(false);};
  Add("Open folder",delegate{System.Diagnostics.Process.Start(Path.Combine(root,"Wallpapers"));});
+ galleryTools.AutoSize=true;galleryTools.WrapContents=true;galleryTools.Margin=new Padding(0);bar.Controls.Add(galleryTools);
+ foreach(string label in new[]{"Favourites","ZIP packs","Change background","Icons","Effects"}){string name=label;var b=Add(name,delegate{GalleryCommand("window.adNativeAction && window.adNativeAction("+new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(name)+")");});galleryTools.Controls.Add(b);}
+ themePicker.DropDownStyle=ComboBoxStyle.DropDownList;themePicker.Width=170;themePicker.DropDown+=delegate{SyncThemes();};themePicker.SelectedIndexChanged+=delegate{if(!syncingThemes&&themePicker.SelectedIndex>=0)GalleryCommand("window.adNativeTheme && window.adNativeTheme("+themePicker.SelectedIndex+")");};galleryTools.Controls.Add(themePicker);galleryTools.Visible=false;
  web.Dock=DockStyle.Fill;Controls.Add(web);Controls.Add(bar);Shown+=Start;
  }
  bool cloudBusy;
@@ -399,7 +408,7 @@ partial class Gallery : Form {
  c.NavigationStarting+=delegate{scanId++;linkedFiles.Clear();};
  c.NavigationStarting+=(s,e)=>{if(!e.Uri.StartsWith(local)&&!e.Uri.StartsWith(site))e.Cancel=true;};
  c.NavigationCompleted+=async (s,e)=>{
- bool disk=c.Source.StartsWith(local);
+ bool disk=c.Source.StartsWith(local);galleryTools.Visible=false;
  online.BackColor=disk&&!c.Source.Contains("?atomic")?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  bool game=c.Source.StartsWith(local+"index.html?atomic");
  if(e.IsSuccess&&c.Source.StartsWith(site)){
@@ -425,6 +434,7 @@ partial class Gallery : Form {
  c.WebMessageReceived+=(s,e)=>{
  if(e.Source.StartsWith(site)){
  string request=e.WebMessageAsJson;
+ if(request=="\"native-toolbar-ready\""){galleryTools.Visible=true;SyncThemes();return;}
  const string prefix="wallpaper:";
  if(request.StartsWith("\""+prefix,StringComparison.Ordinal)){
    string key=e.TryGetWebMessageAsString().Substring(prefix.Length);
