@@ -396,7 +396,7 @@ partial class Gallery : Form {
  }
  ev.Response=env.CreateWebResourceResponse(null,404,"Unavailable","");
  };
- c.NavigationStarting+=delegate{scanId++;linkedFiles.Clear();};
+ c.NavigationStarting+=delegate{bar.Visible=true;scanId++;linkedFiles.Clear();};
  c.NavigationStarting+=(s,e)=>{if(!e.Uri.StartsWith(local)&&!e.Uri.StartsWith(site))e.Cancel=true;};
  c.NavigationCompleted+=async (s,e)=>{
  bool disk=c.Source.StartsWith(local);
@@ -425,6 +425,17 @@ partial class Gallery : Form {
  c.WebMessageReceived+=(s,e)=>{
  if(e.Source.StartsWith(site)){
  string request=e.WebMessageAsJson;
+ if(request.StartsWith("\"toolbar:",StringComparison.Ordinal)){
+   switch(e.TryGetWebMessageAsString()){
+     case "toolbar:ready": if(c.Source.StartsWith(site))bar.Visible=false;break;
+     case "toolbar:live": c.Navigate(site);break;
+     case "toolbar:local": c.Navigate(local+"index.html");break;
+     case "toolbar:refresh": web.Reload();break;
+     case "toolbar:update": CheckNow(true);break;
+     case "toolbar:folder": System.Diagnostics.Process.Start(Path.Combine(root,"Wallpapers"));break;
+   }
+   return;
+ }
  const string prefix="wallpaper:";
  if(request.StartsWith("\""+prefix,StringComparison.Ordinal)){
    string key=e.TryGetWebMessageAsString().Substring(prefix.Length);
