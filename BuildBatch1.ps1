@@ -146,7 +146,7 @@ foreach($id in $games.Keys){
     if($index -ge $limit){break}
     $url=[string]$shot.path_full
     # Use the uncapped publisher originals for these legacy titles.
-    if($id -in @('289650','311560','354380')){$url=$url -replace '\.1920x1080\.jpg$','.jpg'}
+    if($id -in @('289650','311560','354380')){$url=$url.Replace('.1920x1080.jpg','.jpg')}
     $thumb=[string]$shot.path_thumbnail
     $uri=[uri]$url
     $tu=[uri]$thumb
