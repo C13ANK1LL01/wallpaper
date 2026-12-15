@@ -63,6 +63,9 @@ jobs:
           $source=[IO.File]::ReadAllText("$pwd\App.cs").Replace('/*STEAM_SCREENSHOTS*/',($urls -join ',')).Replace('/*SHOT_NAMES*/',($names -join ','))
           [IO.File]::WriteAllText("$pwd\App.cs",$source)
           . .\BuildBatch1.ps1
+          $batchTest=([uri](Resolve-Path .\batch1-gallery-test.html).Path).AbsoluteUri
+          $batchDom=& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --headless --disable-gpu "--user-data-dir=$env:RUNNER_TEMP\batch-gallery-test" --virtual-time-budget=4000 --dump-dom $batchTest | Out-String
+          if(!$batchDom.Contains('data-passed="yes"')){throw "Assassin's Creed gallery test failed: $batchDom"}
           . .\Setup.ps1 -BuildOnly
           $app="$work\AfterdarkWallpapers.exe"
           $version=[Reflection.AssemblyName]::GetAssemblyName($app).Version.ToString(3)
