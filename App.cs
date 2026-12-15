@@ -413,16 +413,34 @@ partial class Gallery : Form {
  if(!e.IsSuccess&&!disk&&e.WebErrorStatus!=CoreWebView2WebErrorStatus.OperationCanceled)c.Navigate(local+"index.html?atomic");
  };
  c.DownloadStarting+=(s,e)=>{
- downloads++;var active=e.DownloadOperation;bool counted=true;active.StateChanged+=delegate{if(counted&&active.State!=CoreWebView2DownloadState.InProgress){counted=false;downloads--;}}; 
- string name=Path.GetFileName(e.ResultFilePath);
- if(!ImageFile(name)||name!=name.TrimEnd()||name.IndexOfAny(Path.GetInvalidFileNameChars())>=0)return;
- string path=Path.Combine(root,"Wallpapers",name);
- if(File.Exists(path))path=Path.Combine(root,"Wallpapers",Guid.NewGuid().ToString("N")+"-"+name);
- e.ResultFilePath=path;
- var op=e.DownloadOperation;
- op.StateChanged+=delegate{if(op.State==CoreWebView2DownloadState.Completed&&c.Source.StartsWith(local))web.Reload();};
- };
- c.WebMessageReceived+=(s,e)=>{
+  downloads++;
+  var op=e.DownloadOperation;
+  bool fromGallery=c.Source.StartsWith(site),counted=true;
+  string name=Path.GetFileName(e.ResultFilePath);
+  bool imageDownload=ImageFile(name)&&name==name.TrimEnd()&&name.IndexOfAny(Path.GetInvalidFileNameChars())<0;
+  if(imageDownload){
+    string path=Path.Combine(root,"Wallpapers",name);
+    if(File.Exists(path))path=Path.Combine(root,"Wallpapers",Guid.NewGuid().ToString("N")+"-"+name);
+    e.ResultFilePath=path;
+  }
+  op.StateChanged+=async delegate{
+    if(!counted||op.State==CoreWebView2DownloadState.InProgress)return;
+    counted=false;
+    try{
+      if(op.State==CoreWebView2DownloadState.Completed&&imageDownload&&fromGallery&&!IsDisposed){
+        Text="Afterdark Wallpapers | Preparing enhanced 4K copy…";
+        try{
+          string enhanced=await SaveEnhancedCopy(op.ResultFilePath);
+          if(!IsDisposed)Text="Afterdark Wallpapers | Saved "+enhanced;
+        }catch(Exception ex){
+          if(!IsDisposed)MessageBox.Show(this,"Original download saved. The enhanced copy could not be created.\n"+ex.Message,"Afterdark Wallpapers");
+        }
+      }
+      if(!IsDisposed&&op.State==CoreWebView2DownloadState.Completed&&c.Source.StartsWith(local))web.Reload();
+    }finally{downloads--;}
+  };
+  };
+  c.WebMessageReceived+=(s,e)=>{
  if(e.Source.StartsWith(site)){
  string request=e.WebMessageAsJson;
  if(request.StartsWith("\"toolbar:",StringComparison.Ordinal)){
@@ -526,21 +544,32 @@ partial class Gallery : Form {
  readonly string[] artNames={"Chelomey","Hedgie","Twins-Overlook","Twins-Theatre","Vavilov","Winter-Station"};
  string AtomicFile(int i){return i<6?artNames[i]+".jpg":"Atomic Heart - "+shotNames[i-6]+".jpg";}
  async void ExportAtomic(int i){
- string file=AtomicFile(i),path=Path.Combine(root,"Wallpapers",file);
- using(var dialog=new SaveFileDialog{FileName=file,Filter="JPEG image|*.jpg",OverwritePrompt=true}){
- if(dialog.ShowDialog(this)!=DialogResult.OK)return;
- string dest=dialog.FileName;
- try{
- if(File.Exists(path)){
- if(!String.Equals(path,dest,StringComparison.OrdinalIgnoreCase))File.Copy(path,dest,true);
- }else if(i>=6){
- byte[] bytes=await System.Threading.Tasks.Task.Run(()=>Fetch(shotUrls[i-6],16777216));
- using(var dataStream=new MemoryStream(bytes))using(var image=System.Drawing.Image.FromStream(dataStream,true,true))File.WriteAllBytes(dest,bytes);
- }else MessageBox.Show("The installed wallpaper is missing.");
- }catch(Exception ex){MessageBox.Show(ex.Message);}
- }
- }
- // Only accept verified originals from the Live gallery. The page supplies
+  if(i<0||i>=artNames.Length+shotUrls.Length)return;
+  string file=AtomicFile(i),path=Path.Combine(root,"Wallpapers",file);
+  using(var dialog=new SaveFileDialog{Title="Download enhanced 4K wallpaper",FileName=Path.GetFileNameWithoutExtension(file)+" - enhanced 4K.jpg",Filter="JPEG image|*.jpg",OverwritePrompt=true}){
+  if(dialog.ShowDialog(this)!=DialogResult.OK)return;
+  string dest=dialog.FileName;
+  if(String.Equals(Path.GetFullPath(path),Path.GetFullPath(dest),StringComparison.OrdinalIgnoreCase)){
+    MessageBox.Show(this,"Choose a different filename to keep the original wallpaper.");return;
+  }
+  downloads++;
+  try{
+    byte[] bytes=await System.Threading.Tasks.Task.Run(()=>{
+      if(File.Exists(path)){
+        if(new FileInfo(path).Length>32*1024*1024)throw new InvalidDataException("Image is too large to enhance.");
+        return File.ReadAllBytes(path);
+      }
+      if(i>=artNames.Length)return Fetch(shotUrls[i-artNames.Length],33554432);
+      throw new FileNotFoundException("The installed wallpaper is missing.");
+    });
+    byte[] jpg=await Enhance4K(bytes);
+    await System.Threading.Tasks.Task.Run(()=>Wallpaper4k.Save(dest,jpg,true));
+    if(!IsDisposed)Text="Afterdark Wallpapers | Saved "+Path.GetFileName(dest);
+  }catch(Exception ex){if(!IsDisposed)MessageBox.Show(this,ex.Message);}
+  finally{downloads--;}
+  }
+  }
+  // Only accept verified originals from the Live gallery. The page supplies
  // an asset key, never a destination path or a network address.
  const string GalleryAssets="https://afterdark-wallpaper-downloads.halecloud131.chatgpt.site/assets/";
  static readonly Dictionary<string,string[]> Originals=new Dictionary<string,string[]>{
@@ -769,11 +798,21 @@ partial class Gallery : Form {
    downloads++;
    try{
      Text="Afterdark Wallpapers | Downloading "+Originals[key][0];
-     string name=await System.Threading.Tasks.Task.Run(delegate{
-       byte[] bytes=Fetch(GalleryAssets+key,32*1024*1024);
-       return StoreOriginal(Path.Combine(root,"Wallpapers"),key,bytes);
-     });
-     if(!IsDisposed)Text="Afterdark Wallpapers | Saved "+name;
+     byte[] bytes=await System.Threading.Tasks.Task.Run(()=>Fetch(GalleryAssets+key,32*1024*1024));
+      string folder=Path.Combine(root,"Wallpapers");
+      string name=await System.Threading.Tasks.Task.Run(()=>StoreOriginal(folder,key,bytes));
+      if(!IsDisposed){
+        Text="Afterdark Wallpapers | Preparing enhanced 4K copy…";
+        try{
+          string enhanced=await SaveEnhancedCopy(Path.Combine(folder,name),bytes);
+          if(!IsDisposed)Text="Afterdark Wallpapers | Saved "+enhanced;
+        }catch(Exception ex){
+          if(!IsDisposed){
+            Text="Afterdark Wallpapers | Saved "+name;
+            MessageBox.Show(this,"Original saved. The enhanced copy could not be created.\n"+ex.Message,"Afterdark Wallpapers");
+          }
+        }
+      }
    }catch(Exception ex){
      if(!IsDisposed){
        Text="Afterdark Wallpapers | Download failed";
