@@ -75,3 +75,13 @@ Atomic Heart's 63 numbered screenshots (base game and four existing expansions) 
 - [Hellblade II: Senua's Saga](https://store.steampowered.com/app/2461850/) — five native 3840 × 2160 official Steam store images. The publisher's cinematic letterboxing is preserved.
 
 All twenty use descriptive scene titles, stable IDs, verified previews and SHA-256-pinned source URLs. The established enhanced 4K export produces 3840 × 2160 JPEGs without changing the game's appearance or stretching the source. Eight smaller originals are upscaled and twelve are native 4K. No image assets are bundled, and no VR games or DLCs have been added.
+
+
+## v1.1.142 role-playing and action game collections
+
+- [Baldur's Gate 3](https://store.steampowered.com/app/1086940/) — five native 3840 × 2160 official Steam screenshots.
+- [Dark Souls III](https://store.steampowered.com/app/374320/) — two native 3840 × 2160 and three 1920 × 1080 official Steam screenshots.
+- [Elden Ring](https://store.steampowered.com/app/1245620/) — five native 3840 × 2160 official Steam screenshots.
+- [Sekiro: Shadows Die Twice](https://store.steampowered.com/app/814380/) — five 1920 × 1080 official Steam screenshots.
+
+All twenty are individually titled, SHA-256 pinned, and checked for source dimensions and preview availability. The existing enhanced 4K export produces 3840 × 2160 JPGs using the original source image; twelve originals are native 4K and eight are upscaled. No VR games or DLCs are included.
