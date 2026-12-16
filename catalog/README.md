@@ -148,3 +148,8 @@ All forty full-size publisher originals were decoded and verified as exactly 384
 ### Series navigation audit
 
 Existing Outlast, Outlast 2 and The Outlast Trials now share one expandable Outlast series tab. Sleeping Dogs and Sleeping Dogs: Definitive Edition appear under one Sleeping Dogs tab. Resident Evil's existing shared collection exposes individual game selectors derived from its original, visible wallpaper paths; no Resident Evil wallpapers were added. Other franchise folders retain their existing filters. A selected series now presents an All wallpapers tab and individually selectable game tabs in the main gallery, including nested Assassin's Creed DLC selectors. Standalone games retain their own tab. All wallpaper IDs, sources, downloads and favourites remain unchanged.
+
+
+## v1.1.148 — one sidebar tab per franchise
+
+The sidebar now renders only one top-level entry for each franchise and standalone game. The individual games, editions and DLCs are selectable only in the selected franchise's main gallery through its All wallpapers and game tabs. There are no expandable sidebar rows or arrows. Searching by a game or DLC name still finds the containing franchise; a unique matching title opens inside it, and the franchise remains highlighted when a game is selected. No wallpaper IDs, images, downloads, folders, or saved favourites were changed. No new games were added in this navigation-only release.

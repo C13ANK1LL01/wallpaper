@@ -214,41 +214,39 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const tree=[...gameEntries.filter(node=>node.label!=='Movies'),
    ...gameEntries.filter(node=>node.label==='Movies'),
    ...utilities.filter(name=>typeof groups[name]==='function').map(name=>entry(name))];
- const expanded=new Set(),searchClosed=new Set(),libraryButtons=new Map();
- const expandedKey='afterdark.library.expanded.v2';
- try{
-   const saved=JSON.parse(localStorage.getItem(expandedKey)||'[]');
-   if(Array.isArray(saved))for(const key of saved)if(typeof key==='string')expanded.add(key);
- }catch{}
- function persistExpanded(){try{localStorage.setItem(expandedKey,JSON.stringify([...expanded]))}catch{}}
+ // Only top-level franchise or standalone game entries are rendered in the sidebar.
+ // Search still indexes every game and DLC; selection happens inside the series.
+ const libraryButtons=new Map(),collectionPaths=new Map();
+ function indexNode(node,parents=[]){
+   const path=[...parents,node];collectionPaths.set(node.key,path);
+   for(const child of node.children)indexNode(child,path);
+ }
+ for(const node of tree)indexNode(node);
  const normalize=value=>String(value).toLowerCase().replace(/’/g,"'").trim();
  function query(){return normalize(search.value)}
+ function nodeMatches(node,term){return !term||normalize(node.label+' '+node.key).includes(term)}
+ function matchesTree(node,term){return nodeMatches(node,term)||node.children.some(child=>matchesTree(child,term))}
  function refresh(){
-   for(const [key,button] of libraryButtons)button.setAttribute('aria-current',String(key===mode&&!document.body.classList.contains('adIdle')));
+   const root=collectionPaths.get(mode)?.[0]?.key||mode;
+   for(const [key,button] of libraryButtons)button.setAttribute('aria-current',String(key===root&&!document.body.classList.contains('adIdle')));
  }
  function displayTree(){
    const term=query();
-   function visit(node,matchingAncestor=false){
-     const own=!term||normalize(node.label+' '+node.key).includes(term);
-     const childVisible=node.children.map(child=>visit(child,matchingAncestor||own)).some(Boolean);
-     const visible=own||matchingAncestor||childVisible;
-     node.element.hidden=!visible;
-     if(node.children.length){
-       const open=term?!searchClosed.has(node.key):expanded.has(node.key);
-       node.branch.hidden=!open;
-       node.toggle.textContent=open?'▾':'▸';
-       node.toggle.setAttribute('aria-expanded',String(open));
-       node.toggle.setAttribute('aria-label',(open?'Collapse ':'Expand ')+node.label);
-     }
-     return visible;
-   }
-   for(const node of tree)visit(node);
+   for(const node of tree)node.element.hidden=!matchesTree(node,term);
  }
- function selectNode(node,ancestors){
-   for(const parent of [...ancestors,...(node.children.length?[node]:[])]){
-     expanded.add(parent.key);searchClosed.delete(parent.key);
-   }
-   persistExpanded();displayTree();openCollection(node.key);
+ function selectNode(node){
+   displayTree();openCollection(node.key);
+ }
+ function chooseRoot(node){
+   const term=query();
+   if(!term||nodeMatches(node,term))return selectNode(node);
+   const matches=[];
+   function find(child){if(nodeMatches(child,term))matches.push(child);for(const nested of child.children)find(nested)}
+   for(const child of node.children)find(child);
+   const exact=matches.filter(child=>normalize(child.key)===term||normalize(child.label)===term);
+   // Clicking a unique game/DLC search result opens it inside the franchise,
+   // but never inserts that game as an additional sidebar row.
+   return selectNode(exact.length===1?exact[0]:matches.length===1?matches[0]:node);
  }
  function decorate(button,node){
    const appId=({'Atomic Heart':668580,'GTA V':271590,'S.T.A.L.K.E.R. 2':1643320})[node.key];
@@ -264,42 +262,17 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    };
    button.prepend(img);
  }
- let branchIndex=0;
- function appendNode(node,target,ancestors=[]){
+ function appendNode(node,target){
    const holder=document.createElement('div');holder.className='adLibNode';node.element=holder;
    const row=document.createElement('div');row.className='adLibRow'+(node.children.length?' adLibFolder':'');holder.append(row);
    const b=document.createElement('button');b.type='button';b.dataset.game=node.key;
-   b.title=node.key;b.setAttribute('aria-label',node.key);
+   b.title=node.label;b.setAttribute('aria-label',node.label);
    const label=document.createElement('span');label.textContent=node.label;b.append(label);
-   b.onclick=()=>selectNode(node,ancestors);row.append(b);libraryButtons.set(node.key,b);
-   // A thumbnail per top-level collection keeps deeply nested titles legible.
-   if(!ancestors.length||ancestors.length===1)decorate(b,node);
-   if(node.children.length){
-     const toggle=document.createElement('button');toggle.type='button';toggle.className='adLibToggle';
-     const branch=document.createElement('div');branch.className='adLibChildren';branch.id='adLibBranch'+(++branchIndex);
-     node.toggle=toggle;node.branch=branch;
-     toggle.setAttribute('aria-controls',branch.id);
-     toggle.onclick=()=>{
-       if(query()){
-         if(searchClosed.has(node.key))searchClosed.delete(node.key);else searchClosed.add(node.key);
-       }else{
-         if(expanded.has(node.key))expanded.delete(node.key);else expanded.add(node.key);
-         persistExpanded();
-       }
-       displayTree();
-     };
-     row.append(toggle);holder.append(branch);
-     for(const child of node.children)appendNode(child,branch,[...ancestors,node]);
-   }
-   target.append(holder);
+   b.onclick=()=>chooseRoot(node);row.append(b);libraryButtons.set(node.key,b);
+   decorate(b,node);target.append(holder);
  }
- const collectionPaths=new Map();
- function indexNode(node,parents=[]){
-   const path=[...parents,node];collectionPaths.set(node.key,path);
-   for(const child of node.children)indexNode(child,path);
- }
- for(const node of tree){indexNode(node);appendNode(node,list);}
- search.oninput=()=>{searchClosed.clear();displayTree()};
+ for(const node of tree)appendNode(node,list);
+ search.oninput=displayTree;
  displayTree();refresh();
  const rail=document.createElement('nav');rail.id='adCinemaRail';
  const toolbar=document.createElement('nav');toolbar.id='adCinemaTabs';
@@ -337,7 +310,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
      const tab=(target,label,selected)=>{
        const b=document.createElement('button');b.type='button';b.dataset.seriesGame=target.key;
        b.textContent=label;b.title=target.key;b.setAttribute('aria-pressed',String(selected));
-       b.onclick=()=>selectNode(target,collectionPaths.get(target.key).slice(0,-1));
+       b.onclick=()=>selectNode(target);
        row.append(b);
      };
      tab(parent,depth?'All collections':'All wallpapers',name===parent.key);
@@ -408,16 +381,10 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adSteamLibrary button[hidden]{display:none!important}
  #adSteamLibrary .adLibNode{min-width:0;flex-shrink:0}
  #adSteamLibrary .adLibRow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;align-items:center}
- #adSteamLibrary .adLibRow.adLibFolder{grid-template-columns:minmax(0,1fr) 26px}
+ #adSteamLibrary .adLibRow.adLibFolder{grid-template-columns:minmax(0,1fr)}
  #adSteamLibrary .adLibRow>button{min-width:0;width:100%;box-sizing:border-box}
  #adSteamLibrary .adLibFolder>button[data-game]{font-weight:650}
- #adSteamLibrary .adLibToggle{width:26px;min-height:36px;padding:0;justify-content:center;text-align:center;font-size:18px;line-height:1;border:1px solid #ffffff17;color:inherit}
- #adSteamLibrary .adLibToggle[aria-expanded=true]{color:#ff6478}
- #adSteamLibrary .adLibChildren{display:flex;flex-direction:column;gap:2px;margin-left:8px;padding-left:6px;border-left:1px solid #ffffff22;min-width:0}
- #adSteamLibrary .adLibChildren button[data-game]{font-size:13px;font-weight:400;padding:7px 6px;min-height:34px}
- #adSteamLibrary .adLibNode[hidden],#adSteamLibrary .adLibChildren[hidden]{display:none!important}
- @media(max-width:1100px){#adSteamLibrary .adLibChildren img{display:none!important}#adSteamLibrary .adLibChildren{margin-left:4px;padding-left:5px}}
- @media(max-width:620px){#adSteamLibrary .adLibRow.adLibFolder{grid-template-columns:minmax(0,1fr) 22px}#adSteamLibrary .adLibToggle{width:22px}#adSteamLibrary .adLibChildren{margin-left:3px;padding-left:4px}}
+ #adSteamLibrary .adLibNode[hidden]{display:none!important}
 
  #adCinemaTabs,header{flex-wrap:wrap;min-width:0;gap:8px}header>*{min-width:0;max-width:100%}header input{min-width:0!important;max-width:100%}
  #adCinemaTabs button{padding:10px 14px;white-space:normal}
