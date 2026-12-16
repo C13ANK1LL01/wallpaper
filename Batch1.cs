@@ -6,6 +6,7 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
@@ -36,6 +37,12 @@ partial class Gallery {
     Uri uri;
     if(!Uri.TryCreate(address,UriKind.Absolute,out uri)||uri.Scheme!="https"||!uri.IsDefaultPort||uri.UserInfo.Length!=0)return false;
     string host=uri.Host;
+    if(host=="staticctf.ubisoft.com")
+      return Regex.IsMatch(uri.AbsolutePath,@"^/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/[A-Za-z0-9]+/[a-f0-9]{32}/[A-Za-z0-9_.-]+\.jpg$");
+    if(host=="images.igdb.com")
+      return Regex.IsMatch(uri.AbsolutePath,@"^/igdb/image/upload/t_original/[a-z0-9]+\.png$");
+    if(host=="cdn.mos.cms.futurecdn.net")
+      return uri.AbsolutePath=="/3fWeTihSFwiVcZoXWaz8K9.jpg";
     if(host=="gmedia.playstation.com")return uri.AbsolutePath.StartsWith("/is/image/SIEPDC/",StringComparison.Ordinal);
     if(host=="website-files.com"||host.EndsWith(".website-files.com",StringComparison.Ordinal)||host=="webflow.com"||host.EndsWith(".webflow.com",StringComparison.Ordinal))return true;
     return new[]{"shared.akamai.steamstatic.com","cdn.akamai.steamstatic.com","cdn.cloudflare.steamstatic.com","shared.fastly.steamstatic.com"}.Contains(host)&&

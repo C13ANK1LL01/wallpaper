@@ -1998,5 +1998,205 @@
     "sha256": "4e62aa86325b0c82bef48b0f28aa627a22479c072edb9e1e831db78aaf75e7f8",
     "width": 1920,
     "height": 1080
+  },
+  {
+    "id": -336255001,
+    "game": "Assassin's Creed Shadows: Claws of Awaji",
+    "name": "Across the Island",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362550/1fdcb7bd83870b6c46512d4bce3f8cf620ce3838/ss_1fdcb7bd83870b6c46512d4bce3f8cf620ce3838.jpg?t=1764868996",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362550/1fdcb7bd83870b6c46512d4bce3f8cf620ce3838/ss_1fdcb7bd83870b6c46512d4bce3f8cf620ce3838.600x338.jpg?t=1764868996",
+    "sha256": "e175990b777e0c8f29e9b8a9c7ac4e21ad13152bad08a74eb7a2b65a19b842f8",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -336255002,
+    "game": "Assassin's Creed Shadows: Claws of Awaji",
+    "name": "Ambush on Awaji",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362550/aa6ee0d2b1d4d8963acee0b31dde8e71388ff875/ss_aa6ee0d2b1d4d8963acee0b31dde8e71388ff875.jpg?t=1764868996",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362550/aa6ee0d2b1d4d8963acee0b31dde8e71388ff875/ss_aa6ee0d2b1d4d8963acee0b31dde8e71388ff875.600x338.jpg?t=1764868996",
+    "sha256": "b1eb32b962ce7a5e474134631f2335654c4e3ae2f322385d5f66cd90078d4552",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -336255003,
+    "game": "Assassin's Creed Shadows: Claws of Awaji",
+    "name": "Face of Nowaki",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/scz7j2.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/scz7j2.png",
+    "sha256": "2fe3a2382bcf69dfbbb4d909a633ef20deb9767adb72e029c0aad3655e4c18b4",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -336255004,
+    "game": "Assassin's Creed Shadows: Claws of Awaji",
+    "name": "Forest of Secrets",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/scz7j0.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/scz7j0.png",
+    "sha256": "bb5d53c7b4274e079041df62b5373d232963d7914c101285810c923fb769e71f",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -336255005,
+    "game": "Assassin's Creed Shadows: Claws of Awaji",
+    "name": "Yasuke at the Gate",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/scz7j1.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/scz7j1.png",
+    "sha256": "2c341066d134f402fbed1addb53f18b79ef451bdcafe4de1fe2c9e34974219e2",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900001201,
+    "game": "Assassin's Creed Mirage: Valley of Memory",
+    "name": "Climb Among the Ruins",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/sc10slu.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/sc10slu.png",
+    "sha256": "b917b1a134a34dfbcd100be77c64028af58a372b01fdcd79eb9218bed2882824",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001202,
+    "game": "Assassin's Creed Mirage: Valley of Memory",
+    "name": "Old Town of AlUla",
+    "url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1NwnzyDi5p5Fo6ZCvOiszt/fb66b70a4b5ed0deb98ff0a68a6285df/Old_Town_02B.jpg",
+    "thumb": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1NwnzyDi5p5Fo6ZCvOiszt/fb66b70a4b5ed0deb98ff0a68a6285df/Old_Town_02B.jpg?w=600",
+    "sha256": "a6250dc9f17ea7f6eaaa9ba6b2b8e1e341f98518ec84461b8f69ab14fda6a449",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001203,
+    "game": "Assassin's Creed Mirage: Valley of Memory",
+    "name": "Palm Grove",
+    "url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6p7IlIDgW1QqbDBIRkrVkw/9ff1f28665399747d18d8d98aaaa0885/Oasis_02B.jpg",
+    "thumb": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6p7IlIDgW1QqbDBIRkrVkw/9ff1f28665399747d18d8d98aaaa0885/Oasis_02B.jpg?w=600",
+    "sha256": "80a267bc6169dc93c6d2533dbeeeecafca9ef34233e95301b704c53aa3216824",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001204,
+    "game": "Assassin's Creed Mirage: Valley of Memory",
+    "name": "Tombs of Hegra",
+    "url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/3nFbJQwf0a010PzOFMKIM/da0f2a0c408b5b996e3962a20d8f6ce0/Hegra_02B.jpg",
+    "thumb": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/3nFbJQwf0a010PzOFMKIM/da0f2a0c408b5b996e3962a20d8f6ce0/Hegra_02B.jpg?w=600",
+    "sha256": "5d6076cac54dc2e5418a83479494e7ff593a61d86c9d7e06a0c3cb0fc0c6301a",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001205,
+    "game": "Assassin's Creed Mirage: Valley of Memory",
+    "name": "Valley of Stones",
+    "url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/3kQYWlYOAOl1XVyHsWUB55/df34a8d44d2c43a0b2f0444c34d5c5e5/Valley_of_Stones_02.jpg",
+    "thumb": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/3kQYWlYOAOl1XVyHsWUB55/df34a8d44d2c43a0b2f0444c34d5c5e5/Valley_of_Stones_02.jpg?w=600",
+    "sha256": "c1274c88c9ec5bac7592608bd5e6d0d99b623110d1149853120dd83bfd5a7bbc",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001301,
+    "game": "Assassin's Creed Unity: Dead Kings",
+    "name": "Above Franciade",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/hmvuoqhpd87huec22c0b.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/hmvuoqhpd87huec22c0b.png",
+    "sha256": "7b4c95857d67ba388fe767662cbb165af32456027b19c991e725dd77bba53167",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -900001302,
+    "game": "Assassin's Creed Unity: Dead Kings",
+    "name": "Basilica by Lantern Light",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/aadb8p0ckrsso6pfr11h.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/aadb8p0ckrsso6pfr11h.png",
+    "sha256": "008b4f38f02091d39f75d032a8fe9d0683d79593296116bdbd3e295485c52cf5",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -900001303,
+    "game": "Assassin's Creed Unity: Dead Kings",
+    "name": "Graveyard at Dusk",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/mkg5kiup1qdajigexmwr.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/mkg5kiup1qdajigexmwr.png",
+    "sha256": "3d0b92ecd55ed04a7c6a463da5bdde5b29382fa3627ba13c67d71fe98f2f9144",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -900001304,
+    "game": "Assassin's Creed Unity: Dead Kings",
+    "name": "Secrets of the Crypt",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/jtj0qifbpjw3eofu4zir.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/jtj0qifbpjw3eofu4zir.png",
+    "sha256": "47476cb902e8afd76c97c3ba00de19e01b5187f7454f5d26a53a834b0240b0be",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -900001305,
+    "game": "Assassin's Creed Unity: Dead Kings",
+    "name": "Silent Streets",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/kaxclzbaux52f6lmlj1l.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/kaxclzbaux52f6lmlj1l.png",
+    "sha256": "498e27785eef12de0c6392b76babd38c5648737f19d513c51a8c4a338fa569dd",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -900001401,
+    "game": "Assassin's Creed Valhalla: The Forgotten Saga",
+    "name": "Cursed Chest",
+    "url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6iUS17L7kOj7MfUFJUWLa0/eaf5e5130700b3e202e498178d04bece/ACK_197_Season06_Niflheim_CursedChest.jpg",
+    "thumb": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6iUS17L7kOj7MfUFJUWLa0/eaf5e5130700b3e202e498178d04bece/ACK_197_Season06_Niflheim_CursedChest.jpg?w=600",
+    "sha256": "90043868159089c5eb0007ae3322f5a55e5b2a7f31ad3dfdd700ee37f1a2d74b",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900001402,
+    "game": "Assassin's Creed Valhalla: The Forgotten Saga",
+    "name": "Dragon of Niflheim",
+    "url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/7mGvkmOQuGxUmBATogaPzR/5ec26f6c23a5fd653b328c337c3abc1b/ACK_193_Season06_Niflheim_NidhogDragon.jpg",
+    "thumb": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/7mGvkmOQuGxUmBATogaPzR/5ec26f6c23a5fd653b328c337c3abc1b/ACK_193_Season06_Niflheim_NidhogDragon.jpg?w=600",
+    "sha256": "20317dd6896d608b93f6babe3641bfea2e7cc3aa2e9455f780c92cd2b9a33ca3",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900001403,
+    "game": "Assassin's Creed Valhalla: The Forgotten Saga",
+    "name": "Frozen Tree",
+    "url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/3d0VLLWysdIhd67ZbKvCs7/9eba3f996068f2d98423b7f5fdcb573f/ACK_190_Season06_Niflheim_RingAndTree.jpg",
+    "thumb": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/3d0VLLWysdIhd67ZbKvCs7/9eba3f996068f2d98423b7f5fdcb573f/ACK_190_Season06_Niflheim_RingAndTree.jpg?w=600",
+    "sha256": "2343fed219b810430d973de866630dac07203cff513a5c14fca6f93f47986d8c",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900001404,
+    "game": "Assassin's Creed Valhalla: The Forgotten Saga",
+    "name": "Journey into Niflheim",
+    "url": "https://cdn.mos.cms.futurecdn.net/3fWeTihSFwiVcZoXWaz8K9.jpg",
+    "thumb": "https://cdn.mos.cms.futurecdn.net/3fWeTihSFwiVcZoXWaz8K9-650-80.jpg",
+    "sha256": "c957ca65dc5832e493d33ab14a927e84a62f95a7342736a2ce4859cb181f5efe",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001405,
+    "game": "Assassin's Creed Valhalla: The Forgotten Saga",
+    "name": "Wolf of Embers",
+    "url": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/5id5vB8TV0LiQx0YDPZmzO/cad5ca7426c8ace4cff611d7cfc34eae/ACK_196_Season06_Niflheim_RewardsInEngland.jpg",
+    "thumb": "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/5id5vB8TV0LiQx0YDPZmzO/cad5ca7426c8ace4cff611d7cfc34eae/ACK_196_Season06_Niflheim_RewardsInEngland.jpg?w=600",
+    "sha256": "c97e2f2ca2f764d2716413dd62a13ee7a7686e9e2f8eea3e1ce4ae31c269e5c6",
+    "width": 3840,
+    "height": 2160
   }
 ]
