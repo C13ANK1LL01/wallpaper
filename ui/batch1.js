@@ -75,6 +75,9 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const originalFilters=new Map(Object.entries(groups).filter(([name,match])=>
    typeof match==='function'&&!['Explore','Saved',...utilities].includes(name)));
  const seriesRules=[
+   ['A Plague Tale',/^A Plague Tale:/i],
+   ['Alan Wake',/^Alan Wake(?:\s|$)/i],
+   ['Dishonored',/^Dishonored(?:\s|$)/i],
    ["Assassin's Creed",/^Assassin['’]s Creed(?:\s|$)/i],
    ['Batman',/^(?:LEGO )?Batman(?:[:\s]|$)/i],
    ['Battlefield',/^Battlefield(?:\s|$)/i],

@@ -55,6 +55,14 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "A Plague Tale: Innocence":752590,
+    "Alan Wake":108710,
+    "Quantum Break":474960,
+    "Mad Max":234140,
+    "Sleeping Dogs: Definitive Edition":307690,
+    "Dishonored":205100,
+    "Dishonored 2":403640,
+    "Prey":480490,
     "Avatar: Frontiers of Pandora":2840770,
     "The Forest":242760,
     "Sons of the Forest":1326470,
@@ -176,6 +184,18 @@ async function download(item){downloadCalls++}
     verify(visible(button(title))&&!visible(button('Batman')),'New game library search failed: '+title);
     button(title).click();
     verify(mode===title&&data.filter(groups[title]).length===5,'New game selection failed: '+title);
+  }
+  filter('');
+  for(const [key,titles] of [['A Plague Tale',['A Plague Tale: Innocence','A Plague Tale: Requiem']],['Alan Wake — All games',['Alan Wake','Alan Wake 2']],['Dishonored — All games',['Dishonored','Dishonored 2']]]){
+    matchFamily(key,item=>titles.includes(item.group));
+    button(key).click();
+    verify(titles.every(title=>visible(button(title))),'New series folder failed: '+key);
+  }
+  for(const [term,title] of [["Innocence","A Plague Tale: Innocence"],["Alan Wake","Alan Wake"],["Quantum Break","Quantum Break"],["Mad Max","Mad Max"],["Sleeping Dogs","Sleeping Dogs: Definitive Edition"],["Dishonored","Dishonored"],["Dishonored 2","Dishonored 2"],["Prey","Prey"]]){
+    filter(term);
+    verify(visible(button(title))&&!visible(button('Batman')),'Action game search failed: '+title);
+    button(title).click();
+    verify(mode===title&&data.filter(groups[title]).length===5,'Action game selection failed: '+title);
   }
   filter('');
   matchFamily('The Forest — All games',item=>['The Forest','Sons of the Forest'].includes(item.group));
@@ -348,6 +368,10 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([752590,108710,474960,234140,307690,205100,403640,480490].includes(appId)){
+        const sourceSize=appId===234140&&item.name!=='Magnum Opus in the Wasteland'?'1920 × 1012':'1920 × 1080';
+        verify(item.resolution===sourceSize&&!item.native4k,'Incorrect v1.1.146 source resolution');
+      }
       if([2840770,242760,1326470,489830].includes(appId)){
         const sourceSize=['Coastal Wildlife','Rocky Shoreline','Sunlit Woodland Clearing','Misty Forest Trail'].includes(item.name)?'2560 × 1440':
           ['Fortress Above the Valley','Twilight Forest Path'].includes(item.name)?'1920 × 1080':'3840 × 2160';
