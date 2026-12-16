@@ -2,6 +2,10 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '660080'="Assassin's Creed Origins: Season Pass"
+  '937890'="Assassin's Creed Odyssey: Season Pass"
+  '407475'="Assassin's Creed Syndicate: London Stories"
+  '9000003'="Assassin's Creed Syndicate: Victorian London"
   '2210740'="Assassin's Creed Valhalla: Season Pass"
   '3230650'="Assassin's Creed Mirage: Deluxe Pack"
   '3362570'="Assassin's Creed Shadows: Premium Starter Pack"
@@ -100,7 +104,7 @@ $games=[ordered]@{
 $newGames=@('359610','359600','582160','812140','289650','311560','368500','354380','2215200','911400','260210','242050','277590','15100','33230','48190','201870','498240','675260','21000','213330','313690','35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 # These curated collections have fixed titles and IDs. The full-size originals
 # are pinned by SHA256; native 4K sources are preferred when available.
-$curatedIds=@('2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
+$curatedIds=@('660080','937890','407475','9000003','2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
 $curated=Get-Content (Join-Path $PSScriptRoot 'catalog/assassins-creed.json') -Raw | ConvertFrom-Json
 if($curated.Count -ne (5*$curatedIds.Count) -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
    @($curated | Group-Object sha256 | Where-Object Count -ne 1).Count -ne 0){throw "Invalid curated Assassin's Creed catalog"}
@@ -116,17 +120,25 @@ foreach($id in $games.Keys){
     }
     $validIds=1..5 | ForEach-Object {-([int]$id*100+$_)}
     foreach($row in $rows){
-      # The trilogy collection includes one unused scene from The Infamy.
-      $sourceId=if($row.id -eq -22713205){'227130'}else{$id}
+      # Pin cross-collection scenes to their original Steam app.
+      $sourceId=switch ([string]$row.id){
+        '-22713205' {'227130'}
+        '-93789005' {'937892'}
+        '-40747503' {'405080'}
+        '-40747504' {'405080'}
+        '-40747505' {'368500'}
+        default {if($id -eq '9000003'){'368500'}else{$id}}
+      }
       # Steam serves the Origins expansions one scanline short of 1080p.
-      $shortFrame=$id -in @('662350','662351') -and $row.width -eq 1920 -and $row.height -eq 1079
+      $shortFrame=$id -in @('662350','662351','660080') -and $row.width -eq 1920 -and $row.height -eq 1079
       # Keep exact publisher dimensions for the older DLC screenshots.
       $legacyHD=$sourceId -in @('227130','201877','201881','201882') -and $row.width -eq 1280 -and $row.height -eq 720
+      $syndicateFrame=$sourceId -eq "368500" -and $row.width -eq 1904 -and $row.height -eq 1042
       $wideOriginal=$sourceId -in @('227131','227132') -and $row.width -eq 5000 -and $row.height -eq 2812
       $battleHardened=$id -eq '227129' -and $row.width -eq 2500 -and $row.height -eq 1406
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
-         $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$legacyHD -and $row.width -lt 1920) -or
-         (!$shortFrame -and !$wideOriginal -and !$battleHardened -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
+         $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$legacyHD -and !$syndicateFrame -and $row.width -lt 1920) -or
+         (!$shortFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
       foreach($address in @($row.url,$row.thumb)){
         $uri=[uri]$address
         if($uri.Scheme -ne 'https' -or !$uri.IsDefaultPort -or $uri.UserInfo -ne '' -or

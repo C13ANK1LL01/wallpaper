@@ -1398,5 +1398,205 @@
     "sha256": "d39342258e25d84755701b2e10df47c51c8baaf0bef40af2cebf2dcb67ac35e6",
     "width": 1280,
     "height": 720
+  },
+  {
+    "id": -66008001,
+    "game": "Assassin's Creed Origins: Season Pass",
+    "name": "Blue Pyramid",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_0932e632b98cf4da6f80ed406f7a62060bbc7594.jpg?t=1682005804",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_0932e632b98cf4da6f80ed406f7a62060bbc7594.600x338.jpg?t=1682005804",
+    "sha256": "fba07e910d7be444e07a1f85d561710eff28f09b5b7f1033549fd019a8ba51c7",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66008002,
+    "game": "Assassin's Creed Origins: Season Pass",
+    "name": "Crocodile Ambush",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_48607914c65f3ac1534621cdfbe8126c2cd9cc7e.jpg?t=1682005804",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_48607914c65f3ac1534621cdfbe8126c2cd9cc7e.600x338.jpg?t=1682005804",
+    "sha256": "8578024f593efab0af7d8e2f983c20512d1cd6ce30ac316d67c6b56f72b2c3cc",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66008003,
+    "game": "Assassin's Creed Origins: Season Pass",
+    "name": "Desert Lookout",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_d81df3f9f76a4f313cfeda06171b70c7a8ca2da4.jpg?t=1682005804",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_d81df3f9f76a4f313cfeda06171b70c7a8ca2da4.600x338.jpg?t=1682005804",
+    "sha256": "3bf91ff31178fcf10f6f18bb092fcf32e3e96ced2d1586996a0776142175cc07",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66008004,
+    "game": "Assassin's Creed Origins: Season Pass",
+    "name": "Fields of Gold",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_d41331e14b7048378eb621ec248f3616c9580269.jpg?t=1682005804",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_d41331e14b7048378eb621ec248f3616c9580269.600x338.jpg?t=1682005804",
+    "sha256": "4bb479b4effe4c0e90d0ef5a5a0fbfe0c1366242b80463ed749185ee13292a88",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -66008005,
+    "game": "Assassin's Creed Origins: Season Pass",
+    "name": "Quarry at Noon",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_ac391e1651c30a4ecf31b8f3dfb79dc0af26cdc4.jpg?t=1682005804",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/660080/ss_ac391e1651c30a4ecf31b8f3dfb79dc0af26cdc4.600x338.jpg?t=1682005804",
+    "sha256": "f77f4912d3b1312f4514da9dffc4e811d1c06ded83ec2d5c5c8e300e7da47968",
+    "width": 1920,
+    "height": 1079
+  },
+  {
+    "id": -93789001,
+    "game": "Assassin's Creed Odyssey: Season Pass",
+    "name": "Armour of Legends",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937890/ss_c334fed07712111399ab1951eee432ec9ed46d28.jpg?t=1567612447",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937890/ss_c334fed07712111399ab1951eee432ec9ed46d28.600x338.jpg?t=1567612447",
+    "sha256": "83c89f263e8f2c494225261b95d17c194ba1bab96b5f5fa0eae284e3faedac17",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789002,
+    "game": "Assassin's Creed Odyssey: Season Pass",
+    "name": "Clash of Shields",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937890/ss_6dc9f95cfb6d264c3535b53ce08f36ee07066550.jpg?t=1567612447",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937890/ss_6dc9f95cfb6d264c3535b53ce08f36ee07066550.600x338.jpg?t=1567612447",
+    "sha256": "756821c4238496e659211aa86c5f78e8ff8d6090f01aadd6f81f6c0aa8e1a6bf",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789003,
+    "game": "Assassin's Creed Odyssey: Season Pass",
+    "name": "Garden Terrace",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937890/ss_23039e3003448ee760030faf5e3bf8637f8d4063.jpg?t=1567612447",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937890/ss_23039e3003448ee760030faf5e3bf8637f8d4063.600x338.jpg?t=1567612447",
+    "sha256": "cf7ae904585b2319ce62988cf913bd63dce20fcf666608083e54eef86efadc97",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789004,
+    "game": "Assassin's Creed Odyssey: Season Pass",
+    "name": "Gaze of Medusa",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937890/ss_458b7cc7392b6fd073bbd679868fd486013cb474.jpg?t=1567612447",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937890/ss_458b7cc7392b6fd073bbd679868fd486013cb474.600x338.jpg?t=1567612447",
+    "sha256": "8e72503d89cbeb5e6bcdba387d8dce1f4f94532df38af86f6278b157db0eaaed",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -93789005,
+    "game": "Assassin's Creed Odyssey: Season Pass",
+    "name": "Queen of Elysium",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_0f1b7dd2042bb5aadd975021bcfe60a1e29b3e7c.jpg?t=1567527628",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_0f1b7dd2042bb5aadd975021bcfe60a1e29b3e7c.600x338.jpg?t=1567527628",
+    "sha256": "9ad9bd2941478604578d9ed90ba55f7b0545447b90f6c63870ca1ab323402f71",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -40747501,
+    "game": "Assassin's Creed Syndicate: London Stories",
+    "name": "Audience with the Maharaja",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/407475/ss_24abad9d1922575a53abae4f27cd5e73230a0f77.jpg?t=1456851911",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/407475/ss_24abad9d1922575a53abae4f27cd5e73230a0f77.600x338.jpg?t=1456851911",
+    "sha256": "f14aa4498b7887d0e163f64633c5143a6e8c597e2b8d1c4c047829484426a053",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -40747502,
+    "game": "Assassin's Creed Syndicate: London Stories",
+    "name": "Carriage in Flames",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/407475/ss_800c76e60bc059acd1ed6344912d204781b4e036.jpg?t=1456851911",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/407475/ss_800c76e60bc059acd1ed6344912d204781b4e036.600x338.jpg?t=1456851911",
+    "sha256": "ec8d3bcb5ee8ad4d159e688ea3935b024c49dcb4a262b61b12698e25800cbd13",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -40747503,
+    "game": "Assassin's Creed Syndicate: London Stories",
+    "name": "Evidence at Dawn",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405080/ss_d20732068e4f2d83ade3ae192f6d65ff9862176d.jpg?t=1453225692",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405080/ss_d20732068e4f2d83ade3ae192f6d65ff9862176d.600x338.jpg?t=1453225692",
+    "sha256": "44a4c643a285c8db81703be09749f6bfa5e3d32978ab0f0c44e901a0f9e1209d",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -40747504,
+    "game": "Assassin's Creed Syndicate: London Stories",
+    "name": "Shadow of the Ripper",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405080/ss_f1d8ecfa164d16f3e57d6d74990696997460dabc.jpg?t=1453225692",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405080/ss_f1d8ecfa164d16f3e57d6d74990696997460dabc.600x338.jpg?t=1453225692",
+    "sha256": "7927622827f47e82179e9f3aa2cc91b6d6178a70572ed31628c982959ecbf507",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -40747505,
+    "game": "Assassin's Creed Syndicate: London Stories",
+    "name": "Walk in the Park",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_500163af74430a0ddbf4884e2ff7ce39af916818.jpg?t=1786632690",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_500163af74430a0ddbf4884e2ff7ce39af916818.600x338.jpg?t=1786632690",
+    "sha256": "450f1bc2437680021235836317270f675e6f5155060dc1ca9344d5510ff16a5b",
+    "width": 1904,
+    "height": 1042
+  },
+  {
+    "id": -900000301,
+    "game": "Assassin's Creed Syndicate: Victorian London",
+    "name": "Above Westminster",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_951ea1a2a4bf9a20e2245e82d4b20d47dc6dcdbd.jpg?t=1786632690",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_951ea1a2a4bf9a20e2245e82d4b20d47dc6dcdbd.600x338.jpg?t=1786632690",
+    "sha256": "eac109e65345113b8669ec19e6bc98dc51862d847f441e3e9a31901562f0551e",
+    "width": 1904,
+    "height": 1042
+  },
+  {
+    "id": -900000302,
+    "game": "Assassin's Creed Syndicate: Victorian London",
+    "name": "Factory Council",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_5ba1b1f01a4789d9754f62406093deab867cc662.jpg?t=1786632690",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_5ba1b1f01a4789d9754f62406093deab867cc662.600x338.jpg?t=1786632690",
+    "sha256": "cfe8b48b878f292e790a41ab7dc3ef2b589394794cf47d2aa83890966e7ef928",
+    "width": 1904,
+    "height": 1042
+  },
+  {
+    "id": -900000303,
+    "game": "Assassin's Creed Syndicate: Victorian London",
+    "name": "Fire at the Foundry",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_f6bbc4bfe4a6fc9e3ab1e12743b7c41dcb9fa441.jpg?t=1786632690",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_f6bbc4bfe4a6fc9e3ab1e12743b7c41dcb9fa441.600x338.jpg?t=1786632690",
+    "sha256": "54226dcf0ee958b54afd755a275d19ead4179c6baf7061fd961c319e44681d3c",
+    "width": 1904,
+    "height": 1042
+  },
+  {
+    "id": -900000304,
+    "game": "Assassin's Creed Syndicate: Victorian London",
+    "name": "Station After Dark",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_ffecf1c5a9454a91996fcc38028c7945aea9784b.jpg?t=1786632690",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_ffecf1c5a9454a91996fcc38028c7945aea9784b.600x338.jpg?t=1786632690",
+    "sha256": "1a6ec809d571e4a65980b05157fd0f8e79d93f4c37b07f0d323a25a81eb590cb",
+    "width": 1904,
+    "height": 1042
+  },
+  {
+    "id": -900000305,
+    "game": "Assassin's Creed Syndicate: Victorian London",
+    "name": "Tree-Lined Avenue",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_9ad2d9151d3eddef43f41e4907d8f55c0d96fcdd.jpg?t=1786632690",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/368500/ss_9ad2d9151d3eddef43f41e4907d8f55c0d96fcdd.600x338.jpg?t=1786632690",
+    "sha256": "e22f4df2b0eff6ba7e480095feab4ea24a6cedb27d1f607e22edc634c259940d",
+    "width": 1904,
+    "height": 1042
   }
 ]
