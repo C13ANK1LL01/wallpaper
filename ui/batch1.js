@@ -94,6 +94,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    ['Middle-earth',/^Middle-earth: Shadow of (?:Mordor|War)(?:\s|$)/i],
    ['Metro',/^Metro(?:[:\s]|$)/i],
    ['Movies',/^(?:Minions|Despicable Me)(?:[:\s]|$)/i],
+   ['Outlast',/^Outlast(?:[:\s]|$)/i],
    ['Red Dead Redemption',/^Red Dead Redemption(?:[:\s]|$)/i],
    ['Resident Evil',/^Resident Evil(?:[:\s]|$)/i],
    ['Saints Row',/^Saints Row(?:[:\s]|$)/i],

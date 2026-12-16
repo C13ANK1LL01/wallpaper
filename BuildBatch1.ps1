@@ -2,6 +2,10 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '214490'="Alien: Isolation"
+  '238320'="Outlast"
+  '414700'="Outlast 2"
+  '1544020'="The Callisto Protocol"
   '1086940'="Baldur's Gate 3"
   '374320'="Dark Souls III"
   '1245620'="Elden Ring"
@@ -153,7 +157,7 @@ $games=[ordered]@{
 $newGames=@('359610','359600','582160','812140','289650','311560','368500','354380','2215200','911400','260210','242050','277590','15100','33230','48190','201870','498240','675260','21000','213330','313690','35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 # These curated collections have fixed titles and IDs. The full-size originals
 # are pinned by SHA256; native 4K sources are preferred when available.
-$curatedIds=@('1086940','374320','1245620','814380','1259420','1091500','1182900','2461850','3008130','371660','412020','203160','552520','1030840','356190','447040','9000020','8190','379430','241930','9480','55230','206420','301910','2561580','2420110','1817070','1817190','225540','517630','978300','742420','2239550','9000019','9000018','9000017','9000016','9000015','9000014','9000013','9000012','3362550','9000011','9000010','9000009','9000008','9000007','9000006','9000005','9000004','660080','937890','407475','9000003','2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
+$curatedIds=@('214490','238320','414700','1544020','1086940','374320','1245620','814380','1259420','1091500','1182900','2461850','3008130','371660','412020','203160','552520','1030840','356190','447040','9000020','8190','379430','241930','9480','55230','206420','301910','2561580','2420110','1817070','1817190','225540','517630','978300','742420','2239550','9000019','9000018','9000017','9000016','9000015','9000014','9000013','9000012','3362550','9000011','9000010','9000009','9000008','9000007','9000006','9000005','9000004','660080','937890','407475','9000003','2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
 $collectionSources=@{
   '9000011'='937892'
   '9000010'='582160'
@@ -178,7 +182,8 @@ $seriesGames=Get-Content (Join-Path $PSScriptRoot 'catalog/series-games.json') -
 $adventureGames=Get-Content (Join-Path $PSScriptRoot 'catalog/adventure-games.json') -Raw | ConvertFrom-Json
 $cinematicGames=Get-Content (Join-Path $PSScriptRoot 'catalog/cinematic-games.json') -Raw | ConvertFrom-Json
 $rpgGames=Get-Content (Join-Path $PSScriptRoot 'catalog/rpg-games.json') -Raw | ConvertFrom-Json
-$curated=@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+$horrorGames=Get-Content (Join-Path $PSScriptRoot 'catalog/horror-games.json') -Raw | ConvertFrom-Json
+$curated=@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
 if($curated.Count -ne (5*$curatedIds.Count-1) -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
    @($curated | Group-Object sha256 | Where-Object Count -ne 1).Count -ne 0){throw "Invalid curated wallpaper catalog"}
 if(-not ('Wallpaper4k' -as [type])){
@@ -220,12 +225,15 @@ foreach($id in $games.Keys){
         ($row.width -eq 4564 -and $row.height -eq 2567))
       # Preserve the press-kit fortress image, which is one scanline taller than 4K.
       $mordorFrame=$id -eq '356190' -and $row.id -eq -35619004 -and $row.width -eq 3840 -and $row.height -eq 2161
+      # Preserve only the exact publisher dimensions of these older horror originals.
+      $horrorFrame=($id -eq '214490' -and (($row.width -eq 4000 -and $row.height -eq 2259) -or ($row.width -eq 3961 -and $row.height -eq 2259))) -or
+        ($id -eq '238320' -and (($row.width -eq 1920 -and $row.height -eq 1200) -or ($row.width -eq 2560 -and $row.height -eq 1600)))
       # Preserve the exact aspect ratio of the studio's original Minions frames.
       $movieFrame=$id -eq '9000019' -and (($row.width -eq 1266 -and $row.height -eq 720) -or
         ($row.width -eq 3550 -and $row.height -eq 1920))
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
          $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
-         (!$shortFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
+         (!$shortFrame -and !$horrorFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
       # The Gematsu archive has two observed JPEG encodings of the same publisher frame.
       if($row.alternateSha256 -and ($id -ne '9000015' -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
          $row.alternateSha256 -eq $row.sha256 -or @($curated | Where-Object sha256 -eq $row.alternateSha256).Count -ne 0 -or

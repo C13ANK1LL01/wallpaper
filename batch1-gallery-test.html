@@ -55,6 +55,10 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Alien: Isolation":214490,
+    "Outlast":238320,
+    "Outlast 2":414700,
+    "The Callisto Protocol":1544020,
     "Baldur's Gate 3":1086940,
     "Dark Souls III":374320,
     "Elden Ring":1245620,
@@ -166,6 +170,18 @@ async function download(item){downloadCalls++}
     verify(mode===title&&data.filter(groups[title]).length===5,'New game selection failed: '+title);
   }
   filter('');
+  for(const [term,title] of [['Alien: Isolation','Alien: Isolation'],['Callisto','The Callisto Protocol'],['Outlast 2','Outlast 2']]){
+    filter(term);
+    verify(visible(button(title))&&!visible(button('Batman')),'Horror game search failed: '+title);
+    button(title).click();
+    verify(mode===title&&data.filter(groups[title]).length===5,'Horror game selection failed: '+title);
+  }
+  filter('');
+  matchFamily('Outlast — All games',item=>['Outlast','Outlast 2'].includes(item.group));
+  button('Outlast — All games').click();
+  verify(visible(button('Outlast'))&&visible(button('Outlast 2'))&&data.filter(groups['Outlast — All games']).length===10,'Outlast series folder failed');
+  button('Outlast').click();
+  verify(mode==='Outlast'&&data.filter(groups.Outlast).length===5,'Original Outlast selection failed');
   // Series tabs aggregate the existing collections without merging data or changing game IDs.
   matchFamily('Batman',item=>/^(?:LEGO )?Batman[: ]?/.test(item.group));
   matchFamily("Assassin's Creed — All games",item=>item.group.startsWith("Assassin's Creed"));
@@ -304,6 +320,12 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([214490,238320,414700,1544020].includes(appId)){
+        const size=appId===1544020?'3840 × 2160':appId===214490?(['Arrival at Sevastopol','Sevastopol Corridor'].includes(item.name)?'4000 × 2259':'3961 × 2259'):
+          appId===238320?(['Dimly Lit Cell Block','Shadowed Passageway'].includes(item.name)?'2560 × 1600':'1920 × 1200'):
+          ['Beneath the Floorboards','Campfire in the Woods'].includes(item.name)?'1920 × 1080':'2560 × 1440';
+        verify(item.resolution===size&&item.native4k===(appId===1544020),'Incorrect v1.1.143 source resolution');
+      }
       if([1086940,374320,1245620,814380].includes(appId)){
         const native=appId===1086940||appId===1245620||appId===374320&&['Dragonfire on the Ramparts','Knight amid the Flames'].includes(item.name);
         verify(item.native4k===native&&item.resolution===(native?'3840 × 2160':'1920 × 1080'),'Incorrect v1.1.142 source resolution');
