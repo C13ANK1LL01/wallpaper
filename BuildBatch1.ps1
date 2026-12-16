@@ -133,8 +133,10 @@ $collectionSources=@{
   '9000006'='911400'
   '9000007'='3035570'
 }
-$curated=@(Get-Content (Join-Path $PSScriptRoot 'catalog/assassins-creed.json') -Raw | ConvertFrom-Json) +
-         @(Get-Content (Join-Path $PSScriptRoot 'catalog/minions.json') -Raw | ConvertFrom-Json)
+$assassins=Get-Content (Join-Path $PSScriptRoot 'catalog/assassins-creed.json') -Raw | ConvertFrom-Json
+$movies=Get-Content (Join-Path $PSScriptRoot 'catalog/minions.json') -Raw | ConvertFrom-Json
+# Assign first: Windows PowerShell 5.1 emits a single array object from ConvertFrom-Json.
+$curated=@($assassins)+@($movies)
 if($curated.Count -ne (5*$curatedIds.Count) -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
    @($curated | Group-Object sha256 | Where-Object Count -ne 1).Count -ne 0){throw "Invalid curated wallpaper catalog"}
 if(-not ('Wallpaper4k' -as [type])){
