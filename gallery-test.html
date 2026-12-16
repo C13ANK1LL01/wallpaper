@@ -1,5 +1,8 @@
 <!doctype html><meta charset="utf-8"><input id="q"><select id="order"><option>Featured</option><option>A-Z</option></select><select id="sub"></select><h2 id="title">Atomic Heart</h2><span id="count">7</span><div id="grid"></div>
 <script>
+const messages=[];
+window.chrome=window.chrome||{};
+window.chrome.webview={postMessage:message=>messages.push(message)};
 const original='<h3 class="game-heading">Atomic Heart (2023)</h3>'+'<article><b>Original</b></article>'.repeat(7)
 document.getElementById('grid').innerHTML=original
 </script>
@@ -9,15 +12,23 @@ function verify(n){if(document.querySelectorAll('#grid article').length!==n||doc
 if(document.getElementById('order').selectedIndex!==1)throw Error('A-Z must be the default')
 const names=[...document.querySelectorAll('#grid article b')].map(b=>b.textContent)
 if(names.some((name,i)=>i&&names[i-1].localeCompare(name,undefined,{numeric:true})>0))throw Error('Titles out of order')
+if(names.some(name=>/Screenshot [0-9]+/i.test(name)))throw Error('Generic title still visible');
+const renamed=[...document.querySelectorAll('#grid article[data-atomic]')].find(a=>a.querySelector('b').textContent==='Garden of Machines');
+if(!renamed)throw Error('Renamed Atomic Heart wallpaper missing');
+renamed.querySelector('.heart').click();
+if(!JSON.parse(localStorage.getItem('afterdark.atomic.saved')).includes('Atomic Heart - Game Screenshot 01.jpg'))throw Error('Saved Atomic Heart identity changed');
+renamed.querySelector('.heart').click();
+renamed.querySelector('.download-link').click();
+if(messages.at(-1)!=='export:6')throw Error('Atomic Heart export index changed');
 verify(40)
 const g=document.getElementById('grid')
 g.innerHTML=original
 setTimeout(()=>{
  verify(40)
- document.getElementById('q').value='Screenshot'
+ document.getElementById('q').value='Garden of Machines'
  g.innerHTML=''
  setTimeout(()=>{
- verify(27)
+ verify(1)
  document.getElementById('q').value=''
  g.innerHTML=original
  setTimeout(()=>{verify(40);document.body.dataset.passed='yes'},100)

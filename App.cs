@@ -484,7 +484,12 @@ partial class Gallery : Form {
  if(msg=="add-folder"||msg.StartsWith("remove-folder:")){EditFolders(msg);return;}
  var list=new System.Collections.Generic.List<string>();
  foreach(string path in Directory.GetFiles(Path.Combine(root,"Wallpapers")))if(ImageFile(path))list.Add(Path.GetFileName(path));
- if(msg=="list"){if(e.Source.StartsWith(local+"index.html?atomic"))LoadShots();
+ if(msg=="list"){if(e.Source.StartsWith(local+"index.html?atomic")){
+ var titles=new List<string[]>();
+ for(int i=0;i<shotDisplayNames.Length;i++)titles.Add(new[]{AtomicFile(i+artNames.Length),shotDisplayNames[i]});
+ c.PostWebMessageAsJson(new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(new{kind="atomicTitles",rows=titles}));
+ LoadShots();
+ }
  else {
  var bundled=new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
  for(int i=0;i<artNames.Length+shotNames.Length;i++)bundled.Add(AtomicFile(i));
@@ -539,14 +544,17 @@ partial class Gallery : Form {
  if(!IsDisposed&&web.CoreWebView2.Source.StartsWith(local+"index.html?atomic"))web.CoreWebView2.PostWebMessageAsString(":shots:"+urls.Length+":"+missing);
  }finally{downloads--;loadingShots=false;}
  }
+ // Stable legacy names are cache/favourite keys, not user-facing titles.
  readonly string[] shotNames=new string[]{/*SHOT_NAMES*/};
+ readonly string[] shotDisplayNames=new string[]{/*SHOT_DISPLAY_NAMES*/};
  readonly string[] shotUrls=new string[]{/*STEAM_SCREENSHOTS*/};
  readonly string[] artNames={"Chelomey","Hedgie","Twins-Overlook","Twins-Theatre","Vavilov","Winter-Station"};
  string AtomicFile(int i){return i<6?artNames[i]+".jpg":"Atomic Heart - "+shotNames[i-6]+".jpg";}
+ string AtomicDisplayFile(int i){return i<6?artNames[i]+".jpg":"Atomic Heart - "+shotDisplayNames[i-6]+".jpg";}
  async void ExportAtomic(int i){
   if(i<0||i>=artNames.Length+shotUrls.Length)return;
   string file=AtomicFile(i),path=Path.Combine(root,"Wallpapers",file);
-  using(var dialog=new SaveFileDialog{Title="Download enhanced 4K wallpaper",FileName=Path.GetFileNameWithoutExtension(file)+" - enhanced 4K.jpg",Filter="JPEG image|*.jpg",OverwritePrompt=true}){
+  using(var dialog=new SaveFileDialog{Title="Download enhanced 4K wallpaper",FileName=Path.GetFileNameWithoutExtension(AtomicDisplayFile(i))+" - enhanced 4K.jpg",Filter="JPEG image|*.jpg",OverwritePrompt=true}){
   if(dialog.ShowDialog(this)!=DialogResult.OK)return;
   string dest=dialog.FileName;
   if(String.Equals(Path.GetFullPath(path),Path.GetFullPath(dest),StringComparison.OrdinalIgnoreCase)){
@@ -829,7 +837,7 @@ partial class Gallery : Form {
  for(int i=0;i<shotUrls.Length;i++){
  string file=AtomicFile(i+6);
  string src=File.Exists(Path.Combine(root,"Wallpapers",file))?"https://pictures.invalid/"+Uri.EscapeDataString(file):shotUrls[i];
- items.Add(new[]{shotNames[i],src,file,shotUrls[i]});
+ items.Add(new[]{shotDisplayNames[i],src,file,shotUrls[i]});
  }
  return File.ReadAllText(Path.Combine(root,"ui","atomic.js")).Replace("/*LOCAL_ITEMS*/[]",new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(items));
  }

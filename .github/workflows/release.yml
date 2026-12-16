@@ -20,47 +20,59 @@ jobs:
           $ErrorActionPreference='Stop'
           $ProgressPreference='SilentlyContinue'
           . .\TestWallpaper4k.ps1
+          # Retain the exact v1.1.139 Atomic Heart URLs/order and legacy cache
+          # keys. Display labels are separate so saved favourites still work.
+          $atomic=Get-Content catalog/atomic-heart-titles.json -Raw | ConvertFrom-Json
           $urls=@()
-          $seen=@{}
-          Add-Type -AssemblyName System.Drawing
           $names=@()
+          $displayNames=@()
+          $seen=@{}
+          $counts=@{}
           $packs=[ordered]@{'668580'='Game';'2214821'='Annihilation Instinct';'2214822'='Trapped in Limbo';'2214823'='Enchantment Under the Sea';'2214824'='Blood on Crystal'}
-          foreach($id in $packs.Keys){
-          $catalog=Invoke-RestMethod "https://store.steampowered.com/api/appdetails?appids=$id&filters=screenshots&cc=gb&l=english"
-          $n=0
-          foreach($s in $catalog.$id.data.screenshots){
-            $link=[string]$s.path_full
-            if($link -notmatch '^https://[a-z0-9.-]+\.(steamstatic\.com|akamaihd\.net)/[a-zA-Z0-9_./-]+/(668580|221482[1-4])/[a-zA-Z0-9_./-]+\.jpg(\?[0-9a-zA-Z=&._-]+)?$'){continue}
+          $expected=[ordered]@{'668580'=27;'2214821'=7;'2214822'=9;'2214823'=7;'2214824'=13}
+          Add-Type -AssemblyName System.Drawing
+          $items=@(1..6 | ForEach-Object { '["Art '+$_+'","data:,","art-'+$_.ToString()+'.jpg",""]' })
+          foreach($row in $atomic){
+            $id=[string]$row.appId
+            $link=[string]$row.url
+            $uri=[uri]$link
+            if(!$packs.Contains($id) -or $row.index -ne $urls.Count){throw 'Invalid Atomic Heart screenshot index'}
+            $counts[$id]=1+[int]$counts[$id]
+            $legacy=$packs[$id]+' Screenshot '+$counts[$id].ToString('00')
+            if($row.oldName -cne $legacy -or $row.name -cnotmatch "^[A-Za-z0-9][A-Za-z0-9 .,'-]*$" -or $row.name -match 'Screenshot [0-9]+' -or
+               $row.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $seen.ContainsKey($row.sha256) -or
+               $uri.Scheme -ne 'https' -or !$uri.IsDefaultPort -or $uri.UserInfo -ne '' -or
+               $uri.Host -notin @('shared.akamai.steamstatic.com','cdn.akamai.steamstatic.com','cdn.cloudflare.steamstatic.com','shared.fastly.steamstatic.com') -or
+               $uri.AbsolutePath -notmatch "^/(store_item_assets/steam/)?apps/$id/" -or !$uri.AbsolutePath.EndsWith('.jpg')){
+              throw "Invalid Atomic Heart screenshot: $legacy"
+            }
+            Invoke-WebRequest $link -UseBasicParsing -OutFile "$env:RUNNER_TEMP\shot.jpg" -TimeoutSec 30
+            $hash=(Get-FileHash "$env:RUNNER_TEMP\shot.jpg" -Algorithm SHA256).Hash
+            if($hash -ne $row.sha256){throw "Previously released Atomic Heart image changed: $legacy"}
+            $img=[Drawing.Image]::FromFile("$env:RUNNER_TEMP\shot.jpg")
             try{
-              Invoke-WebRequest $link -UseBasicParsing -OutFile "$env:RUNNER_TEMP\shot.jpg" -TimeoutSec 20
-              $hash=(Get-FileHash "$env:RUNNER_TEMP\shot.jpg").Hash
-              if($seen.ContainsKey($hash)){continue}
-              $img=[Drawing.Image]::FromFile("$env:RUNNER_TEMP\shot.jpg")
-              try{
-                if($img.Width -lt 960 -or $img.Height -lt 540){continue}
-                Write-Host "Screenshot $($img.Width)x$($img.Height) $hash"
-                $n++
-                $names+='"'+$packs[$id]+' Screenshot '+$n.ToString('00')+'"'
-                $seen[$hash]=$true
-                $urls+='"'+$link+'"'
-              }finally{$img.Dispose()}
-            }catch{Write-Warning $_.Exception.Message}
+              if($img.Width -ne $row.width -or $img.Height -ne $row.height -or $img.Width -lt 960 -or $img.Height -lt 540){throw "Unexpected Atomic Heart dimensions: $legacy"}
+              Write-Host "$($row.name): original $($img.Width)x$($img.Height), legacy key retained"
+            }finally{$img.Dispose()}
+            $seen[$row.sha256]=$true
+            $urls+=($link | ConvertTo-Json -Compress)
+            $names+=($legacy | ConvertTo-Json -Compress)
+            $displayNames+=($row.name | ConvertTo-Json -Compress)
+            $items+=('["'+$row.name+'","data:,","Atomic Heart - '+$legacy+'.jpg",""]')
           }
-          Write-Host "Pack $id verified $n"
-          if(($id -eq '668580' -and $n -ne 27) -or $n -lt 1){throw "Incomplete screenshot list for $id"}
-          }
-          $items=1..(6+$urls.Count) | ForEach-Object { $n=if($_ -le 6){"Art $_"}else{"Screenshot $_"}; '["'+$n+'","data:,","'+$_+'.jpg",""]' }
+          foreach($id in $expected.Keys){if($counts[$id] -ne $expected[$id]){throw "Incomplete Atomic Heart collection $id"}}
+          if($urls.Count -ne 63 -or @($atomic | Group-Object name | Where-Object Count -ne 1).Count -ne 0){throw 'Invalid Atomic Heart catalog'}
           $js=[IO.File]::ReadAllText("$pwd\ui\atomic.js").Replace('/*LOCAL_ITEMS*/[]','['+($items -join ',')+']')
           [IO.File]::WriteAllText("$pwd\test-atomic.js",$js)
-          $html=[IO.File]::ReadAllText("$pwd\gallery-test.html").Replace('verify(40)',"verify($($urls.Count+13))").Replace('verify(27)',"verify($($urls.Count))")
+          $html=[IO.File]::ReadAllText("$pwd\gallery-test.html").Replace('verify(40)',"verify($($urls.Count+13))")
           [IO.File]::WriteAllText("$pwd\gallery-test.html",$html)
           $url=([uri](Resolve-Path .\gallery-test.html).Path).AbsoluteUri
           $dom=& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --headless --disable-gpu "--user-data-dir=$env:RUNNER_TEMP\gallery-test" --virtual-time-budget=4000 --dump-dom $url | Out-String
-          if(!$dom.Contains('data-passed="yes"')){throw 'Merged gallery test failed'}
+          if(!$dom.Contains('data-passed="yes"')){throw "Merged gallery test failed: $dom"}
           Write-Host "Merged gallery verified: $($urls.Count+13)"
           Write-Host "Verified screenshots: $($urls.Count)"
           if($urls.Count -lt 2){throw 'Missing Steam screenshots'}
-          $source=[IO.File]::ReadAllText("$pwd\App.cs").Replace('/*STEAM_SCREENSHOTS*/',($urls -join ',')).Replace('/*SHOT_NAMES*/',($names -join ','))
+          $source=[IO.File]::ReadAllText("$pwd\App.cs").Replace('/*STEAM_SCREENSHOTS*/',($urls -join ',')).Replace('/*SHOT_NAMES*/',($names -join ',')).Replace('/*SHOT_DISPLAY_NAMES*/',($displayNames -join ','))
           [IO.File]::WriteAllText("$pwd\App.cs",$source)
           . .\BuildBatch1.ps1
           $batchTest=([uri](Resolve-Path .\batch1-gallery-test.html).Path).AbsoluteUri

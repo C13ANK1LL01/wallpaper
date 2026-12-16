@@ -389,9 +389,37 @@ foreach($id in $games.Keys){
   $required=if($id -in $newGames){5}elseif($id -in @('2239550','1888930','2531310','9000001','1693980','286690')){4}else{2}
   if($index -lt $required){throw "Incomplete verified screenshots for $($games[$id]): $index"}
 }
+# Rename the exact previously released images, not whatever happens to occupy
+# the same Steam screenshot position in a later build. Keep all saved IDs.
+$renames=Get-Content (Join-Path $PSScriptRoot 'catalog/screenshot-titles.json') -Raw | ConvertFrom-Json
+$unmatched=@{}
+foreach($rename in $renames){
+  $key=[string]$rename.id
+  if($unmatched.ContainsKey($key) -or $rename.id -ge 0 -or $rename.sha256 -cnotmatch '^[a-f0-9]{64}$' -or
+     $rename.oldName -cnotmatch '^Screenshot [0-9]+$' -or [string]::IsNullOrWhiteSpace($rename.name) -or
+     $rename.name -match 'Screenshot [0-9]+'){throw "Invalid screenshot title mapping: $key"}
+  $unmatched.Add($key,$rename)
+}
+foreach($row in $manifest){
+  if($row.name -notmatch '^Screenshot [0-9]+$'){continue}
+  $key=[string]$row.id
+  $rename=$unmatched[$key]
+  if(!$rename -or $rename.game -cne $row.game -or $rename.oldName -cne $row.name -or $rename.sha256 -ne $row.sha256){
+    throw "Cannot safely rename an unrecognized screenshot: $($row.game) / $($row.name) / $key"
+  }
+  $row.name=[string]$rename.name
+  $unmatched.Remove($key)
+}
+if($unmatched.Count -ne 0){throw "Missing previously released screenshots: $($unmatched.Keys -join ', ')"}
+# Serialize to ordinary JSON objects before sorting. Windows PowerShell 5.1
+# handles property expressions differently for hashtables and PSCustomObjects.
+Write-Host "Renamed $($renames.Count) previously numbered wallpaper titles"
 if(@($manifest | Group-Object { [int]$_.id } | Where-Object Count -ne 1).Count -ne 0){throw 'Duplicate wallpaper IDs'}
 if($manifest.Count -lt 10){throw "Expected at least ten verified Batch 1 screenshots"}
 $manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
+# Match the browser's alphabetical ordering, retain group order, and check uniqueness.
+node -e "const fs=require('fs'),p='ui/batch1.json';const rows=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));const groups=new Map();for(const r of rows){if(!groups.has(r.game))groups.set(r.game,[]);groups.get(r.game).push(r)}for(const [game,items] of groups){if(new Set(items.map(x=>x.name.toLowerCase())).size!==items.length)throw Error('Duplicate wallpaper title in '+game);items.sort((a,b)=>a.name.localeCompare(b.name,'en'))}fs.writeFileSync(p,JSON.stringify(Array.from(groups.values()).flat(),null,2))"
+if($LASTEXITCODE){throw 'Wallpaper sorting failed'}
 $js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',
   [IO.File]::ReadAllText("$pwd\ui\batch1.json").Trim([char]0xFEFF))
 [IO.File]::WriteAllText("$pwd\test-batch1.js",$js)
