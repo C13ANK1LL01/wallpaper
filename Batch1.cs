@@ -43,6 +43,12 @@ partial class Gallery {
       return Regex.IsMatch(uri.AbsolutePath,@"^/igdb/image/upload/t_original/[a-z0-9]+\.png$");
     if(host=="cdn.mos.cms.futurecdn.net")
       return uri.AbsolutePath=="/3fWeTihSFwiVcZoXWaz8K9.jpg";
+    if(host=="www.gematsu.com")
+      return Regex.IsMatch(uri.AbsolutePath,@"^/wp-content/uploads/2011/(02|03)/zp-[0-9]+_Assassins-Creed-Brotherhood_2011_[0-9-]+_[0-9]+\.jpg$");
+    if(host=="cdn.artstation.com")
+      return Regex.IsMatch(uri.AbsolutePath,@"^/magazine/uploads/2021/12/[a-z0-9_.-]+\.jpg$");
+    if(host=="www.gamerguides.com")
+      return Regex.IsMatch(uri.AbsolutePath,@"^/assets/media/17/215/ACValhalla_(Boudicca|Venutius)_Tomb_Chapter\.jpg$");
     if(host=="gmedia.playstation.com")return uri.AbsolutePath.StartsWith("/is/image/SIEPDC/",StringComparison.Ordinal);
     if(host=="website-files.com"||host.EndsWith(".website-files.com",StringComparison.Ordinal)||host=="webflow.com"||host.EndsWith(".webflow.com",StringComparison.Ordinal))return true;
     return new[]{"shared.akamai.steamstatic.com","cdn.akamai.steamstatic.com","cdn.cloudflare.steamstatic.com","shared.fastly.steamstatic.com"}.Contains(host)&&
