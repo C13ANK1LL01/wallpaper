@@ -85,3 +85,13 @@ All twenty use descriptive scene titles, stable IDs, verified previews and SHA-2
 - [Sekiro: Shadows Die Twice](https://store.steampowered.com/app/814380/) — five 1920 × 1080 official Steam screenshots.
 
 All twenty are individually titled, SHA-256 pinned, and checked for source dimensions and preview availability. The existing enhanced 4K export produces 3840 × 2160 JPGs using the original source image; twelve originals are native 4K and eight are upscaled. No VR games or DLCs are included.
+
+
+## v1.1.143 horror collections
+
+- [Alien: Isolation](https://store.steampowered.com/app/214490/) — two 4000 × 2259 and three 3961 × 2259 official Steam screenshots.
+- [Outlast](https://store.steampowered.com/app/238320/) — three 1920 × 1200 and two 2560 × 1600 official Steam screenshots.
+- [Outlast 2](https://store.steampowered.com/app/414700/) — two 1920 × 1080 and three 2560 × 1440 official Steam screenshots.
+- [The Callisto Protocol](https://store.steampowered.com/app/1544020/) — five native 3840 × 2160 official Steam screenshots.
+
+All twenty have descriptive titles, stable IDs and verified SHA-256 source hashes. The 4K export fits the original image into 3840 × 2160 without stretching or cropping; the non-16:9 source frames retain black margins as needed. Both Outlast games are individually selectable in the Outlast series folder. No VR games or DLCs are included.
