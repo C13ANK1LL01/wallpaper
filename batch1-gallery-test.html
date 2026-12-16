@@ -25,6 +25,7 @@ async function download(item){downloadCalls++}
 <script>
 (async()=>{
   const expected={
+    "Minions":9000019,
     "Assassin's Creed Valhalla: Tombs of the Fallen":9000018,
     "Assassin's Creed Valhalla: A Fated Encounter":9000017,
     "Assassin's Creed Odyssey: Those Who Are Treasured":9000016,
@@ -98,6 +99,7 @@ async function download(item){downloadCalls++}
       preview(item);
       verify(document.querySelector('#detail img').src===item.url,'Full preview is not wired');
       verify(document.querySelector('#detail p').textContent.includes('Enhanced 4K'),'Missing 4K description');
+      if(game==='Minions')verify(document.querySelector('#detail p').textContent.includes('Official movie image'),'Incorrect movie source label');
       verify(document.querySelector('#detail button').textContent==='Download enhanced 4K','Wrong download action');
       await download(item);
       verify(messages.at(-1)==='batch1:'+item.id,'Wrong native download message');

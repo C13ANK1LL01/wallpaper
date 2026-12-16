@@ -20,3 +20,11 @@ All 20 entries are sourced from the respective expansions or their promotional m
 The five Brotherhood originals are 1280 × 720, the ten Crossover Stories originals are 1920 × 1080, and the five Tombs originals are three 960 × 540 promotional frames and two 2560 × 1440 guide captures. The existing renderer upscales all to 3840 × 2160 with the subtle grade; it preserves the original scenes and credits.
 
 The Da Vinci archive has two observed byte encodings per approved image. Both exact SHA-256 digests are pinned; the original dimensions must still match, and all other bytes are rejected.
+
+
+## v1.1.131 Minions movie collection
+
+- [Illumination's Minions film page](https://www.illumination.com/movie/minions/) — three official movie scenes, in original studio dimensions (two 1266 × 720, one 3550 × 1920).
+- [Universal Pictures Minions](https://www.universalpicturesathome.com/movies/minions) and [Minions: The Rise of Gru](https://www.universalpicturesathome.com/movies/minions-the-rise-of-gru) — two official 3840 × 2160 promotional images.
+
+The five entries are in a separate movie catalog, with their original remote URLs and exact SHA-256 digests. The existing 4K export fits each image without stretching or cropping and retains the animation style. All artwork remains credited to its respective rights holders; no image files are bundled in the app.

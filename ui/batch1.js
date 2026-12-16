@@ -1,5 +1,5 @@
 ;(()=>{
-// Publisher-supplied Steam screenshots, pinned and verified by the Windows release build.
+// Publisher-supplied screenshots and movie images, verified by the Windows release build.
 // This adds to the hosted Live Gallery without touching its existing collections or saved IDs.
 if(typeof data==='undefined'||!Array.isArray(data)||typeof groups==='undefined'||
    typeof render!=='function'||typeof preview!=='function'||typeof download!=='function')return;
@@ -14,7 +14,7 @@ for(const shot of batch){
   const native=shot.width===3840&&shot.height===2160;
   const item={
     id:shot.id,name:shot.name,group:shot.game,
-    path:shot.game+' / Official screenshot / '+
+    path:shot.game+' / '+(shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+
       (native?'Native 3840 × 2160 source':'3840 × 2160 export from '+shot.width+' × '+shot.height),
     thumb:shot.thumb,url:shot.url,links:[],pack:'',fresh:true,
     batchOne:true,resolution:shot.width+' × '+shot.height,native4k:native
