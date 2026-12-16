@@ -8,9 +8,9 @@
 // Exercise the same injected script as the desktop app against a minimal
 // representation of the hosted gallery's public data and preview interfaces.
 const data=[{id:7,group:'Existing game',name:'Existing wallpaper'},
-  {id:8,group:'Grand Theft Auto Locations',name:'City view',path:'GTA III / Portland / 4K remaster',thumb:'data:,'},
+  {id:8,group:'Grand Theft Auto Locations',name:'City view',path:'GTA III / Portland / 4K remaster',thumb:'thumb/gta-fixture.webp'},
   {id:9,group:'GTA V',name:'Los Santos',path:'GTA V / Los Santos / 4K remaster',thumb:'data:,'},
-  {id:10,group:'Call of Duty Campaigns',name:'Campaign'},
+  {id:10,group:'Call of Duty Campaigns',name:'Campaign',thumb:'thumb/cod-fixture.webp'},
   {id:11,group:'Multiplayer',name:'Map'},
   {id:12,group:'Warzone & Zombies',name:'Zombies'},
   {id:13,group:'Real world',name:'Landscape'},
@@ -248,6 +248,19 @@ async function download(item){downloadCalls++}
     flat();
   }
   flat();
+  // Hosted franchise thumbnails are often relative. Every tab also keeps a
+  // visible, aligned fallback slot when its image cannot load.
+  for(const b of sidebarButtons()){
+    verify(b.querySelector(':scope > .adLibIcon .adLibFallback')&&b.querySelector(':scope > .adLibLabel'),'Missing icon slot or label: '+b.dataset.game);
+    verify(!b.hasAttribute('title'),'Native tooltip can obstruct another tab: '+b.dataset.game);
+  }
+  for(const [key,source,mark] of [['Grand Theft Auto','thumb/gta-fixture.webp','GTA'],['Call of Duty','thumb/cod-fixture.webp','COD']]){
+    const b=button(key),slot=b.querySelector('.adLibIcon'),image=slot.querySelector('img');
+    verify(visible(slot)&&slot.querySelector('.adLibFallback').dataset.mark===mark,'Missing franchise icon: '+key);
+    verify(image&&image.getAttribute('src')===source,'Relative gallery thumbnail not used for '+key);
+    image.dispatchEvent(new Event('error'));
+    verify(image.hidden&&visible(slot)&&visible(slot.querySelector('.adLibFallback')),'Image failure removed the icon slot: '+key);
+  }
   // Explicit regression for the user's Battlefield sidebar screenshot.
   const battlefield=['Battlefield 1','Battlefield 3','Battlefield 4','Battlefield 2042','Battlefield V'];
   matchFamily('Battlefield',item=>battlefield.includes(item.group));
@@ -343,7 +356,7 @@ async function download(item){downloadCalls++}
   // Test all top-level labels, including at the user's narrow sidebar width.
   for(const width of [260,184,138]){
     library.style.setProperty('width',width+'px','important');
-    for(const label of library.querySelectorAll('button[data-game] span:last-child')){
+    for(const label of library.querySelectorAll('button[data-game] > .adLibLabel')){
       verify(visible(label),'Sidebar hid '+label.textContent);
       const bounds=label.parentElement.getBoundingClientRect(),text=label.getBoundingClientRect();
       verify(text.top>=bounds.top-1&&text.bottom<=bounds.bottom+1&&text.left>=bounds.left-1&&text.right<=bounds.right+1,'Overflowing library title '+label.textContent+' at '+width+'px');

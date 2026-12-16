@@ -153,3 +153,8 @@ Existing Outlast, Outlast 2 and The Outlast Trials now share one expandable Outl
 ## v1.1.148 — one sidebar tab per franchise
 
 The sidebar now renders only one top-level entry for each franchise and standalone game. The individual games, editions and DLCs are selectable only in the selected franchise's main gallery through its All wallpapers and game tabs. There are no expandable sidebar rows or arrows. Searching by a game or DLC name still finds the containing franchise; a unique matching title opens inside it, and the franchise remains highlighted when a game is selected. No wallpaper IDs, images, downloads, folders, or saved favourites were changed. No new games were added in this navigation-only release.
+
+
+## v1.1.149 — consistent library icons
+
+Grand Theft Auto and Call of Duty now use the existing hosted gallery thumbnails even when their paths are relative. Every sidebar entry has a fixed-size icon slot with a readable abbreviation fallback when an image is unavailable; icons remain aligned and retain a compact size at narrow widths. Removed redundant native sidebar tooltips that could cover neighbouring entries. Franchise grouping, existing wallpapers, downloads, favourites and saved IDs are unchanged.
