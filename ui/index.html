@@ -14,7 +14,7 @@ const $=id=>document.getElementById(id),grid=document.querySelector('main'),d=do
 let selected,only=false,mode='all'
 const shot=n=>/^Atomic Heart - (?:Game|Annihilation Instinct|Trapped in Limbo|Enchantment Under the Sea|Blood on Crystal) Screenshot \d+\.jpg$/.test(n)
 for(const id of ['all','shots','art'])$(id).onclick=()=>{mode=id;for(const k of ['all','shots','art'])$(k).classList.toggle('active',k===id);draw()}
-$('preview').onload=()=>{$('label').textContent=selected+' · '+$('preview').naturalWidth+' × '+$('preview').naturalHeight}
+$('preview').onload=()=>{$('label').textContent=titleOf(selected)+' · '+$('preview').naturalWidth+' × '+$('preview').naturalHeight}
 const linked=new Map(),folders=new Map(),done=new Map(),scope=$('scope')
 const cloud=new Map()
 let syncDone=false
@@ -25,6 +25,8 @@ $('cloudView').onclick=()=>{scope.value='cloud';scope.onchange()}
 $('openCloud').onclick=()=>bridge.postMessage('cloud-open')
 $('freeCloud').onclick=()=>bridge.postMessage('cloud-free')
 const nameOf=n=>n.split('\\').pop()
+const atomicTitles=new Map()
+const titleOf=n=>atomicTitles.get(nameOf(n))||nameOf(n).replace(/\.[^.]+$/,'').replaceAll('-',' ')
 const sourceOf=n=>linked.has(n)?'https://linked.invalid/'+linked.get(n):'https://pictures.invalid/'+encodeURIComponent(n)
 $('addFolder').onclick=()=>bridge.postMessage('add-folder')
 $('removeFolder').onclick=()=>{if(folders.has(scope.value))bridge.postMessage('remove-folder:'+scope.value)}
@@ -32,7 +34,9 @@ scope.onchange=()=>{
  $('copyCloud').textContent=folders.has(scope.value)?'Copy selected folder to OneDrive':'Copy folder to OneDrive'
   $('removeFolder').hidden=!folders.has(scope.value); draw() }
 function receiveFolder(m){
- if(m.kind==='syncDone'){
+ if(m.kind==='atomicTitles'){
+  for(const [file,title] of m.rows)atomicTitles.set(file,title)
+ }else if(m.kind==='syncDone'){
   syncDone=true
   if(sessionStorage.restoreScope){
    scope.value=sessionStorage.restoreScope
@@ -63,7 +67,7 @@ function receiveFolder(m){
  cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)
 }
 
-function show(n){if(cloud.get(n)?.status==='Unavailable'){alert('This OneDrive file is unavailable. Check OneDrive and refresh.');return}selected=n;$('preview').src=sourceOf(n);$('label').textContent=n;d.showModal()}
+function show(n){if(cloud.get(n)?.status==='Unavailable'){alert('This OneDrive file is unavailable. Check OneDrive and refresh.');return}selected=n;$('preview').src=sourceOf(n);$('label').textContent=titleOf(n);d.showModal()}
 $('closeBtn').onclick=$('preview').onclick=()=>d.close()
 $('apply').onclick=()=>bridge.postMessage(linked.has(selected)?'linked:'+linked.get(selected):selected)
 function draw(){
@@ -81,9 +85,9 @@ function draw(){
  const list=scope.value==='cloud'?[...cloud.keys()]:chosen?[...chosen]:scope.value==='downloads'?files.filter(n=>!linked.has(n)):files
  const skipped=chosen?done.get(scope.value):[...done.values()].reduce((a,b)=>a+b,0)
  $('scan').textContent=done.size<folders.size?'Scanning folders…':skipped?'Some files or folders are unavailable. Refresh to retry.':''
- for(const n of list){
+ for(const n of (atomicMode?[...list].sort((a,b)=>titleOf(a).localeCompare(titleOf(b),undefined,{numeric:true})):list)){
  if(mode==='shots'&&!shot(n)||mode==='art'&&shot(n))continue
- if(only&&!saved.has(n)||!n.toLowerCase().includes($('query').value.toLowerCase()))continue
+ if(only&&!saved.has(n)||!(titleOf(n)+' '+n).toLowerCase().includes($('query').value.toLowerCase()))continue
  const card=document.createElement('article')
  card.innerHTML='<img loading="lazy" tabindex="0"><footer><strong></strong><button></button><button>Preview</button></footer>'
  const img=card.querySelector('img'),[heart,view]=card.querySelectorAll('button')
@@ -98,9 +102,9 @@ function draw(){
   if(item.status==='Unavailable')view.disabled=true
  }
  else img.src=/^(Chelomey|Hedgie|Twins-Overlook|Twins-Theatre|Vavilov|Winter-Station)\.jpg$/.test(n)?'Thumbnails/'+n:sourceOf(n)
- img.alt=n;img.onclick=view.onclick=()=>show(n);img.onkeydown=e=>{if(e.key==='Enter')show(n)}
- card.title=n;card.querySelector('strong').textContent=nameOf(n).replace(/\.[^.]+$/,'').replaceAll('-',' ')
- heart.textContent=saved.has(n)?'♥':'♡';heart.title='Favourite '+n;heart.classList.toggle('active',saved.has(n))
+ img.alt=titleOf(n);img.onclick=view.onclick=()=>show(n);img.onkeydown=e=>{if(e.key==='Enter')show(n)}
+ card.title=titleOf(n);card.querySelector('strong').textContent=titleOf(n)
+ heart.textContent=saved.has(n)?'♥':'♡';heart.title='Favourite '+titleOf(n);heart.classList.toggle('active',saved.has(n))
  heart.onclick=()=>{saved.has(n)?saved.delete(n):saved.add(n);localStorage.saved=JSON.stringify([...saved]);draw()}
  grid.append(card)
  }

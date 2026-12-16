@@ -58,3 +58,10 @@ All twenty are checksum-pinned with verified preview URLs and enhanced 3840 × 2
 - [Tomb Raider (2013)](https://store.steampowered.com/app/203160/) — two 5120 × 2880 and three 1920 × 1080 official Steam screenshots from the full game (Steam's Game of the Year listing).
 
 All twenty integrate into the existing series folders and retain the original appearance when exported at 3840 × 2160. Source checksums and preview dimensions are validated by the Windows build. No VR games or DLCs are included.
+
+
+## v1.1.140 descriptive titles
+
+All 313 numbered main-catalog screenshot titles are renamed using the actual image previews. The mapping checks the original numeric ID, SHA-256, game and former title before applying the descriptive name. The manifest sorts each collection alphabetically without changing any saved IDs or image originals.
+
+Atomic Heart's 63 numbered screenshots (base game and four existing expansions) use new display titles with their original URL order, checksums and legacy cache/favourite keys. Both live-gallery and local fallback display titles are renamed, and newly exported downloads use descriptive filenames. Two existing title-only promotional information images and four resolution variants of the same Alan Wake 2 scene are accurately labelled rather than removed or replaced. No images or games were added.

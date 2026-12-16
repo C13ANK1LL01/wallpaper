@@ -42,6 +42,18 @@ async function download(item){downloadCalls++}
 <script src="test-batch1.js"></script>
 <script>
 (async()=>{
+  const renamed=data.filter(item=>item.batchOne);
+  if(renamed.some(item=>/Screenshot [0-9]+/i.test(item.name)))throw Error('Generic screenshot title remains');
+  const titlesByGame=new Map();
+  for(const item of renamed){
+    const titles=titlesByGame.get(item.group)||[];
+    if(titles.length&&titles.at(-1).localeCompare(item.name)>0)throw Error('Unsorted wallpaper titles in '+item.group);
+    if(titles.includes(item.name))throw Error('Duplicate wallpaper title in '+item.group);
+    titles.push(item.name);titlesByGame.set(item.group,titles);
+  }
+  for(const [id,name] of [[-28965001,'A Leap into Revolution'],[-223955001,'Neon London Streets'],[-900000105,'Abandoned General Store']]){
+    if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
+  }
   const expected={
     "Dying Light: The Beast":3008130,
     "Far Cry Primal":371660,
