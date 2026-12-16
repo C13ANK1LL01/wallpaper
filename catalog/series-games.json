@@ -1,0 +1,202 @@
+[
+  {
+    "id": -55252001,
+    "game": "Far Cry 5",
+    "name": "Campfire Predators",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/af9896dcb2d21cc5fde7b708e29aa67a454ce260/ss_af9896dcb2d21cc5fde7b708e29aa67a454ce260.jpg?t=1792530774",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/af9896dcb2d21cc5fde7b708e29aa67a454ce260/ss_af9896dcb2d21cc5fde7b708e29aa67a454ce260.600x338.jpg?t=1792530774",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "ed1dc22d61a25a8b17d0dbc4e4c71dd269a839bfb7c7feb69ab968b3a91eeabe"
+  },
+  {
+    "id": -55252002,
+    "game": "Far Cry 5",
+    "name": "Flight over Hope County",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/0feffdaa629cd901e5b19a26361caaa55a3bc865/ss_0feffdaa629cd901e5b19a26361caaa55a3bc865.jpg?t=1792530774",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/0feffdaa629cd901e5b19a26361caaa55a3bc865/ss_0feffdaa629cd901e5b19a26361caaa55a3bc865.600x338.jpg?t=1792530774",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "89c92a7b1a57a3f64dc73cbb88e1ec392822c81c853a82cba0f4934c4bddca88"
+  },
+  {
+    "id": -55252003,
+    "game": "Far Cry 5",
+    "name": "Hillside Wildlife",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/adb3bc1fbd7b17e19f875d37e93d198c6b6df76f/ss_adb3bc1fbd7b17e19f875d37e93d198c6b6df76f.jpg?t=1792530774",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/adb3bc1fbd7b17e19f875d37e93d198c6b6df76f/ss_adb3bc1fbd7b17e19f875d37e93d198c6b6df76f.600x338.jpg?t=1792530774",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "bf3911d65bdf3799895748ec440f5cac2d15949abfdf07d6a04e20a709e647fa"
+  },
+  {
+    "id": -55252004,
+    "game": "Far Cry 5",
+    "name": "Montana Wilderness",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/651703215a2116d2cc7e5ef9491670cbde0cf7d4/ss_651703215a2116d2cc7e5ef9491670cbde0cf7d4.jpg?t=1792530774",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/651703215a2116d2cc7e5ef9491670cbde0cf7d4/ss_651703215a2116d2cc7e5ef9491670cbde0cf7d4.600x338.jpg?t=1792530774",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "5525c3afc62bce8fd119d90f00285e0089c6efa943d620e624753917cef519e3"
+  },
+  {
+    "id": -55252005,
+    "game": "Far Cry 5",
+    "name": "River Crossing",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/7a3b7b4d6e56aa71b59367e4467cfc49715b6914/ss_7a3b7b4d6e56aa71b59367e4467cfc49715b6914.jpg?t=1792530774",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/7a3b7b4d6e56aa71b59367e4467cfc49715b6914/ss_7a3b7b4d6e56aa71b59367e4467cfc49715b6914.600x338.jpg?t=1792530774",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "6afd3d98ef810a54fa0054bc724934df63503f50858764ed0094bb448396b7c7"
+  },
+  {
+    "id": -103084001,
+    "game": "Mafia: Definitive Edition",
+    "name": "City Street Encounters",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_f531c551d9794deafc1e45421b70e8d4c254aaca.jpg?t=1786727529",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_f531c551d9794deafc1e45421b70e8d4c254aaca.600x338.jpg?t=1786727529",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "4192fbacab6e8221e1ff8cbeb2b0a04c0eb59afc8da0476597083fab71d70d4f"
+  },
+  {
+    "id": -103084002,
+    "game": "Mafia: Definitive Edition",
+    "name": "Crimson Roadster",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_26c3a97744cc90ee306b367ebd941146057c5893.jpg?t=1786727529",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_26c3a97744cc90ee306b367ebd941146057c5893.600x338.jpg?t=1786727529",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "5c1eff838afc22677e95febe1b175bbd412f660bb9956985ba8ee922cc9260cf"
+  },
+  {
+    "id": -103084003,
+    "game": "Mafia: Definitive Edition",
+    "name": "Night at the Docks",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_b78562d5fd27b42dc22b49c03c4d0bb5c0a2f043.jpg?t=1786727529",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_b78562d5fd27b42dc22b49c03c4d0bb5c0a2f043.600x338.jpg?t=1786727529",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "34c26e77142623212659c51f5103a9c0b6f8994fd8309665d5d0a8e07b24006e"
+  },
+  {
+    "id": -103084004,
+    "game": "Mafia: Definitive Edition",
+    "name": "Sunlit Lost Heaven",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_53523304d2d0f9846c9c27059334629e8a83144e.jpg?t=1786727529",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_53523304d2d0f9846c9c27059334629e8a83144e.600x338.jpg?t=1786727529",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "3231bf2e3b0ab2020cc7888813975bcf01bf15f86389bf0f946632fc8dfc2c91"
+  },
+  {
+    "id": -103084005,
+    "game": "Mafia: Definitive Edition",
+    "name": "Taxi on the Avenue",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_7a147e0dd092400229c6c1fd513625a62ae9a4eb.jpg?t=1786727529",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/ss_7a147e0dd092400229c6c1fd513625a62ae9a4eb.600x338.jpg?t=1786727529",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "97c85641fd3137c80780d3f2420c013a9d9edf0bb1634f3fb9bd9b880b9f99ba"
+  },
+  {
+    "id": -35619001,
+    "game": "Middle-earth: Shadow of War",
+    "name": "Armoured Warlord",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/fledxgtnwiyqramipjq6.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/fledxgtnwiyqramipjq6.png",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "1ab2beadc24868904a47a0054933d776e058effc296f6a3aa2e4b3876b0ba8fc"
+  },
+  {
+    "id": -35619002,
+    "game": "Middle-earth: Shadow of War",
+    "name": "Battle by Fire",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/bzhreqzciyaheoourok7.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/bzhreqzciyaheoourok7.png",
+    "width": 5120,
+    "height": 2880,
+    "sha256": "86569e9a9ef5cb2603f0814736655f2056e5ab62ed232e654f422a1a03aba362"
+  },
+  {
+    "id": -35619003,
+    "game": "Middle-earth: Shadow of War",
+    "name": "Flame-Lit Warlord",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/fr8s79zejqtqp4sfjblt.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/fr8s79zejqtqp4sfjblt.png",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "463321892e2c33292e1e4238c2e369874cea7d15b6be8a94fe33c762cd487c9b"
+  },
+  {
+    "id": -35619004,
+    "game": "Middle-earth: Shadow of War",
+    "name": "Fortress Under Siege",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/b2b97ug48cknkvdlt96w.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/b2b97ug48cknkvdlt96w.png",
+    "width": 3840,
+    "height": 2161,
+    "sha256": "6c3c04da27b88eaccf73d87a2d16ed8cdb9b75eeb9b71c400477cafb6a210a5a"
+  },
+  {
+    "id": -35619005,
+    "game": "Middle-earth: Shadow of War",
+    "name": "Mount Doom",
+    "url": "https://images.igdb.com/igdb/image/upload/t_original/ijgi6z59kd9vxtb1djrt.png",
+    "thumb": "https://images.igdb.com/igdb/image/upload/t_screenshot_med/ijgi6z59kd9vxtb1djrt.png",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "4e1528490c22aa6aee8cda1ea77ef7ccfd34c3be09035943e6af36ce0e8ddb76"
+  },
+  {
+    "id": -44704001,
+    "game": "Watch Dogs 2",
+    "name": "Atrium Standoff",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_3466ea1a9e73594961b9f73fd560f379f7f49870.jpg?t=1751986887",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_3466ea1a9e73594961b9f73fd560f379f7f49870.600x338.jpg?t=1751986887",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "a15a8df40910f3a8b072c81d3d281b756ac7098ae7a47fa8ebb0a4c1b5f228cb"
+  },
+  {
+    "id": -44704002,
+    "game": "Watch Dogs 2",
+    "name": "City Waterfront",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_6eb9108a5ac2f33942d15ebf0801f0e69373d4f8.jpg?t=1751986887",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_6eb9108a5ac2f33942d15ebf0801f0e69373d4f8.600x338.jpg?t=1751986887",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "4db8587ece9c9f24963c156a11230d931cbb84d0a4b7883b3eda35cb02a38749"
+  },
+  {
+    "id": -44704003,
+    "game": "Watch Dogs 2",
+    "name": "DedSec Crew",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_b93d600b2a0372d6b5a5d191b46654ba489819d1.jpg?t=1751986887",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_b93d600b2a0372d6b5a5d191b46654ba489819d1.600x338.jpg?t=1751986887",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "49126e4aab53d87741eee7f8e14351e7b83444aab80c11875c24405e45a8c2be"
+  },
+  {
+    "id": -44704004,
+    "game": "Watch Dogs 2",
+    "name": "Golden Gate in the Fog",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_8071f719fea2d45baa805449ec550395db700118.jpg?t=1751986887",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_8071f719fea2d45baa805449ec550395db700118.600x338.jpg?t=1751986887",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "be2ece92472a68e7d7d4e98556febe4bbf7b8fd4caae0e39791147472fd450da"
+  },
+  {
+    "id": -44704005,
+    "game": "Watch Dogs 2",
+    "name": "Hillside Hideout",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_a3787b7673e663ef78a59397eaf6b50a61ef70ff.jpg?t=1751986887",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447040/ss_a3787b7673e663ef78a59397eaf6b50a61ef70ff.600x338.jpg?t=1751986887",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "bb4ca7dac3105302bd2f0855a12e302fd8b88649f8870292d2e0e5f98ff08842"
+  }
+]

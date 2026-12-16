@@ -2,6 +2,10 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '552520'='Far Cry 5'
+  '1030840'='Mafia: Definitive Edition'
+  '356190'='Middle-earth: Shadow of War'
+  '447040'='Watch Dogs 2'
   '9000020'='Saints Row (2006)'
   '8190'='Just Cause 2'
   '379430'='Kingdom Come: Deliverance'
@@ -137,7 +141,7 @@ $games=[ordered]@{
 $newGames=@('359610','359600','582160','812140','289650','311560','368500','354380','2215200','911400','260210','242050','277590','15100','33230','48190','201870','498240','675260','21000','213330','313690','35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 # These curated collections have fixed titles and IDs. The full-size originals
 # are pinned by SHA256; native 4K sources are preferred when available.
-$curatedIds=@('9000020','8190','379430','241930','9480','55230','206420','301910','2561580','2420110','1817070','1817190','225540','517630','978300','742420','2239550','9000019','9000018','9000017','9000016','9000015','9000014','9000013','9000012','3362550','9000011','9000010','9000009','9000008','9000007','9000006','9000005','9000004','660080','937890','407475','9000003','2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
+$curatedIds=@('552520','1030840','356190','447040','9000020','8190','379430','241930','9480','55230','206420','301910','2561580','2420110','1817070','1817190','225540','517630','978300','742420','2239550','9000019','9000018','9000017','9000016','9000015','9000014','9000013','9000012','3362550','9000011','9000010','9000009','9000008','9000007','9000006','9000005','9000004','660080','937890','407475','9000003','2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
 $collectionSources=@{
   '9000011'='937892'
   '9000010'='582160'
@@ -158,7 +162,8 @@ $openWorld=Get-Content (Join-Path $PSScriptRoot 'catalog/open-world.json') -Raw 
 $playstation=Get-Content (Join-Path $PSScriptRoot 'catalog/playstation.json') -Raw | ConvertFrom-Json
 $saints=Get-Content (Join-Path $PSScriptRoot 'catalog/saints-row.json') -Raw | ConvertFrom-Json
 $moreGames=Get-Content (Join-Path $PSScriptRoot 'catalog/classic-open-world.json') -Raw | ConvertFrom-Json
-$curated=@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)
+$seriesGames=Get-Content (Join-Path $PSScriptRoot 'catalog/series-games.json') -Raw | ConvertFrom-Json
+$curated=@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)
 if($curated.Count -ne (5*$curatedIds.Count-1) -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
    @($curated | Group-Object sha256 | Where-Object Count -ne 1).Count -ne 0){throw "Invalid curated wallpaper catalog"}
 if(-not ('Wallpaper4k' -as [type])){
@@ -198,12 +203,14 @@ foreach($id in $games.Keys){
       # Two publisher-supplied Saints Row 2 images are rounded by less than one pixel from exact 16:9.
       $saintsFrame=$id -eq '9480' -and (($row.width -eq 4588 -and $row.height -eq 2581) -or
         ($row.width -eq 4564 -and $row.height -eq 2567))
+      # Preserve the press-kit fortress image, which is one scanline taller than 4K.
+      $mordorFrame=$id -eq '356190' -and $row.id -eq -35619004 -and $row.width -eq 3840 -and $row.height -eq 2161
       # Preserve the exact aspect ratio of the studio's original Minions frames.
       $movieFrame=$id -eq '9000019' -and (($row.width -eq 1266 -and $row.height -eq 720) -or
         ($row.width -eq 3550 -and $row.height -eq 1920))
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
          $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
-         (!$shortFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
+         (!$shortFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
       # The Gematsu archive has two observed JPEG encodings of the same publisher frame.
       if($row.alternateSha256 -and ($id -ne '9000015' -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
          $row.alternateSha256 -eq $row.sha256 -or @($curated | Where-Object sha256 -eq $row.alternateSha256).Count -ne 0 -or
@@ -219,6 +226,9 @@ foreach($id in $games.Keys){
           $uri.AbsolutePath -cmatch '^/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/[A-Za-z0-9]+/[a-f0-9]{32}/[A-Za-z0-9_.-]+\.jpg$'
         $pressImage=$id -in @('3362550','9000012','9000013') -and $uri.Host -eq 'images.igdb.com' -and
           $uri.AbsolutePath -cmatch '^/igdb/image/upload/t_(original|screenshot_med)/[a-z0-9]+\.png$'
+        # Only the five verified Shadow of War press-kit screenshots and their previews.
+        $mordorImage=$id -eq '356190' -and $uri.Host -eq 'images.igdb.com' -and
+          $uri.AbsolutePath -cmatch '^/igdb/image/upload/t_(original|screenshot_med)/(ijgi6z59kd9vxtb1djrt|bzhreqzciyaheoourok7|fr8s79zejqtqp4sfjblt|fledxgtnwiyqramipjq6|b2b97ug48cknkvdlt96w)\.png$' -and $uri.Query -eq ''
         $reviewImage=$id -eq '9000014' -and $uri.Host -eq 'cdn.mos.cms.futurecdn.net' -and
           $uri.AbsolutePath -cin @('/3fWeTihSFwiVcZoXWaz8K9.jpg','/3fWeTihSFwiVcZoXWaz8K9-650-80.jpg')
         $archiveImage=$id -eq '9000015' -and $uri.Host -eq 'www.gematsu.com' -and
@@ -240,7 +250,7 @@ foreach($id in $games.Keys){
         $xboxImage=$id -eq '9000020' -and $uri.Host -eq 'store-images.s-microsoft.com' -and
           $uri.AbsolutePath -cmatch '^/image/apps\.(39254\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.21435598\-46a2\-47ee\-b069\-cebbe060aad6|61829\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.aab5639d\-5b93\-4395\-872d\-66f9e517007a|26363\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.153e4bef\-c6fd\-4de6\-af51\-35e76d0d97f3|7624\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.1ef86d21\-30f1\-4110\-ba12\-c9075a5a0994|21087\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.d1cdccf6\-1e45\-4629\-bbfb\-e0e50e28c9f8)$' -and $uri.Query -cin @('','?w=600')
         if($uri.Scheme -ne 'https' -or !$uri.IsDefaultPort -or $uri.UserInfo -ne '' -or
-           !($steamImage -or $publisherImage -or $pressImage -or $reviewImage -or $archiveImage -or $artistImage -or $guideImage -or $movieArt -or $movieStill -or $horizonImage -or $xboxImage)){throw "Untrusted screenshot URL for $($row.name)"}
+           !($steamImage -or $publisherImage -or $pressImage -or $reviewImage -or $archiveImage -or $artistImage -or $guideImage -or $movieArt -or $movieStill -or $horizonImage -or $xboxImage -or $mordorImage)){throw "Untrusted screenshot URL for $($row.name)"}
       }
       $dest=Join-Path $env:RUNNER_TEMP "curated-$($row.id).jpg"
       $previewPath=Join-Path $env:RUNNER_TEMP "curated-$($row.id)-thumb.jpg"

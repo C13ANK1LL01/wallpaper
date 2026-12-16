@@ -43,6 +43,10 @@ async function download(item){downloadCalls++}
 <script>
 (async()=>{
   const expected={
+    "Far Cry 5":552520,
+    "Mafia: Definitive Edition":1030840,
+    "Middle-earth: Shadow of War":356190,
+    "Watch Dogs 2":447040,
     "Saints Row (2006)":9000020,
     "Just Cause 2":8190,
     "Kingdom Come: Deliverance":379430,
@@ -148,6 +152,20 @@ async function download(item){downloadCalls++}
   filter('');
   verify(visible(button("Marvel's Spider-Man 2")),'Existing Spider-Man 2 tab not restored');
 
+  matchFamily('Far Cry',item=>['Far Cry 3','Far Cry 4','Far Cry 5','Far Cry 6'].includes(item.group));
+  matchFamily('Mafia',item=>['Mafia: Definitive Edition','Mafia II: Definitive Edition','Mafia III: Definitive Edition'].includes(item.group));
+  matchFamily('Middle-earth',item=>['Middle-earth: Shadow of Mordor','Middle-earth: Shadow of War'].includes(item.group));
+  matchFamily('Watch Dogs — All games',item=>['Watch Dogs','Watch Dogs 2','Watch Dogs: Legion'].includes(item.group));
+  filter('Shadow of War');
+  verify(visible(button('Middle-earth'))&&visible(button('Middle-earth: Shadow of War'))&&!visible(button('Middle-earth: Shadow of Mordor')),'Middle-earth folder search failed');
+  button('Middle-earth: Shadow of War').click();
+  verify(mode==='Middle-earth: Shadow of War','Middle-earth game selection failed');
+  filter('');
+  filter('Watch Dogs 2');
+  verify(visible(button('Watch Dogs — All games'))&&visible(button('Watch Dogs 2')),'Watch Dogs folder search failed');
+  button('Watch Dogs 2').click();
+  verify(mode==='Watch Dogs 2','Watch Dogs 2 selection failed');
+  filter('');
   matchFamily('Just Cause',item=>['Just Cause 2','Just Cause 3','Just Cause 4'].includes(item.group));
   matchFamily('Kingdom Come',item=>['Kingdom Come: Deliverance','Kingdom Come: Deliverance II'].includes(item.group));
   filter('Kingdom Come: Deliverance');
@@ -237,6 +255,11 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([552520,1030840,356190,447040].includes(appId)){
+        const sourceSize=appId===552520?'1920 × 1080':appId===356190&&item.name==='Battle by Fire'?'5120 × 2880':
+          appId===356190&&item.name==='Fortress Under Siege'?'3840 × 2161':'3840 × 2160';
+        verify(item.resolution===sourceSize&&item.native4k===(sourceSize==='3840 × 2160'),'Incorrect v1.1.138 source resolution');
+      }
       if([9000020,8190,379430,241930].includes(appId)){
         const sourceSize=appId===9000020?'1920 × 1080':appId===8190?'1280 × 720':'3840 × 2160';
         verify(item.resolution===sourceSize&&item.native4k===(appId===379430||appId===241930),'Incorrect new game source resolution');
