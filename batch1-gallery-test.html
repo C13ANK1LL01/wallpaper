@@ -7,15 +7,25 @@
 <script>
 // Exercise the same injected script as the desktop app against a minimal
 // representation of the hosted gallery's public data and preview interfaces.
-const data=[{id:7,group:'Existing game',name:'Existing wallpaper'}];
+const data=[{id:7,group:'Existing game',name:'Existing wallpaper'},
+  {id:8,group:'Grand Theft Auto Locations',name:'City view'},
+  {id:9,group:'GTA V',name:'Los Santos'},
+  {id:10,group:'Call of Duty Campaigns',name:'Campaign'},
+  {id:11,group:'Multiplayer',name:'Map'},
+  {id:12,group:'Warzone & Zombies',name:'Zombies'},
+  {id:13,group:'Real world',name:'Landscape'}];
 const savedGroup=item=>item.id===7;
-const groups={Explore:()=>true,Saved:savedGroup};
+const groups={Explore:()=>true,'Grand Theft Auto':item=>/^(GTA|Grand Theft Auto)/.test(item.group),
+  'GTA V':item=>item.group==='GTA V',Campaigns:item=>item.group==='Call of Duty Campaigns',
+  Multiplayer:item=>item.group==='Multiplayer','Warzone & Zombies':item=>item.group==='Warzone & Zombies',
+  'Real world':item=>item.group==='Real world','Existing game':item=>item.group==='Existing game',Saved:savedGroup};
 let mode="Explore";
 let renderCalls=0,downloadCalls=0;
 const messages=[];
 window.chrome=window.chrome||{};
 window.chrome.webview={postMessage:message=>messages.push(message)};
 function render(){renderCalls++}
+function change(name){mode=name;render()}
 function preview(item){
   document.getElementById('detail').innerHTML='<img><p></p><button data-dl>Download</button>';
 }
@@ -82,11 +92,61 @@ async function download(item){downloadCalls++}
   }
   const library=document.getElementById('adSteamLibrary');
   verify(library,'Missing game library');
-  library.style.setProperty('width','184px','important');
-  for(const label of library.querySelectorAll('button span:last-child')){
-    const button=label.parentElement.getBoundingClientRect();
-    const text=label.getBoundingClientRect();
-    verify(text.top>=button.top && text.bottom<=button.bottom,'Overflowing library title '+label.textContent);
+  const button=name=>[...library.querySelectorAll('button[data-game]')].find(b=>b.dataset.game===name);
+  const toggle=name=>button(name).parentElement.querySelector('.adLibToggle');
+  const visible=b=>!!b&&b.getClientRects().length>0;
+  const search=library.querySelector('input');
+  function filter(value){search.value=value;search.dispatchEvent(new Event('input'))}
+  function matchFamily(key,match){
+    verify(typeof groups[key]==='function','Missing series filter '+key);
+    verify(data.every(item=>Boolean(groups[key](item))===match(item)),'Incorrect series contents '+key);
+  }
+  // Series tabs aggregate the existing collections without merging data or changing game IDs.
+  matchFamily('Batman',item=>/^(?:LEGO )?Batman[: ]?/.test(item.group));
+  matchFamily("Assassin's Creed — All games",item=>item.group.startsWith("Assassin's Creed"));
+  matchFamily("Assassin's Creed Valhalla — All collections",item=>item.group.startsWith("Assassin's Creed Valhalla"));
+  matchFamily('God of War — All games',item=>item.group.startsWith('God of War'));
+  matchFamily('Battlefield',item=>item.group.startsWith('Battlefield'));
+  matchFamily('Call of Duty',item=>['Call of Duty Campaigns','Multiplayer','Warzone & Zombies'].includes(item.group));
+  matchFamily('Movies',item=>item.group==='Minions');
+  verify(data.filter(groups["Assassin's Creed"]).every(item=>item.group==="Assassin's Creed"),'Original game filter changed');
+  verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
+  verify(groups['Grand Theft Auto'](data[1])&&groups['Grand Theft Auto'](data[2]),'GTA filter changed');
+  verify(groups['Real world'](data[6])&&!groups['Batman'](data[6]),'Non-game collection changed');
+  verify(Object.keys(groups).at(-1)==='Saved','Saved filter must be last');
+  for(const game of new Set(data.filter(item=>item.batchOne).map(item=>item.group))){
+    verify(button(game),'Missing original game navigation '+game);
+  }
+  verify(visible(button('Batman')),'Missing Batman tab');
+  button('Batman').click();
+  verify(mode==='Batman'&&button('Batman').getAttribute('aria-current')==='true','Series selection failed');
+  verify(visible(button('Batman: Arkham Knight'))&&toggle('Batman').getAttribute('aria-expanded')==='true','Series did not expand');
+  toggle('Batman').click();
+  verify(!visible(button('Batman: Arkham Knight'))&&mode==='Batman','Collapse changed selection');
+  filter('Arkham Knight');
+  verify(visible(button('Batman'))&&visible(button('Batman: Arkham Knight'))&&!visible(button('LEGO Batman')),'Series search did not reveal matching game');
+  button('Batman: Arkham Knight').click();
+  verify(mode==='Batman: Arkham Knight'&&button(mode).getAttribute('aria-current')==='true','Game selection failed');
+  filter("Wrath of the Druids");
+  verify(visible(button("Assassin's Creed — All games"))&&visible(button("Assassin's Creed Valhalla — All collections"))&&
+    visible(button("Assassin's Creed Valhalla: Wrath of the Druids"))&&!visible(button('Batman')),'Nested DLC search failed');
+  button("Assassin's Creed Valhalla: Wrath of the Druids").click();
+  verify(mode==="Assassin's Creed Valhalla: Wrath of the Druids",'DLC selection failed');
+  filter('');
+  verify(visible(button(mode)),'Clearing search hid selected DLC');
+  verify(visible(button('Movies'))&&!!button('Minions'),'Missing movie category');
+  // Expand every folder and test old and new labels against narrow sidebar bounds.
+  for(const fold of library.querySelectorAll('.adLibToggle')){
+    if(fold.getAttribute('aria-expanded')==='false')fold.click();
+  }
+  for(const width of [260,184,138]){
+    library.style.setProperty('width',width+'px','important');
+    for(const label of library.querySelectorAll('button[data-game] span:last-child')){
+      verify(visible(label),'Expanded folder hid '+label.textContent);
+      const bounds=label.parentElement.getBoundingClientRect();
+      const text=label.getBoundingClientRect();
+      verify(text.top>=bounds.top-1&&text.bottom<=bounds.bottom+1&&text.left>=bounds.left-1&&text.right<=bounds.right+1,'Overflowing library title '+label.textContent+' at '+width+'px');
+    }
   }
   for(const [game,appId] of Object.entries(expected)){
     const items=data.filter(groups[game]);

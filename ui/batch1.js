@@ -52,7 +52,7 @@ const explore=[...document.querySelectorAll('button')].find(b=>b.textContent.tri
 const original=explore?.parentElement;
 if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.trim()==='Grand Theft Auto')){
  const panel=document.createElement('aside');panel.id='adSteamLibrary';
- panel.innerHTML='<div class="adLibTitle">LIBRARY</div><input type="search" aria-label="Filter game library" placeholder="Find a game…"><div class="adLibList"></div>';
+ panel.innerHTML='<div class="adLibTitle">LIBRARY</div><input type="search" aria-label="Search library" placeholder="Find a game or series…"><div class="adLibList"></div>';
  const list=panel.querySelector('.adLibList'), search=panel.querySelector('input');
  const style=document.createElement('style');style.textContent=`
  #adSteamLibrary{position:fixed;left:12px;top:14px;bottom:14px;width:300px;z-index:20;display:flex;flex-direction:column;gap:10px;padding:12px;box-sizing:border-box;background:rgba(120,150,185,.10);backdrop-filter:blur(12px);border:1px solid rgba(190,215,255,.18);border-radius:9px;box-shadow:0 12px 35px #0004;color:inherit}
@@ -70,12 +70,174 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const grid=document.getElementById('grid');
  for(let el=grid;el&&el!==document.body;el=el.parentElement){if(el.contains(original)||el===grid)el.classList.add('adSteamContent');}
  for(let el=original.parentElement;el&&el!==document.body;el=el.parentElement)el.classList.add('adSteamContent');
- const fixed=['Grand Theft Auto','Campaigns','Multiplayer','Warzone & Zombies','Real world','Artwork','ZIP packs','References'];
- const names=[...new Set([...fixed.filter(n=>n==='Saved'||n==='Explore'||typeof groups[n]==='function'),...Object.keys(groups).filter(n=>n!=='Explore'&&n!=='Saved'&&!fixed.includes(n)&&typeof groups[n]==='function').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))])];
- function refresh(){for(const b of list.children)b.setAttribute('aria-current',String(b.dataset.game===mode));}
- for(const name of names){const b=document.createElement('button');b.dataset.game=name;const label=document.createElement('span');label.textContent=name;b.append(label);b.title=name;b.onclick=()=>{openCollection(name)};list.append(b);const shot=data.find(x=>x.group===name&&x.thumb);const appId=({'Atomic Heart':668580,'GTA V':271590,'S.T.A.L.K.E.R. 2':1643320})[name];if(appId){const img=document.createElement('img');img.src='https://cdn.cloudflare.steamstatic.com/steam/apps/'+appId+'/capsule_184x69.jpg';img.alt='';img.style.cssText='width:25px;height:25px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:9px';img.onerror=()=>{img.remove();const icon=document.createElement('span');icon.textContent=name==='Atomic Heart'?'⚛':name==='GTA V'?'V':'S2';icon.style.cssText='display:inline-block;width:25px;margin-right:9px;text-align:center';b.prepend(icon)};b.prepend(img)}else if(shot&&/^https?:\/\//i.test(shot.thumb)){const img=document.createElement('img');img.src=shot.thumb;img.alt='';img.loading='lazy';img.style.cssText='width:25px;height:25px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:9px';b.prepend(img)}}
- search.oninput=()=>{for(const b of list.children)b.hidden=!b.textContent.toLowerCase().includes(search.value.toLowerCase());for(const b of list.children)b.style.display=b.hidden?'none':''};
- refresh();
+ // Group the existing filters into series without changing any wallpaper, ID, or saved item.
+ const utilities=['Real world','Artwork','ZIP packs','References'];
+ const originalFilters=new Map(Object.entries(groups).filter(([name,match])=>
+   typeof match==='function'&&!['Explore','Saved',...utilities].includes(name)));
+ const seriesRules=[
+   ["Assassin's Creed",/^Assassin['’]s Creed(?:\s|$)/i],
+   ['Batman',/^(?:LEGO )?Batman(?:[:\s]|$)/i],
+   ['Battlefield',/^Battlefield(?:\s|$)/i],
+   ['Call of Duty',/^(?:Call of Duty(?:[:\s]|$)|Campaigns$|Multiplayer$|Warzone & Zombies$)/i],
+   ['DOOM',/^DOOM(?:[:\s]|$)/i],
+   ['Dying Light',/^Dying Light(?:[:\s]|$)/i],
+   ['Far Cry',/^Far Cry(?:\s|$)/i],
+   ['Ghost Recon',/^(?:Tom Clancy['’]s )?Ghost Recon(?:[:\s]|$)/i],
+   ['Ghost series',/^Ghost of (?:Tsushima|Yotei|Yōtei)(?:[:\s]|$)/i],
+   ['God of War',/^God of War(?:[:\s]|$)/i],
+   ['Grand Theft Auto',/^(?:Grand Theft Auto|GTA)(?:[:\s]|$)/i],
+   ['Mafia',/^Mafia(?:[:\s]|$)/i],
+   ['Metro',/^Metro(?:[:\s]|$)/i],
+   ['Movies',/^(?:Minions|Despicable Me)(?:[:\s]|$)/i],
+   ['Red Dead Redemption',/^Red Dead Redemption(?:[:\s]|$)/i],
+   ['Resident Evil',/^Resident Evil(?:[:\s]|$)/i],
+   ['The Last of Us',/^The Last of Us(?:[:\s]|$)/i],
+   ['Tomb Raider',/^(?:(?:Rise|Shadow) of the )?Tomb Raider(?:[:\s]|$)/i],
+   ['Truck Simulator',/^(?:American|Euro) Truck Simulator(?:\s|$)/i],
+   ['Watch Dogs',/^Watch Dogs(?:[:\s]|$)/i]
+ ];
+ const titleOrder=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
+ const families=new Map(),standalone=[];
+ for(const name of originalFilters.keys()){
+   const rule=seriesRules.find(([,pattern])=>pattern.test(name));
+   if(!rule){standalone.push(name);continue}
+   if(!families.has(rule[0]))families.set(rule[0],[]);
+   families.get(rule[0]).push(name);
+ }
+ const entry=(key,label=key,children=[])=>({key,label,children});
+ const savedFilter=groups.Saved;
+ delete groups.Saved; // The hosted navigation expects Saved to remain last.
+ function addAggregate(title,members,suffix){
+   let key=title;
+   if(Object.hasOwn(groups,key))key=title+' — '+suffix;
+   let index=2;
+   while(Object.hasOwn(groups,key))key=title+' — '+suffix+' ('+(index++)+')';
+   const filters=members.map(name=>originalFilters.get(name));
+   groups[key]=item=>filters.some(match=>match(item));
+   return key;
+ }
+ function assassinEntries(members){
+   const ancestor=new Map();
+   for(const name of members){
+     let parent=members.filter(base=>base!==name&&(name.startsWith(base+': ')||name.startsWith(base+' - ')))
+       .sort((a,b)=>b.length-a.length)[0];
+     // The original III DLCs are part of the remastered collection's family.
+     if(name.startsWith("Assassin's Creed III: ")&&members.includes("Assassin's Creed III Remastered"))
+       parent="Assassin's Creed III Remastered";
+     if(parent)ancestor.set(name,parent);
+   }
+   const short=name=>name==="Assassin's Creed"?'Original game':name.replace(/^Assassin['’]s Creed\s+/i,'');
+   const make=name=>{
+     const children=members.filter(child=>ancestor.get(child)===name).sort(titleOrder);
+     if(!children.length)return entry(name,short(name));
+     const key=addAggregate(name,[name,...children],'All collections');
+     const childLabel=child=>child.startsWith(name)?child.slice(name.length).replace(/^[:\s-]+/,''):
+       child.replace(/^Assassin's Creed III:\s*/,'');
+     return entry(key,short(name),[entry(name,'Base game'),...children.map(child=>entry(child,childLabel(child)))]);
+   };
+   return members.filter(name=>!ancestor.has(name)).sort(titleOrder).map(make);
+ }
+ const gameEntries=standalone.map(name=>entry(name));
+ for(const [family,members] of families){
+   members.sort(titleOrder);
+   // GTA already has a comprehensive filter with its own game selector.
+   if(family==='Grand Theft Auto'&&members.includes(family)){
+     gameEntries.push(entry(family,family,members.filter(name=>name!==family).map(name=>entry(name))));
+   }else if(members.length===1&&family!=='Movies'){
+     gameEntries.push(entry(members[0]));
+   }else{
+     const children=family==="Assassin's Creed"?assassinEntries(members):members.map(name=>entry(name));
+     gameEntries.push(entry(addAggregate(family,members,'All games'),family,children));
+   }
+ }
+ if(savedFilter)groups.Saved=savedFilter;
+ gameEntries.sort((a,b)=>titleOrder(a.label,b.label));
+ // Non-game tools remain independent, and the movie collection gets its own folder.
+ const tree=[...gameEntries.filter(node=>node.label!=='Movies'),
+   ...gameEntries.filter(node=>node.label==='Movies'),
+   ...utilities.filter(name=>typeof groups[name]==='function').map(name=>entry(name))];
+ const expanded=new Set(),searchClosed=new Set(),libraryButtons=new Map();
+ const expandedKey='afterdark.library.expanded.v2';
+ try{
+   const saved=JSON.parse(localStorage.getItem(expandedKey)||'[]');
+   if(Array.isArray(saved))for(const key of saved)if(typeof key==='string')expanded.add(key);
+ }catch{}
+ function persistExpanded(){try{localStorage.setItem(expandedKey,JSON.stringify([...expanded]))}catch{}}
+ const normalize=value=>String(value).toLowerCase().replace(/’/g,"'").trim();
+ function query(){return normalize(search.value)}
+ function refresh(){
+   for(const [key,button] of libraryButtons)button.setAttribute('aria-current',String(key===mode&&!document.body.classList.contains('adIdle')));
+ }
+ function displayTree(){
+   const term=query();
+   function visit(node,matchingAncestor=false){
+     const own=!term||normalize(node.label+' '+node.key).includes(term);
+     const childVisible=node.children.map(child=>visit(child,matchingAncestor||own)).some(Boolean);
+     const visible=own||matchingAncestor||childVisible;
+     node.element.hidden=!visible;
+     if(node.children.length){
+       const open=term?!searchClosed.has(node.key):expanded.has(node.key);
+       node.branch.hidden=!open;
+       node.toggle.textContent=open?'▾':'▸';
+       node.toggle.setAttribute('aria-expanded',String(open));
+       node.toggle.setAttribute('aria-label',(open?'Collapse ':'Expand ')+node.label);
+     }
+     return visible;
+   }
+   for(const node of tree)visit(node);
+ }
+ function selectNode(node,ancestors){
+   for(const parent of [...ancestors,...(node.children.length?[node]:[])]){
+     expanded.add(parent.key);searchClosed.delete(parent.key);
+   }
+   persistExpanded();displayTree();openCollection(node.key);
+ }
+ function decorate(button,node){
+   const appId=({'Atomic Heart':668580,'GTA V':271590,'S.T.A.L.K.E.R. 2':1643320})[node.key];
+   const match=groups[node.key];
+   const shot=data.find(x=>x.group===node.key&&x.thumb)||data.find(x=>x.thumb&&match(x));
+   if(!appId&&!shot?.thumb?.startsWith('https://'))return;
+   const img=document.createElement('img');img.alt='';img.loading='lazy';
+   img.src=appId?'https://cdn.cloudflare.steamstatic.com/steam/apps/'+appId+'/capsule_184x69.jpg':shot.thumb;
+   img.style.cssText='width:25px;height:25px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:9px';
+   img.onerror=()=>{
+     img.remove();
+     if(appId){const icon=document.createElement('span');icon.textContent=node.key==='Atomic Heart'?'⚛':node.key==='GTA V'?'V':'S2';icon.style.cssText='display:inline-block;width:25px;text-align:center';button.prepend(icon)}
+   };
+   button.prepend(img);
+ }
+ let branchIndex=0;
+ function appendNode(node,target,ancestors=[]){
+   const holder=document.createElement('div');holder.className='adLibNode';node.element=holder;
+   const row=document.createElement('div');row.className='adLibRow'+(node.children.length?' adLibFolder':'');holder.append(row);
+   const b=document.createElement('button');b.type='button';b.dataset.game=node.key;
+   b.title=node.key;b.setAttribute('aria-label',node.key);
+   const label=document.createElement('span');label.textContent=node.label;b.append(label);
+   b.onclick=()=>selectNode(node,ancestors);row.append(b);libraryButtons.set(node.key,b);
+   // A thumbnail per top-level collection keeps deeply nested titles legible.
+   if(!ancestors.length||ancestors.length===1)decorate(b,node);
+   if(node.children.length){
+     const toggle=document.createElement('button');toggle.type='button';toggle.className='adLibToggle';
+     const branch=document.createElement('div');branch.className='adLibChildren';branch.id='adLibBranch'+(++branchIndex);
+     node.toggle=toggle;node.branch=branch;
+     toggle.setAttribute('aria-controls',branch.id);
+     toggle.onclick=()=>{
+       if(query()){
+         if(searchClosed.has(node.key))searchClosed.delete(node.key);else searchClosed.add(node.key);
+       }else{
+         if(expanded.has(node.key))expanded.delete(node.key);else expanded.add(node.key);
+         persistExpanded();
+       }
+       displayTree();
+     };
+     row.append(toggle);holder.append(branch);
+     for(const child of node.children)appendNode(child,branch,[...ancestors,node]);
+   }
+   target.append(holder);
+ }
+ for(const node of tree)appendNode(node,list);
+ search.oninput=()=>{searchClosed.clear();displayTree()};
+ displayTree();refresh();
  const rail=document.createElement('nav');rail.id='adCinemaRail';
  const toolbar=document.createElement('nav');toolbar.id='adCinemaTabs';
  const backdrop=document.createElement('div');backdrop.id='adCinemaBackdrop';document.body.prepend(backdrop);
@@ -113,7 +275,6 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  preview=item=>{galleryPreview(item);const detail=document.getElementById('detail');if(!detail)return;detail.querySelector('#adUseBackground')?.remove();const b=document.createElement('button');b.id='adUseBackground';b.textContent='Set as app background';b.onclick=()=>{const u=bgUrl(item);if(/^https:\/\//i.test(u)){setBackground(u);b.textContent='Background selected'}};detail.append(b)};
  action('Change background','Change background',()=>{const d=document.createElement('dialog');d.style.cssText='color:white;background:#182331;border:1px solid #ffffff44;border-radius:14px;padding:20px;max-width:90vw';const title=document.createElement('h3');title.textContent='App background';d.append(title);const filter=document.createElement('input');filter.placeholder='Search wallpapers';d.append(filter);const game=document.createElement('select');game.setAttribute('aria-label','Game collection');for(const name of ['All games',...new Set(data.filter(x=>bgUrl(x)).map(x=>x.group).filter(Boolean).sort((a,b)=>a.localeCompare(b)))]){const o=document.createElement('option');o.value=name;o.textContent=name;game.append(o)}d.append(game);const choices=document.createElement('select');choices.size=8;choices.style.cssText='display:block;width:100%;margin:12px 0';d.append(choices);function fill(){choices.replaceChildren();for(const item of data.filter(x=>bgUrl(x)&&(game.value==='All games'||x.group===game.value)&&String(x.group+' '+x.name).toLowerCase().includes(filter.value.toLowerCase()))){const o=document.createElement('option');o.value=bgUrl(item);o.textContent=item.group+' — '+item.name;choices.append(o)}}filter.oninput=fill;game.onchange=fill;fill();action('Apply','Apply',()=>{if(choices.value)setBackground(choices.value);d.close()},d);action('Follow game','Follow game',()=>{setBackground('');d.close()},d);action('Cancel','Cancel',()=>d.close(),d);d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal()},toolbar);
  const header=document.querySelector('header');if(header){for(const input of header.querySelectorAll('input')){if((input.placeholder||'').trim().toLowerCase()==='search games, maps and locations'){const wrapper=input.closest('label,.search,.searchbox,.search-box,.search-wrap');const target=wrapper&&header.contains(wrapper)&&wrapper.querySelectorAll('input,button,select').length===1?wrapper:input;target.style.setProperty('display','none','important');}}}if(header){header.after(toolbar);header.classList.add('adPolishedHeader');for(const b of header.querySelectorAll('button'))if(/^(♡|♥)?\s*Saved$/i.test(b.textContent.trim()))b.style.display='none';}else document.body.prepend(toolbar);
- list.addEventListener('click',()=>{cinema();refresh()});
  const cinematicStyle=document.createElement('style');cinematicStyle.textContent=`
  #adCinemaBackdrop{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;pointer-events:none}
  body{isolation:isolate;background-color:#101620!important}
@@ -154,6 +315,19 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adSteamLibrary button{display:flex;align-items:center;gap:9px;flex-shrink:0;min-height:42px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
  #adSteamLibrary button span{min-width:0;flex:1}#adSteamLibrary button span:not(:last-child){flex:0 0 25px}#adSteamLibrary button img{flex:0 0 25px;margin:0!important}
  #adSteamLibrary button[hidden]{display:none!important}
+ #adSteamLibrary .adLibNode{min-width:0;flex-shrink:0}
+ #adSteamLibrary .adLibRow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;align-items:center}
+ #adSteamLibrary .adLibRow.adLibFolder{grid-template-columns:minmax(0,1fr) 26px}
+ #adSteamLibrary .adLibRow>button{min-width:0;width:100%;box-sizing:border-box}
+ #adSteamLibrary .adLibFolder>button[data-game]{font-weight:650}
+ #adSteamLibrary .adLibToggle{width:26px;min-height:36px;padding:0;justify-content:center;text-align:center;font-size:18px;line-height:1;border:1px solid #ffffff17;color:inherit}
+ #adSteamLibrary .adLibToggle[aria-expanded=true]{color:#ff6478}
+ #adSteamLibrary .adLibChildren{display:flex;flex-direction:column;gap:2px;margin-left:8px;padding-left:6px;border-left:1px solid #ffffff22;min-width:0}
+ #adSteamLibrary .adLibChildren button[data-game]{font-size:13px;font-weight:400;padding:7px 6px;min-height:34px}
+ #adSteamLibrary .adLibNode[hidden],#adSteamLibrary .adLibChildren[hidden]{display:none!important}
+ @media(max-width:1100px){#adSteamLibrary .adLibChildren img{display:none!important}#adSteamLibrary .adLibChildren{margin-left:4px;padding-left:5px}}
+ @media(max-width:620px){#adSteamLibrary .adLibRow.adLibFolder{grid-template-columns:minmax(0,1fr) 22px}#adSteamLibrary .adLibToggle{width:22px}#adSteamLibrary .adLibChildren{margin-left:3px;padding-left:4px}}
+
  #adCinemaTabs,header{flex-wrap:wrap;min-width:0;gap:8px}header>*{min-width:0;max-width:100%}header input{min-width:0!important;max-width:100%}
  #adCinemaTabs button{padding:10px 14px;white-space:normal}
  #adSteamLibrary,#adCinemaRail{background:linear-gradient(155deg,#11131bd9,#08090cba);border-color:#ff334f44;box-shadow:0 8px 32px #0008}
@@ -174,7 +348,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adCinemaTabs button{font-size:13px;padding:8px 14px;border-radius:8px;background:#ffffff0b;border:1px solid #ffffff22}
  #adCinemaTabs button:hover{background:#a9002333;border-color:#ff334f}
  @media(max-width:900px){.adPolishedHeader{flex-wrap:wrap;justify-content:flex-start}.adPolishedHeader>*{max-width:100%!important}#adCinemaTabs{justify-content:flex-start;padding:8px!important}}
- `;document.head.append(cinematicStyle);const idleHidden=new Set();if(gallery){for(let el=gallery;el&&el!==document.body;el=el.parentElement){if(el===gallery||el===collectionHeading)idleHidden.add(el);for(const sibling of el.parentElement?.children||[]){if(sibling===welcome||sibling===collectionHeading||sibling.contains(gallery)||sibling.contains(panel)||sibling.contains(toolbar)||sibling.contains(rail)||sibling.matches('header,script,style,#adCinemaBackdrop'))continue;if(sibling.querySelector('select')&&sibling.textContent.includes('All collections'))idleHidden.add(sibling);}}}idleHidden.add(collectionHeading);for(const el of idleHidden)el.hidden=true;document.body.classList.add('adIdle');cinema();for(const b of list.children)b.setAttribute('aria-current','false');nextSlide();slideTimer=setInterval(nextSlide,15000);
+ `;document.head.append(cinematicStyle);const idleHidden=new Set();if(gallery){for(let el=gallery;el&&el!==document.body;el=el.parentElement){if(el===gallery||el===collectionHeading)idleHidden.add(el);for(const sibling of el.parentElement?.children||[]){if(sibling===welcome||sibling===collectionHeading||sibling.contains(gallery)||sibling.contains(panel)||sibling.contains(toolbar)||sibling.contains(rail)||sibling.matches('header,script,style,#adCinemaBackdrop'))continue;if(sibling.querySelector('select')&&sibling.textContent.includes('All collections'))idleHidden.add(sibling);}}}idleHidden.add(collectionHeading);for(const el of idleHidden)el.hidden=true;document.body.classList.add('adIdle');cinema();refresh();nextSlide();slideTimer=setInterval(nextSlide,15000);
  const fitShowcase=()=>{if(!document.body.classList.contains('adIdle'))return;const top=welcome.getBoundingClientRect().top+window.scrollY;welcome.style.minHeight='0';welcome.style.height=Math.max(220,window.innerHeight-top-12)+'px';};window.addEventListener('resize',fitShowcase);new ResizeObserver(fitShowcase).observe(document.body);requestAnimationFrame(fitShowcase);
  if(window.chrome?.webview && header && document.getElementById('adLook')){
    const look=document.getElementById('adLook');
