@@ -10,3 +10,13 @@ The JSON manifest contains remote originals, preview URLs, source dimensions and
 - Valhalla – The Forgotten Saga — [Ubisoft game mode overview](https://www.ubisoft.com/en-us/game/assassins-creed/news/7riT3XVJepFemgLwkocSIV/new-free-game-mode-assassins-creed-valhalla-forgotten-saga) and [Ubisoft-credited screenshot in the GamesRadar preview](https://www.gamesradar.com/assassins-creed-valhalla-forgotten-saga-is-a-new-roguelite-mode-and-it-made-me-hide-in-a-bale-of-hay/).
 
 All 20 entries are sourced from the respective expansions or their promotional material. Fourteen originals have at least 3840 × 2160 pixels and six are 1920 × 1080. The renderer preserves the source aspect ratio and applies the existing subtle color adjustment.
+
+## v1.1.130 DLC sources
+
+- Brotherhood – The Da Vinci Disappearance — Ubisoft promotional screenshots from [the announcement](https://www.gematsu.com/2011/02/assassins-creed-brotherhood-the-da-vinci-disappearance-dlc-announced), [February screenshots](https://www.gematsu.com/2011/02/new-assassins-creed-brotherhood-the-da-vinci-disappearance-screens), and [the release announcement](https://www.gematsu.com/2011/03/assassins-creed-brotherhood-the-da-vinci-disappearance-dlc-releases-today), as archived by Gematsu.
+- Odyssey – Those Who Are Treasured and Valhalla – A Fated Encounter — [Ubisoft's Crossover Stories art team showcase](https://magazine.artstation.com/2021/12/ubisoft-assassins-creed-crossover-stories-art-blast/). Original artist/publisher credits remain visible.
+- Valhalla – Tombs of the Fallen — Ubisoft's [Tombs of the Fallen](https://www.ubisoft.com/en-gb/game/assassins-creed/news/3fJmqB0HoXVk8bvUf7ysW) and [Tombs of the Fallen Pack 2](https://www.ubisoft.com/en-gb/game/assassins-creed/news/1XLLvTpXJvqDjvMgRgjTPZ) promotional images, and Gamer Guides' [Boudicca's Tomb](https://www.gamerguides.com/assassins-creed-valhalla/guide/tombs-of-the-fallen/tombs-of-the-fallen-locations/boudicca-tomb) and [Venutius's Tomb](https://www.gamerguides.com/assassins-creed-valhalla/guide/tombs-of-the-fallen/tombs-of-the-fallen-locations/venutius-tomb) in-game screenshots.
+
+The five Brotherhood originals are 1280 × 720, the ten Crossover Stories originals are 1920 × 1080, and the five Tombs originals are three 960 × 540 promotional frames and two 2560 × 1440 guide captures. The existing renderer upscales all to 3840 × 2160 with the subtle grade; it preserves the original scenes and credits.
+
+The Da Vinci archive has two observed byte encodings per approved image. Both exact SHA-256 digests are pinned; the original dimensions must still match, and all other bytes are rejected.

@@ -19,6 +19,7 @@ partial class Gallery {
     public string thumb {get;set;}
     public string url {get;set;}
     public string sha256 {get;set;}
+    public string alternateSha256 {get;set;}
     public int width {get;set;}
     public int height {get;set;}
   }
@@ -28,7 +29,9 @@ partial class Gallery {
     var path=Path.Combine(root,"ui","batch1.json");
     var rows=new JavaScriptSerializer().Deserialize<List<BatchOneShot>>(File.ReadAllText(path));
     if(rows==null||rows.Count==0||rows.Any(x=>x.id>=0||String.IsNullOrWhiteSpace(x.sha256)||x.sha256.Length!=64||
-      !TrustedBatchUrl(x.url)||x.width<960||x.height<540))
+      !TrustedBatchUrl(x.url)||(!String.IsNullOrEmpty(x.alternateSha256)&&
+       (!Regex.IsMatch(x.alternateSha256,@"^[a-f0-9]{64}$")||!x.url.StartsWith("https://www.gematsu.com/",StringComparison.Ordinal)))||
+      x.width<960||x.height<540))
       throw new InvalidDataException("Invalid Batch 1 screenshot manifest.");
     batchOne=rows;
     return batchOne;
@@ -43,6 +46,12 @@ partial class Gallery {
       return Regex.IsMatch(uri.AbsolutePath,@"^/igdb/image/upload/t_original/[a-z0-9]+\.png$");
     if(host=="cdn.mos.cms.futurecdn.net")
       return uri.AbsolutePath=="/3fWeTihSFwiVcZoXWaz8K9.jpg";
+    if(host=="www.gematsu.com")
+      return Regex.IsMatch(uri.AbsolutePath,@"^/wp-content/uploads/2011/(02|03)/zp-[0-9]+_Assassins-Creed-Brotherhood_2011_[0-9-]+_[0-9]+\.jpg$");
+    if(host=="cdn.artstation.com")
+      return Regex.IsMatch(uri.AbsolutePath,@"^/magazine/uploads/2021/12/[a-z0-9_.-]+\.jpg$");
+    if(host=="www.gamerguides.com")
+      return Regex.IsMatch(uri.AbsolutePath,@"^/assets/media/17/215/ACValhalla_(Boudicca|Venutius)_Tomb_Chapter\.jpg$");
     if(host=="gmedia.playstation.com")return uri.AbsolutePath.StartsWith("/is/image/SIEPDC/",StringComparison.Ordinal);
     if(host=="website-files.com"||host.EndsWith(".website-files.com",StringComparison.Ordinal)||host=="webflow.com"||host.EndsWith(".webflow.com",StringComparison.Ordinal))return true;
     return new[]{"shared.akamai.steamstatic.com","cdn.akamai.steamstatic.com","cdn.cloudflare.steamstatic.com","shared.fastly.steamstatic.com"}.Contains(host)&&
@@ -66,7 +75,8 @@ partial class Gallery {
           byte[] original=Fetch(shot.url,33554432);
           using(var sha=SHA256.Create()){
             string digest=BitConverter.ToString(sha.ComputeHash(original)).Replace("-","");
-            if(!String.Equals(digest,shot.sha256,StringComparison.OrdinalIgnoreCase))
+            if(!String.Equals(digest,shot.sha256,StringComparison.OrdinalIgnoreCase)&&
+                !String.Equals(digest,shot.alternateSha256,StringComparison.OrdinalIgnoreCase))
               throw new InvalidDataException("The original screenshot has changed.");
           }
           return original;
