@@ -998,5 +998,205 @@
     "sha256": "a336f9ad0b4f2a03dea99459f9517dacabb261862252c9ea3bf820a33f6a82ca",
     "width": 1280,
     "height": 720
+  },
+  {
+    "id": -20188101,
+    "game": "Assassin's Creed Revelations: Mediterranean Traveler Map Pack",
+    "name": "Carpet Market",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_b9be5ba21e2ff8eea59f1c2f82c813daa3c9ec12.jpg?t=1698438321",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_b9be5ba21e2ff8eea59f1c2f82c813daa3c9ec12.600x338.jpg?t=1698438321",
+    "sha256": "2e5c1115931908bfc5749e9e2816ba9fe2c6bac158ffeb3c442fa67d84fc949e",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20188102,
+    "game": "Assassin's Creed Revelations: Mediterranean Traveler Map Pack",
+    "name": "Golden Dome",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_0a9f5a21881c6e3fbf08c0f0704bc98faa61fc44.jpg?t=1698438321",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_0a9f5a21881c6e3fbf08c0f0704bc98faa61fc44.600x338.jpg?t=1698438321",
+    "sha256": "c3645c075ec4f9ed8a86d97bc0a80e9c1823b49fd0310594aa504f65590772f9",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20188103,
+    "game": "Assassin's Creed Revelations: Mediterranean Traveler Map Pack",
+    "name": "Hilltop Fortress",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_a62872cb2c145a61cf1c492777383f50ccde345f.jpg?t=1698438321",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_a62872cb2c145a61cf1c492777383f50ccde345f.600x338.jpg?t=1698438321",
+    "sha256": "05105b246cef05a2b589e5995e689c44a3734d6c766c430f679a88f4d015b9fc",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20188104,
+    "game": "Assassin's Creed Revelations: Mediterranean Traveler Map Pack",
+    "name": "Lanterns at Dusk",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_0f8762167e410e961aba485518a3f7cff9079a51.jpg?t=1698438321",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_0f8762167e410e961aba485518a3f7cff9079a51.600x338.jpg?t=1698438321",
+    "sha256": "f5991070dc1ea88f5d1d0cbd46c5929f3586bb09225d2a5d67529cc2c05e7275",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20188105,
+    "game": "Assassin's Creed Revelations: Mediterranean Traveler Map Pack",
+    "name": "Moonlit Rooftops",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_6051f23f38ec4ae0a6b52352d39601df92c65385.jpg?t=1698438321",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201881/ss_6051f23f38ec4ae0a6b52352d39601df92c65385.600x338.jpg?t=1698438321",
+    "sha256": "92ba1c8369e7647e1af06c5c7e71168769edccb54a5c24c3b99442705fa21634",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20188201,
+    "game": "Assassin's Creed Revelations: The Lost Archive",
+    "name": "Beyond the Pillars",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_82ce6c23102fac83ff4c159ddd10c2a66621bff7.jpg?t=1736966223",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_82ce6c23102fac83ff4c159ddd10c2a66621bff7.600x338.jpg?t=1736966223",
+    "sha256": "d76d912358d42767a3ca04664acd6c5a8b238984039328e2d90b25ccf905c4f8",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20188202,
+    "game": "Assassin's Creed Revelations: The Lost Archive",
+    "name": "Crimson Passage",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_30c11144305661266e93dfbcb1b305e3ebc18437.jpg?t=1736966223",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_30c11144305661266e93dfbcb1b305e3ebc18437.600x338.jpg?t=1736966223",
+    "sha256": "2eafc14c7e7c171edbd94a7c6345b528bf44191d0f8a1a2a607706ae0cbb743c",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20188203,
+    "game": "Assassin's Creed Revelations: The Lost Archive",
+    "name": "Cypress Garden",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_ce881949d068e2fd8c71668d7bd18613e420447e.jpg?t=1736966223",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_ce881949d068e2fd8c71668d7bd18613e420447e.600x338.jpg?t=1736966223",
+    "sha256": "defca07cf78f05a2170af80c386fae9b46bd5436e7987485cc5313d1fa21f6c8",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20188204,
+    "game": "Assassin's Creed Revelations: The Lost Archive",
+    "name": "Empty Chairs",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_d2bf304a56b5dfa23109151e5a56b4d5a36b8cfa.jpg?t=1736966223",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_d2bf304a56b5dfa23109151e5a56b4d5a36b8cfa.600x338.jpg?t=1736966223",
+    "sha256": "d6b7412523fe4945c1497223d44beef6d7b3a7580941df466576c4b4e2872ae1",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20188205,
+    "game": "Assassin's Creed Revelations: The Lost Archive",
+    "name": "Tower of Light",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_438119e9cf811e3c50f714905cec4b06452f5902.jpg?t=1736966223",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201882/ss_438119e9cf811e3c50f714905cec4b06452f5902.600x338.jpg?t=1736966223",
+    "sha256": "8e3edffe5562581cab61f3e99adac78b53413e7cddad3a5a70804ae73417a5d5",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20849101,
+    "game": "Assassin's Creed III: The Hidden Secrets Pack",
+    "name": "Above the Ravine",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_05e9ad8ede2f3822e3a1586d34e5f537a83378d6.jpg?t=1682458968",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_05e9ad8ede2f3822e3a1586d34e5f537a83378d6.600x338.jpg?t=1682458968",
+    "sha256": "fa9799ae2fc47e911fdf8aeee8638d01eea10173fda9b3547ec1612241a0ea23",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -20849102,
+    "game": "Assassin's Creed III: The Hidden Secrets Pack",
+    "name": "Battle at Sea",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_a78252ccc7744a15725c6cebfd3f50f4da932f7a.jpg?t=1682458968",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_a78252ccc7744a15725c6cebfd3f50f4da932f7a.600x338.jpg?t=1682458968",
+    "sha256": "667e6eeafc719415e49131c2b67666ca9293be6ad564a748ef39901978953c0d",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -20849103,
+    "game": "Assassin's Creed III: The Hidden Secrets Pack",
+    "name": "Forest Sentinel",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_426f31834a5d10716786bf9ff8ead7de6a3d4ca2.jpg?t=1682458968",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_426f31834a5d10716786bf9ff8ead7de6a3d4ca2.600x338.jpg?t=1682458968",
+    "sha256": "51148cdee346e7795a8c4ee028e9b27855cbf64fcf7e0fb2ff49b1b8f86edfb3",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -20849104,
+    "game": "Assassin's Creed III: The Hidden Secrets Pack",
+    "name": "Frozen Passage",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_1726a429daacf53a3fecc985aafcd0f746d5d0a9.jpg?t=1682458968",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_1726a429daacf53a3fecc985aafcd0f746d5d0a9.600x338.jpg?t=1682458968",
+    "sha256": "e95d317651a1afa767cb7d01802de403489dd7f12a016f1ce940dafe77ce561b",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -20849105,
+    "game": "Assassin's Creed III: The Hidden Secrets Pack",
+    "name": "Ruins in the Mist",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_edd79683add75a981c5183bfd0747b3bea333dc3.jpg?t=1682458968",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208491/ss_edd79683add75a981c5183bfd0747b3bea333dc3.600x338.jpg?t=1682458968",
+    "sha256": "a490d668def000899593bcb6c745896a5397b4732c4c365a2f68662455d8f25b",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -22712901,
+    "game": "Assassin's Creed III: The Battle Hardened Pack",
+    "name": "Leap from the Chimney",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_a5af6944ab6ad22e29dfd9fa3f6810546456c3fc.jpg?t=1682459022",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_a5af6944ab6ad22e29dfd9fa3f6810546456c3fc.600x338.jpg?t=1682459022",
+    "sha256": "faafd13ccef9eb5712db76d7dc84b7e97411a5dec859fd641d3c82b03a00dca1",
+    "width": 2500,
+    "height": 1406
+  },
+  {
+    "id": -22712902,
+    "game": "Assassin's Creed III: The Battle Hardened Pack",
+    "name": "Rooftop Watch",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_e53609266056626478e40173a4c3105dfff1169a.jpg?t=1682459022",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_e53609266056626478e40173a4c3105dfff1169a.600x338.jpg?t=1682459022",
+    "sha256": "607e63cadc5ff1a31c858b132af74f54073e63c96f434c48b8c17ff3e650d4bf",
+    "width": 2500,
+    "height": 1406
+  },
+  {
+    "id": -22712903,
+    "game": "Assassin's Creed III: The Battle Hardened Pack",
+    "name": "Town Square Clash",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_2ff297e3d63ed384d61dbb7828654ebd1d1fcd90.jpg?t=1682459022",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_2ff297e3d63ed384d61dbb7828654ebd1d1fcd90.600x338.jpg?t=1682459022",
+    "sha256": "bf4aab7e75744bf54cfda758e0c4e1d85ea4904edd58f542d750bca0db1099f7",
+    "width": 2500,
+    "height": 1406
+  },
+  {
+    "id": -22712904,
+    "game": "Assassin's Creed III: The Battle Hardened Pack",
+    "name": "Tropical Pursuit",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_039b23066ddf971316d1423afc2f679746981168.jpg?t=1682459022",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_039b23066ddf971316d1423afc2f679746981168.600x338.jpg?t=1682459022",
+    "sha256": "f9728f90bf862893315b25a3ab8abf768cb85a4f7a7e3814f4d4905c0d180d1b",
+    "width": 2500,
+    "height": 1406
+  },
+  {
+    "id": -22712905,
+    "game": "Assassin's Creed III: The Battle Hardened Pack",
+    "name": "Twilight Ambush",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_3e7739d13af8b79044f4634e542dbff938887cc3.jpg?t=1682459022",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227129/ss_3e7739d13af8b79044f4634e542dbff938887cc3.600x338.jpg?t=1682459022",
+    "sha256": "fdd6b655dec6d48568f0df2f9b56ce603b4ea936be5c1615a3a4373c221aa9c4",
+    "width": 2500,
+    "height": 1406
   }
 ]
