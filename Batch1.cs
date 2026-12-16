@@ -19,6 +19,7 @@ partial class Gallery {
     public string thumb {get;set;}
     public string url {get;set;}
     public string sha256 {get;set;}
+    public string alternateSha256 {get;set;}
     public int width {get;set;}
     public int height {get;set;}
   }
@@ -28,7 +29,9 @@ partial class Gallery {
     var path=Path.Combine(root,"ui","batch1.json");
     var rows=new JavaScriptSerializer().Deserialize<List<BatchOneShot>>(File.ReadAllText(path));
     if(rows==null||rows.Count==0||rows.Any(x=>x.id>=0||String.IsNullOrWhiteSpace(x.sha256)||x.sha256.Length!=64||
-      !TrustedBatchUrl(x.url)||x.width<960||x.height<540))
+      !TrustedBatchUrl(x.url)||(!String.IsNullOrEmpty(x.alternateSha256)&&
+       (!Regex.IsMatch(x.alternateSha256,@"^[a-f0-9]{64}$")||!x.url.StartsWith("https://www.gematsu.com/",StringComparison.Ordinal)))||
+      x.width<960||x.height<540))
       throw new InvalidDataException("Invalid Batch 1 screenshot manifest.");
     batchOne=rows;
     return batchOne;
@@ -72,7 +75,8 @@ partial class Gallery {
           byte[] original=Fetch(shot.url,33554432);
           using(var sha=SHA256.Create()){
             string digest=BitConverter.ToString(sha.ComputeHash(original)).Replace("-","");
-            if(!String.Equals(digest,shot.sha256,StringComparison.OrdinalIgnoreCase))
+            if(!String.Equals(digest,shot.sha256,StringComparison.OrdinalIgnoreCase)&&
+                !String.Equals(digest,shot.alternateSha256,StringComparison.OrdinalIgnoreCase))
               throw new InvalidDataException("The original screenshot has changed.");
           }
           return original;

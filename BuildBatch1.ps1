@@ -171,6 +171,12 @@ foreach($id in $games.Keys){
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
          $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$legacyHD -and !$legacyPromo -and !$syndicateFrame -and $row.width -lt 1920) -or
          (!$shortFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
+      # The Gematsu archive has two observed JPEG encodings of the same publisher frame.
+      if($row.alternateSha256 -and ($id -ne '9000015' -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+         $row.alternateSha256 -eq $row.sha256 -or @($curated | Where-Object sha256 -eq $row.alternateSha256).Count -ne 0 -or
+         @($curated | Where-Object alternateSha256 -eq $row.alternateSha256).Count -ne 1)){
+        throw "Invalid alternate JPEG checksum for $($row.name)"
+      }
       foreach($address in @($row.url,$row.thumb)){
         $uri=[uri]$address
         # Only permit the known image paths for each DLC source.
@@ -194,7 +200,8 @@ foreach($id in $games.Keys){
       $dest=Join-Path $env:RUNNER_TEMP "curated-$($row.id).jpg"
       $previewPath=Join-Path $env:RUNNER_TEMP "curated-$($row.id)-thumb.jpg"
       Invoke-WebRequest $row.url -UseBasicParsing -OutFile $dest -TimeoutSec 30
-      if((Get-FileHash $dest -Algorithm SHA256).Hash -ne $row.sha256){throw "Screenshot checksum changed for $($row.name)"}
+      $hash=(Get-FileHash $dest -Algorithm SHA256).Hash
+      if($hash -ne $row.sha256 -and $hash -ne $row.alternateSha256){throw "Screenshot checksum changed for $($row.name)"}
       Invoke-WebRequest $row.thumb -UseBasicParsing -OutFile $previewPath -TimeoutSec 30
       $preview=[Drawing.Image]::FromFile($previewPath)
       try{if($preview.Width -lt 320 -or $preview.Height -lt 180){throw "Invalid preview for $($row.name)"}}finally{$preview.Dispose()}

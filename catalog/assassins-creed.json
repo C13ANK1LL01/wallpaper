@@ -2207,7 +2207,8 @@
     "thumb": "https://www.gematsu.com/wp-content/uploads/2011/02/zp-198190_Assassins-Creed-Brotherhood_2011_02-17-11_001.jpg",
     "sha256": "945d3644065bc24d8e9ff026747510ce070def842a528a782adb5c2b72c38702",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "alternateSha256": "f263dd5280ebd96af97c685b1a774a1d648a47941acacf22ee8e70718a617239"
   },
   {
     "id": -900001502,
@@ -2217,7 +2218,8 @@
     "thumb": "https://www.gematsu.com/wp-content/uploads/2011/02/zp-234101_Assassins-Creed-Brotherhood_2011_02-26-11_002.jpg",
     "sha256": "963d92a370e66df242e7ff4ea1cf8a37782063ec9dea1875a07c95d10c593789",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "alternateSha256": "45a950a6a594caa9310e46cc75f8c92067c11314f1046c323eaf417e6369edeb"
   },
   {
     "id": -900001503,
@@ -2227,7 +2229,8 @@
     "thumb": "https://www.gematsu.com/wp-content/uploads/2011/03/zp-234099_Assassins-Creed-Brotherhood_2011_03-08-11_007.jpg",
     "sha256": "c198ddb4fe539aa5150c1a259ecbfd01c0aee20dd02df093432d29d721662de1",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "alternateSha256": "77e5e864a1ee02bf5cc3cb1095a0bfe0e1f1f3e7aafa9380deffd9ce773c2dbd"
   },
   {
     "id": -900001504,
@@ -2237,7 +2240,8 @@
     "thumb": "https://www.gematsu.com/wp-content/uploads/2011/02/zp-234103_Assassins-Creed-Brotherhood_2011_02-26-11_001.jpg",
     "sha256": "34596f1aad07f1cedeff6c56b3b09d2bd9e67e22c5332c03b37d21c88ed5bbfd",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "alternateSha256": "24b55eca24ada69bc81dcdc578085754306982da0707022162a48f5e26e47b39"
   },
   {
     "id": -900001505,
@@ -2245,9 +2249,10 @@
     "name": "Villa Gardens",
     "url": "https://www.gematsu.com/wp-content/uploads/2011/02/zp-198191_Assassins-Creed-Brotherhood_2011_02-17-11_003.jpg",
     "thumb": "https://www.gematsu.com/wp-content/uploads/2011/02/zp-198191_Assassins-Creed-Brotherhood_2011_02-17-11_003.jpg",
-    "sha256": "4ab6627be163f334ec99cf93945366ca96ca0dc94bc49a923c17027e5a9b148c",
+    "sha256": "774bc7851f728f0078d73d390f77ab2829ceff07e7b4f3b018f0edd4c9614ffe",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "alternateSha256": "4ab6627be163f334ec99cf93945366ca96ca0dc94bc49a923c17027e5a9b148c"
   },
   {
     "id": -900001601,
