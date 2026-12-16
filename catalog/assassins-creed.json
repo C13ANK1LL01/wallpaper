@@ -1198,5 +1198,205 @@
     "sha256": "fdd6b655dec6d48568f0df2f9b56ce603b4ea936be5c1615a3a4373c221aa9c4",
     "width": 2500,
     "height": 1406
+  },
+  {
+    "id": -221074001,
+    "game": "Assassin's Creed Valhalla: Season Pass",
+    "name": "Clash in the Mist",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_093a8a473694d1fb8e36b2e322ad894a73681f34.jpg?t=1670349858",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_093a8a473694d1fb8e36b2e322ad894a73681f34.600x338.jpg?t=1670349858",
+    "sha256": "fcf715d6196917f9109a3edeb10af08ea232132af8b8d2c684328dcae42b2493",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -221074002,
+    "game": "Assassin's Creed Valhalla: Season Pass",
+    "name": "Feast in the Forest",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_914a2d225bed872d7b171ca04060d7f525dbf645.jpg?t=1670349858",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_914a2d225bed872d7b171ca04060d7f525dbf645.600x338.jpg?t=1670349858",
+    "sha256": "13847220367d61c477af323d4679275b3fdbd74040e9ad396f18c9f33f0c4382",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -221074003,
+    "game": "Assassin's Creed Valhalla: Season Pass",
+    "name": "Fields of Blue",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_f4a0a8fd104da8a3e13792b6c0a5f536734f5c82.jpg?t=1670349858",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_f4a0a8fd104da8a3e13792b6c0a5f536734f5c82.600x338.jpg?t=1670349858",
+    "sha256": "a93d5ce09fd3e9d2f589189cddc3adc352db1fc1296c1929ef1434956f1a277b",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -221074004,
+    "game": "Assassin's Creed Valhalla: Season Pass",
+    "name": "Misty Ruins",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_33917d995f9f8576a6ed38de20f0ff78040f76f1.jpg?t=1670349858",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_33917d995f9f8576a6ed38de20f0ff78040f76f1.600x338.jpg?t=1670349858",
+    "sha256": "88e2312434132c16985d755c8982f5610791192138c8a93a524bbf945d921a8b",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -221074005,
+    "game": "Assassin's Creed Valhalla: Season Pass",
+    "name": "Ritual of the Druids",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_e79b139df8701cd3352054d325afdb85b18c56b9.jpg?t=1670349858",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210740/ss_e79b139df8701cd3352054d325afdb85b18c56b9.600x338.jpg?t=1670349858",
+    "sha256": "2a9df058d1a05e7138c9e51156337f80e47258e7d32f82ec0524f6254e12fcb8",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -323065001,
+    "game": "Assassin's Creed Mirage: Deluxe Pack",
+    "name": "Baghdad in Gold",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_83c31509f8f094a0487534f8e3c8ebd86383e770.jpg?t=1753294447",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_83c31509f8f094a0487534f8e3c8ebd86383e770.600x338.jpg?t=1753294447",
+    "sha256": "0a3a92293e76bee713fb15bf4173e0253dc47476cb0ac9aa375fb36a4158515e",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -323065002,
+    "game": "Assassin's Creed Mirage: Deluxe Pack",
+    "name": "City at Sunset",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_ed9f5de5825b51ac2e09e19907afcd9980813fc2.jpg?t=1753294447",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_ed9f5de5825b51ac2e09e19907afcd9980813fc2.600x338.jpg?t=1753294447",
+    "sha256": "64a29d92b70f1800ba8a599e2a6741cf9d6985084b3749c00ad3bb7af4236887",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -323065003,
+    "game": "Assassin's Creed Mirage: Deluxe Pack",
+    "name": "Crimson Smoke",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_b1a9aa3da276a4489ab88a6cae23014478b7b635.jpg?t=1753294447",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_b1a9aa3da276a4489ab88a6cae23014478b7b635.600x338.jpg?t=1753294447",
+    "sha256": "9fa0ac423bf363198ac69775925e6ad1627aa1c1fa62b539d16e73b5bfccfb36",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -323065004,
+    "game": "Assassin's Creed Mirage: Deluxe Pack",
+    "name": "Moonlit Leap",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_642dd06774d29199539194fd23a02ec828eae32d.jpg?t=1753294447",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_642dd06774d29199539194fd23a02ec828eae32d.600x338.jpg?t=1753294447",
+    "sha256": "9522b7db868cb68d55f2539e2183a4d947fc25bbfcff6d9af80040684ebc4029",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -323065005,
+    "game": "Assassin's Creed Mirage: Deluxe Pack",
+    "name": "Waiting in the Shadows",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_fc0347cd71a788d1c75924cc9c83881ddd401d7e.jpg?t=1753294447",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230650/ss_fc0347cd71a788d1c75924cc9c83881ddd401d7e.600x338.jpg?t=1753294447",
+    "sha256": "b2cccd7f82d77d78d2bdba7da40b8ba0ddb4cf2deae552291f40219e4e41c671",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -336257001,
+    "game": "Assassin's Creed Shadows: Premium Starter Pack",
+    "name": "Across the Rooftops",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/935b0091a0c890f012f1d920621e654cab042dd0/ss_935b0091a0c890f012f1d920621e654cab042dd0.jpg?t=1764869126",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/935b0091a0c890f012f1d920621e654cab042dd0/ss_935b0091a0c890f012f1d920621e654cab042dd0.600x338.jpg?t=1764869126",
+    "sha256": "390ca12cfce0341d35080435d591f8d40399384c5aa8a5e00d8cba53e95eac55",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -336257002,
+    "game": "Assassin's Creed Shadows: Premium Starter Pack",
+    "name": "Among the Clouds",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/b4bed1adf727fad580c73ae13dd3065c9de63bab/ss_b4bed1adf727fad580c73ae13dd3065c9de63bab.jpg?t=1764869126",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/b4bed1adf727fad580c73ae13dd3065c9de63bab/ss_b4bed1adf727fad580c73ae13dd3065c9de63bab.600x338.jpg?t=1764869126",
+    "sha256": "1776fbc8bfe44013295ba7540954ad2bc31562c858ecb5a9f46784bc8004b066",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -336257003,
+    "game": "Assassin's Creed Shadows: Premium Starter Pack",
+    "name": "Autumn Walk",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/e69d17389e0d4f0a0198b005a5c303402d70bb63/ss_e69d17389e0d4f0a0198b005a5c303402d70bb63.jpg?t=1764869126",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/e69d17389e0d4f0a0198b005a5c303402d70bb63/ss_e69d17389e0d4f0a0198b005a5c303402d70bb63.600x338.jpg?t=1764869126",
+    "sha256": "2394a3840dda9ec3514b3dc1f7f25ea31182797cd758364260bedd2d9b544598",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -336257004,
+    "game": "Assassin's Creed Shadows: Premium Starter Pack",
+    "name": "Night Raid",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/47437dcd89db7fdf4f2941fbf446745b488ff61f/ss_47437dcd89db7fdf4f2941fbf446745b488ff61f.jpg?t=1764869126",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/47437dcd89db7fdf4f2941fbf446745b488ff61f/ss_47437dcd89db7fdf4f2941fbf446745b488ff61f.600x338.jpg?t=1764869126",
+    "sha256": "5b0511d27ca15c5e2f417685f413dc5264f609e8d223f57472065cc1b74d3f99",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -336257005,
+    "game": "Assassin's Creed Shadows: Premium Starter Pack",
+    "name": "Winter Duel",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/4e9fd21649583759b7fa770a79083d0fa7317ed8/ss_4e9fd21649583759b7fa770a79083d0fa7317ed8.jpg?t=1764869126",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362570/4e9fd21649583759b7fa770a79083d0fa7317ed8/ss_4e9fd21649583759b7fa770a79083d0fa7317ed8.600x338.jpg?t=1764869126",
+    "sha256": "c357349d705cbad1719381a7666a5377ef68f3cf10acb6d9cf882d4662cb5da3",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -22713201,
+    "game": "Assassin's Creed III: The Tyranny of King Washington",
+    "name": "A Crown of Gold",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227132/ss_2e76f9630378448a2efbcd00b0892bcccd14dcd1.jpg?t=1682459146",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227132/ss_2e76f9630378448a2efbcd00b0892bcccd14dcd1.600x338.jpg?t=1682459146",
+    "sha256": "90a620bfb6f57f844029590e0c5fcfe90429afc3f3e6fea8f845788894a13606",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -22713202,
+    "game": "Assassin's Creed III: The Tyranny of King Washington",
+    "name": "At the Pyramid",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227132/ss_2438b011228d891a5b4ea133ddb9caf68c9c757a.jpg?t=1682459146",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227132/ss_2438b011228d891a5b4ea133ddb9caf68c9c757a.600x338.jpg?t=1682459146",
+    "sha256": "cdd480b806ba1232b837dae6db68620aaed115af5ade698950e608d18b8c0fa9",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -22713203,
+    "game": "Assassin's Creed III: The Tyranny of King Washington",
+    "name": "Clash at Sunset",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227132/ss_c36953b240e41d8cb230a7e2b244b127dce67fb4.jpg?t=1682459146",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227132/ss_c36953b240e41d8cb230a7e2b244b127dce67fb4.600x338.jpg?t=1682459146",
+    "sha256": "d568b52690b66b3a59097db1794d3f74576c395c311a41a49c786f91ca694da5",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -22713204,
+    "game": "Assassin's Creed III: The Tyranny of King Washington",
+    "name": "Shattered Ground",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227132/ss_e1a5e5e0c9ea21ecbba843bf0c90e0defad57884.jpg?t=1682459146",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227132/ss_e1a5e5e0c9ea21ecbba843bf0c90e0defad57884.600x338.jpg?t=1682459146",
+    "sha256": "94d1e01849f4d1b2d3b1ee80d3625297a3eff0a68064fa315c4e7f7be677fbd4",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -22713205,
+    "game": "Assassin's Creed III: The Tyranny of King Washington",
+    "name": "Winter Pursuit",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_f3dca8928bd6649c71d4d7ac296212b77a4da7fa.jpg?t=1682459080",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_f3dca8928bd6649c71d4d7ac296212b77a4da7fa.600x338.jpg?t=1682459080",
+    "sha256": "d39342258e25d84755701b2e10df47c51c8baaf0bef40af2cebf2dcb67ac35e6",
+    "width": 1280,
+    "height": 720
   }
 ]
