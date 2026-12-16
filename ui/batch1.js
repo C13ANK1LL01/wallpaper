@@ -82,6 +82,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    ['DOOM',/^DOOM(?:[:\s]|$)/i],
    ['Dying Light',/^Dying Light(?:[:\s]|$)/i],
    ['Far Cry',/^Far Cry(?:\s|$)/i],
+   ['Forza',/^Forza(?:[:\s]|$)/i],
    ['Ghost Recon',/^(?:Tom Clancy['’]s )?Ghost Recon(?:[:\s]|$)/i],
    ['Ghost series',/^Ghost of (?:Tsushima|Yotei|Yōtei)(?:[:\s]|$)/i],
    ['God of War',/^God of War(?:[:\s]|$)/i],
