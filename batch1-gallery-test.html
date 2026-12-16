@@ -187,235 +187,165 @@ async function download(item){downloadCalls++}
   }
   const library=document.getElementById('adSteamLibrary');
   verify(library,'Missing game library');
-  const button=name=>[...library.querySelectorAll('button[data-game]')].find(b=>b.dataset.game===name);
-  const toggle=name=>button(name).parentElement.querySelector('.adLibToggle');
+  const sidebarButtons=()=>[...library.querySelectorAll('button[data-game]')];
+  const button=name=>sidebarButtons().find(b=>b.dataset.game===name);
   const visible=b=>!!b&&b.getClientRects().length>0;
   const search=library.querySelector('input');
   function filter(value){search.value=value;search.dispatchEvent(new Event('input'))}
+  const seriesTabs=document.getElementById('adSeriesTabs');
+  const seriesButton=key=>[...seriesTabs.querySelectorAll('button[data-series-game]')].find(b=>b.dataset.seriesGame===key);
   function matchFamily(key,match){
     verify(typeof groups[key]==='function','Missing series filter '+key);
     verify(data.every(item=>Boolean(groups[key](item))===match(item)),'Incorrect series contents '+key);
   }
-  for(const [term,title] of [["Baldur's Gate","Baldur's Gate 3"],['Dark Souls','Dark Souls III'],['Elden Ring','Elden Ring'],['Sekiro','Sekiro: Shadows Die Twice'],['Days Gone','Days Gone'],['Cyberpunk','Cyberpunk 2077'],['Requiem','A Plague Tale: Requiem'],['Hellblade',"Hellblade II: Senua's Saga"]]){
-    filter(term);
-    verify(visible(button(title))&&!visible(button('Batman')),'New game library search failed: '+title);
-    button(title).click();
-    verify(mode===title&&data.filter(groups[title]).length===5,'New game selection failed: '+title);
+  function flat(){
+    verify(!library.querySelector('.adLibToggle,.adLibChildren'),'Unexpected expandable game rows in sidebar');
+    verify(sidebarButtons().every(b=>b.closest('.adLibNode').parentElement===library.querySelector('.adLibList')),'A nested game row remains in sidebar');
+    verify(sidebarButtons().length===new Set(sidebarButtons().map(b=>b.dataset.game)).size,'Duplicate sidebar entries');
   }
+  function openFamily(key,titles){
+    filter('');
+    const root=button(key);
+    verify(visible(root),'Missing sidebar franchise '+key);root.click();
+    verify(mode===key&&root.getAttribute('aria-current')==='true','Cannot open whole franchise '+key);
+    verify(visible(seriesButton(key))&&seriesButton(key).getAttribute('aria-pressed')==='true','Missing all-wallpapers selector '+key);
+    for(const title of titles){
+      verify(!button(title),'Individual game unexpectedly has its own sidebar row: '+title);
+      verify(visible(seriesButton(title)),'Game missing from main franchise tabs: '+title);
+    }
+    flat();
+  }
+  function findRoot(game){
+    const items=data.filter(groups[game]);
+    verify(items.length>0,'No wallpapers to search for '+game);
+    const roots=sidebarButtons().filter(b=>visible(b)&&items.every(groups[b.dataset.game]));
+    verify(roots.length===1,'Search must return one containing franchise for '+game+' (found '+roots.length+')');
+    return roots[0];
+  }
+  function selectGame(term,title){
+    filter(term);
+    const root=findRoot(title);
+    verify(!visible(button('Batman'))||root===button('Batman'),'Unrelated franchise in game search: '+title);
+    root.click();
+    if(mode!==title){
+      // A franchise-name search may land on All wallpapers. Select a matching
+      // main-gallery game; the original sidebar root must remain selected.
+      const item=data.find(groups[title]);
+      for(let depth=0;depth<3&&mode!==title;depth++){
+        const direct=seriesButton(title);
+        if(direct){direct.click();break}
+        const next=[...seriesTabs.querySelectorAll('button[data-series-game]')]
+          .find(b=>b.dataset.seriesGame!==mode&&b.dataset.seriesGame!==root.dataset.game&&
+            groups[b.dataset.seriesGame]?.(item)&&!b.getAttribute('aria-pressed')?.includes('true'));
+        verify(!!next,'Missing selector path for '+title);next.click();
+      }
+    }
+    verify(mode===title,'Game selection failed: '+title);
+    verify(root.getAttribute('aria-current')==='true','Parent franchise not highlighted for '+title);
+    if(root.dataset.game!==title){
+      verify(!button(title)&&seriesButton(title)?.getAttribute('aria-pressed')==='true','Game should remain inside the main franchise tab: '+title);
+    }
+    flat();
+  }
+  flat();
+  // Explicit regression for the user's Battlefield sidebar screenshot.
+  const battlefield=['Battlefield 1','Battlefield 3','Battlefield 4','Battlefield 2042','Battlefield V'];
+  matchFamily('Battlefield',item=>battlefield.includes(item.group));
+  openFamily('Battlefield',battlefield);
+  verify(button('Battlefield').textContent.trim()==='Battlefield','Battlefield sidebar label changed');
+  seriesButton('Battlefield 4').click();
+  verify(mode==='Battlefield 4'&&button('Battlefield').getAttribute('aria-current')==='true','Battlefield 4 must open inside Battlefield');
+  verify(!button('Battlefield 4')&&seriesButton('Battlefield 4').getAttribute('aria-pressed')==='true','Battlefield 4 leaked into sidebar');
+  selectGame('Battlefield 4','Battlefield 4');
+  verify(sidebarButtons().filter(visible).length===1,'Battlefield title search showed a separate game or unrelated tab');
   filter('');
-  for(const [key,titles] of [['A Plague Tale',['A Plague Tale: Innocence','A Plague Tale: Requiem']],['Alan Wake — All games',['Alan Wake','Alan Wake 2']],['Dishonored — All games',['Dishonored','Dishonored 2']]]){
+  // Verify aggregation for all existing multi-game families against the manifest.
+  const families=[
+    ['A Plague Tale',['A Plague Tale: Innocence','A Plague Tale: Requiem']],
+    ['Alan Wake — All games',['Alan Wake','Alan Wake 2']],
+    ['Dishonored — All games',['Dishonored','Dishonored 2']],
+    ['Red Dead Redemption — All games',['Red Dead Redemption','Red Dead Redemption 2']],
+    ['The Forest — All games',['The Forest','Sons of the Forest']],
+    ['Forza',['Forza Horizon 4','Forza Horizon 5','Forza Motorsport']],
+    ['Outlast — All games',['Outlast','Outlast 2','The Outlast Trials']],
+    ['Sleeping Dogs — All games',['Sleeping Dogs','Sleeping Dogs: Definitive Edition']],
+    ['God of War — All games',['God of War','God of War Ragnarök']],
+    ['Horizon',['Horizon Zero Dawn Remastered','Horizon Forbidden West']],
+    ["Marvel's Spider-Man",["Marvel's Spider-Man Remastered","Marvel's Spider-Man: Miles Morales","Marvel's Spider-Man 2"]],
+    ['Far Cry',['Far Cry 3','Far Cry 4','Far Cry 5','Far Cry 6','Far Cry Primal']],
+    ['Dying Light — All games',['Dying Light','Dying Light 2: Stay Human','Dying Light: The Beast']],
+    ['Metro',['Metro 2033 Redux','Metro: Last Light Redux','Metro Exodus']],
+    ['Tomb Raider',['Tomb Raider (2013)','Rise of the Tomb Raider','Shadow of the Tomb Raider']],
+    ['Mafia',['Mafia: Definitive Edition','Mafia II: Definitive Edition','Mafia III: Definitive Edition']],
+    ['Middle-earth',['Middle-earth: Shadow of Mordor','Middle-earth: Shadow of War']],
+    ['Watch Dogs — All games',['Watch Dogs','Watch Dogs 2','Watch Dogs: Legion']],
+    ['Just Cause',['Just Cause 2','Just Cause 3','Just Cause 4']],
+    ['Kingdom Come',['Kingdom Come: Deliverance','Kingdom Come: Deliverance II']],
+    ['Saints Row',['Saints Row (2006)','Saints Row 2','Saints Row: The Third','Saints Row IV: Re-Elected','Saints Row: Gat out of Hell','Saints Row: The Third Remastered','Saints Row (2022)']]
+  ];
+  for(const [key,titles] of families){
     matchFamily(key,item=>titles.includes(item.group));
-    button(key).click();
-    verify(titles.every(title=>visible(button(title))),'New series folder failed: '+key);
+    openFamily(key,titles);
   }
-  for(const [term,title] of [["Innocence","A Plague Tale: Innocence"],["Alan Wake","Alan Wake"],["Quantum Break","Quantum Break"],["Mad Max","Mad Max"],["Sleeping Dogs","Sleeping Dogs: Definitive Edition"],["Dishonored","Dishonored"],["Dishonored 2","Dishonored 2"],["Prey","Prey"]]){
-    filter(term);
-    verify(visible(button(title))&&!visible(button('Batman')),'Action game search failed: '+title);
-    button(title).click();
-    verify(mode===title&&data.filter(groups[title]).length===5,'Action game selection failed: '+title);
-  }
-  filter('');
-  matchFamily('Red Dead Redemption — All games',item=>['Red Dead Redemption','Red Dead Redemption 2'].includes(item.group));
-  button('Red Dead Redemption — All games').click();
-  verify(visible(button('Red Dead Redemption'))&&visible(button('Red Dead Redemption 2')),'Red Dead series folder failed');
-  for(const [term,title] of [["Armored Core","Armored Core VI: Fires of Rubicon"],["Clair Obscur","Clair Obscur: Expedition 33"],["Lies of P","Lies of P"],["Red Dead Redemption 2","Red Dead Redemption 2"],["Remnant II","Remnant II"],["Sifu","Sifu"],["The Outer Worlds 2","The Outer Worlds 2"],["Khazan","The First Berserker: Khazan"]]){
-    filter(term);
-    verify(visible(button(title))&&!visible(button('Batman')),'Native 4K game search failed: '+title);
-    button(title).click();
-    verify(mode===title&&data.filter(groups[title]).length===5,'Native 4K game selection failed: '+title);
-  }
-  filter('');
-  matchFamily('The Forest — All games',item=>['The Forest','Sons of the Forest'].includes(item.group));
-  button('The Forest — All games').click();
-  verify(visible(button('The Forest'))&&visible(button('Sons of the Forest'))&&data.filter(groups['The Forest — All games']).length===10,'Forest series folder failed');
-  for(const [term,title] of [['Frontiers of Pandora','Avatar: Frontiers of Pandora'],['Sons of the Forest','Sons of the Forest'],['The Forest','The Forest'],['Skyrim','The Elder Scrolls V: Skyrim Special Edition']]){
-    filter(term);
-    verify(visible(button(title))&&!visible(button('Batman')),'Survival game search failed: '+title);
-    button(title).click();
-    verify(mode===title&&data.filter(groups[title]).length===5,'Survival game selection failed: '+title);
-  }
-  filter('');
-  matchFamily('Forza',item=>['Forza Horizon 4','Forza Horizon 5','Forza Motorsport'].includes(item.group));
-  button('Forza').click();
-  verify(['Forza Horizon 4','Forza Horizon 5','Forza Motorsport'].every(game=>visible(button(game)))&&data.filter(groups.Forza).length===15,'Forza series folder failed');
-  for(const [term,title] of [['Horizon 4','Forza Horizon 4'],['Horizon 5','Forza Horizon 5'],['Motorsport','Forza Motorsport'],['Motorfest','The Crew Motorfest']]){
-    filter(term);
-    verify(visible(button(title))&&!visible(button('Batman')),'Racing game search failed: '+title);
-    button(title).click();
-    verify(mode===title&&data.filter(groups[title]).length===5,'Racing game selection failed: '+title);
-  }
-  filter('');
-  for(const [term,title] of [['Alien: Isolation','Alien: Isolation'],['Callisto','The Callisto Protocol'],['Outlast 2','Outlast 2']]){
-    filter(term);
-    verify(visible(button(title))&&!visible(button('Batman')),'Horror game search failed: '+title);
-    button(title).click();
-    verify(mode===title&&data.filter(groups[title]).length===5,'Horror game selection failed: '+title);
-  }
-  filter('');
-  matchFamily('Outlast — All games',item=>['Outlast','Outlast 2','The Outlast Trials'].includes(item.group));
-  button('Outlast — All games').click();
-  verify(['Outlast','Outlast 2','The Outlast Trials'].every(game=>visible(button(game)))&&data.filter(groups['Outlast — All games']).length===11,'Outlast series folder failed');
-  const seriesTabs=document.getElementById('adSeriesTabs');
-  const seriesButton=key=>[...seriesTabs.querySelectorAll('button[data-series-game]')].find(b=>b.dataset.seriesGame===key);
-  verify(visible(seriesButton('Outlast — All games'))&&visible(seriesButton('The Outlast Trials')),'Missing visible game tabs in family gallery');
-  seriesButton('The Outlast Trials').click();
-  verify(mode==='The Outlast Trials'&&seriesButton('The Outlast Trials').getAttribute('aria-pressed')==='true','Series tab selection failed');
-  seriesButton('Outlast — All games').click();
-  verify(mode==='Outlast — All games'&&seriesButton(mode).getAttribute('aria-pressed')==='true','Series all-wallpapers tab failed');
-  button('Outlast').click();
-  verify(mode==='Outlast'&&data.filter(groups.Outlast).length===5,'Original Outlast selection failed');
-  matchFamily('Sleeping Dogs — All games',item=>['Sleeping Dogs','Sleeping Dogs: Definitive Edition'].includes(item.group));
-  button('Sleeping Dogs — All games').click();
-  verify(['Sleeping Dogs','Sleeping Dogs: Definitive Edition'].every(game=>visible(seriesButton(game)))&&data.filter(groups['Sleeping Dogs — All games']).length===6,'Sleeping Dogs editions are not grouped');
-  seriesButton('Sleeping Dogs').click();
-  verify(mode==='Sleeping Dogs'&&data.filter(groups[mode]).length===1,'Legacy edition selection failed');
-  seriesButton('Sleeping Dogs: Definitive Edition').click();
-  verify(mode==='Sleeping Dogs: Definitive Edition'&&data.filter(groups[mode]).length===5,'Definitive edition selection failed');
+  verify(data.filter(groups['Saints Row']).length===35,'Saints Row folder must contain 35 wallpapers');
+  verify(data.filter(groups['The Forest — All games']).length===10,'Forest collection count changed');
+  verify(data.filter(groups.Forza).length===15,'Forza collection count changed');
+  verify(data.filter(groups['Outlast — All games']).length===11,'Outlast collection count changed');
+  verify(data.filter(groups['Sleeping Dogs — All games']).length===6,'Sleeping Dogs edition count changed');
+  matchFamily('Batman',item=>/^(?:LEGO )?Batman[: ]?/.test(item.group));
+  openFamily('Batman',['Batman: Arkham Knight','Batman: Arkham City','LEGO Batman']);
+  matchFamily("Assassin's Creed — All games",item=>item.group.startsWith("Assassin's Creed"));
+  matchFamily("Assassin's Creed Valhalla — All collections",item=>item.group.startsWith("Assassin's Creed Valhalla"));
+  openFamily("Assassin's Creed — All games",["Assassin's Creed","Assassin's Creed Valhalla — All collections"]);
+  seriesButton("Assassin's Creed Valhalla — All collections").click();
+  verify(visible(seriesButton("Assassin's Creed Valhalla: Wrath of the Druids")),'Nested DLC tabs missing');
+  seriesButton("Assassin's Creed Valhalla: Wrath of the Druids").click();
+  verify(mode==="Assassin's Creed Valhalla: Wrath of the Druids"&&button("Assassin's Creed — All games").getAttribute('aria-current')==='true','Nested DLC selection failed');
+  verify(!button("Assassin's Creed Valhalla: Wrath of the Druids"),'DLC leaked into sidebar');
+  matchFamily('Call of Duty',item=>['Call of Duty Campaigns','Multiplayer','Warzone & Zombies'].includes(item.group));
+  openFamily('Call of Duty',['Campaigns','Multiplayer','Warzone & Zombies']);
+  matchFamily('Movies',item=>item.group==='Minions');
+  openFamily('Movies',['Minions']);
   matchFamily('Resident Evil',item=>item.group==='Resident Evil');
-  button('Resident Evil').click();
-  verify(['Resident Evil 2','Resident Evil Village','Resident Evil 4 - Separate Ways'].every(game=>visible(seriesButton(game)))&&!seriesButton('Resident Evil 7 Biohazard'),'Resident Evil existing title grouping failed');
+  openFamily('Resident Evil',['Resident Evil 2','Resident Evil Village','Resident Evil 4 - Separate Ways']);
+  verify(!seriesButton('Resident Evil 7 Biohazard'),'Reference-only title should not show an empty tab');
   seriesButton('Resident Evil Village').click();
   verify(mode==='Resident Evil Village'&&data.filter(groups[mode]).length===1&&data.filter(groups[mode])[0].id===25,'Resident Evil title filter leaked unrelated items');
   button('Existing game').click();
-  verify(seriesTabs.hidden,'Standalone games should not display a series strip');
-  for(const group of ['The Outlast Trials','Sleeping Dogs: Definitive Edition','Resident Evil Village']){
-    verify(button(group).closest('.adLibChildren'),'Related game still has a separate top-level tab: '+group);
-  }
-  button("Assassin's Creed — All games").click();
-  const valhalla="Assassin's Creed Valhalla — All collections";
-  seriesButton(valhalla).click();
-  verify(visible(seriesButton("Assassin's Creed Valhalla: Wrath of the Druids")),'Nested DLC series tabs not displayed');
-  seriesButton("Assassin's Creed Valhalla: Wrath of the Druids").click();
-  verify(mode==="Assassin's Creed Valhalla: Wrath of the Druids",'Nested DLC tab selection failed');
-  // Series tabs aggregate the existing collections without merging data or changing game IDs.
-  matchFamily('Batman',item=>/^(?:LEGO )?Batman[: ]?/.test(item.group));
-  matchFamily("Assassin's Creed — All games",item=>item.group.startsWith("Assassin's Creed"));
-  matchFamily("Assassin's Creed Valhalla — All collections",item=>item.group.startsWith("Assassin's Creed Valhalla"));
-  matchFamily('God of War — All games',item=>item.group.startsWith('God of War'));
-  matchFamily('Battlefield',item=>item.group.startsWith('Battlefield'));
-  matchFamily('Call of Duty',item=>['Call of Duty Campaigns','Multiplayer','Warzone & Zombies'].includes(item.group));
-  matchFamily('Movies',item=>item.group==='Minions');
-  matchFamily('Horizon',item=>['Horizon Zero Dawn Remastered','Horizon Forbidden West'].includes(item.group));
-  matchFamily("Marvel's Spider-Man",item=>["Marvel's Spider-Man Remastered","Marvel's Spider-Man: Miles Morales","Marvel's Spider-Man 2"].includes(item.group));
-  filter('Miles Morales');
-  verify(visible(button("Marvel's Spider-Man"))&&visible(button("Marvel's Spider-Man: Miles Morales"))&&!visible(button("Marvel's Spider-Man 2")),'Spider-Man folder search failed');
-  button("Marvel's Spider-Man: Miles Morales").click();
-  verify(mode==="Marvel's Spider-Man: Miles Morales",'Spider-Man game selection failed');
-  filter('');
-  verify(visible(button("Marvel's Spider-Man 2")),'Existing Spider-Man 2 tab not restored');
-
-  matchFamily('Far Cry',item=>['Far Cry 3','Far Cry 4','Far Cry 5','Far Cry 6','Far Cry Primal'].includes(item.group));
-  matchFamily('Dying Light — All games',item=>['Dying Light','Dying Light 2: Stay Human','Dying Light: The Beast'].includes(item.group));
-  matchFamily('Metro',item=>['Metro 2033 Redux','Metro: Last Light Redux','Metro Exodus'].includes(item.group));
-  matchFamily('Tomb Raider',item=>['Tomb Raider (2013)','Rise of the Tomb Raider','Shadow of the Tomb Raider'].includes(item.group));
-  filter('The Beast');
-  verify(visible(button('Dying Light — All games'))&&visible(button('Dying Light: The Beast'))&&!visible(button('Dying Light 2: Stay Human')),'Dying Light folder search failed');
-  button('Dying Light: The Beast').click();
-  verify(mode==='Dying Light: The Beast','Dying Light game selection failed');
-  filter('');
-  filter('Metro Exodus');
-  verify(visible(button('Metro'))&&visible(button('Metro Exodus'))&&!visible(button('Metro 2033 Redux')),'Metro folder search failed');
-  button('Metro Exodus').click();
-  verify(mode==='Metro Exodus','Metro game selection failed');
-  filter('');
-  filter('Tomb Raider (2013)');
-  verify(visible(button('Tomb Raider'))&&visible(button('Tomb Raider (2013)')),'Tomb Raider folder search failed');
-  button('Tomb Raider (2013)').click();
-  verify(mode==='Tomb Raider (2013)','Tomb Raider game selection failed');
-  filter('');
-  matchFamily('Mafia',item=>['Mafia: Definitive Edition','Mafia II: Definitive Edition','Mafia III: Definitive Edition'].includes(item.group));
-  matchFamily('Middle-earth',item=>['Middle-earth: Shadow of Mordor','Middle-earth: Shadow of War'].includes(item.group));
-  matchFamily('Watch Dogs — All games',item=>['Watch Dogs','Watch Dogs 2','Watch Dogs: Legion'].includes(item.group));
-  filter('Shadow of War');
-  verify(visible(button('Middle-earth'))&&visible(button('Middle-earth: Shadow of War'))&&!visible(button('Middle-earth: Shadow of Mordor')),'Middle-earth folder search failed');
-  button('Middle-earth: Shadow of War').click();
-  verify(mode==='Middle-earth: Shadow of War','Middle-earth game selection failed');
-  filter('');
-  filter('Watch Dogs 2');
-  verify(visible(button('Watch Dogs — All games'))&&visible(button('Watch Dogs 2')),'Watch Dogs folder search failed');
-  button('Watch Dogs 2').click();
-  verify(mode==='Watch Dogs 2','Watch Dogs 2 selection failed');
-  filter('');
-  matchFamily('Just Cause',item=>['Just Cause 2','Just Cause 3','Just Cause 4'].includes(item.group));
-  matchFamily('Kingdom Come',item=>['Kingdom Come: Deliverance','Kingdom Come: Deliverance II'].includes(item.group));
-  filter('Kingdom Come: Deliverance');
-  verify(visible(button('Kingdom Come'))&&visible(button('Kingdom Come: Deliverance'))&&visible(button('Kingdom Come: Deliverance II')),'Kingdom Come series search failed');
-  button('Kingdom Come: Deliverance').click();
-  verify(mode==='Kingdom Come: Deliverance','Kingdom Come game selection failed');
-  filter('');
-  const saintsGames=['Saints Row (2006)','Saints Row 2','Saints Row: The Third','Saints Row IV: Re-Elected',
-    'Saints Row: Gat out of Hell','Saints Row: The Third Remastered','Saints Row (2022)'];
-  matchFamily('Saints Row',item=>saintsGames.includes(item.group));
-  button('Saints Row').click();
-  verify(mode==='Saints Row'&&saintsGames.every(game=>visible(button(game))),'Saints Row folder missing game');
-  verify(data.filter(groups['Saints Row']).length===35,'Saints Row folder must contain 35 wallpapers');
-  filter('Gat out of Hell');
-  verify(visible(button('Saints Row'))&&visible(button('Saints Row: Gat out of Hell'))&&!visible(button('Saints Row 2')),'Gat out of Hell search failed');
-  button('Saints Row: Gat out of Hell').click();
-  verify(mode==='Saints Row: Gat out of Hell','Gat out of Hell game selection failed');
-  filter('');
-  filter('The Third Remastered');
-  verify(visible(button('Saints Row'))&&visible(button('Saints Row: The Third Remastered'))&&!visible(button('Just Cause')),'Saints Row folder search failed');
-  button('Saints Row: The Third Remastered').click();
-  verify(mode==='Saints Row: The Third Remastered','Saints Row game selection failed');
-  filter('');
+  verify(seriesTabs.hidden,'Standalone games should not have a series strip');
+  matchFamily('Grand Theft Auto',item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView);
+  const gtaGames={'GTA III':[8],'GTA Vice City':[14],'GTA San Andreas':[15,19],'GTA IV & Episodes from Liberty City':[16],'GTA V':[9],'GTA VI':[17]};
+  for(const [game,ids] of Object.entries(gtaGames))matchFamily(game,item=>ids.includes(item.id));
+  openFamily('Grand Theft Auto',Object.keys(gtaGames));
+  verify(!seriesButton('GTA Liberty City Stories'),'Reference-only GTA collection should not show an empty tab');
+  verify([...seriesTabs.querySelector('.adSeriesTabRow').querySelectorAll('button')].slice(1).map(b=>b.dataset.seriesGame).join('|')===Object.keys(gtaGames).join('|'),'Wrong GTA game order');
   verify(data.filter(groups["Assassin's Creed"]).every(item=>item.group==="Assassin's Creed"),'Original game filter changed');
   verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
-  matchFamily('Grand Theft Auto',item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView);
-  const gtaGames={'GTA III':[8],'GTA Vice City':[14],'GTA San Andreas':[15,19],
-    'GTA IV & Episodes from Liberty City':[16],'GTA V':[9],'GTA VI':[17]};
-  for(const [game,ids] of Object.entries(gtaGames)){
-    matchFamily(game,item=>ids.includes(item.id));
-    verify(!!button(game),'Missing GTA navigation '+game);
-  }
-  verify(!button('GTA Liberty City Stories'),'Reference-only GTA collection should not show an empty tab');
-  button('Grand Theft Auto').click();
-  verify(mode==='Grand Theft Auto','GTA series selection failed');
-  verify(Object.keys(gtaGames).every(game=>visible(button(game))),'GTA games did not expand');
-  verify([...button('Grand Theft Auto').closest('.adLibNode').querySelectorAll('.adLibChildren button[data-game]')]
-    .map(b=>b.dataset.game).join('|')===Object.keys(gtaGames).join('|'),'Wrong GTA game order');
-  filter('San Andreas');
-  verify(visible(button('Grand Theft Auto'))&&visible(button('GTA San Andreas'))&&!visible(button('GTA III')),'GTA search failed');
-  button('GTA San Andreas').click();
-  verify(mode==='GTA San Andreas'&&button(mode).getAttribute('aria-current')==='true','GTA game selection failed');
-  filter('GTA VI');
-  verify(visible(button('GTA VI'))&&!visible(button('GTA V')),'GTA VI search failed');
-  button('GTA VI').click();
-  filter('');
-  verify(mode==='GTA VI'&&visible(button(mode)),'GTA VI selection failed');
-  verify(groups['Real world'](data[6])&&!groups['Batman'](data[6]),'Non-game collection changed');
-  verify(Object.keys(groups).at(-1)==='Saved','Saved filter must be last');
+  // Search individual games (including DLCs) without reintroducing subrows.
+  for(const [term,title] of [
+    ["Baldur's Gate","Baldur's Gate 3"],['Dark Souls','Dark Souls III'],['Elden Ring','Elden Ring'],['Sekiro','Sekiro: Shadows Die Twice'],['Days Gone','Days Gone'],['Cyberpunk','Cyberpunk 2077'],['Requiem','A Plague Tale: Requiem'],['Hellblade',"Hellblade II: Senua's Saga"],
+    ['Innocence','A Plague Tale: Innocence'],['Alan Wake','Alan Wake'],['Quantum Break','Quantum Break'],['Mad Max','Mad Max'],['Sleeping Dogs','Sleeping Dogs: Definitive Edition'],['Dishonored','Dishonored'],['Dishonored 2','Dishonored 2'],['Prey','Prey'],
+    ['Armored Core','Armored Core VI: Fires of Rubicon'],['Clair Obscur','Clair Obscur: Expedition 33'],['Lies of P','Lies of P'],['Red Dead Redemption 2','Red Dead Redemption 2'],['Remnant II','Remnant II'],['Sifu','Sifu'],['The Outer Worlds 2','The Outer Worlds 2'],['Khazan','The First Berserker: Khazan'],
+    ['Frontiers of Pandora','Avatar: Frontiers of Pandora'],['Sons of the Forest','Sons of the Forest'],['The Forest','The Forest'],['Skyrim','The Elder Scrolls V: Skyrim Special Edition'],
+    ['Horizon 4','Forza Horizon 4'],['Horizon 5','Forza Horizon 5'],['Motorsport','Forza Motorsport'],['Motorfest','The Crew Motorfest'],['Alien: Isolation','Alien: Isolation'],['Callisto','The Callisto Protocol'],['Outlast 2','Outlast 2'],
+    ['The Outlast Trials','The Outlast Trials'],['Outlast','Outlast'],['Sleeping Dogs','Sleeping Dogs'],['Miles Morales',"Marvel's Spider-Man: Miles Morales"],['The Beast','Dying Light: The Beast'],['Metro Exodus','Metro Exodus'],['Tomb Raider (2013)','Tomb Raider (2013)'],['Shadow of War','Middle-earth: Shadow of War'],['Watch Dogs 2','Watch Dogs 2'],['Kingdom Come: Deliverance','Kingdom Come: Deliverance'],['Gat out of Hell','Saints Row: Gat out of Hell'],['The Third Remastered','Saints Row: The Third Remastered'],['San Andreas','GTA San Andreas'],['GTA VI','GTA VI'],['Arkham Knight','Batman: Arkham Knight'],['Wrath of the Druids',"Assassin's Creed Valhalla: Wrath of the Druids"]
+  ])selectGame(term,title);
+  // Every original published game must still be reachable via one root, never duplicate itself.
   for(const game of new Set(data.filter(item=>item.batchOne).map(item=>item.group))){
-    verify(button(game),'Missing original game navigation '+game);
+    filter(game);findRoot(game);
   }
-  verify(visible(button('Batman')),'Missing Batman tab');
-  button('Batman').click();
-  verify(mode==='Batman'&&button('Batman').getAttribute('aria-current')==='true','Series selection failed');
-  verify(visible(button('Batman: Arkham Knight'))&&toggle('Batman').getAttribute('aria-expanded')==='true','Series did not expand');
-  toggle('Batman').click();
-  verify(!visible(button('Batman: Arkham Knight'))&&mode==='Batman','Collapse changed selection');
-  filter('Arkham Knight');
-  verify(visible(button('Batman'))&&visible(button('Batman: Arkham Knight'))&&!visible(button('LEGO Batman')),'Series search did not reveal matching game');
-  button('Batman: Arkham Knight').click();
-  verify(mode==='Batman: Arkham Knight'&&button(mode).getAttribute('aria-current')==='true','Game selection failed');
-  filter("Wrath of the Druids");
-  verify(visible(button("Assassin's Creed — All games"))&&visible(button("Assassin's Creed Valhalla — All collections"))&&
-    visible(button("Assassin's Creed Valhalla: Wrath of the Druids"))&&!visible(button('Batman')),'Nested DLC search failed');
-  button("Assassin's Creed Valhalla: Wrath of the Druids").click();
-  verify(mode==="Assassin's Creed Valhalla: Wrath of the Druids",'DLC selection failed');
   filter('');
-  verify(visible(button(mode)),'Clearing search hid selected DLC');
-  verify(visible(button('Movies'))&&!!button('Minions'),'Missing movie category');
-  // Expand every folder and test old and new labels against narrow sidebar bounds.
-  for(const fold of library.querySelectorAll('.adLibToggle')){
-    if(fold.getAttribute('aria-expanded')==='false')fold.click();
-  }
+  verify(button("Assassin's Creed — All games").getAttribute('aria-current')==='true','Clearing search lost selected DLC franchise');
+  verify(visible(seriesButton("Assassin's Creed Valhalla: Wrath of the Druids")),'Clearing search hid selected DLC');
+  verify(groups['Real world'](data[6])&&!groups.Batman(data[6]),'Non-game collection changed');
+  verify(Object.keys(groups).at(-1)==='Saved','Saved filter must be last');
+  flat();
+  // Test all top-level labels, including at the user's narrow sidebar width.
   for(const width of [260,184,138]){
     library.style.setProperty('width',width+'px','important');
     for(const label of library.querySelectorAll('button[data-game] span:last-child')){
-      verify(visible(label),'Expanded folder hid '+label.textContent);
-      const bounds=label.parentElement.getBoundingClientRect();
-      const text=label.getBoundingClientRect();
+      verify(visible(label),'Sidebar hid '+label.textContent);
+      const bounds=label.parentElement.getBoundingClientRect(),text=label.getBoundingClientRect();
       verify(text.top>=bounds.top-1&&text.bottom<=bounds.bottom+1&&text.left>=bounds.left-1&&text.right<=bounds.right+1,'Overflowing library title '+label.textContent+' at '+width+'px');
     }
   }
