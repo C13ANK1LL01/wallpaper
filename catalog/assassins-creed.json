@@ -1798,5 +1798,205 @@
     "sha256": "e3530de41a909c8050c237605e5bb3886a2543a64ef3f7ea102b4b3675785776",
     "width": 1920,
     "height": 1080
+  },
+  {
+    "id": -900000801,
+    "game": "Assassin's Creed Brotherhood: Renaissance Rome",
+    "name": "Above the City",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_30e210e2f88d669f5c9cf76e337c841755032971.jpg?t=1794343868",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_30e210e2f88d669f5c9cf76e337c841755032971.600x338.jpg?t=1794343868",
+    "sha256": "46de8e206fbef43747bb63ee8803aa65b64e5022e9396e94fde7619717f3e1e6",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -900000802,
+    "game": "Assassin's Creed Brotherhood: Renaissance Rome",
+    "name": "Colosseum Vista",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_5e706eb078ccdf6a3171eb16b5f2cd35abaa184b.jpg?t=1794343868",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_5e706eb078ccdf6a3171eb16b5f2cd35abaa184b.600x338.jpg?t=1794343868",
+    "sha256": "5d0a287bc35eb27117d0968d59f42780d499383c510617d552e195ad1621ae92",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -900000803,
+    "game": "Assassin's Creed Brotherhood: Renaissance Rome",
+    "name": "Crossbow at the Gate",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_b2b401a6db5409b1ed94ed3d5517b449c5712099.jpg?t=1794343868",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_b2b401a6db5409b1ed94ed3d5517b449c5712099.600x338.jpg?t=1794343868",
+    "sha256": "072fc7d995881797a651c95ca27207c4d752dd14def6babf1423d577b291bbc1",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -900000804,
+    "game": "Assassin's Creed Brotherhood: Renaissance Rome",
+    "name": "Leap of Faith",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_73ee0a76bb5e80dcb3748ed4b21d89b76e1adf1b.jpg?t=1794343868",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_73ee0a76bb5e80dcb3748ed4b21d89b76e1adf1b.600x338.jpg?t=1794343868",
+    "sha256": "28e42322bbd10a2dab3d2c23f67cd7c2724d13a461484a0547a752b7423a1148",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -900000805,
+    "game": "Assassin's Creed Brotherhood: Renaissance Rome",
+    "name": "Street Ambush",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_c020403d2215c5112b7c4e13587540cf731ea6d7.jpg?t=1794343868",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48190/ss_c020403d2215c5112b7c4e13587540cf731ea6d7.600x338.jpg?t=1794343868",
+    "sha256": "30a5a6ec92b61e89f32aa3e69bdc263b8a5135d4a56f1520fd84402ad8c6e4dc",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -900000901,
+    "game": "Assassin's Creed Black Flag Resynced: Caribbean Shores",
+    "name": "Above the Cove",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/5de8c44752bdbc724b905b76bc5023bbff57547f/ss_5de8c44752bdbc724b905b76bc5023bbff57547f.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/5de8c44752bdbc724b905b76bc5023bbff57547f/ss_5de8c44752bdbc724b905b76bc5023bbff57547f.600x338.jpg?t=1795534981",
+    "sha256": "7198cb2f36d0b4a70b1b16ad7cd74157f38d9ecb498a9c0dcae0421f7fb8f64d",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900000902,
+    "game": "Assassin's Creed Black Flag Resynced: Caribbean Shores",
+    "name": "Into the Hold",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/726ad706a4f31a5325d44bb586010802a9d2a799/ss_726ad706a4f31a5325d44bb586010802a9d2a799.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/726ad706a4f31a5325d44bb586010802a9d2a799/ss_726ad706a4f31a5325d44bb586010802a9d2a799.600x338.jpg?t=1795534981",
+    "sha256": "7a51651c114fe7254cd4282e10a155c835d47f23894932b9b21660b587b738ba",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900000903,
+    "game": "Assassin's Creed Black Flag Resynced: Caribbean Shores",
+    "name": "Market Skirmish",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/36e3aa0f93c31cae968381adfc6b5d4cd1754910/ss_36e3aa0f93c31cae968381adfc6b5d4cd1754910.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/36e3aa0f93c31cae968381adfc6b5d4cd1754910/ss_36e3aa0f93c31cae968381adfc6b5d4cd1754910.600x338.jpg?t=1795534981",
+    "sha256": "7cceecb7b29a3803201dfb83c36ffd40b8537d920899dcfb46b90dfa01d63c5c",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900000904,
+    "game": "Assassin's Creed Black Flag Resynced: Caribbean Shores",
+    "name": "Sailing Past the Cliffs",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/7c8c184c52836726a8c6a9bafd515e36ac46cc09/ss_7c8c184c52836726a8c6a9bafd515e36ac46cc09.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/7c8c184c52836726a8c6a9bafd515e36ac46cc09/ss_7c8c184c52836726a8c6a9bafd515e36ac46cc09.600x338.jpg?t=1795534981",
+    "sha256": "d7f0e4d3ef66c3763813a06bb9df7abc8b24434305f1d551e34f0d695056bc8e",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900000905,
+    "game": "Assassin's Creed Black Flag Resynced: Caribbean Shores",
+    "name": "Ships at Anchor",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/a6e0d464bb03046a148981c664f9f32dfcf39670/ss_a6e0d464bb03046a148981c664f9f32dfcf39670.jpg?t=1795534981",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/a6e0d464bb03046a148981c664f9f32dfcf39670/ss_a6e0d464bb03046a148981c664f9f32dfcf39670.600x338.jpg?t=1795534981",
+    "sha256": "3afb3cb04091e5dd3bef951bf91e206ec10ee78e4803d42e1bc792dacd4dac34",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900001001,
+    "game": "Assassin's Creed Origins: Journey Through Egypt",
+    "name": "Desert Wanderer",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582160/95859612d83b9d44e23a60510d700879224d6ea5/ss_95859612d83b9d44e23a60510d700879224d6ea5.jpg?t=1793886930",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582160/95859612d83b9d44e23a60510d700879224d6ea5/ss_95859612d83b9d44e23a60510d700879224d6ea5.600x338.jpg?t=1793886930",
+    "sha256": "a8d2f79ac9cdd9c1b354f6e64f3ffcf888caba9fff77f914ef8d119d86cbae5b",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900001002,
+    "game": "Assassin's Creed Origins: Journey Through Egypt",
+    "name": "Meeting by Firelight",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_63dc7ebf2173aa618b26272ebfb4b47a63b0a72b.jpg?t=1682005841",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_63dc7ebf2173aa618b26272ebfb4b47a63b0a72b.600x338.jpg?t=1682005841",
+    "sha256": "b0fc2ecfbb3cbf5dceb2860a23f4511ba82008e610a42300599498b4dc6ed138",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -900001003,
+    "game": "Assassin's Creed Origins: Journey Through Egypt",
+    "name": "Siege at the Fort",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_1a2c318cf278e3c1617d406a6295ebd00f5378ab.jpg?t=1682005841",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/662350/ss_1a2c318cf278e3c1617d406a6295ebd00f5378ab.600x338.jpg?t=1682005841",
+    "sha256": "22afba6399aca835598b4b660dcf91f55a9a7abf7b63424d80e55d2c604d4dd8",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -900001004,
+    "game": "Assassin's Creed Origins: Journey Through Egypt",
+    "name": "Temple Across the Nile",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582160/eccfa24f377396d5201da7ec2e11c293a73761bf/ss_eccfa24f377396d5201da7ec2e11c293a73761bf.jpg?t=1793886930",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582160/eccfa24f377396d5201da7ec2e11c293a73761bf/ss_eccfa24f377396d5201da7ec2e11c293a73761bf.600x338.jpg?t=1793886930",
+    "sha256": "81c5065edf10bcccb79f14d8a80b717217bdecb3c899865b07bdb7f70c79f0df",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900001005,
+    "game": "Assassin's Creed Origins: Journey Through Egypt",
+    "name": "Watcher in the Tomb",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582160/cf18d55ac3f9056c64e1c5d9cfc68e0b5f650ad3/ss_cf18d55ac3f9056c64e1c5d9cfc68e0b5f650ad3.jpg?t=1793886930",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582160/cf18d55ac3f9056c64e1c5d9cfc68e0b5f650ad3/ss_cf18d55ac3f9056c64e1c5d9cfc68e0b5f650ad3.600x338.jpg?t=1793886930",
+    "sha256": "f1f3354a9c5de387f008a197d7f60fa2cdf62180ac5ead3f12985d7b6345929c",
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "id": -900001101,
+    "game": "Assassin's Creed Odyssey: Myth and Legend",
+    "name": "Fields of Elysium",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_efcb7aba812b07debd76dde1babb5b5ef9ce4448.jpg?t=1567527628",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_efcb7aba812b07debd76dde1babb5b5ef9ce4448.600x338.jpg?t=1567527628",
+    "sha256": "fec337bf80b50323742baca46c02aafebd464eb77031af872c57e7379b34a87e",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001102,
+    "game": "Assassin's Creed Odyssey: Myth and Legend",
+    "name": "Golden Grove",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_d36a03615b93cc92cb87d9240135b04987f734b3.jpg?t=1567527628",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_d36a03615b93cc92cb87d9240135b04987f734b3.600x338.jpg?t=1567527628",
+    "sha256": "cea071767f9867e12e6c62bb96aa6482d51e4a1db3cb6d070658a22bb6550ad4",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001103,
+    "game": "Assassin's Creed Odyssey: Myth and Legend",
+    "name": "Rider Through the Flames",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_9794cc423a1fa314d65cda01bb9485c88934a116.jpg?t=1544632052",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937891/ss_9794cc423a1fa314d65cda01bb9485c88934a116.600x338.jpg?t=1544632052",
+    "sha256": "7c9735145268639b56c9c81d390762bc8422f3c4f52169e3e7145d53d3234015",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001104,
+    "game": "Assassin's Creed Odyssey: Myth and Legend",
+    "name": "Sunset on the Battlefield",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/812140/a9aa416258b1b3b2311978cc274ff072b742a9bb/ss_a9aa416258b1b3b2311978cc274ff072b742a9bb.jpg?t=1793886405",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/812140/a9aa416258b1b3b2311978cc274ff072b742a9bb/ss_a9aa416258b1b3b2311978cc274ff072b742a9bb.600x338.jpg?t=1793886405",
+    "sha256": "6e8dc1151edece3f6c3353bd225a7ad50e1f15a9f2ba98be2b1d9619452688d4",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900001105,
+    "game": "Assassin's Creed Odyssey: Myth and Legend",
+    "name": "Warriors of the Gods",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_c07824801245ca1d33948f26e2d2b06c2141b63a.jpg?t=1567527628",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937892/ss_c07824801245ca1d33948f26e2d2b06c2141b63a.600x338.jpg?t=1567527628",
+    "sha256": "4e62aa86325b0c82bef48b0f28aa627a22479c072edb9e1e831db78aaf75e7f8",
+    "width": 1920,
+    "height": 1080
   }
 ]
