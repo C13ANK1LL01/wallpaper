@@ -411,19 +411,15 @@ foreach($row in $manifest){
   $unmatched.Remove($key)
 }
 if($unmatched.Count -ne 0){throw "Missing previously released screenshots: $($unmatched.Keys -join ', ')"}
-# Retain the collection order while sorting all titles within each collection.
-$orderedManifest=@()
-foreach($game in $games.Values){
-  $rows=@($manifest | Where-Object game -ceq $game | Sort-Object name)
-  if(@($rows | Group-Object name | Where-Object Count -ne 1).Count -ne 0){throw "Duplicate wallpaper title in $game"}
-  $orderedManifest+=@($rows)
-}
-if($orderedManifest.Count -ne $manifest.Count){throw 'Wallpaper order changed the catalog size'}
-$manifest=$orderedManifest
+# Serialize to ordinary JSON objects before sorting. Windows PowerShell 5.1
+# handles property expressions differently for hashtables and PSCustomObjects.
 Write-Host "Renamed $($renames.Count) previously numbered wallpaper titles"
 if(@($manifest | Group-Object { [int]$_.id } | Where-Object Count -ne 1).Count -ne 0){throw 'Duplicate wallpaper IDs'}
 if($manifest.Count -lt 10){throw "Expected at least ten verified Batch 1 screenshots"}
 $manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
+# Match the browser's alphabetical ordering, retain group order, and check uniqueness.
+node -e "const fs=require('fs'),p='ui/batch1.json';const rows=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));const groups=new Map();for(const r of rows){if(!groups.has(r.game))groups.set(r.game,[]);groups.get(r.game).push(r)}for(const [game,items] of groups){if(new Set(items.map(x=>x.name.toLowerCase())).size!==items.length)throw Error('Duplicate wallpaper title in '+game);items.sort((a,b)=>a.name.localeCompare(b.name,'en'))}fs.writeFileSync(p,JSON.stringify(Array.from(groups.values()).flat(),null,2))"
+if($LASTEXITCODE){throw 'Wallpaper sorting failed'}
 $js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',
   [IO.File]::ReadAllText("$pwd\ui\batch1.json").Trim([char]0xFEFF))
 [IO.File]::WriteAllText("$pwd\test-batch1.js",$js)
