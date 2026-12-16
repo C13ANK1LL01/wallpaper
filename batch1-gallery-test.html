@@ -55,6 +55,10 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Days Gone":1259420,
+    "Cyberpunk 2077":1091500,
+    "A Plague Tale: Requiem":1182900,
+    "Hellblade II: Senua's Saga":2461850,
     "Dying Light: The Beast":3008130,
     "Far Cry Primal":371660,
     "Metro Exodus":412020,
@@ -151,6 +155,13 @@ async function download(item){downloadCalls++}
     verify(typeof groups[key]==='function','Missing series filter '+key);
     verify(data.every(item=>Boolean(groups[key](item))===match(item)),'Incorrect series contents '+key);
   }
+  for(const [term,title] of [['Days Gone','Days Gone'],['Cyberpunk','Cyberpunk 2077'],['Requiem','A Plague Tale: Requiem'],['Hellblade',"Hellblade II: Senua's Saga"]]){
+    filter(term);
+    verify(visible(button(title))&&!visible(button('Batman')),'New game library search failed: '+title);
+    button(title).click();
+    verify(mode===title&&data.filter(groups[title]).length===5,'New game selection failed: '+title);
+  }
+  filter('');
   // Series tabs aggregate the existing collections without merging data or changing game IDs.
   matchFamily('Batman',item=>/^(?:LEGO )?Batman[: ]?/.test(item.group));
   matchFamily("Assassin's Creed — All games",item=>item.group.startsWith("Assassin's Creed"));
@@ -289,6 +300,11 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([1259420,1091500,1182900,2461850].includes(appId)){
+        const native=appId===1091500||appId===2461850||
+          appId===1259420&&['Burning Forest Outpost','Mountain Country Rider'].includes(item.name);
+        verify(item.native4k===native&&item.resolution===(native?'3840 × 2160':'1920 × 1080'),'Incorrect v1.1.141 source resolution');
+      }
       if([3008130,371660,412020,203160].includes(appId)){
         const sourceSize=appId===3008130||appId===412020||appId===371660&&item.name==='Wildlife of Oros'?'3840 × 2160':
           appId===203160&&['Firelit Confrontation','Hostile Encounter'].includes(item.name)?'5120 × 2880':'1920 × 1080';
