@@ -38,3 +38,13 @@ The five entries are in a separate movie catalog, with their original remote URL
 - [Middle-earth: Shadow of Mordor](https://store.steampowered.com/app/241930/) — five native 3840 × 2160 official Steam store screenshots.
 
 The original games join their relevant series folders. Each source is pinned by SHA-256 and the existing enhanced 4K JPEG renderer retains the original appearance, upscaling the older captures without claiming native 4K. No DLCs or VR games are added.
+
+
+## v1.1.138 additional full-game collections
+
+- [Far Cry 5](https://store.steampowered.com/app/552520/) — five original 1920 × 1080 official Steam screenshots.
+- [Mafia: Definitive Edition](https://store.steampowered.com/app/1030840/) — five native 3840 × 2160 official Steam screenshots.
+- [Middle-earth: Shadow of War](https://www.igdb.com/games/middle-earth-shadow-of-war/presskit) — five game-specific press-kit images, three 3840 × 2160, one 5120 × 2880, and one 3840 × 2161. The original one-scanline difference is preserved when fitting the 4K output.
+- [Watch Dogs 2](https://store.steampowered.com/app/447040/) — five native 3840 × 2160 official Steam screenshots.
+
+All twenty are checksum-pinned with verified preview URLs and enhanced 3840 × 2160 JPEG exports. The Middle-earth family now groups both games; Far Cry, Mafia and Watch Dogs retain their series folders. No DLCs or VR games are added.

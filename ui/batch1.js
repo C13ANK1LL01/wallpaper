@@ -91,6 +91,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    ['Kingdom Come',/^Kingdom Come: Deliverance(?:\s|$)/i],
    ['Mafia',/^Mafia(?:[:\s]|$)/i],
    ["Marvel's Spider-Man",/^Marvel['’]s Spider-Man(?:[:\s]|$)/i],
+   ['Middle-earth',/^Middle-earth: Shadow of (?:Mordor|War)(?:\s|$)/i],
    ['Metro',/^Metro(?:[:\s]|$)/i],
    ['Movies',/^(?:Minions|Despicable Me)(?:[:\s]|$)/i],
    ['Red Dead Redemption',/^Red Dead Redemption(?:[:\s]|$)/i],
