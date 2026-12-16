@@ -8,14 +8,22 @@
 // Exercise the same injected script as the desktop app against a minimal
 // representation of the hosted gallery's public data and preview interfaces.
 const data=[{id:7,group:'Existing game',name:'Existing wallpaper'},
-  {id:8,group:'Grand Theft Auto Locations',name:'City view'},
-  {id:9,group:'GTA V',name:'Los Santos'},
+  {id:8,group:'Grand Theft Auto Locations',name:'City view',path:'GTA III / Portland / 4K remaster',thumb:'data:,'},
+  {id:9,group:'GTA V',name:'Los Santos',path:'GTA V / Los Santos / 4K remaster',thumb:'data:,'},
   {id:10,group:'Call of Duty Campaigns',name:'Campaign'},
   {id:11,group:'Multiplayer',name:'Map'},
   {id:12,group:'Warzone & Zombies',name:'Zombies'},
-  {id:13,group:'Real world',name:'Landscape'}];
+  {id:13,group:'Real world',name:'Landscape'},
+  {id:14,group:'Grand Theft Auto Locations',name:'Ocean Beach',path:'GTA Vice City / Ocean Beach',thumb:'data:,'},
+  {id:15,group:'Grand Theft Auto Locations',name:'Grove Street',path:'GTA San Andreas / Los Santos',thumb:'data:,'},
+  {id:16,group:'Grand Theft Auto Locations',name:'Liberty City',path:'GTA IV & Episodes from Liberty City / Algonquin',thumb:'data:,'},
+  {id:17,group:'GTA VI',name:'Vice City',path:'',thumb:'data:,'},
+  {id:18,group:'Grand Theft Auto Locations',name:'Hidden alternate',path:'GTA III / Portland',thumb:'data:,',secondaryView:true},
+  {id:19,group:'Grand Theft Auto Locations',name:'Reference',path:'GTA San Andreas / Reference',thumb:''},
+  {id:20,group:'Grand Theft Auto Locations',name:'Reference only',path:'GTA Liberty City Stories / Reference',thumb:''},
+  {id:21,group:'Real world',name:'Unrelated photo',path:'GTA Vice City / Ocean Beach',thumb:'data:,'}];
 const savedGroup=item=>item.id===7;
-const groups={Explore:()=>true,'Grand Theft Auto':item=>/^(GTA|Grand Theft Auto)/.test(item.group),
+const groups={Explore:()=>true,'Grand Theft Auto':item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView,
   'GTA V':item=>item.group==='GTA V',Campaigns:item=>item.group==='Call of Duty Campaigns',
   Multiplayer:item=>item.group==='Multiplayer','Warzone & Zombies':item=>item.group==='Warzone & Zombies',
   'Real world':item=>item.group==='Real world','Existing game':item=>item.group==='Existing game',Saved:savedGroup};
@@ -90,6 +98,12 @@ async function download(item){downloadCalls++}
     const shots=data.filter(item=>Math.floor(-item.id/100)===appId);
     verify(shots.length===5 && shots.every(item=>item.group===title),'Incorrect title for '+title);
   }
+  // Saved IDs must keep identifying the original Watch Dogs: Legion wallpaper.
+  const legionHashes=["34defa8d443c27fd4c925b37841e4d3f8c08895b", "9662b544cefb82f3d500c911f24ed58d1d0d9d9d", "6d0a08002410c1054d76e32edfc92e926b946419", "be16b7c7c36e8fe087b36e69a11c94f76ef34cc0"];
+  for(let i=0;i<legionHashes.length;i++){
+    const item=data[-223955001-i];
+    verify(item?.group==='Watch Dogs: Legion'&&item.url.includes(legionHashes[i]),'Watch Dogs: Legion saved ID changed');
+  }
   const library=document.getElementById('adSteamLibrary');
   verify(library,'Missing game library');
   const button=name=>[...library.querySelectorAll('button[data-game]')].find(b=>b.dataset.game===name);
@@ -111,7 +125,28 @@ async function download(item){downloadCalls++}
   matchFamily('Movies',item=>item.group==='Minions');
   verify(data.filter(groups["Assassin's Creed"]).every(item=>item.group==="Assassin's Creed"),'Original game filter changed');
   verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
-  verify(groups['Grand Theft Auto'](data[1])&&groups['Grand Theft Auto'](data[2]),'GTA filter changed');
+  matchFamily('Grand Theft Auto',item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView);
+  const gtaGames={'GTA III':[8],'GTA Vice City':[14],'GTA San Andreas':[15,19],
+    'GTA IV & Episodes from Liberty City':[16],'GTA V':[9],'GTA VI':[17]};
+  for(const [game,ids] of Object.entries(gtaGames)){
+    matchFamily(game,item=>ids.includes(item.id));
+    verify(!!button(game),'Missing GTA navigation '+game);
+  }
+  verify(!button('GTA Liberty City Stories'),'Reference-only GTA collection should not show an empty tab');
+  button('Grand Theft Auto').click();
+  verify(mode==='Grand Theft Auto','GTA series selection failed');
+  verify(Object.keys(gtaGames).every(game=>visible(button(game))),'GTA games did not expand');
+  verify([...button('Grand Theft Auto').closest('.adLibNode').querySelectorAll('.adLibChildren button[data-game]')]
+    .map(b=>b.dataset.game).join('|')===Object.keys(gtaGames).join('|'),'Wrong GTA game order');
+  filter('San Andreas');
+  verify(visible(button('Grand Theft Auto'))&&visible(button('GTA San Andreas'))&&!visible(button('GTA III')),'GTA search failed');
+  button('GTA San Andreas').click();
+  verify(mode==='GTA San Andreas'&&button(mode).getAttribute('aria-current')==='true','GTA game selection failed');
+  filter('GTA VI');
+  verify(visible(button('GTA VI'))&&!visible(button('GTA V')),'GTA VI search failed');
+  button('GTA VI').click();
+  filter('');
+  verify(mode==='GTA VI'&&visible(button(mode)),'GTA VI selection failed');
   verify(groups['Real world'](data[6])&&!groups['Batman'](data[6]),'Non-game collection changed');
   verify(Object.keys(groups).at(-1)==='Saved','Saved filter must be last');
   for(const game of new Set(data.filter(item=>item.batchOne).map(item=>item.group))){
