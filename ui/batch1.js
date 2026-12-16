@@ -137,12 +137,34 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    };
    return members.filter(name=>!ancestor.has(name)).sort(titleOrder).map(make);
  }
+ // The hosted GTA gallery stores several games in the shared Locations group.
+ // Use its collection labels (including group-only items such as GTA VI), but
+ // always intersect with the original GTA filter so retired views stay hidden.
+ function gtaEntries(members){
+   const rootMatch=originalFilters.get('Grand Theft Auto');
+   const collection=item=>(item.path||'').split(' / ')[0].trim()||item.group;
+   const knownOrder=['GTA III','GTA Vice City','GTA San Andreas',
+     'GTA IV & Episodes from Liberty City','GTA V','GTA VI'];
+   const existing=members.filter(name=>name!=='Grand Theft Auto');
+   const titles=new Set(existing);
+   for(const item of data){
+     if(!item.thumb||!rootMatch(item))continue;
+     const title=collection(item);
+     if(title&&title!=='Grand Theft Auto'&&(!Object.hasOwn(groups,title)||existing.includes(title)))titles.add(title);
+   }
+   for(const title of titles){
+     // Never overwrite an existing game filter or a non-GTA collection.
+     if(!Object.hasOwn(groups,title))
+       groups[title]=item=>rootMatch(item)&&collection(item)===title;
+   }
+   const rank=title=>knownOrder.includes(title)?knownOrder.indexOf(title):knownOrder.length;
+   return [...titles].sort((a,b)=>rank(a)-rank(b)||titleOrder(a,b)).map(title=>entry(title));
+ }
  const gameEntries=standalone.map(name=>entry(name));
  for(const [family,members] of families){
    members.sort(titleOrder);
-   // GTA already has a comprehensive filter with its own game selector.
    if(family==='Grand Theft Auto'&&members.includes(family)){
-     gameEntries.push(entry(family,family,members.filter(name=>name!==family).map(name=>entry(name))));
+     gameEntries.push(entry(family,family,gtaEntries(members)));
    }else if(members.length===1&&family!=='Movies'){
      gameEntries.push(entry(members[0]));
    }else{

@@ -1,0 +1,42 @@
+[
+  {
+    "id": -223955001,
+    "width": 1920,
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_34defa8d443c27fd4c925b37841e4d3f8c08895b.600x338.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_34defa8d443c27fd4c925b37841e4d3f8c08895b.1920x1080.jpg",
+    "name": "Screenshot 01",
+    "height": 1080,
+    "game": "Watch Dogs: Legion",
+    "sha256": "1fa3765548e378a472eeedff865b16cbfcf00bc0933b4886dc022029a358fbfb"
+  },
+  {
+    "id": -223955002,
+    "width": 1920,
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_9662b544cefb82f3d500c911f24ed58d1d0d9d9d.600x338.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_9662b544cefb82f3d500c911f24ed58d1d0d9d9d.1920x1080.jpg",
+    "name": "Screenshot 02",
+    "height": 1080,
+    "game": "Watch Dogs: Legion",
+    "sha256": "eb8d803b075144109172c5c8f5633987257b874522e299308e84a2037b42e5c9"
+  },
+  {
+    "id": -223955003,
+    "width": 1920,
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_6d0a08002410c1054d76e32edfc92e926b946419.600x338.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_6d0a08002410c1054d76e32edfc92e926b946419.1920x1080.jpg",
+    "name": "Screenshot 03",
+    "height": 1080,
+    "game": "Watch Dogs: Legion",
+    "sha256": "3880df5d0070e6592d8841ed6315c07bae6bbae6ad8d502ab107735a04b6b20b"
+  },
+  {
+    "id": -223955004,
+    "width": 1920,
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_be16b7c7c36e8fe087b36e69a11c94f76ef34cc0.600x338.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239550/ss_be16b7c7c36e8fe087b36e69a11c94f76ef34cc0.1920x1080.jpg",
+    "name": "Screenshot 04",
+    "height": 1080,
+    "game": "Watch Dogs: Legion",
+    "sha256": "dbc291b53f6445f2313e46d057f47b4378aaf6c5f8b730f7c2996f1cda27be9a"
+  }
+]
