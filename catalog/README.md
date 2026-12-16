@@ -115,3 +115,17 @@ All twenty have descriptive titles, stable IDs, validated source dimensions and 
 - [The Elder Scrolls V: Skyrim Special Edition](https://store.steampowered.com/app/489830/) — three native 3840 × 2160 and two 1920 × 1080 official Steam screenshots.
 
 All twenty have descriptive titles, stable unique IDs, verified preview URLs and pinned SHA-256 hashes. Fourteen originals are native 4K; the other six are labelled upscales using the existing enhanced 3840 × 2160 JPEG export. The Forest series folder contains both games, each individually selectable. No VR games or DLCs are included.
+
+
+## v1.1.146 action and adventure collections
+
+- [A Plague Tale: Innocence](https://store.steampowered.com/app/752590/) — five original 1920 × 1080 official Steam screenshots.
+- [Alan Wake](https://store.steampowered.com/app/108710/) — five original 1920 × 1080 official Steam screenshots.
+- [Quantum Break](https://store.steampowered.com/app/474960/) — five original 1920 × 1080 official Steam screenshots.
+- [Mad Max](https://store.steampowered.com/app/234140/) — four original 1920 × 1012 and one 1920 × 1080 official Steam screenshots.
+- [Sleeping Dogs: Definitive Edition](https://store.steampowered.com/app/307690/) — five original 1920 × 1080 official Steam screenshots.
+- [Dishonored](https://store.steampowered.com/app/205100/) — five original 1920 × 1080 official Steam screenshots.
+- [Dishonored 2](https://store.steampowered.com/app/403640/) — five original 1920 × 1080 official Steam screenshots.
+- [Prey](https://store.steampowered.com/app/480490/) — five original 1920 × 1080 official Steam screenshots.
+
+All forty have descriptive titles, stable unique IDs, verified previews and pinned SHA-256 hashes. All are enhanced 3840 × 2160 exports from smaller originals, labelled as upscales; the original Mad Max cinematic framing is preserved. A Plague Tale, Alan Wake and Dishonored games are grouped into individually selectable series folders. No VR games or DLCs are included.
