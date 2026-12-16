@@ -28,3 +28,13 @@ The Da Vinci archive has two observed byte encodings per approved image. Both ex
 - [Universal Pictures Minions](https://www.universalpicturesathome.com/movies/minions) and [Minions: The Rise of Gru](https://www.universalpicturesathome.com/movies/minions-the-rise-of-gru) — two official 3840 × 2160 promotional images.
 
 The five entries are in a separate movie catalog, with their original remote URLs and exact SHA-256 digests. The existing 4K export fits each image without stretching or cropping and retains the animation style. All artwork remains credited to its respective rights holders; no image files are bundled in the app.
+
+
+## v1.1.137 full-game collections
+
+- [Saints Row (2006)](https://www.xbox.com/en-GB/games/store/saints-row/brkb6h11mbds) — five 1920 × 1080 official Xbox store screenshots, assigned stable collection ID 9000020.
+- [Just Cause 2](https://store.steampowered.com/app/8190/) — five original 1280 × 720 Steam store screenshots.
+- [Kingdom Come: Deliverance](https://store.steampowered.com/app/379430/) — five native 3840 × 2160 official Steam store screenshots.
+- [Middle-earth: Shadow of Mordor](https://store.steampowered.com/app/241930/) — five native 3840 × 2160 official Steam store screenshots.
+
+The original games join their relevant series folders. Each source is pinned by SHA-256 and the existing enhanced 4K JPEG renderer retains the original appearance, upscaling the older captures without claiming native 4K. No DLCs or VR games are added.

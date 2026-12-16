@@ -88,6 +88,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    ['Grand Theft Auto',/^(?:Grand Theft Auto|GTA)(?:[:\s]|$)/i],
    ['Horizon',/^Horizon (?:Zero Dawn|Forbidden West)(?:[:\s]|$)/i],
    ['Just Cause',/^Just Cause(?:[:\s]|$)/i],
+   ['Kingdom Come',/^Kingdom Come: Deliverance(?:\s|$)/i],
    ['Mafia',/^Mafia(?:[:\s]|$)/i],
    ["Marvel's Spider-Man",/^Marvel['’]s Spider-Man(?:[:\s]|$)/i],
    ['Metro',/^Metro(?:[:\s]|$)/i],

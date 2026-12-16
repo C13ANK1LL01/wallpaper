@@ -2,6 +2,10 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
 $games=[ordered]@{
+  '9000020'='Saints Row (2006)'
+  '8190'='Just Cause 2'
+  '379430'='Kingdom Come: Deliverance'
+  '241930'='Middle-earth: Shadow of Mordor'
   '9480'='Saints Row 2'
   '55230'='Saints Row: The Third'
   '206420'='Saints Row IV: Re-Elected'
@@ -133,7 +137,7 @@ $games=[ordered]@{
 $newGames=@('359610','359600','582160','812140','289650','311560','368500','354380','2215200','911400','260210','242050','277590','15100','33230','48190','201870','498240','675260','21000','213330','313690','35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 # These curated collections have fixed titles and IDs. The full-size originals
 # are pinned by SHA256; native 4K sources are preferred when available.
-$curatedIds=@('9480','55230','206420','301910','2561580','2420110','1817070','1817190','225540','517630','978300','742420','2239550','9000019','9000018','9000017','9000016','9000015','9000014','9000013','9000012','3362550','9000011','9000010','9000009','9000008','9000007','9000006','9000005','9000004','660080','937890','407475','9000003','2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
+$curatedIds=@('9000020','8190','379430','241930','9480','55230','206420','301910','2561580','2420110','1817070','1817190','225540','517630','978300','742420','2239550','9000019','9000018','9000017','9000016','9000015','9000014','9000013','9000012','3362550','9000011','9000010','9000009','9000008','9000007','9000006','9000005','9000004','660080','937890','407475','9000003','2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
 $collectionSources=@{
   '9000011'='937892'
   '9000010'='582160'
@@ -153,7 +157,8 @@ $legion=Get-Content (Join-Path $PSScriptRoot 'catalog/watch-dogs-legion.json') -
 $openWorld=Get-Content (Join-Path $PSScriptRoot 'catalog/open-world.json') -Raw | ConvertFrom-Json
 $playstation=Get-Content (Join-Path $PSScriptRoot 'catalog/playstation.json') -Raw | ConvertFrom-Json
 $saints=Get-Content (Join-Path $PSScriptRoot 'catalog/saints-row.json') -Raw | ConvertFrom-Json
-$curated=@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)
+$moreGames=Get-Content (Join-Path $PSScriptRoot 'catalog/classic-open-world.json') -Raw | ConvertFrom-Json
+$curated=@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)
 if($curated.Count -ne (5*$curatedIds.Count-1) -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
    @($curated | Group-Object sha256 | Where-Object Count -ne 1).Count -ne 0){throw "Invalid curated wallpaper catalog"}
 if(-not ('Wallpaper4k' -as [type])){
@@ -185,7 +190,7 @@ foreach($id in $games.Keys){
       # Steam serves the Origins expansions one scanline short of 1080p.
       $shortFrame=$id -in @('662350','662351','660080') -and $row.width -eq 1920 -and $row.height -eq 1079
       # Keep exact publisher dimensions for the older DLC screenshots.
-      $legacyHD=$sourceId -in @('227130','201877','201881','201882','48190','9000015','206420') -and $row.width -eq 1280 -and $row.height -eq 720
+      $legacyHD=$sourceId -in @('227130','201877','201881','201882','48190','9000015','206420','8190') -and $row.width -eq 1280 -and $row.height -eq 720
       $legacyPromo=$id -eq '9000018' -and $row.width -eq 960 -and $row.height -eq 540
       $syndicateFrame=$sourceId -eq "368500" -and $row.width -eq 1904 -and $row.height -eq 1042
       $wideOriginal=$sourceId -in @('227131','227132','662350') -and $row.width -eq 5000 -and $row.height -eq 2812
@@ -231,8 +236,11 @@ foreach($id in $games.Keys){
         $horizonImage=$id -eq '2420110' -and $uri.Host -eq 'gmedia.playstation.com' -and
           $uri.AbsolutePath -cmatch '^/is/image/SIEPDC/horizon-forbidden-west-screenshot-(09-en-14sept22|16-en-02feb22|18-en-02feb22)$' -and
           $uri.Query -cin @('?fmt=jpg&wid=3840','?fmt=jpg&wid=600')
+        # The original Saints Row has no Steam storefront; pin its five Xbox screenshots.
+        $xboxImage=$id -eq '9000020' -and $uri.Host -eq 'store-images.s-microsoft.com' -and
+          $uri.AbsolutePath -cmatch '^/image/apps\.(39254\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.21435598\-46a2\-47ee\-b069\-cebbe060aad6|61829\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.aab5639d\-5b93\-4395\-872d\-66f9e517007a|26363\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.153e4bef\-c6fd\-4de6\-af51\-35e76d0d97f3|7624\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.1ef86d21\-30f1\-4110\-ba12\-c9075a5a0994|21087\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.d1cdccf6\-1e45\-4629\-bbfb\-e0e50e28c9f8)$' -and $uri.Query -cin @('','?w=600')
         if($uri.Scheme -ne 'https' -or !$uri.IsDefaultPort -or $uri.UserInfo -ne '' -or
-           !($steamImage -or $publisherImage -or $pressImage -or $reviewImage -or $archiveImage -or $artistImage -or $guideImage -or $movieArt -or $movieStill -or $horizonImage)){throw "Untrusted screenshot URL for $($row.name)"}
+           !($steamImage -or $publisherImage -or $pressImage -or $reviewImage -or $archiveImage -or $artistImage -or $guideImage -or $movieArt -or $movieStill -or $horizonImage -or $xboxImage)){throw "Untrusted screenshot URL for $($row.name)"}
       }
       $dest=Join-Path $env:RUNNER_TEMP "curated-$($row.id).jpg"
       $previewPath=Join-Path $env:RUNNER_TEMP "curated-$($row.id)-thumb.jpg"
