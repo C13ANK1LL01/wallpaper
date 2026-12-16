@@ -798,5 +798,205 @@
     "sha256": "158735cb18858af933c0ae573b60a726ce97a297e4d3d5356a4e114ea66c329e",
     "width": 4480,
     "height": 2520
+  },
+  {
+    "id": -22713001,
+    "game": "Assassin's Creed III: The Infamy",
+    "name": "Fire in the Streets",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_79f49286633c4910ad3222619459adbfed497dd3.jpg?t=1682459080",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_79f49286633c4910ad3222619459adbfed497dd3.600x338.jpg?t=1682459080",
+    "sha256": "6d692db3af4e9072a07eb25b0e4d21c864212e28a33b044446539c497273ffe4",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -22713002,
+    "game": "Assassin's Creed III: The Infamy",
+    "name": "Forest Watch",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_60f7d73917fafc488174b2daa11f5f72fd87d05d.jpg?t=1682459080",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_60f7d73917fafc488174b2daa11f5f72fd87d05d.600x338.jpg?t=1682459080",
+    "sha256": "02073a3fa72b776ac76ec697583f9f5c89730a19c024a563c73b7505b814655e",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -22713003,
+    "game": "Assassin's Creed III: The Infamy",
+    "name": "Smoke over the Fort",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_8cf9eda0a3f8d08f4a283ee90073a979f51dae86.jpg?t=1682459080",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_8cf9eda0a3f8d08f4a283ee90073a979f51dae86.600x338.jpg?t=1682459080",
+    "sha256": "8c5dd8ccb50a640b988d83a20a7f7e2ec2c8956815c95c573b07ae5fad7baf80",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -22713004,
+    "game": "Assassin's Creed III: The Infamy",
+    "name": "Winter Pack",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_b50d442a25cf04525a70359168a82b555bdc86c8.jpg?t=1682459080",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_b50d442a25cf04525a70359168a82b555bdc86c8.600x338.jpg?t=1682459080",
+    "sha256": "f1981ca0055261ccbc4021637e5ea6c55f9066978e1cb977cacc6fe65705b2b3",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -22713005,
+    "game": "Assassin's Creed III: The Infamy",
+    "name": "Wolf Cloak",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_f773faaf75efd7e51c17d1a1721a7d1d78245d10.jpg?t=1682459080",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227130/ss_f773faaf75efd7e51c17d1a1721a7d1d78245d10.600x338.jpg?t=1682459080",
+    "sha256": "bffb69e517dd04a2c34329a33300a58910575add55af7bb4635973319708fd39",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -22713101,
+    "game": "Assassin's Creed III: The Betrayal",
+    "name": "A Close Encounter",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_ef28090a0cec433d641d973ccbdf701faa76c039.jpg?t=1554141613",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_ef28090a0cec433d641d973ccbdf701faa76c039.600x338.jpg?t=1554141613",
+    "sha256": "7eed04f22752019b158d1d6b315a1fe4a7fcaebd6fc23f008a565b63a55616d1",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -22713102,
+    "game": "Assassin's Creed III: The Betrayal",
+    "name": "Behind Closed Doors",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_90841894f9b5897f7a5c1c249481bfc9f627b3a4.jpg?t=1554141613",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_90841894f9b5897f7a5c1c249481bfc9f627b3a4.600x338.jpg?t=1554141613",
+    "sha256": "c3f4e9cd145387cfd81e395ce282e22775573f25faa2e97d024e2ba457a22731",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -22713103,
+    "game": "Assassin's Creed III: The Betrayal",
+    "name": "Flight over Boston",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_31c35ed4cb7669f37ed248008a9fe51bbea104b6.jpg?t=1554141613",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_31c35ed4cb7669f37ed248008a9fe51bbea104b6.600x338.jpg?t=1554141613",
+    "sha256": "8c1e4f7f980f0745fe56e68233121e8fc603bb4210cd7bc0c4bfac57f6ecb761",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -22713104,
+    "game": "Assassin's Creed III: The Betrayal",
+    "name": "Spirit Vision",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_20365a0aac7c43db7d871348baf777d66df585b9.jpg?t=1554141613",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_20365a0aac7c43db7d871348baf777d66df585b9.600x338.jpg?t=1554141613",
+    "sha256": "e51b3ee71751346fbbe4815aa64055f5713764d52858c007db11a05e5a9849e6",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -22713105,
+    "game": "Assassin's Creed III: The Betrayal",
+    "name": "The Royal Court",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_3c80366060c12eaca2f95fcfea6a7b4ba94fcb18.jpg?t=1554141613",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227131/ss_3c80366060c12eaca2f95fcfea6a7b4ba94fcb18.600x338.jpg?t=1554141613",
+    "sha256": "e04588513b9b344093192eac43a07d736df2ff429760381f56e2bf7216d8379f",
+    "width": 5000,
+    "height": 2812
+  },
+  {
+    "id": -45296001,
+    "game": "Assassin's Creed Syndicate: The Dreadful Crimes",
+    "name": "Clues in the Dark",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_64092926b383648bb410f16b560cb4c395b1eda5.jpg?t=1460390619",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_64092926b383648bb410f16b560cb4c395b1eda5.600x338.jpg?t=1460390619",
+    "sha256": "fd60e1ba1803499aac7a78b8a0a8ab640ca491a70b6b412396e05f183ed96cf8",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -45296002,
+    "game": "Assassin's Creed Syndicate: The Dreadful Crimes",
+    "name": "Night Investigation",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_3bbf17b0aa8c6a92d27755bb367d52c59edb8443.jpg?t=1460390619",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_3bbf17b0aa8c6a92d27755bb367d52c59edb8443.600x338.jpg?t=1460390619",
+    "sha256": "65758670a4ef174c570833259b7aca81e3b7710f7b36033ce00142989b614b39",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -45296003,
+    "game": "Assassin's Creed Syndicate: The Dreadful Crimes",
+    "name": "The Lumber Yard",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_d3b244fdf8e1cd6647d9f6fa45d48373e295ce21.jpg?t=1460390619",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_d3b244fdf8e1cd6647d9f6fa45d48373e295ce21.600x338.jpg?t=1460390619",
+    "sha256": "bd7cea518831fbf0ca5fb741e5bd78e8bff8cb5bc6f13230c48d65b511e07ec7",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -45296004,
+    "game": "Assassin's Creed Syndicate: The Dreadful Crimes",
+    "name": "The Workshop",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_b3bbb2bef2c52736ef5cad49df879402ae9576a1.jpg?t=1460390619",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_b3bbb2bef2c52736ef5cad49df879402ae9576a1.600x338.jpg?t=1460390619",
+    "sha256": "2701366c2c1ec9b896ffc8cc038d32cacaebdb0366502307f3edcf2a5a11c307",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -45296005,
+    "game": "Assassin's Creed Syndicate: The Dreadful Crimes",
+    "name": "Witnesses in Gold",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_9f58c643aba154d90dfadc908e676f36ce1d4458.jpg?t=1460390619",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/452960/ss_9f58c643aba154d90dfadc908e676f36ce1d4458.600x338.jpg?t=1460390619",
+    "sha256": "5f8d5214455e6fed73a707b498ae72b4e3d76c0e653da8ba9da62bd978cacee0",
+    "width": 4480,
+    "height": 2520
+  },
+  {
+    "id": -20187701,
+    "game": "Assassin's Creed Revelations: The Ancestors Character Pack",
+    "name": "Bazaar Ambush",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_2414c5c322469cc612fb8891ddad744aba4bb3b7.jpg?t=1605830200",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_2414c5c322469cc612fb8891ddad744aba4bb3b7.600x338.jpg?t=1605830200",
+    "sha256": "1e6f51cf22827dd7cbdfc56ac8101cb315eafd2409e8e338bedfed2956ce72b3",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20187702,
+    "game": "Assassin's Creed Revelations: The Ancestors Character Pack",
+    "name": "Beneath the Canopy",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_df07ad02ad904582b0073f89abab352b7a3ca60f.jpg?t=1605830200",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_df07ad02ad904582b0073f89abab352b7a3ca60f.600x338.jpg?t=1605830200",
+    "sha256": "f957ab0a832e5fb759287a48440ac73f69057c7c19233e3910759666470e633b",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20187703,
+    "game": "Assassin's Creed Revelations: The Ancestors Character Pack",
+    "name": "Courtyard Pursuit",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_9d695804ca8ad21bc90c23a5a215959044282763.jpg?t=1605830200",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_9d695804ca8ad21bc90c23a5a215959044282763.600x338.jpg?t=1605830200",
+    "sha256": "7a88ccb80cf4ed5524bf80ad814f04e97dad9016a0b2bf512047475f839e6f90",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20187704,
+    "game": "Assassin's Creed Revelations: The Ancestors Character Pack",
+    "name": "Market Rivalry",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_d8ee8b96e3dd4fd138cdb92ee284e1fac3a1ac1c.jpg?t=1605830200",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_d8ee8b96e3dd4fd138cdb92ee284e1fac3a1ac1c.600x338.jpg?t=1605830200",
+    "sha256": "57628793f2806af6ddd34c64c3acb4f7388ec3cdb82d19f74abca5dc88a98370",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "id": -20187705,
+    "game": "Assassin's Creed Revelations: The Ancestors Character Pack",
+    "name": "The Ancestors",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_ecc3c2b982731ee9dd23c3fd1e72bcf98a747dfd.jpg?t=1605830200",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201877/ss_ecc3c2b982731ee9dd23c3fd1e72bcf98a747dfd.600x338.jpg?t=1605830200",
+    "sha256": "a336f9ad0b4f2a03dea99459f9517dacabb261862252c9ea3bf820a33f6a82ca",
+    "width": 1280,
+    "height": 720
   }
 ]
