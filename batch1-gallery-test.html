@@ -55,6 +55,10 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Baldur's Gate 3":1086940,
+    "Dark Souls III":374320,
+    "Elden Ring":1245620,
+    "Sekiro: Shadows Die Twice":814380,
     "Days Gone":1259420,
     "Cyberpunk 2077":1091500,
     "A Plague Tale: Requiem":1182900,
@@ -155,7 +159,7 @@ async function download(item){downloadCalls++}
     verify(typeof groups[key]==='function','Missing series filter '+key);
     verify(data.every(item=>Boolean(groups[key](item))===match(item)),'Incorrect series contents '+key);
   }
-  for(const [term,title] of [['Days Gone','Days Gone'],['Cyberpunk','Cyberpunk 2077'],['Requiem','A Plague Tale: Requiem'],['Hellblade',"Hellblade II: Senua's Saga"]]){
+  for(const [term,title] of [["Baldur's Gate","Baldur's Gate 3"],['Dark Souls','Dark Souls III'],['Elden Ring','Elden Ring'],['Sekiro','Sekiro: Shadows Die Twice'],['Days Gone','Days Gone'],['Cyberpunk','Cyberpunk 2077'],['Requiem','A Plague Tale: Requiem'],['Hellblade',"Hellblade II: Senua's Saga"]]){
     filter(term);
     verify(visible(button(title))&&!visible(button('Batman')),'New game library search failed: '+title);
     button(title).click();
@@ -300,6 +304,10 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([1086940,374320,1245620,814380].includes(appId)){
+        const native=appId===1086940||appId===1245620||appId===374320&&['Dragonfire on the Ramparts','Knight amid the Flames'].includes(item.name);
+        verify(item.native4k===native&&item.resolution===(native?'3840 × 2160':'1920 × 1080'),'Incorrect v1.1.142 source resolution');
+      }
       if([1259420,1091500,1182900,2461850].includes(appId)){
         const native=appId===1091500||appId===2461850||
           appId===1259420&&['Burning Forest Outpost','Mountain Country Rider'].includes(item.name);
