@@ -65,3 +65,13 @@ All twenty integrate into the existing series folders and retain the original ap
 All 313 numbered main-catalog screenshot titles are renamed using the actual image previews. The mapping checks the original numeric ID, SHA-256, game and former title before applying the descriptive name. The manifest sorts each collection alphabetically without changing any saved IDs or image originals.
 
 Atomic Heart's 63 numbered screenshots (base game and four existing expansions) use new display titles with their original URL order, checksums and legacy cache/favourite keys. Both live-gallery and local fallback display titles are renamed, and newly exported downloads use descriptive filenames. Two existing title-only promotional information images and four resolution variants of the same Alan Wake 2 scene are accurately labelled rather than removed or replaced. No images or games were added.
+
+
+## v1.1.141 cinematic game collections
+
+- [Days Gone](https://store.steampowered.com/app/1259420/) — two native 3840 × 2160 and three 1920 × 1080 official Steam store images.
+- [Cyberpunk 2077](https://store.steampowered.com/app/1091500/) — five native 3840 × 2160 official Steam store images.
+- [A Plague Tale: Requiem](https://store.steampowered.com/app/1182900/) — five original 1920 × 1080 official Steam store images.
+- [Hellblade II: Senua's Saga](https://store.steampowered.com/app/2461850/) — five native 3840 × 2160 official Steam store images. The publisher's cinematic letterboxing is preserved.
+
+All twenty use descriptive scene titles, stable IDs, verified previews and SHA-256-pinned source URLs. The established enhanced 4K export produces 3840 × 2160 JPEGs without changing the game's appearance or stretching the source. Eight smaller originals are upscaled and twelve are native 4K. No image assets are bundled, and no VR games or DLCs have been added.
