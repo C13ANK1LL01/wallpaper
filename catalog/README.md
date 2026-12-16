@@ -48,3 +48,13 @@ The original games join their relevant series folders. Each source is pinned by 
 - [Watch Dogs 2](https://store.steampowered.com/app/447040/) — five native 3840 × 2160 official Steam screenshots.
 
 All twenty are checksum-pinned with verified preview URLs and enhanced 3840 × 2160 JPEG exports. The Middle-earth family now groups both games; Far Cry, Mafia and Watch Dogs retain their series folders. No DLCs or VR games are added.
+
+
+## v1.1.139 adventure and survival game collections
+
+- [Dying Light: The Beast](https://store.steampowered.com/app/3008130/) — five native 3840 × 2160 official Steam screenshots.
+- [Far Cry Primal](https://store.steampowered.com/app/371660/) — one native 3840 × 2160 and four 1920 × 1080 official Steam screenshots.
+- [Metro Exodus](https://store.steampowered.com/app/412020/) — five native 3840 × 2160 official Steam screenshots.
+- [Tomb Raider (2013)](https://store.steampowered.com/app/203160/) — two 5120 × 2880 and three 1920 × 1080 official Steam screenshots from the full game (Steam's Game of the Year listing).
+
+All twenty integrate into the existing series folders and retain the original appearance when exported at 3840 × 2160. Source checksums and preview dimensions are validated by the Windows build. No VR games or DLCs are included.
