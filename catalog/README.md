@@ -95,3 +95,13 @@ All twenty are individually titled, SHA-256 pinned, and checked for source dimen
 - [The Callisto Protocol](https://store.steampowered.com/app/1544020/) — five native 3840 × 2160 official Steam screenshots.
 
 All twenty have descriptive titles, stable IDs and verified SHA-256 source hashes. The 4K export fits the original image into 3840 × 2160 without stretching or cropping; the non-16:9 source frames retain black margins as needed. Both Outlast games are individually selectable in the Outlast series folder. No VR games or DLCs are included.
+
+
+## v1.1.144 racing collections
+
+- [Forza Horizon 4](https://store.steampowered.com/app/1293830/) — five native 3840 × 2160 official Steam screenshots from the publisher's still-accessible media.
+- [Forza Horizon 5](https://store.steampowered.com/app/1551360/) — five native 3840 × 2160 official Steam screenshots.
+- [Forza Motorsport](https://store.steampowered.com/app/2440510/) — five native 3840 × 2160 official Steam screenshots.
+- [The Crew Motorfest](https://store.steampowered.com/app/2698940/) — five original 1920 × 1080 official Steam screenshots; three retain the in-game HUD.
+
+All twenty have descriptive titles, stable IDs, validated source dimensions and pinned SHA-256 hashes. The existing enhanced 4K export produces 3840 × 2160 JPEGs without altering source proportions. The Forza series folder contains all three titles, each individually selectable. No VR games or DLCs are included.

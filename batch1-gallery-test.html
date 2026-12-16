@@ -55,6 +55,10 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Forza Horizon 4":1293830,
+    "Forza Horizon 5":1551360,
+    "Forza Motorsport":2440510,
+    "The Crew Motorfest":2698940,
     "Alien: Isolation":214490,
     "Outlast":238320,
     "Outlast 2":414700,
@@ -168,6 +172,16 @@ async function download(item){downloadCalls++}
     verify(visible(button(title))&&!visible(button('Batman')),'New game library search failed: '+title);
     button(title).click();
     verify(mode===title&&data.filter(groups[title]).length===5,'New game selection failed: '+title);
+  }
+  filter('');
+  matchFamily('Forza',item=>['Forza Horizon 4','Forza Horizon 5','Forza Motorsport'].includes(item.group));
+  button('Forza').click();
+  verify(['Forza Horizon 4','Forza Horizon 5','Forza Motorsport'].every(game=>visible(button(game)))&&data.filter(groups.Forza).length===15,'Forza series folder failed');
+  for(const [term,title] of [['Horizon 4','Forza Horizon 4'],['Horizon 5','Forza Horizon 5'],['Motorsport','Forza Motorsport'],['Motorfest','The Crew Motorfest']]){
+    filter(term);
+    verify(visible(button(title))&&!visible(button('Batman')),'Racing game search failed: '+title);
+    button(title).click();
+    verify(mode===title&&data.filter(groups[title]).length===5,'Racing game selection failed: '+title);
   }
   filter('');
   for(const [term,title] of [['Alien: Isolation','Alien: Isolation'],['Callisto','The Callisto Protocol'],['Outlast 2','Outlast 2']]){
@@ -320,6 +334,10 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([1293830,1551360,2440510,2698940].includes(appId)){
+        const native=appId!==2698940;
+        verify(item.native4k===native&&item.resolution===(native?'3840 × 2160':'1920 × 1080'),'Incorrect v1.1.144 source resolution');
+      }
       if([214490,238320,414700,1544020].includes(appId)){
         const size=appId===1544020?'3840 × 2160':appId===214490?(['Arrival at Sevastopol','Sevastopol Corridor'].includes(item.name)?'4000 × 2259':'3961 × 2259'):
           appId===238320?(['Dimly Lit Cell Block','Shadowed Passageway'].includes(item.name)?'2560 × 1600':'1920 × 1200'):
