@@ -21,12 +21,21 @@ const data=[{id:7,group:'Existing game',name:'Existing wallpaper'},
   {id:18,group:'Grand Theft Auto Locations',name:'Hidden alternate',path:'GTA III / Portland',thumb:'data:,',secondaryView:true},
   {id:19,group:'Grand Theft Auto Locations',name:'Reference',path:'GTA San Andreas / Reference',thumb:''},
   {id:20,group:'Grand Theft Auto Locations',name:'Reference only',path:'GTA Liberty City Stories / Reference',thumb:''},
-  {id:21,group:'Real world',name:'Unrelated photo',path:'GTA Vice City / Ocean Beach',thumb:'data:,'}];
+  {id:21,group:'Real world',name:'Unrelated photo',path:'GTA Vice City / Ocean Beach',thumb:'data:,'},
+  {id:22,group:'The Outlast Trials',name:'Legacy Trials wallpaper',thumb:'data:,'},
+  {id:23,group:'Sleeping Dogs',name:'Legacy Hong Kong wallpaper',thumb:'data:,'},
+  {id:24,group:'Resident Evil',game:'Resident Evil 2',name:'Raccoon City',path:'Resident Evil 2 / RPD',thumb:'data:,'},
+  {id:25,group:'Resident Evil',name:'Castle',path:'Resident Evil Village / Castle',thumb:'data:,'},
+  {id:26,group:'Resident Evil',game:'Resident Evil 4 - Separate Ways',name:'Separate Ways',thumb:'data:,'},
+  {id:27,group:'Existing game',game:'Resident Evil Village',name:'Unrelated reference',thumb:'data:,'},
+  {id:28,group:'Resident Evil',game:'Resident Evil 7 Biohazard',name:'Reference only',thumb:''}];
 const savedGroup=item=>item.id===7;
 const groups={Explore:()=>true,'Grand Theft Auto':item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView,
   'GTA V':item=>item.group==='GTA V',Campaigns:item=>item.group==='Call of Duty Campaigns',
   Multiplayer:item=>item.group==='Multiplayer','Warzone & Zombies':item=>item.group==='Warzone & Zombies',
-  'Real world':item=>item.group==='Real world','Existing game':item=>item.group==='Existing game',Saved:savedGroup};
+  'Real world':item=>item.group==='Real world','Existing game':item=>item.group==='Existing game',
+  'The Outlast Trials':item=>item.group==='The Outlast Trials','Sleeping Dogs':item=>item.group==='Sleeping Dogs',
+  'Resident Evil':item=>item.group==='Resident Evil',Saved:savedGroup};
 let mode="Explore";
 let renderCalls=0,downloadCalls=0;
 const messages=[];
@@ -243,11 +252,41 @@ async function download(item){downloadCalls++}
     verify(mode===title&&data.filter(groups[title]).length===5,'Horror game selection failed: '+title);
   }
   filter('');
-  matchFamily('Outlast — All games',item=>['Outlast','Outlast 2'].includes(item.group));
+  matchFamily('Outlast — All games',item=>['Outlast','Outlast 2','The Outlast Trials'].includes(item.group));
   button('Outlast — All games').click();
-  verify(visible(button('Outlast'))&&visible(button('Outlast 2'))&&data.filter(groups['Outlast — All games']).length===10,'Outlast series folder failed');
+  verify(['Outlast','Outlast 2','The Outlast Trials'].every(game=>visible(button(game)))&&data.filter(groups['Outlast — All games']).length===11,'Outlast series folder failed');
+  const seriesTabs=document.getElementById('adSeriesTabs');
+  const seriesButton=key=>[...seriesTabs.querySelectorAll('button[data-series-game]')].find(b=>b.dataset.seriesGame===key);
+  verify(visible(seriesButton('Outlast — All games'))&&visible(seriesButton('The Outlast Trials')),'Missing visible game tabs in family gallery');
+  seriesButton('The Outlast Trials').click();
+  verify(mode==='The Outlast Trials'&&seriesButton('The Outlast Trials').getAttribute('aria-pressed')==='true','Series tab selection failed');
+  seriesButton('Outlast — All games').click();
+  verify(mode==='Outlast — All games'&&seriesButton(mode).getAttribute('aria-pressed')==='true','Series all-wallpapers tab failed');
   button('Outlast').click();
   verify(mode==='Outlast'&&data.filter(groups.Outlast).length===5,'Original Outlast selection failed');
+  matchFamily('Sleeping Dogs — All games',item=>['Sleeping Dogs','Sleeping Dogs: Definitive Edition'].includes(item.group));
+  button('Sleeping Dogs — All games').click();
+  verify(['Sleeping Dogs','Sleeping Dogs: Definitive Edition'].every(game=>visible(seriesButton(game)))&&data.filter(groups['Sleeping Dogs — All games']).length===6,'Sleeping Dogs editions are not grouped');
+  seriesButton('Sleeping Dogs').click();
+  verify(mode==='Sleeping Dogs'&&data.filter(groups[mode]).length===1,'Legacy edition selection failed');
+  seriesButton('Sleeping Dogs: Definitive Edition').click();
+  verify(mode==='Sleeping Dogs: Definitive Edition'&&data.filter(groups[mode]).length===5,'Definitive edition selection failed');
+  matchFamily('Resident Evil',item=>item.group==='Resident Evil');
+  button('Resident Evil').click();
+  verify(['Resident Evil 2','Resident Evil Village','Resident Evil 4 - Separate Ways'].every(game=>visible(seriesButton(game)))&&!seriesButton('Resident Evil 7 Biohazard'),'Resident Evil existing title grouping failed');
+  seriesButton('Resident Evil Village').click();
+  verify(mode==='Resident Evil Village'&&data.filter(groups[mode]).length===1&&data.filter(groups[mode])[0].id===25,'Resident Evil title filter leaked unrelated items');
+  button('Existing game').click();
+  verify(seriesTabs.hidden,'Standalone games should not display a series strip');
+  for(const group of ['The Outlast Trials','Sleeping Dogs: Definitive Edition','Resident Evil Village']){
+    verify(button(group).closest('.adLibChildren'),'Related game still has a separate top-level tab: '+group);
+  }
+  button("Assassin's Creed — All games").click();
+  const valhalla="Assassin's Creed Valhalla — All collections";
+  seriesButton(valhalla).click();
+  verify(visible(seriesButton("Assassin's Creed Valhalla: Wrath of the Druids")),'Nested DLC series tabs not displayed');
+  seriesButton("Assassin's Creed Valhalla: Wrath of the Druids").click();
+  verify(mode==="Assassin's Creed Valhalla: Wrath of the Druids",'Nested DLC tab selection failed');
   // Series tabs aggregate the existing collections without merging data or changing game IDs.
   matchFamily('Batman',item=>/^(?:LEGO )?Batman[: ]?/.test(item.group));
   matchFamily("Assassin's Creed — All games",item=>item.group.startsWith("Assassin's Creed"));

@@ -98,10 +98,11 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    ['Middle-earth',/^Middle-earth: Shadow of (?:Mordor|War)(?:\s|$)/i],
    ['Metro',/^Metro(?:[:\s]|$)/i],
    ['Movies',/^(?:Minions|Despicable Me)(?:[:\s]|$)/i],
-   ['Outlast',/^Outlast(?:[:\s]|$)/i],
+   ['Outlast',/^(?:The )?Outlast(?:[:\s]|$)/i],
    ['Red Dead Redemption',/^Red Dead Redemption(?:[:\s]|$)/i],
    ['Resident Evil',/^Resident Evil(?:[:\s]|$)/i],
    ['Saints Row',/^Saints Row(?:[:\s]|$)/i],
+   ['Sleeping Dogs',/^Sleeping Dogs(?:[:\s]|$)/i],
    ['The Forest',/^(?:The Forest|Sons of the Forest)$/i],
    ['The Last of Us',/^The Last of Us(?:[:\s]|$)/i],
    ['Tomb Raider',/^(?:(?:Rise|Shadow) of the )?Tomb Raider(?:[:\s]|$)/i],
@@ -172,11 +173,34 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    const rank=title=>knownOrder.includes(title)?knownOrder.indexOf(title):knownOrder.length;
    return [...titles].sort((a,b)=>rank(a)-rank(b)||titleOrder(a,b)).map(title=>entry(title));
  }
+ // Resident Evil's older catalogue keeps every title in one shared group.
+ // Derive only visible, existing game collections from its original filter.
+ function residentEntries(members){
+   const rootMatch=originalFilters.get('Resident Evil');
+   const collection=item=>item.game||(item.path||'').split(' / ')[0].trim();
+   const titles=new Set(members.filter(name=>name!=='Resident Evil'));
+   for(const item of data){
+     if(!item.thumb||!rootMatch(item))continue;
+     const title=collection(item);
+     if(title&&title!=='Resident Evil'&&/^Resident Evil(?:[:\s]|$)/i.test(title))titles.add(title);
+   }
+   for(const title of titles){
+     const existing=groups[title];
+     if(typeof existing!=='function')groups[title]=item=>rootMatch(item)&&collection(item)===title;
+   }
+   return [...titles].sort(titleOrder).map(title=>entry(title));
+ }
  const gameEntries=standalone.map(name=>entry(name));
  for(const [family,members] of families){
    members.sort(titleOrder);
    if(family==='Grand Theft Auto'&&members.includes(family)){
      gameEntries.push(entry(family,family,gtaEntries(members)));
+   }else if(family==='Resident Evil'&&members.includes(family)){
+     const children=residentEntries(members);
+     const shared=originalFilters.get(family);
+     const additional=members.filter(name=>name!==family).map(name=>originalFilters.get(name));
+     if(additional.length)groups[family]=item=>shared(item)||additional.some(match=>match(item));
+     gameEntries.push(entry(family,family,children));
    }else if(members.length===1&&family!=='Movies'){
      gameEntries.push(entry(members[0]));
    }else{
@@ -269,7 +293,12 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    }
    target.append(holder);
  }
- for(const node of tree)appendNode(node,list);
+ const collectionPaths=new Map();
+ function indexNode(node,parents=[]){
+   const path=[...parents,node];collectionPaths.set(node.key,path);
+   for(const child of node.children)indexNode(child,path);
+ }
+ for(const node of tree){indexNode(node);appendNode(node,list);}
  search.oninput=()=>{searchClosed.clear();displayTree()};
  displayTree();refresh();
  const rail=document.createElement('nav');rail.id='adCinemaRail';
@@ -293,7 +322,29 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  for(const [label,name] of [['Favourites','Saved'],['ZIP packs','ZIP packs']])action(label,label,()=>{openCollection(name)},toolbar);
  const collectionHeading=document.createElement('div');collectionHeading.id='adCollectionHeading';
  const gallery=document.getElementById('grid');
- if(gallery)gallery.before(collectionHeading);
+ const seriesTabs=document.createElement('nav');seriesTabs.id='adSeriesTabs';
+ seriesTabs.setAttribute('aria-label','Games in selected series');seriesTabs.hidden=true;
+ if(gallery)gallery.before(collectionHeading,seriesTabs);else document.body.append(seriesTabs);
+ function renderSeriesTabs(name){
+   seriesTabs.replaceChildren();
+   const path=collectionPaths.get(name);
+   if(!path?.[0]?.children.length){seriesTabs.hidden=true;return}
+   seriesTabs.hidden=false;
+   for(const [depth,parent] of path.entries()){
+     if(!parent.children.length)break;
+     const row=document.createElement('div');row.className='adSeriesTabRow';
+     row.setAttribute('role','group');row.setAttribute('aria-label',parent.label+' collections');
+     const tab=(target,label,selected)=>{
+       const b=document.createElement('button');b.type='button';b.dataset.seriesGame=target.key;
+       b.textContent=label;b.title=target.key;b.setAttribute('aria-pressed',String(selected));
+       b.onclick=()=>selectNode(target,collectionPaths.get(target.key).slice(0,-1));
+       row.append(b);
+     };
+     tab(parent,depth?'All collections':'All wallpapers',name===parent.key);
+     for(const child of parent.children)tab(child,child.label,path[depth+1]===child);
+     seriesTabs.append(row);
+   }
+ }
  // Hide the hosted featured carousel by locating its dedicated download and preview controls.
  const featured=[...document.querySelectorAll('button,a')].find(b=>b.textContent.includes('Download 4K')&&!gallery?.contains(b));
  if(featured){for(let el=featured.parentElement;el&&el!==document.body;el=el.parentElement){if(el.contains(original)||el.contains(gallery))break;if([...el.querySelectorAll('button,a')].some(b=>b.textContent.trim()==='Preview')&&el.textContent.includes('FEATURED')){el.style.display='none';break}}}
@@ -304,7 +355,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  welcome.innerHTML='<div class="adSlideImage"></div><div class="adSlideImage"></div><div class="adSlideCaption"><small>AFTERDARK / WALLPAPER SHOWCASE</small><h1></h1><p></p></div>';
  const layers=welcome.querySelectorAll('.adSlideImage');
  function nextSlide(){if(!document.body.classList.contains('adIdle')||!slideGroups.length)return;const token=++slideToken;let attempts=0;function tryNext(){if(token!==slideToken||!document.body.classList.contains('adIdle')||attempts++>=16)return;const group=slideGroups[slideIndex++%slideGroups.length],items=pools.get(group),item=items[Math.floor(Math.random()*items.length)];if(!item.url||!/^https?:\/\//i.test(item.url)){tryNext();return}const img=new Image();img.onload=()=>{if(token!==slideToken||!document.body.classList.contains('adIdle'))return;if(img.naturalWidth<1920||img.naturalHeight<1080){tryNext();return}const next=1-activeLayer;layers[next].style.backgroundImage='url('+JSON.stringify(img.src)+')';layers[next].classList.add('visible');layers[activeLayer].classList.remove('visible');activeLayer=next;welcome.querySelector('h1').textContent=item.name;welcome.querySelector('p').textContent=group;};img.onerror=tryNext;img.src=item.url;}tryNext()}
- function openCollection(name){clearInterval(slideTimer);slideToken++;document.body.classList.remove('adIdle');for(const el of idleHidden)el.hidden=false;change(name);collectionHeading.textContent=name;const shot=data.find(x=>bgUrl(x)&&(x.group===name||(typeof groups[name]==='function'&&groups[name](x))));collectionHeading.style.backgroundImage=shot?'linear-gradient(90deg,#080b12e8,#080b1233),url('+JSON.stringify(bgUrl(shot))+')':'none';cinema();window.scrollTo(0,0);try{localStorage.setItem('afterdark.library.selection',name)}catch{}}
+ function openCollection(name){clearInterval(slideTimer);slideToken++;document.body.classList.remove('adIdle');for(const el of idleHidden)el.hidden=false;change(name);const path=collectionPaths.get(name);collectionHeading.textContent=path?.length===1?path[0].label:name;renderSeriesTabs(name);const shot=data.find(x=>bgUrl(x)&&(x.group===name||(typeof groups[name]==='function'&&groups[name](x))));collectionHeading.style.backgroundImage=shot?'linear-gradient(90deg,#080b12e8,#080b1233),url('+JSON.stringify(bgUrl(shot))+')':'none';cinema();window.scrollTo(0,0);try{localStorage.setItem('afterdark.library.selection',name)}catch{}}
  const galleryPreview=preview;
  preview=item=>{galleryPreview(item);const detail=document.getElementById('detail');if(!detail)return;detail.querySelector('#adUseBackground')?.remove();const b=document.createElement('button');b.id='adUseBackground';b.textContent='Set as app background';b.onclick=()=>{const u=bgUrl(item);if(/^https:\/\//i.test(u)){setBackground(u);b.textContent='Background selected'}};detail.append(b)};
  action('Change background','Change background',()=>{const d=document.createElement('dialog');d.style.cssText='color:white;background:#182331;border:1px solid #ffffff44;border-radius:14px;padding:20px;max-width:90vw';const title=document.createElement('h3');title.textContent='App background';d.append(title);const filter=document.createElement('input');filter.placeholder='Search wallpapers';d.append(filter);const game=document.createElement('select');game.setAttribute('aria-label','Game collection');for(const name of ['All games',...new Set(data.filter(x=>bgUrl(x)).map(x=>x.group).filter(Boolean).sort((a,b)=>a.localeCompare(b)))]){const o=document.createElement('option');o.value=name;o.textContent=name;game.append(o)}d.append(game);const choices=document.createElement('select');choices.size=8;choices.style.cssText='display:block;width:100%;margin:12px 0';d.append(choices);function fill(){choices.replaceChildren();for(const item of data.filter(x=>bgUrl(x)&&(game.value==='All games'||x.group===game.value)&&String(x.group+' '+x.name).toLowerCase().includes(filter.value.toLowerCase()))){const o=document.createElement('option');o.value=bgUrl(item);o.textContent=item.group+' — '+item.name;choices.append(o)}}filter.oninput=fill;game.onchange=fill;fill();action('Apply','Apply',()=>{if(choices.value)setBackground(choices.value);d.close()},d);action('Follow game','Follow game',()=>{setBackground('');d.close()},d);action('Cancel','Cancel',()=>d.close(),d);d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal()},toolbar);
@@ -320,6 +371,12 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adCinemaTabs{display:flex;justify-content:center;gap:10px;padding:10px 0 18px}
  #adCinemaTabs button{padding:9px 22px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff30;color:inherit;backdrop-filter:blur(12px);cursor:pointer}
  #adCinemaTabs button:hover{background:#ffffff30}
+ #adSeriesTabs{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;min-width:0;max-width:100%;box-sizing:border-box}
+ #adSeriesTabs[hidden]{display:none!important}
+ #adSeriesTabs .adSeriesTabRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
+ #adSeriesTabs button{font:600 13px 'Segoe UI',sans-serif;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left;min-height:34px;padding:7px 11px;border-radius:7px;border:1px solid #ffffff24;color:inherit;background:#ffffff0c;cursor:pointer}
+ #adSeriesTabs button:hover{background:#ffffff18}
+ #adSeriesTabs button[aria-pressed=true]{border-color:var(--a,#86a9ef);background:#7699e533;color:inherit}
  #adCollectionHeading{font-size:26px;font-weight:650;letter-spacing:-.5px;padding:20px 0 12px}
  #adSteamLibrary{background:rgba(12,20,32,.48);border-color:#ffffff20}
  #adSteamLibrary button{padding:10px 12px;font-weight:500}
@@ -382,7 +439,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adCinemaTabs button{font-size:13px;padding:8px 14px;border-radius:8px;background:#ffffff0b;border:1px solid #ffffff22}
  #adCinemaTabs button:hover{background:#a9002333;border-color:#ff334f}
  @media(max-width:900px){.adPolishedHeader{flex-wrap:wrap;justify-content:flex-start}.adPolishedHeader>*{max-width:100%!important}#adCinemaTabs{justify-content:flex-start;padding:8px!important}}
- `;document.head.append(cinematicStyle);const idleHidden=new Set();if(gallery){for(let el=gallery;el&&el!==document.body;el=el.parentElement){if(el===gallery||el===collectionHeading)idleHidden.add(el);for(const sibling of el.parentElement?.children||[]){if(sibling===welcome||sibling===collectionHeading||sibling.contains(gallery)||sibling.contains(panel)||sibling.contains(toolbar)||sibling.contains(rail)||sibling.matches('header,script,style,#adCinemaBackdrop'))continue;if(sibling.querySelector('select')&&sibling.textContent.includes('All collections'))idleHidden.add(sibling);}}}idleHidden.add(collectionHeading);for(const el of idleHidden)el.hidden=true;document.body.classList.add('adIdle');cinema();refresh();nextSlide();slideTimer=setInterval(nextSlide,15000);
+ `;document.head.append(cinematicStyle);const idleHidden=new Set();if(gallery){for(let el=gallery;el&&el!==document.body;el=el.parentElement){if(el===gallery||el===collectionHeading)idleHidden.add(el);for(const sibling of el.parentElement?.children||[]){if(sibling===welcome||sibling===collectionHeading||sibling.contains(gallery)||sibling.contains(panel)||sibling.contains(toolbar)||sibling.contains(rail)||sibling.matches('header,script,style,#adCinemaBackdrop'))continue;if(sibling.querySelector('select')&&sibling.textContent.includes('All collections'))idleHidden.add(sibling);}}}idleHidden.add(collectionHeading);idleHidden.add(seriesTabs);for(const el of idleHidden)el.hidden=true;document.body.classList.add('adIdle');cinema();refresh();nextSlide();slideTimer=setInterval(nextSlide,15000);
  const fitShowcase=()=>{if(!document.body.classList.contains('adIdle'))return;const top=welcome.getBoundingClientRect().top+window.scrollY;welcome.style.minHeight='0';welcome.style.height=Math.max(220,window.innerHeight-top-12)+'px';};window.addEventListener('resize',fitShowcase);new ResizeObserver(fitShowcase).observe(document.body);requestAnimationFrame(fitShowcase);
  if(window.chrome?.webview && header && document.getElementById('adLook')){
    const look=document.getElementById('adLook');

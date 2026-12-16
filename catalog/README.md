@@ -143,3 +143,8 @@ All forty have descriptive titles, stable unique IDs, verified previews and pinn
 - [The First Berserker: Khazan](https://store.steampowered.com/app/2680010/) — five native 3840 × 2160 official Steam store screenshots.
 
 All forty full-size publisher originals were decoded and verified as exactly 3840 × 2160, with readable thumbnails, descriptive alphabetical titles and unique SHA-256-pinned sources and IDs. No upscaling is needed; the existing enhanced 4K export remains intact. Red Dead Redemption 2 is individually selectable within the established Red Dead Redemption series folder. No VR games or DLCs are included.
+
+
+### Series navigation audit
+
+Existing Outlast, Outlast 2 and The Outlast Trials now share one expandable Outlast series tab. Sleeping Dogs and Sleeping Dogs: Definitive Edition appear under one Sleeping Dogs tab. Resident Evil's existing shared collection exposes individual game selectors derived from its original, visible wallpaper paths; no Resident Evil wallpapers were added. Other franchise folders retain their existing filters. A selected series now presents an All wallpapers tab and individually selectable game tabs in the main gallery, including nested Assassin's Creed DLC selectors. Standalone games retain their own tab. All wallpaper IDs, sources, downloads and favourites remain unchanged.
