@@ -1598,5 +1598,205 @@
     "sha256": "e22f4df2b0eff6ba7e480095feab4ea24a6cedb27d1f607e22edc634c259940d",
     "width": 1904,
     "height": 1042
+  },
+  {
+    "id": -900000401,
+    "game": "Assassin's Creed Chronicles: India - Palace Shadows",
+    "name": "Crimson Sky",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_c6b4e1db016ef185c70fa2d03bd01ca9aa8caa95.jpg?t=1692034847",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_c6b4e1db016ef185c70fa2d03bd01ca9aa8caa95.600x338.jpg?t=1692034847",
+    "sha256": "d0472edf5684fcee590e17501921fd2d27664c62499edcee0706301fd3158582",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000402,
+    "game": "Assassin's Creed Chronicles: India - Palace Shadows",
+    "name": "Crossing the Courtyard",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_2afb402708121ca148e573065c63cc1fd9e10037.jpg?t=1692034847",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_2afb402708121ca148e573065c63cc1fd9e10037.600x338.jpg?t=1692034847",
+    "sha256": "c8bc7c9140cbd1b90c08874ff783fb0caba2fd1cc09fb87730e3ccacf94d0e7c",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000403,
+    "game": "Assassin's Creed Chronicles: India - Palace Shadows",
+    "name": "Fire at Dusk",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_1f1730b9072e348d4cd308b65aa04737c3d2cb6e.jpg?t=1692034847",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_1f1730b9072e348d4cd308b65aa04737c3d2cb6e.600x338.jpg?t=1692034847",
+    "sha256": "8dcabc2cca1e1890954f9cf065a91536ca243e45ca35d75dde351f5549c4d8ed",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000404,
+    "game": "Assassin's Creed Chronicles: India - Palace Shadows",
+    "name": "Palace Arches",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_621907194c6438c1722b81aae3b0ff4b7cfcdf0f.jpg?t=1692034847",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_621907194c6438c1722b81aae3b0ff4b7cfcdf0f.600x338.jpg?t=1692034847",
+    "sha256": "94a0de41019f8adf465bde0ff22ea66b30db6f47be0f5d846b67ecf5caa3b1c9",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000405,
+    "game": "Assassin's Creed Chronicles: India - Palace Shadows",
+    "name": "Rooftop Duel",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_750aca28717a8b7a6dfa0bf5df2e3f65db68e7ed.jpg?t=1692034847",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359610/ss_750aca28717a8b7a6dfa0bf5df2e3f65db68e7ed.600x338.jpg?t=1692034847",
+    "sha256": "1137ca07e93aad00724e85b68d60e74b97d7121c34bd6a1f5e8dc9c971eb7bac",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000501,
+    "game": "Assassin's Creed Chronicles: Russia - Red Silhouettes",
+    "name": "Crimson Strike",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_aba8bfbc940c9da038f44b74041d46ba88b7e1e3.jpg?t=1692034902",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_aba8bfbc940c9da038f44b74041d46ba88b7e1e3.600x338.jpg?t=1692034902",
+    "sha256": "636e6e716fabaf466e8e6bc4387a38716d87323c998298d57407df17f53d2220",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000502,
+    "game": "Assassin's Creed Chronicles: Russia - Red Silhouettes",
+    "name": "Marble Hall",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_aa3defb9d54bd6ee5b3b90ce37e425dc14d6048f.jpg?t=1692034902",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_aa3defb9d54bd6ee5b3b90ce37e425dc14d6048f.600x338.jpg?t=1692034902",
+    "sha256": "1dcce5c097f1a5c6ede0e856672d6e5cbbd7295b23bd73acf741a109260504dc",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000503,
+    "game": "Assassin's Creed Chronicles: Russia - Red Silhouettes",
+    "name": "Silhouettes in Flame",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_50220d9f460d3d39a6c992bfe042eed90087886b.jpg?t=1692034902",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_50220d9f460d3d39a6c992bfe042eed90087886b.600x338.jpg?t=1692034902",
+    "sha256": "09587be58f0be3a6359635954a9d530c277aa479223299bb106d30e5a309c9af",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000504,
+    "game": "Assassin's Creed Chronicles: Russia - Red Silhouettes",
+    "name": "Steel and Shadows",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_d3b88192f7c2be81fdf1085b17b1ebf971a437ca.jpg?t=1692034902",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_d3b88192f7c2be81fdf1085b17b1ebf971a437ca.600x338.jpg?t=1692034902",
+    "sha256": "bc2b73ef56c2e2e1b269b5122c08743ae9214f30eeea4aaebcef73f4f8b2f9fe",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000505,
+    "game": "Assassin's Creed Chronicles: Russia - Red Silhouettes",
+    "name": "The Red Balcony",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_7054f0e7225600829919ea071500a74d461f578e.jpg?t=1692034902",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359600/ss_7054f0e7225600829919ea071500a74d461f578e.600x338.jpg?t=1692034902",
+    "sha256": "554e25bbcba4a63438707e238182f0d1afe4d32159ba7da97297999cf06599e8",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000601,
+    "game": "Assassin's Creed III Remastered: Across the Frontier",
+    "name": "A Quiet Conversation",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_1f2f3301c3f27246bd88bf2d8d01a0cb7f651002.jpg?t=1786631735",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_1f2f3301c3f27246bd88bf2d8d01a0cb7f651002.600x338.jpg?t=1786631735",
+    "sha256": "348bc0e5b0ffd8102e1d0e08fc747b1e0bfabae9683824cd367d53c1c32fef33",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000602,
+    "game": "Assassin's Creed III Remastered: Across the Frontier",
+    "name": "Ambush in the Woods",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_230fda51d6a66a595ba74768ca4b012607d0374e.jpg?t=1786631735",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_230fda51d6a66a595ba74768ca4b012607d0374e.600x338.jpg?t=1786631735",
+    "sha256": "857be53c1e051868d51989568896dab66f55198311488d835e15c8c316df2581",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000603,
+    "game": "Assassin's Creed III Remastered: Across the Frontier",
+    "name": "Battle Smoke",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_d1d3c22d293e739358c8d28601e34f34e319cd8d.jpg?t=1786631735",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_d1d3c22d293e739358c8d28601e34f34e319cd8d.600x338.jpg?t=1786631735",
+    "sha256": "b21f3f56e3c50648ed80f4f9cf0d525ac9cb8ebfe96f880368553312cc786ab8",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000604,
+    "game": "Assassin's Creed III Remastered: Across the Frontier",
+    "name": "Snowbound Horizon",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_0f904a2e64f78e2fc0505c610ffa5e1fa36fd24e.jpg?t=1786631735",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_0f904a2e64f78e2fc0505c610ffa5e1fa36fd24e.600x338.jpg?t=1786631735",
+    "sha256": "3c9db2b5596f77d857905e1505ccc3a329aff5f7b7b79e82b98d122f4db7c8d0",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000605,
+    "game": "Assassin's Creed III Remastered: Across the Frontier",
+    "name": "Winter Pursuit",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_8b96ffb5a291c1c717c80a7c7e278ec8687c8ea1.jpg?t=1786631735",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/ss_8b96ffb5a291c1c717c80a7c7e278ec8687c8ea1.600x338.jpg?t=1786631735",
+    "sha256": "350397b6b373afd5cdd55a2850a33b2b6aa994b7ea8fa58b4bf5c931bbc95f4d",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000701,
+    "game": "Assassin's Creed Mirage: Streets of Baghdad",
+    "name": "Blades in the Garden",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/0c95c59a09d9cedcc4c4c36076d9078900ef7591/ss_0c95c59a09d9cedcc4c4c36076d9078900ef7591.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/0c95c59a09d9cedcc4c4c36076d9078900ef7591/ss_0c95c59a09d9cedcc4c4c36076d9078900ef7591.600x338.jpg?t=1792777978",
+    "sha256": "bc6a12f85a3f2565002aab973bb23081dc027aeddab473a89f555d34b916ff25",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000702,
+    "game": "Assassin's Creed Mirage: Streets of Baghdad",
+    "name": "Courtyard Clash",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/623373b7bfa16381e083cd713c9743f1da8bb5ec/ss_623373b7bfa16381e083cd713c9743f1da8bb5ec.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/623373b7bfa16381e083cd713c9743f1da8bb5ec/ss_623373b7bfa16381e083cd713c9743f1da8bb5ec.600x338.jpg?t=1792777978",
+    "sha256": "fa6f9c18508cf35a289afc35275906a1cfb429dd79557b9dfae3b642f2392b47",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000703,
+    "game": "Assassin's Creed Mirage: Streets of Baghdad",
+    "name": "Golden Rooftops",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/ff4b26a16aaa3cfdb20b267ddd7a235bc91388c0/ss_ff4b26a16aaa3cfdb20b267ddd7a235bc91388c0.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/ff4b26a16aaa3cfdb20b267ddd7a235bc91388c0/ss_ff4b26a16aaa3cfdb20b267ddd7a235bc91388c0.600x338.jpg?t=1792777978",
+    "sha256": "7c647fb821cad472362a50e2d0669b6f84bc3b05502b8f2836788765dec1db78",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000704,
+    "game": "Assassin's Creed Mirage: Streets of Baghdad",
+    "name": "Hidden in Plain Sight",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/ee0a24d38bba4c9a26a34da522952e9e275b1544/ss_ee0a24d38bba4c9a26a34da522952e9e275b1544.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/ee0a24d38bba4c9a26a34da522952e9e275b1544/ss_ee0a24d38bba4c9a26a34da522952e9e275b1544.600x338.jpg?t=1792777978",
+    "sha256": "56f669b0d5ce1b134ae4347e39c356b0054dce464b92c9cc74935810f41f9aa0",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": -900000705,
+    "game": "Assassin's Creed Mirage: Streets of Baghdad",
+    "name": "Leap Across Baghdad",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/23f5b0f6234283f0f430b9672e1d896ff6d19825/ss_23f5b0f6234283f0f430b9672e1d896ff6d19825.jpg?t=1792777978",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/23f5b0f6234283f0f430b9672e1d896ff6d19825/ss_23f5b0f6234283f0f430b9672e1d896ff6d19825.600x338.jpg?t=1792777978",
+    "sha256": "e3530de41a909c8050c237605e5bb3886a2543a64ef3f7ea102b4b3675785776",
+    "width": 1920,
+    "height": 1080
   }
 ]
