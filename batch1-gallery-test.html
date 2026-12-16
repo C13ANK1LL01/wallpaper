@@ -43,6 +43,10 @@ async function download(item){downloadCalls++}
 <script>
 (async()=>{
   const expected={
+    "Just Cause 3":225540,
+    "Just Cause 4":517630,
+    "Saints Row: The Third Remastered":978300,
+    "Saints Row (2022)":742420,
     "Minions":9000019,
     "Assassin's Creed Valhalla: Tombs of the Fallen":9000018,
     "Assassin's Creed Valhalla: A Fated Encounter":9000017,
@@ -123,6 +127,13 @@ async function download(item){downloadCalls++}
   matchFamily('Battlefield',item=>item.group.startsWith('Battlefield'));
   matchFamily('Call of Duty',item=>['Call of Duty Campaigns','Multiplayer','Warzone & Zombies'].includes(item.group));
   matchFamily('Movies',item=>item.group==='Minions');
+  matchFamily('Just Cause',item=>['Just Cause 3','Just Cause 4'].includes(item.group));
+  matchFamily('Saints Row',item=>['Saints Row: The Third Remastered','Saints Row (2022)'].includes(item.group));
+  filter('The Third Remastered');
+  verify(visible(button('Saints Row'))&&visible(button('Saints Row: The Third Remastered'))&&!visible(button('Just Cause')),'Saints Row folder search failed');
+  button('Saints Row: The Third Remastered').click();
+  verify(mode==='Saints Row: The Third Remastered','Saints Row game selection failed');
+  filter('');
   verify(data.filter(groups["Assassin's Creed"]).every(item=>item.group==="Assassin's Creed"),'Original game filter changed');
   verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
   matchFamily('Grand Theft Auto',item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView);
@@ -189,6 +200,10 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([225540,517630,978300,742420].includes(appId)){
+        verify(item.resolution===(item.native4k?'3840 × 2160':'1920 × 1080'),'Unexpected open-world source dimensions');
+        verify(item.native4k===(appId===742420||(appId===517630&&item.name==='Road to the Tornado')),'Incorrect native 4K flag');
+      }
       verify(data[item.id]===item,'Broken item ID lookup');
       verify(item.batchOne&&item.thumb.startsWith('https://')&&item.url.startsWith('https://'),'Missing wallpaper URLs');
       preview(item);
