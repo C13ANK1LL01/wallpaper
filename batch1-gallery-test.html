@@ -43,6 +43,10 @@ async function download(item){downloadCalls++}
 <script>
 (async()=>{
   const expected={
+    "Saints Row (2006)":9000020,
+    "Just Cause 2":8190,
+    "Kingdom Come: Deliverance":379430,
+    "Middle-earth: Shadow of Mordor":241930,
     "Saints Row 2":9480,
     "Saints Row: The Third":55230,
     "Saints Row IV: Re-Elected":206420,
@@ -144,13 +148,19 @@ async function download(item){downloadCalls++}
   filter('');
   verify(visible(button("Marvel's Spider-Man 2")),'Existing Spider-Man 2 tab not restored');
 
-  matchFamily('Just Cause',item=>['Just Cause 3','Just Cause 4'].includes(item.group));
-  const saintsGames=['Saints Row 2','Saints Row: The Third','Saints Row IV: Re-Elected',
+  matchFamily('Just Cause',item=>['Just Cause 2','Just Cause 3','Just Cause 4'].includes(item.group));
+  matchFamily('Kingdom Come',item=>['Kingdom Come: Deliverance','Kingdom Come: Deliverance II'].includes(item.group));
+  filter('Kingdom Come: Deliverance');
+  verify(visible(button('Kingdom Come'))&&visible(button('Kingdom Come: Deliverance'))&&visible(button('Kingdom Come: Deliverance II')),'Kingdom Come series search failed');
+  button('Kingdom Come: Deliverance').click();
+  verify(mode==='Kingdom Come: Deliverance','Kingdom Come game selection failed');
+  filter('');
+  const saintsGames=['Saints Row (2006)','Saints Row 2','Saints Row: The Third','Saints Row IV: Re-Elected',
     'Saints Row: Gat out of Hell','Saints Row: The Third Remastered','Saints Row (2022)'];
   matchFamily('Saints Row',item=>saintsGames.includes(item.group));
   button('Saints Row').click();
   verify(mode==='Saints Row'&&saintsGames.every(game=>visible(button(game))),'Saints Row folder missing game');
-  verify(data.filter(groups['Saints Row']).length===30,'Saints Row folder must contain 30 wallpapers');
+  verify(data.filter(groups['Saints Row']).length===35,'Saints Row folder must contain 35 wallpapers');
   filter('Gat out of Hell');
   verify(visible(button('Saints Row'))&&visible(button('Saints Row: Gat out of Hell'))&&!visible(button('Saints Row 2')),'Gat out of Hell search failed');
   button('Saints Row: Gat out of Hell').click();
@@ -227,6 +237,10 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([9000020,8190,379430,241930].includes(appId)){
+        const sourceSize=appId===9000020?'1920 × 1080':appId===8190?'1280 × 720':'3840 × 2160';
+        verify(item.resolution===sourceSize&&item.native4k===(appId===379430||appId===241930),'Incorrect new game source resolution');
+      }
       if([9480,55230,206420,301910].includes(appId)){
         const sourceSize=appId===206420?'1280 × 720':appId===9480&&item.name==='Neon Nightclub'?'4564 × 2567':
           appId===9480&&item.name==='Night in Stilwater'?'4588 × 2581':'5120 × 2880';
