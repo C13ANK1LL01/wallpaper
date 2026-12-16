@@ -105,3 +105,13 @@ All twenty have descriptive titles, stable IDs and verified SHA-256 source hashe
 - [The Crew Motorfest](https://store.steampowered.com/app/2698940/) — five original 1920 × 1080 official Steam screenshots; three retain the in-game HUD.
 
 All twenty have descriptive titles, stable IDs, validated source dimensions and pinned SHA-256 hashes. The existing enhanced 4K export produces 3840 × 2160 JPEGs without altering source proportions. The Forza series folder contains all three titles, each individually selectable. No VR games or DLCs are included.
+
+
+## v1.1.145 exploration and survival collections
+
+- [Avatar: Frontiers of Pandora](https://store.steampowered.com/app/2840770/) — five native 3840 × 2160 official Steam screenshots.
+- [The Forest](https://store.steampowered.com/app/242760/) — three native 3840 × 2160 and two 2560 × 1440 official Steam screenshots.
+- [Sons of the Forest](https://store.steampowered.com/app/1326470/) — three native 3840 × 2160 and two 2560 × 1440 official Steam screenshots.
+- [The Elder Scrolls V: Skyrim Special Edition](https://store.steampowered.com/app/489830/) — three native 3840 × 2160 and two 1920 × 1080 official Steam screenshots.
+
+All twenty have descriptive titles, stable unique IDs, verified preview URLs and pinned SHA-256 hashes. Fourteen originals are native 4K; the other six are labelled upscales using the existing enhanced 3840 × 2160 JPEG export. The Forest series folder contains both games, each individually selectable. No VR games or DLCs are included.

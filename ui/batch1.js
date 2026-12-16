@@ -99,6 +99,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    ['Red Dead Redemption',/^Red Dead Redemption(?:[:\s]|$)/i],
    ['Resident Evil',/^Resident Evil(?:[:\s]|$)/i],
    ['Saints Row',/^Saints Row(?:[:\s]|$)/i],
+   ['The Forest',/^(?:The Forest|Sons of the Forest)$/i],
    ['The Last of Us',/^The Last of Us(?:[:\s]|$)/i],
    ['Tomb Raider',/^(?:(?:Rise|Shadow) of the )?Tomb Raider(?:[:\s]|$)/i],
    ['Truck Simulator',/^(?:American|Euro) Truck Simulator(?:\s|$)/i],
