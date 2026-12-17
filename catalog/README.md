@@ -399,3 +399,30 @@ Collection target: ten distinct wallpapers per game. Preserve all previously rel
 - [LEGO Batman: Legacy of the Dark Knight](https://store.steampowered.com/app/2215200/) — 3 added; 8/10.
 
 53 new publisher screenshots across 20 existing games. Five titles reach ten, while the remaining titles still need suitable originals. Several legacy sources are HD/near-HD or differently framed; original dimensions are labelled and individual downloads use the established 3840 × 2160 export. Retain 80 existing screenshots from sixteen formerly storefront-derived game collections as pinned originals, sourced from the SHA-256-verified v1.1.160 release archive. Stable IDs, source URLs, image checksums and exact prior title mappings are retained. New images checked against all 1,485 verified released entries by ID, URL, canonical Steam image path and SHA-256. GTA, Atomic Heart, favourites, downloads and franchise navigation remain unchanged.
+
+
+## v1.1.162 — legacy game collection expansion
+
+Add 76 distinct publisher Steam screenshots across 19 existing games; pin 95 previously released screenshots with unchanged IDs, checksums, names after the existing rename step, and original source URLs. Existing expansions and GTA and Atomic Heart entries are not changed.
+
+- The Witcher 3: Wild Hunt: 10 total
+- DOOM (2016): 9 total
+- Rise of the Tomb Raider: 6 total
+- Shadow of the Tomb Raider: 10 total
+- DOOM Eternal: 9 total
+- Control: 8 total
+- Battlefield V: 10 total
+- Battlefield 3: 7 total
+- Battlefield 1: 8 total
+- Battlefield 2042: 10 total
+- Uncharted: Legacy of Thieves Collection: 10 total
+- Starfield: 9 total
+- Kingdom Come: Deliverance II: 10 total
+- Ghost of Tsushima: 9 total
+- God of War Ragnarök: 10 total
+- Black Myth: Wukong: 6 total
+- Marvel's Spider-Man 2: 10 total
+- Indiana Jones and the Great Circle: 10 total
+- DOOM: The Dark Ages: 10 total
+
+Native source dimensions are retained in the catalogue; the existing Download enhanced 4K JPG export remains 3840 × 2160. New source dimensions: 1920 × 1051: 1, 1920 × 1080: 48, 1920 × 1090: 1, 2900 × 1631: 1, 2901 × 1632: 1, 3840 × 2160: 24. No VR titles, new game categories, or extras. Games with insufficient verified distinct publisher originals remain below ten.
