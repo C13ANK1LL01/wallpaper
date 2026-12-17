@@ -302,8 +302,31 @@ $expandedSurvivalGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-su
 $expandedCombatGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-combat-scenery-games.json') -Raw | ConvertFrom-Json
 $expandedActionGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-action-games.json') -Raw | ConvertFrom-Json
 $expandedAdventureGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-adventure-racing-games.json') -Raw | ConvertFrom-Json
-$curated=@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+$expandedOpenWorldGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-open-world-games.json') -Raw | ConvertFrom-Json
+$curated=@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
 $curatedCounts=@{
+  '8190'=10
+  '9480'=8
+  '55230'=10
+  '203160'=10
+  '206420'=6
+  '225540'=10
+  '301910'=10
+  '356190'=9
+  '371660'=10
+  '412020'=10
+  '517630'=6
+  '552520'=10
+  '742420'=10
+  '978300'=6
+  '1030840'=9
+  '1091500'=10
+  '1182900'=9
+  '1259420'=10
+  '1817070'=9
+  '1817190'=8
+  '2461850'=8
+  '3008130'=7
   '108710'=6
   '205100'=6
   '214490'=7
@@ -435,9 +458,11 @@ foreach($id in $games.Keys){
       $movieFrame=$id -eq '9000019' -and (($row.width -eq 1266 -and $row.height -eq 720) -or
         ($row.width -eq 3550 -and $row.height -eq 1920))
       # Selected publisher frames have slightly different original aspect ratios; retain and verify exact dimensions.
-      $expandedFrame=($row.id -eq -209661006 -and $row.width -eq 3140 -and $row.height -eq 1788) -or ($row.id -eq -234452008 -and $row.width -eq 2434 -and $row.height -eq 1369) -or ($row.id -eq -162772009 -and $row.width -eq 6724 -and $row.height -eq 3784) -or ($row.id -eq -21449006 -and $row.width -eq 3961 -and $row.height -eq 2259) -or ($row.id -eq -40364007 -and $row.width -eq 3200 -and $row.height -eq 1801) -or ($row.id -eq -23414006 -and $row.width -eq 4096 -and $row.height -eq 2160) -or ($row.id -eq -23832008 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832009 -and $row.width -eq 2449 -and $row.height -eq 1531) -or ($row.id -eq -23832007 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -23832010 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832006 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -41470007 -and $row.width -eq 4096 -and $row.height -eq 2076) -or ($row.id -eq -154402007 -and $row.width -eq 2382 -and $row.height -eq 1288)
+      $expandedFrame=($row.id -eq -209661006 -and $row.width -eq 3140 -and $row.height -eq 1788) -or ($row.id -eq -234452008 -and $row.width -eq 2434 -and $row.height -eq 1369) -or ($row.id -eq -162772009 -and $row.width -eq 6724 -and $row.height -eq 3784) -or ($row.id -eq -21449006 -and $row.width -eq 3961 -and $row.height -eq 2259) -or ($row.id -eq -40364007 -and $row.width -eq 3200 -and $row.height -eq 1801) -or ($row.id -eq -23414006 -and $row.width -eq 4096 -and $row.height -eq 2160) -or ($row.id -eq -23832008 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832009 -and $row.width -eq 2449 -and $row.height -eq 1531) -or ($row.id -eq -23832007 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -23832010 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832006 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -41470007 -and $row.width -eq 4096 -and $row.height -eq 2076) -or ($row.id -eq -154402007 -and $row.width -eq 2382 -and $row.height -eq 1288) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -948006 -and $row.width -eq 4204 -and $row.height -eq 2365) -or ($row.id -eq -948008 -and $row.width -eq 4274 -and $row.height -eq 2404) -or ($row.id -eq -30191008 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -30191007 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -30191010 -and $row.width -eq 7680 -and $row.height -eq 4800) -or ($row.id -eq -20316010 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316008 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316006 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316009 -and $row.width -eq 2500 -and $row.height -eq 1406)
+      # Pin the exact dimensions of legacy HD originals; upscale only at export.
+      $expandedLowRes=($row.id -eq -819008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -35619006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20642006 -and $row.width -eq 1280 -and $row.height -eq 720)
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
-         $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
+         $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$expandedLowRes -and !$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
          (!$expandedFrame -and !$shortFrame -and !$horrorFrame -and !$madMaxFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
       # The Gematsu archive has two observed JPEG encodings of the same publisher frame.
       if($row.alternateSha256 -and ($id -ne '9000015' -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or

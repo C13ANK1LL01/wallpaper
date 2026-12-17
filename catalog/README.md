@@ -345,3 +345,31 @@ Collection target: ten distinct wallpapers per game. Preserve all previously rel
 - [The Forest](https://store.steampowered.com/app/242760/) — 5 added; 10/10.
 
 80 new distinct publisher screenshots, including 26 native 4K, one 7680 × 4320, and 53 smaller or differently framed originals. All export at 3840 × 2160, with original source dimensions retained honestly. Eleven collections reach ten, eleven other expanded collections need more verified sources. Quantum Break and Sekiro require additional source research; no suitable additional storefront originals found. Existing GTA and Atomic Heart catalogues, stable IDs, favourites, download routing and franchise grouping remain unchanged. Source URLs, IDs and SHA-256 hashes checked against the preceding 1,320 verified entries; local cumulative gallery regression passed.
+
+
+## v1.1.160 — expanded open-world and action collections
+
+- [A Plague Tale: Requiem](https://store.steampowered.com/app/1182900/) — 4 added; 9/10.
+- [Cyberpunk 2077](https://store.steampowered.com/app/1091500/) — 5 added; 10/10.
+- [Days Gone](https://store.steampowered.com/app/1259420/) — 5 added; 10/10.
+- [Dying Light: The Beast](https://store.steampowered.com/app/3008130/) — 2 added; 7/10.
+- [Far Cry 5](https://store.steampowered.com/app/552520/) — 5 added; 10/10.
+- [Far Cry Primal](https://store.steampowered.com/app/371660/) — 5 added; 10/10.
+- [Hellblade II: Senua's Saga](https://store.steampowered.com/app/2461850/) — 3 added; 8/10.
+- [Just Cause 2](https://store.steampowered.com/app/8190/) — 5 added; 10/10.
+- [Just Cause 3](https://store.steampowered.com/app/225540/) — 5 added; 10/10.
+- [Just Cause 4](https://store.steampowered.com/app/517630/) — 1 added; 6/10.
+- [Mafia: Definitive Edition](https://store.steampowered.com/app/1030840/) — 4 added; 9/10.
+- [Marvel's Spider-Man Remastered](https://store.steampowered.com/app/1817070/) — 4 added; 9/10.
+- [Marvel's Spider-Man: Miles Morales](https://store.steampowered.com/app/1817190/) — 3 added; 8/10.
+- [Metro Exodus](https://store.steampowered.com/app/412020/) — 5 added; 10/10.
+- [Middle-earth: Shadow of War](https://store.steampowered.com/app/356190/) — 4 added; 9/10.
+- [Saints Row (2022)](https://store.steampowered.com/app/742420/) — 5 added; 10/10.
+- [Saints Row 2](https://store.steampowered.com/app/9480/) — 3 added; 8/10.
+- [Saints Row IV: Re-Elected](https://store.steampowered.com/app/206420/) — 1 added; 6/10.
+- [Saints Row: Gat out of Hell](https://store.steampowered.com/app/301910/) — 5 added; 10/10.
+- [Saints Row: The Third](https://store.steampowered.com/app/55230/) — 5 added; 10/10.
+- [Saints Row: The Third Remastered](https://store.steampowered.com/app/978300/) — 1 added; 6/10.
+- [Tomb Raider (2013)](https://store.steampowered.com/app/203160/) — 5 added; 10/10.
+
+85 additional publisher screenshots, including 26 native 4K, 7 larger 16:9 originals, additional differently framed classics and nine legacy 720p/near-720p originals from Just Cause 2, Saints Row IV and Shadow of War. These smaller sources are accurately labelled; every individual download still exports 3840 × 2160. Eleven collections now reach ten; eleven need further source research. Watch Dogs 2, Middle-earth: Shadow of Mordor and Kingdom Come: Deliverance remain on the backlog because available unused storefront images were insufficient or visibly watermarked. Existing GTA, Atomic Heart and all other collections preserved. Unique URLs, IDs and SHA-256 hashes checked against the preceding 1,400 verified entries; Shadow of War's press-kit images additionally compared visually. Cumulative gallery regression passed.
