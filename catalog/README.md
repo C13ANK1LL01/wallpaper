@@ -563,3 +563,17 @@ Added 59 distinct publisher screenshots across 24 existing games from their offi
 - [Black Myth: Wukong](https://www.xbox.com/en-GB/games/store/x/9NWQ1Q1FR0C9) — 10 total
 
 Source dimensions retained; existing enhanced 4K export remains 3840 × 2160. New source dimensions: 1920 × 1080: 48, 3840 × 2160: 11. No new game categories. Games without enough suitable distinct originals remain below ten.
+
+
+## v1.1.168 — expand remaining five-wallpaper collections and Cyberpunk display guard
+
+Adds 19 distinct publisher screenshots to six existing collections. The current ten-per-collection target remains gradual; no new games, VR titles or Palworld. All original IDs and titles remain unchanged.
+
+- [Kingdom Come: Deliverance](https://store.steampowered.com/app/379430/) — 5 added; 10/10.
+- [Horizon Zero Dawn Remastered](https://store.steampowered.com/app/2561580/) — 2 added; 7/10.
+- [Assassin's Creed Valhalla: Season Pass](https://store.steampowered.com/app/2210740/) — 5 added; 10/10.
+- [Assassin's Creed Odyssey: Season Pass](https://store.steampowered.com/app/937890/) — 3 added; 8/10.
+- [Assassin's Creed III: The Hidden Secrets Pack](https://store.steampowered.com/app/208491/) — 3 added; 8/10.
+- [Assassin's Creed Mirage: Deluxe Pack](https://store.steampowered.com/app/3230650/) — 1 added; 6/10.
+
+New originals are 1920 × 1080 or higher and retain their source dimensions; 3840 × 2160 enhanced export, verified preview dimensions and SHA-256 pinning use the existing build pipeline. Cyberpunk retains ten visually distinct original images; thumbnail and full-size source identities match. Repeated injections and resized or CDN-mirrored Cyberpunk source duplicates are ignored; game-tab filters also hide duplicated hosted images without removing saved IDs.
