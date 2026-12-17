@@ -307,8 +307,16 @@ $expandedLegacyGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-lega
 $expandedClassicGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-classic-games.json') -Raw | ConvertFrom-Json
 $expandedStorefrontGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-storefront-games.json') -Raw | ConvertFrom-Json
 $expandedXboxGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-xbox-games.json') -Raw | ConvertFrom-Json
-$curated=@($expandedXboxGames)+@($expandedStorefrontGames)+@($expandedClassicGames)+@($expandedLegacyGames)+@($expandedAssassinsBatman)+@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+$expandedFiveGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-five-wallpaper-games.json') -Raw | ConvertFrom-Json
+$curated=@($expandedFiveGames)+@($expandedXboxGames)+@($expandedStorefrontGames)+@($expandedClassicGames)+@($expandedLegacyGames)+@($expandedAssassinsBatman)+@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
 $curatedCounts=@{
+  '379430'=10
+  '2561580'=7
+  '2210740'=10
+  '937890'=8
+  '208491'=8
+  '3230650'=6
+
   '260210'=7
   '911400'=9
   '359600'=6
@@ -749,6 +757,20 @@ foreach($row in $manifest){
   $unmatched.Remove($key)
 }
 if($unmatched.Count -ne 0){throw "Missing previously released screenshots: $($unmatched.Keys -join ', ')"}
+# Cyberpunk previews and originals must identify ten distinct images, even if
+# the CDN hostname, query string or thumbnail size differs.
+$cyberpunk=@($manifest | Where-Object {$_.game -ceq 'Cyberpunk 2077'})
+$cpMedia=@{}
+$cpHashes=@{}
+foreach($row in $cyberpunk){
+  if($row.url -notmatch 'ss_([a-f0-9]{40})'){throw "Missing Cyberpunk source identity: $($row.name)"}
+  $key=$Matches[1].ToLowerInvariant()
+  if($row.thumb -notmatch 'ss_([a-f0-9]{40})' -or $Matches[1].ToLowerInvariant() -ne $key -or
+     $cpMedia.ContainsKey($key) -or $cpHashes.ContainsKey($row.sha256)){throw "Duplicate or mismatched Cyberpunk image: $($row.name)"}
+  $cpMedia[$key]=$true
+  $cpHashes[$row.sha256]=$true
+}
+if($cyberpunk.Count -ne 10){throw 'Expected ten distinct Cyberpunk wallpapers'}
 # Serialize to ordinary JSON objects before sorting. Windows PowerShell 5.1
 # handles property expressions differently for hashtables and PSCustomObjects.
 Write-Host "Renamed $($renames.Count) previously numbered wallpaper titles"
@@ -758,8 +780,16 @@ $manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
 # Match the browser's alphabetical ordering, retain group order, and check uniqueness.
 node -e "const fs=require('fs'),p='ui/batch1.json';const rows=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));const groups=new Map();for(const r of rows){if(!groups.has(r.game))groups.set(r.game,[]);groups.get(r.game).push(r)}for(const [game,items] of groups){if(new Set(items.map(x=>x.name.toLowerCase())).size!==items.length)throw Error('Duplicate wallpaper title in '+game);items.sort((a,b)=>a.name.localeCompare(b.name,'en'))}fs.writeFileSync(p,JSON.stringify(Array.from(groups.values()).flat(),null,2))"
 if($LASTEXITCODE){throw 'Wallpaper sorting failed'}
+# Regression test: append the same screenshot with a new ID and an alternate CDN.
+# This fixture is not written to the released manifest.
+$testRows=@(Get-Content ui/batch1.json -Raw | ConvertFrom-Json)
+$duplicate=$testRows | Where-Object id -eq -109150001 | Select-Object -First 1
+$fixture=[pscustomobject]@{id=-109150099;game=$duplicate.game;name='Duplicate test image';
+  url=$duplicate.thumb.Replace('shared.akamai.steamstatic.com','shared.fastly.steamstatic.com');
+  thumb=$duplicate.thumb;width=$duplicate.width;height=$duplicate.height;sha256=$duplicate.sha256}
+$testRows+=@($fixture)
 $js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',
-  [IO.File]::ReadAllText("$pwd\ui\batch1.json").Trim([char]0xFEFF))
+  (ConvertTo-Json -InputObject $testRows -Depth 4 -Compress))
 [IO.File]::WriteAllText("$pwd\test-batch1.js",$js)
 node --check ui/atomic.js
 if($LASTEXITCODE){throw 'Base gallery script failed syntax test'}
