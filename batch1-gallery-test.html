@@ -64,6 +64,14 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Diablo IV":2344520,
+    "Killing Floor 3":1430190,
+    "Mortal Kombat 1":1971870,
+    "Mortal Kombat 11":976310,
+    "Sniper Ghost Warrior Contracts":973580,
+    "Sniper Ghost Warrior Contracts 2":1338770,
+    "Soulcalibur VI":544750,
+    "Trepang2":1164940,
     "Anno 1800":916440,
     "Crysis 2 Remastered":2096600,
     "Crysis 3 Remastered":2096610,
@@ -298,6 +306,8 @@ async function download(item){downloadCalls++}
   filter('');
   // Verify aggregation for all existing multi-game families against the manifest.
   const families=[
+    ["Mortal Kombat",["Mortal Kombat 1","Mortal Kombat 11"]],
+    ["Sniper Ghost Warrior",["Sniper Ghost Warrior Contracts","Sniper Ghost Warrior Contracts 2"]],
     ["Crysis",["Crysis Remastered","Crysis 2 Remastered","Crysis 3 Remastered"]],
     ["Borderlands",["Borderlands 3","Borderlands 4"]],
     ["The Division",["Tom Clancy's The Division","Tom Clancy's The Division 2"]],
@@ -367,6 +377,14 @@ async function download(item){downloadCalls++}
   verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
   // Search individual games (including DLCs) without reintroducing subrows.
   for(const [term,title] of [
+    ["Diablo IV","Diablo IV"],
+    ["Killing Floor 3","Killing Floor 3"],
+    ["Mortal Kombat 1","Mortal Kombat 1"],
+    ["Mortal Kombat 11","Mortal Kombat 11"],
+    ["Sniper Ghost Warrior Contracts","Sniper Ghost Warrior Contracts"],
+    ["Sniper Ghost Warrior Contracts 2","Sniper Ghost Warrior Contracts 2"],
+    ["Soulcalibur VI","Soulcalibur VI"],
+    ["Trepang2","Trepang2"],
     ["Anno 1800","Anno 1800"],
     ["Crysis 2 Remastered","Crysis 2 Remastered"],
     ["Crysis 3 Remastered","Crysis 3 Remastered"],
@@ -423,6 +441,16 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([2344520,1430190,973580,1338770,544750,1164940].includes(appId)){
+        verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.153 native 4K source resolution');
+      }
+      if([1971870].includes(appId)){
+        verify(item.resolution==='1920 × 1080'&&!item.native4k,'Incorrect v1.1.153 1080p source resolution');
+      }
+      if(appId===976310){
+        const native=item.name!=='Scorpion Surrounded by Fire';
+        verify(item.native4k===native&&item.resolution===(native?'3840 × 2160':'5760 × 3240'),'Incorrect Mortal Kombat 11 source resolution');
+      }
       if([916440,2096600,2096610,2688950,1643320,835960].includes(appId)){
         verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.152 native 4K source resolution');
       }
