@@ -40,6 +40,8 @@ function preview(item){
 async function download(item){downloadCalls++}
 </script>
 <script src="test-batch1.js"></script>
+<!-- Repeated navigation completion must not duplicate the data or the library. -->
+<script src="test-batch1.js"></script>
 <script>
 (async()=>{
   const renamed=data.filter(item=>item.batchOne);
@@ -134,6 +136,18 @@ async function download(item){downloadCalls++}
     "Assassin's Creed Odyssey":812140
   };
   function verify(condition,message){if(!condition)throw Error(message)}
+  const expanded={1091500:10,1259420:10,1182900:9,2461850:8,3008130:7,371660:10,412020:10,203160:6,552520:10,1030840:9};
+  const expectedCount=id=>expanded[id]||5;
+  const expectedDownloads=Object.values(expected).reduce((total,id)=>total+expectedCount(id),0);
+  const cyberpunk=data.filter(item=>item.group==='Cyberpunk 2077');
+  verify(cyberpunk.length===10&&new Set(cyberpunk.map(item=>item.id)).size===10,'Duplicate Cyberpunk IDs');
+  for(const field of ['url','thumb']){
+    const keys=cyberpunk.map(item=>item[field].match(/ss_([a-f0-9]{40})/i)?.[1].toLowerCase());
+    verify(keys.every(Boolean)&&new Set(keys).size===10,'Duplicate Cyberpunk images: '+field);
+  }
+  verify(!data.some(item=>item.id===-109150099),'Duplicate-media test fixture was displayed');
+  verify(document.querySelectorAll('#adSteamLibrary').length===1,'Gallery injection duplicated the library');
+  verify(new Set(data.map(item=>item.id)).size===data.length,'Gallery injection duplicated wallpaper IDs');
   for(const [title,appId] of [['God of War',1593500],['God of War Ragnarök',2322010]]){
     const shots=data.filter(item=>Math.floor(-item.id/100)===appId);
     verify(shots.length===5 && shots.every(item=>item.group===title),'Incorrect title for '+title);
@@ -159,7 +173,7 @@ async function download(item){downloadCalls++}
     filter(term);
     verify(visible(button(title))&&!visible(button('Batman')),'New game library search failed: '+title);
     button(title).click();
-    verify(mode===title&&data.filter(groups[title]).length===5,'New game selection failed: '+title);
+    verify(mode===title&&data.filter(groups[title]).length===expectedCount(expected[title]),'New game selection failed: '+title);
   }
   filter('');
   // Series tabs aggregate the existing collections without merging data or changing game IDs.
@@ -296,10 +310,14 @@ async function download(item){downloadCalls++}
   }
   for(const [game,appId] of Object.entries(expected)){
     const items=data.filter(groups[game]);
-    verify(items.length===5,game+' must have five wallpapers');
+    verify(items.length===expectedCount(appId),game+' wallpaper count is wrong');
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
-    verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
+    verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+expectedCount(appId))),game+' IDs changed');
     for(const item of items){
+      if(-item.id%100>5){
+        const [w,h]=item.resolution.split(' × ').map(Number);
+        verify(w>=1920&&h>=1080&&w*9===h*16&&item.native4k===(w===3840&&h===2160),'Incorrect expansion source resolution');
+      }else{
       if([1259420,1091500,1182900,2461850].includes(appId)){
         const native=appId===1091500||appId===2461850||
           appId===1259420&&['Burning Forest Outpost','Mountain Country Rider'].includes(item.name);
@@ -332,6 +350,7 @@ async function download(item){downloadCalls++}
         verify(item.resolution===(item.native4k?'3840 × 2160':'1920 × 1080'),'Unexpected open-world source dimensions');
         verify(item.native4k===(appId===742420||(appId===517630&&item.name==='Road to the Tornado')),'Incorrect native 4K flag');
       }
+      }
       verify(data[item.id]===item,'Broken item ID lookup');
       verify(item.batchOne&&item.thumb.startsWith('https://')&&item.url.startsWith('https://'),'Missing wallpaper URLs');
       preview(item);
@@ -343,10 +362,10 @@ async function download(item){downloadCalls++}
       verify(messages.at(-1)==='batch1:'+item.id,'Wrong native download message');
     }
   }
-  verify(messages.length===5*Object.keys(expected).length,'Expected five download messages per game');
+  verify(messages.length===expectedDownloads,'Wrong number of new and original download messages');
   verify(groups.Saved===savedGroup&&groups.Saved(data[0]),'Existing saved group changed');
   await download(data[0]);
-  verify(downloadCalls===1&&messages.length===5*Object.keys(expected).length,'Existing download handler changed');
+  verify(downloadCalls===1&&messages.length===expectedDownloads,'Existing download handler changed');
   verify(renderCalls>0,'Gallery was not refreshed');
   document.body.dataset.passed='yes';
 })().catch(error=>{document.body.dataset.error=String(error);console.error(error)});

@@ -416,6 +416,62 @@ foreach($row in $manifest){
   $unmatched.Remove($key)
 }
 if($unmatched.Count -ne 0){throw "Missing previously released screenshots: $($unmatched.Keys -join ', ')"}
+# Append additional, visually reviewed screenshots to existing collections.
+# The original five IDs remain unchanged. Pin originals and matching previews.
+$expansion=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-games.json') -Raw | ConvertFrom-Json
+$mediaKey={param($url) if($url -match 'ss_([a-f0-9]{40})'){return $Matches[1].ToLowerInvariant()} return ([uri]$url).AbsoluteUri}
+$sourceKeys=@{}
+$sourceHashes=@{}
+foreach($row in $manifest){
+  $sourceKeys[(& $mediaKey $row.url)]=$true
+  $sourceHashes[$row.sha256]=$true
+}
+foreach($collection in @($expansion | Group-Object game)){
+  $added=@($collection.Group | Sort-Object id -Descending)
+  $base=@($manifest | Where-Object game -ceq $collection.Name)
+  if($base.Count -ne 5 -or $added.Count -lt 1 -or $added.Count -gt 5){throw "Unexpected expansion size for $($collection.Name)"}
+  $appId=[int][math]::Floor(-[double]$base[0].id/100)
+  for($i=0;$i -lt $added.Count;$i++){
+    $row=$added[$i]
+    $key=& $mediaKey $row.url
+    if($row.id -ne -($appId*100+6+$i) -or $row.game -cne $games[[string]$appId] -or
+       [string]::IsNullOrWhiteSpace($row.name) -or $row.name -match '^Screenshot [0-9]+$' -or
+       $row.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $sourceHashes.ContainsKey($row.sha256) -or
+       $sourceKeys.ContainsKey($key) -or $row.width -lt 1920 -or $row.height -lt 1080 -or $row.width*9 -ne $row.height*16){
+      throw "Invalid or duplicate wallpaper expansion: $($row.name)"
+    }
+    foreach($address in @($row.url,$row.thumb)){
+      $uri=[uri]$address
+      if($uri.Scheme -ne 'https' -or !$uri.IsDefaultPort -or $uri.UserInfo -ne '' -or
+         $uri.Host -notin @('shared.akamai.steamstatic.com','cdn.akamai.steamstatic.com','cdn.cloudflare.steamstatic.com','shared.fastly.steamstatic.com') -or
+         $uri.AbsolutePath -cnotmatch "^/(store_item_assets/steam/)?apps/$appId/([a-f0-9]{40}/)?ss_[a-f0-9]{40}(\.600x338)?\.jpg$" -or
+         (& $mediaKey $address) -ne $key){throw "Untrusted or mismatched expansion image: $($row.name)"}
+    }
+    $dest=Join-Path $env:RUNNER_TEMP "expanded-$($row.id).jpg"
+    $previewPath=Join-Path $env:RUNNER_TEMP "expanded-$($row.id)-thumb.jpg"
+    Invoke-WebRequest $row.url -UseBasicParsing -OutFile $dest -TimeoutSec 30
+    if((Get-FileHash $dest -Algorithm SHA256).Hash -ne $row.sha256){throw "Expansion checksum changed: $($row.name)"}
+    Invoke-WebRequest $row.thumb -UseBasicParsing -OutFile $previewPath -TimeoutSec 30
+    $preview=[Drawing.Image]::FromFile($previewPath)
+    try{if($preview.Width -lt 320 -or $preview.Height -lt 180){throw "Invalid expansion preview: $($row.name)"}}finally{$preview.Dispose()}
+    $bytes=[IO.File]::ReadAllBytes($dest)
+    if($bytes.Length -gt 33554432){throw "Expansion image exceeds download limit: $($row.name)"}
+    $jpeg=[Wallpaper4k]::Render($bytes,[int]$row.width,[int]$row.height)
+    $stream=New-Object IO.MemoryStream(,$jpeg)
+    try{
+      $enhanced=[Drawing.Image]::FromStream($stream)
+      try{if($enhanced.Width -ne 3840 -or $enhanced.Height -ne 2160){throw "Wrong expansion 4K dimensions: $($row.name)"}}finally{$enhanced.Dispose()}
+    }finally{$stream.Dispose()}
+    $sourceKeys[$key]=$true
+    $sourceHashes[$row.sha256]=$true
+    $manifest+=@($row)
+    Write-Host "$($row.game) - $($row.name): unique source, preview, checksum, and 3840x2160 verified"
+  }
+}
+$cyberpunk=@($manifest | Where-Object game -ceq 'Cyberpunk 2077')
+if($cyberpunk.Count -ne 10 -or @($cyberpunk | Group-Object sha256).Count -ne 10 -or
+   @($cyberpunk | Group-Object { & $mediaKey $_.url }).Count -ne 10 -or
+   @($cyberpunk | Group-Object { & $mediaKey $_.thumb }).Count -ne 10){throw 'Cyberpunk must contain ten distinct wallpaper images'}
 # Serialize to ordinary JSON objects before sorting. Windows PowerShell 5.1
 # handles property expressions differently for hashtables and PSCustomObjects.
 Write-Host "Renamed $($renames.Count) previously numbered wallpaper titles"
@@ -425,8 +481,16 @@ $manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
 # Match the browser's alphabetical ordering, retain group order, and check uniqueness.
 node -e "const fs=require('fs'),p='ui/batch1.json';const rows=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));const groups=new Map();for(const r of rows){if(!groups.has(r.game))groups.set(r.game,[]);groups.get(r.game).push(r)}for(const [game,items] of groups){if(new Set(items.map(x=>x.name.toLowerCase())).size!==items.length)throw Error('Duplicate wallpaper title in '+game);items.sort((a,b)=>a.name.localeCompare(b.name,'en'))}fs.writeFileSync(p,JSON.stringify(Array.from(groups.values()).flat(),null,2))"
 if($LASTEXITCODE){throw 'Wallpaper sorting failed'}
+# The test-only manifest includes a different ID pointing to the same Cyberpunk
+# screenshot through a resized CDN URL. The gallery must ignore this duplicate.
+$testRows=@(Get-Content ui/batch1.json -Raw | ConvertFrom-Json)
+$duplicate=$testRows | Where-Object id -eq -109150001 | Select-Object -First 1
+$fixture=[pscustomobject]@{id=-109150099;game=$duplicate.game;name='Duplicate test image';
+  url=$duplicate.thumb.Replace('shared.akamai.steamstatic.com','shared.fastly.steamstatic.com');
+  thumb=$duplicate.thumb;width=$duplicate.width;height=$duplicate.height;sha256=$duplicate.sha256}
+$testRows+=@($fixture)
 $js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',
-  [IO.File]::ReadAllText("$pwd\ui\batch1.json").Trim([char]0xFEFF))
+  (ConvertTo-Json -InputObject $testRows -Depth 4 -Compress))
 [IO.File]::WriteAllText("$pwd\test-batch1.js",$js)
 node --check ui/atomic.js
 if($LASTEXITCODE){throw 'Base gallery script failed syntax test'}

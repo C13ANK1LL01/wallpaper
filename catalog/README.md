@@ -75,3 +75,24 @@ Atomic Heart's 63 numbered screenshots (base game and four existing expansions) 
 - [Hellblade II: Senua's Saga](https://store.steampowered.com/app/2461850/) — five native 3840 × 2160 official Steam store images. The publisher's cinematic letterboxing is preserved.
 
 All twenty use descriptive scene titles, stable IDs, verified previews and SHA-256-pinned source URLs. The established enhanced 4K export produces 3840 × 2160 JPEGs without changing the game's appearance or stretching the source. Eight smaller originals are upscaled and twelve are native 4K. No image assets are bundled, and no VR games or DLCs have been added.
+
+## v1.1.142 collection expansion — first batch
+
+The existing five-wallpaper collections are being expanded toward ten unique wallpapers per collection. This batch adds 39 distinct publisher-supplied Steam screenshots, retaining every previously released wallpaper ID and source.
+
+| Collection | Added | Total |
+| --- | ---: | ---: |
+| Cyberpunk 2077 | 5 | 10 |
+| Days Gone | 5 | 10 |
+| Far Cry 5 | 5 | 10 |
+| Far Cry Primal | 5 | 10 |
+| Metro Exodus | 5 | 10 |
+| A Plague Tale: Requiem | 4 | 9 |
+| Mafia: Definitive Edition | 4 | 9 |
+| Hellblade II: Senua's Saga | 3 | 8 |
+| Dying Light: The Beast | 2 | 7 |
+| Tomb Raider (2013) | 1 | 6 |
+
+Every added image has a separately verified matching preview, pinned original SHA-256 and 3840 × 2160 enhanced JPEG export. Fourteen originals are native 4K, one is 4000 × 2250, and the remaining 24 are 1920 × 1080; the five partial collections will receive further distinct sources in later batches. No VR titles have been added.
+
+Cyberpunk's ten images are visually distinct, including their thumbnails. The build rejects duplicate Cyberpunk source identities and file checksums, and the gallery ignores a repeated Cyberpunk source even if it has a different ID or resized/mirrored Steam URL. Repeated gallery injection cannot create additional tiles, filters or wrappers. Existing saved IDs, layout and download routing remain intact.

@@ -4,13 +4,31 @@
 if(typeof data==='undefined'||!Array.isArray(data)||typeof groups==='undefined'||
    typeof render!=='function'||typeof preview!=='function'||typeof download!=='function')return;
 const batch=/*BATCH1_SHOTS*/[];
-if(!batch.length)return;
+if(!batch.length||window.__afterdarkBatchLoaded)return;
+// A page can report more than one completion event. Never re-inject the gallery.
+window.__afterdarkBatchLoaded=true;
+// Steam uses the same screenshot hash for original, resized and CDN-mirrored images.
+const mediaKey=address=>{
+  if(!address)return '';
+  const match=String(address).match(/ss_([a-f0-9]{40})/i);
+  if(match)return 'steam:'+match[1].toLowerCase();
+  try{return new URL(address).href}catch{return String(address)}
+};
+const existingIds=new Set(data.map(item=>item.id));
+const cyberpunkMedia=new Set(data.filter(item=>item.group==='Cyberpunk 2077')
+  .flatMap(item=>[mediaKey(item.url),mediaKey(item.thumb)]).filter(Boolean));
 const oldSaved=groups.Saved;
 delete groups.Saved;
 for(const game of new Set(batch.map(item=>item.game)))
   groups[game]=item=>item.group===game;
 for(const shot of batch){
-  if(!Number.isSafeInteger(shot.id)||data.some(item=>item.id===shot.id))continue;
+  if(!Number.isSafeInteger(shot.id)||existingIds.has(shot.id))continue;
+  if(shot.game==='Cyberpunk 2077'){
+    const keys=[mediaKey(shot.url),mediaKey(shot.thumb)].filter(Boolean);
+    if(keys.some(key=>cyberpunkMedia.has(key)))continue;
+    keys.forEach(key=>cyberpunkMedia.add(key));
+  }
+  existingIds.add(shot.id);
   const native=shot.width===3840&&shot.height===2160;
   const item={
     id:shot.id,name:shot.name,group:shot.game,
