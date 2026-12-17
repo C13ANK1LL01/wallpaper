@@ -317,3 +317,31 @@ Collection target: ten distinct wallpapers per game. Preserve all previously rel
 - [Wo Long: Fallen Dynasty](https://store.steampowered.com/app/1448440/) — 4 added; 9/10.
 
 83 distinct publisher screenshots: 55 native 3840 × 2160, four higher-resolution originals, 24 smaller originals. All export at 3840 × 2160 with original source dimensions labelled. Ten games now meet the ten-wallpaper target; 11 expanded games still need more suitable originals. Remnant: From the Ashes, Red Dead Redemption 2 and The First Descendant remain on the backlog, because no suitable additional storefront originals were verified. No games were removed, and no menus or promotional overlaid artwork used just to fill quotas. Existing IDs and favourites retained. GTA and Atomic Heart collections are unchanged. Source URLs, IDs and hashes checked for uniqueness against the preceding 1,237 verified entries; local cumulative gallery regression passed.
+
+
+## v1.1.159 — expand adventure, racing, horror and RPG collections
+
+- [A Plague Tale: Innocence](https://store.steampowered.com/app/752590/) — 5 added; 10/10.
+- [Alan Wake](https://store.steampowered.com/app/108710/) — 1 added; 6/10.
+- [Alien: Isolation](https://store.steampowered.com/app/214490/) — 2 added; 7/10.
+- [Avatar: Frontiers of Pandora](https://store.steampowered.com/app/2840770/) — 5 added; 10/10.
+- [Baldur's Gate 3](https://store.steampowered.com/app/1086940/) — 5 added; 10/10.
+- [Dark Souls III](https://store.steampowered.com/app/374320/) — 5 added; 10/10.
+- [Dishonored](https://store.steampowered.com/app/205100/) — 1 added; 6/10.
+- [Dishonored 2](https://store.steampowered.com/app/403640/) — 3 added; 8/10.
+- [Elden Ring](https://store.steampowered.com/app/1245620/) — 5 added; 10/10.
+- [Forza Horizon 4](https://store.steampowered.com/app/1293830/) — 5 added; 10/10.
+- [Forza Horizon 5](https://store.steampowered.com/app/1551360/) — 5 added; 10/10.
+- [Forza Motorsport](https://store.steampowered.com/app/2440510/) — 2 added; 7/10.
+- [Mad Max](https://store.steampowered.com/app/234140/) — 1 added; 6/10.
+- [Outlast](https://store.steampowered.com/app/238320/) — 5 added; 10/10.
+- [Outlast 2](https://store.steampowered.com/app/414700/) — 5 added; 10/10.
+- [Prey](https://store.steampowered.com/app/480490/) — 2 added; 7/10.
+- [Sleeping Dogs: Definitive Edition](https://store.steampowered.com/app/307690/) — 5 added; 10/10.
+- [Sons of the Forest](https://store.steampowered.com/app/1326470/) — 4 added; 9/10.
+- [The Callisto Protocol](https://store.steampowered.com/app/1544020/) — 4 added; 9/10.
+- [The Crew Motorfest](https://store.steampowered.com/app/2698940/) — 2 added; 7/10.
+- [The Elder Scrolls V: Skyrim Special Edition](https://store.steampowered.com/app/489830/) — 3 added; 8/10.
+- [The Forest](https://store.steampowered.com/app/242760/) — 5 added; 10/10.
+
+80 new distinct publisher screenshots, including 26 native 4K, one 7680 × 4320, and 53 smaller or differently framed originals. All export at 3840 × 2160, with original source dimensions retained honestly. Eleven collections reach ten, eleven other expanded collections need more verified sources. Quantum Break and Sekiro require additional source research; no suitable additional storefront originals found. Existing GTA and Atomic Heart catalogues, stable IDs, favourites, download routing and franchise grouping remain unchanged. Source URLs, IDs and SHA-256 hashes checked against the preceding 1,320 verified entries; local cumulative gallery regression passed.
