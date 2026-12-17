@@ -35,6 +35,22 @@ function Get-BuildImage {
 }
 
 $games=[ordered]@{
+  '1812450'="Bellwright"
+  '440900'="Conan Exiles"
+  '221100'="DayZ"
+  '1203620'="Enshrouded"
+  '1623730'="Palworld"
+  '768200'="Smalland: Survive the Wilds"
+  '495420'="State of Decay 2: Juggernaut Edition"
+  '1604030'="V Rising"
+  '2457220'="Avowed"
+  '1997660'="GreedFall II"
+  '962130'="Grounded"
+  '2661300'="Grounded 2"
+  '1928980'="Nightingale"
+  '1371980'="No Rest for the Wicked"
+  '1920490'="The Outer Worlds: Spacer's Choice Edition"
+  '1154030'="Titan Quest II"
   '2344520'="Diablo IV"
   '1430190'="Killing Floor 3"
   '1971870'="Mortal Kombat 1"
@@ -246,7 +262,7 @@ $games=[ordered]@{
 $newGames=@('359610','359600','582160','812140','289650','311560','368500','354380','2215200','911400','260210','242050','277590','15100','33230','48190','201870','498240','675260','21000','213330','313690','35140','200260','209000','267490','208650','1659420','391220','750920','2358720','990080','1771300','2677660','2651280','9000001','1238810','1517290','1716740','1238840','1238820','1238860','2215430','9000002','379720','782330','3017860','1593500','2322010','292030','870780','1850570','1237970')
 # These curated collections have fixed titles and IDs. The full-size originals
 # are pinned by SHA256; native 4K sources are preferred when available.
-$curatedIds=@('2344520','1430190','1971870','976310','973580','1338770','544750','1164940','916440','2096600','2096610','1715130','2688950','1643320','1465360','835960','397540','1285190','1240440','2074920','365590','2221490','1361210','2183900','1139900','2144740','1325200','617290','1029690','2169200','1172380','1448440','1888160','1903340','1627720','1174180','1282100','2138710','1449110','2680010','752590','108710','474960','234140','307690','205100','403640','480490','2840770','242760','1326470','489830','1293830','1551360','2440510','2698940','214490','238320','414700','1544020','1086940','374320','1245620','814380','1259420','1091500','1182900','2461850','3008130','371660','412020','203160','552520','1030840','356190','447040','9000020','8190','379430','241930','9480','55230','206420','301910','2561580','2420110','1817070','1817190','225540','517630','978300','742420','2239550','9000019','9000018','9000017','9000016','9000015','9000014','9000013','9000012','3362550','9000011','9000010','9000009','9000008','9000007','9000006','9000005','9000004','660080','937890','407475','9000003','2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
+$curatedIds=@('1812450','440900','221100','1203620','1623730','768200','495420','1604030','2457220','1997660','962130','2661300','1928980','1371980','1920490','1154030','2344520','1430190','1971870','976310','973580','1338770','544750','1164940','916440','2096600','2096610','1715130','2688950','1643320','1465360','835960','397540','1285190','1240440','2074920','365590','2221490','1361210','2183900','1139900','2144740','1325200','617290','1029690','2169200','1172380','1448440','1888160','1903340','1627720','1174180','1282100','2138710','1449110','2680010','752590','108710','474960','234140','307690','205100','403640','480490','2840770','242760','1326470','489830','1293830','1551360','2440510','2698940','214490','238320','414700','1544020','1086940','374320','1245620','814380','1259420','1091500','1182900','2461850','3008130','371660','412020','203160','552520','1030840','356190','447040','9000020','8190','379430','241930','9480','55230','206420','301910','2561580','2420110','1817070','1817190','225540','517630','978300','742420','2239550','9000019','9000018','9000017','9000016','9000015','9000014','9000013','9000012','3362550','9000011','9000010','9000009','9000008','9000007','9000006','9000005','9000004','660080','937890','407475','9000003','2210740','3230650','3362570','227132','201881','201882','208491','227129','227130','227131','452960','201877','2210142','2210141','2210140','405080','662350','662351','937891','937892','2208920','3035570','3159330','3751950','359610','359600','582160','812140')
 $collectionSources=@{
   '9000011'='937892'
   '9000010'='582160'
@@ -280,8 +296,119 @@ $nextGames=Get-Content (Join-Path $PSScriptRoot 'catalog/next-action-games.json'
 $shooterGames=Get-Content (Join-Path $PSScriptRoot 'catalog/shooter-games.json') -Raw | ConvertFrom-Json
 $sceneryGames=Get-Content (Join-Path $PSScriptRoot 'catalog/scenery-games.json') -Raw | ConvertFrom-Json
 $combatGames=Get-Content (Join-Path $PSScriptRoot 'catalog/combat-games.json') -Raw | ConvertFrom-Json
-$curated=@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
-if($curated.Count -ne (5*$curatedIds.Count-1) -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
+$survivalRpgGames=Get-Content (Join-Path $PSScriptRoot 'catalog/survival-rpg-games.json') -Raw | ConvertFrom-Json
+$moreSurvivalGames=Get-Content (Join-Path $PSScriptRoot 'catalog/more-survival-games.json') -Raw | ConvertFrom-Json
+$expandedSurvivalGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-survival-games.json') -Raw | ConvertFrom-Json
+$expandedCombatGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-combat-scenery-games.json') -Raw | ConvertFrom-Json
+$expandedActionGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-action-games.json') -Raw | ConvertFrom-Json
+$expandedAdventureGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-adventure-racing-games.json') -Raw | ConvertFrom-Json
+$expandedOpenWorldGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-open-world-games.json') -Raw | ConvertFrom-Json
+$curated=@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+$curatedCounts=@{
+  '8190'=10
+  '9480'=8
+  '55230'=10
+  '203160'=10
+  '206420'=6
+  '225540'=10
+  '301910'=10
+  '356190'=9
+  '371660'=10
+  '412020'=10
+  '517630'=6
+  '552520'=10
+  '742420'=10
+  '978300'=6
+  '1030840'=9
+  '1091500'=10
+  '1182900'=9
+  '1259420'=10
+  '1817070'=9
+  '1817190'=8
+  '2461850'=8
+  '3008130'=7
+  '108710'=6
+  '205100'=6
+  '214490'=7
+  '234140'=6
+  '238320'=10
+  '242760'=10
+  '307690'=10
+  '374320'=10
+  '403640'=8
+  '414700'=10
+  '480490'=7
+  '489830'=8
+  '752590'=10
+  '1086940'=10
+  '1245620'=10
+  '1293830'=10
+  '1326470'=9
+  '1544020'=9
+  '1551360'=10
+  '2440510'=7
+  '2698940'=7
+  '2840770'=10
+  '365590'=7
+  '397540'=8
+  '1029690'=10
+  '1139900'=8
+  '1172380'=10
+  '1240440'=7
+  '1282100'=10
+  '1285190'=10
+  '1325200'=7
+  '1361210'=9
+  '1448440'=9
+  '1449110'=9
+  '1627720'=9
+  '1888160'=10
+  '1903340'=10
+  '2138710'=10
+  '2144740'=10
+  '2169200'=10
+  '2183900'=9
+  '2221490'=6
+  '2680010'=10
+  '544750'=10
+  '835960'=10
+  '916440'=9
+  '973580'=9
+  '976310'=6
+  '1164940'=10
+  '1338770'=8
+  '1430190'=10
+  '1465360'=8
+  '1643320'=10
+  '1715130'=6
+  '1971870'=10
+  '2096600'=9
+  '2096610'=7
+  '2344520'=10
+  '2688950'=10
+  '2239550'=4
+  '221100'=10
+  '440900'=10
+  '495420'=9
+  '768200'=10
+  '962130'=10
+  '1154030'=10
+  '1203620'=10
+  '1371980'=10
+  '1604030'=10
+  '1623730'=10
+  '1812450'=10
+  '1920490'=9
+  '1928980'=10
+  '1997660'=9
+  '2457220'=10
+  '2661300'=10
+}
+$expectedCurated=0
+foreach($curatedId in $curatedIds){
+  $expectedCurated+= $(if($curatedCounts.ContainsKey($curatedId)){$curatedCounts[$curatedId]}else{5})
+}
+if($curated.Count -ne $expectedCurated -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
    @($curated | Group-Object sha256 | Where-Object Count -ne 1).Count -ne 0){throw "Invalid curated wallpaper catalog"}
 if(-not ('Wallpaper4k' -as [type])){
   Add-Type -Path (Join-Path $PSScriptRoot 'Wallpaper4k.cs') -ReferencedAssemblies System.Drawing,System.Core
@@ -290,7 +417,7 @@ $manifest=@()
 foreach($id in $games.Keys){
   if($id -in $curatedIds){
     $rows=@($curated | Where-Object game -eq $games[$id] | Sort-Object name)
-    $required=if($id -eq '2239550'){4}else{5}
+    $required=if($curatedCounts.ContainsKey($id)){$curatedCounts[$id]}else{5}
     if($rows.Count -ne $required -or @($rows | Group-Object name | Where-Object Count -ne 1).Count -ne 0){
       throw "Expected $required uniquely titled wallpapers for $($games[$id])"
     }
@@ -330,9 +457,13 @@ foreach($id in $games.Keys){
       # Preserve the exact aspect ratio of the studio's original Minions frames.
       $movieFrame=$id -eq '9000019' -and (($row.width -eq 1266 -and $row.height -eq 720) -or
         ($row.width -eq 3550 -and $row.height -eq 1920))
+      # Selected publisher frames have slightly different original aspect ratios; retain and verify exact dimensions.
+      $expandedFrame=($row.id -eq -209661006 -and $row.width -eq 3140 -and $row.height -eq 1788) -or ($row.id -eq -234452008 -and $row.width -eq 2434 -and $row.height -eq 1369) -or ($row.id -eq -162772009 -and $row.width -eq 6724 -and $row.height -eq 3784) -or ($row.id -eq -21449006 -and $row.width -eq 3961 -and $row.height -eq 2259) -or ($row.id -eq -40364007 -and $row.width -eq 3200 -and $row.height -eq 1801) -or ($row.id -eq -23414006 -and $row.width -eq 4096 -and $row.height -eq 2160) -or ($row.id -eq -23832008 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832009 -and $row.width -eq 2449 -and $row.height -eq 1531) -or ($row.id -eq -23832007 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -23832010 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832006 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -41470007 -and $row.width -eq 4096 -and $row.height -eq 2076) -or ($row.id -eq -154402007 -and $row.width -eq 2382 -and $row.height -eq 1288) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -948006 -and $row.width -eq 4204 -and $row.height -eq 2365) -or ($row.id -eq -948008 -and $row.width -eq 4274 -and $row.height -eq 2404) -or ($row.id -eq -30191008 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -30191007 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -30191010 -and $row.width -eq 7680 -and $row.height -eq 4800) -or ($row.id -eq -20316010 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316008 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316006 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316009 -and $row.width -eq 2500 -and $row.height -eq 1406)
+      # Pin the exact dimensions of legacy HD originals; upscale only at export.
+      $expandedLowRes=($row.id -eq -819008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -35619006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20642006 -and $row.width -eq 1280 -and $row.height -eq 720)
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
-         $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
-         (!$shortFrame -and !$horrorFrame -and !$madMaxFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
+         $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$expandedLowRes -and !$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
+         (!$expandedFrame -and !$shortFrame -and !$horrorFrame -and !$madMaxFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
       # The Gematsu archive has two observed JPEG encodings of the same publisher frame.
       if($row.alternateSha256 -and ($id -ne '9000015' -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
          $row.alternateSha256 -eq $row.sha256 -or @($curated | Where-Object sha256 -eq $row.alternateSha256).Count -ne 0 -or

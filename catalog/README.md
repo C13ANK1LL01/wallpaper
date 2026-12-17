@@ -216,3 +216,160 @@ Forty unique new wallpapers (five per game), 30 native 3840 × 2160 and 10 enhan
 - [Trepang2](https://store.steampowered.com/app/1164940/) — 5 native 3840 × 2160 official publisher screenshots.
 
 Forty new wallpapers (five per game), 34 native 3840 × 2160, one 5760 × 3240 original downsampled to the existing 4K export, and five 1920 × 1080 originals upscaled to 4K. Original JPEG and thumbnail decoding verified, with unique source URLs, IDs and SHA-256 checksums against the full preceding catalogue. Avoided menu images, brand overlays and graphic close-ups where possible. Mortal Kombat and Sniper Ghost Warrior share a single sidebar entry per franchise with individual game selectors in the gallery. Existing IDs, catalogue, downloads and favourites remain unchanged. No VR titles or DLCs added.
+
+
+## v1.1.154 — survival and role-playing collections
+
+- [Avowed](https://store.steampowered.com/app/2457220/) — 5 native 3840 × 2160 official publisher screenshots.
+- [GreedFall II](https://store.steampowered.com/app/1997660/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Grounded](https://store.steampowered.com/app/962130/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Grounded 2](https://store.steampowered.com/app/2661300/) — 3 native 3840 × 2160, 2 7680 × 4320 official publisher screenshots.
+- [Nightingale](https://store.steampowered.com/app/1928980/) — 5 native 3840 × 2160 official publisher screenshots.
+- [No Rest for the Wicked](https://store.steampowered.com/app/1371980/) — 5 native 3840 × 2160 official publisher screenshots.
+- [The Outer Worlds: Spacer's Choice Edition](https://store.steampowered.com/app/1920490/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Titan Quest II](https://store.steampowered.com/app/1154030/) — 5 native 3840 × 2160 official publisher screenshots.
+
+Forty new wallpapers (five per game), 38 native 3840 × 2160 and two 7680 × 4320 originals downsampled to the existing 4K export; no upscaling required in this batch. Original images and previews decoded; IDs, URLs and SHA-256 hashes are unique against the cumulative preceding catalogue. Grounded and The Outer Worlds titles share one franchise entry each with separate game selectors in the main gallery. The preceding v1.1.153 combat batch merged while v1.1.154 was being prepared. All of its entries remain included. Pending future batches may be combined when the prior pull request is still open, per user preference. No VR titles or DLCs added. Existing wallpapers, IDs, favourites and download behaviour are unchanged.
+
+
+## v1.1.155 — more survival and adventure collections
+
+- [Bellwright](https://store.steampowered.com/app/1812450/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Conan Exiles](https://store.steampowered.com/app/440900/) — 5 native 3840 × 2160 official publisher screenshots.
+- [DayZ](https://store.steampowered.com/app/221100/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Enshrouded](https://store.steampowered.com/app/1203620/) — 2 native 3840 × 2160, one 5760 × 3240 and two 7680 × 4320 official publisher screenshots.
+- [Palworld](https://store.steampowered.com/app/1623730/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Smalland: Survive the Wilds](https://store.steampowered.com/app/768200/) — 5 native 3840 × 2160 official publisher screenshots.
+- [State of Decay 2: Juggernaut Edition](https://store.steampowered.com/app/495420/) — 5 native 3840 × 2160 official publisher screenshots.
+- [V Rising](https://store.steampowered.com/app/1604030/) — 5 native 3840 × 2160 official publisher screenshots.
+
+Forty new wallpapers (five per game), 37 native 3840 × 2160, two 7680 × 4320 and one 5760 × 3240 originals downsampled to the existing 4K export; no upscaling required. Images and thumbnails decoded; IDs, URLs and SHA-256 hashes are unique against the preceding 1,058 curated screenshots. Existing wallpapers, stable IDs, favourites and download behaviour are unchanged. No VR games or DLCs added. The v1.1.154 collection is retained in this cumulative version.
+
+
+## v1.1.156 — expanded existing survival and RPG collections
+
+- [Avowed](https://store.steampowered.com/app/2457220/) — 5 additional publisher screenshots; 10 total.
+- [Bellwright](https://store.steampowered.com/app/1812450/) — 5 additional publisher screenshots; 10 total.
+- [Conan Exiles](https://store.steampowered.com/app/440900/) — 5 additional publisher screenshots; 10 total.
+- [DayZ](https://store.steampowered.com/app/221100/) — 5 additional publisher screenshots; 10 total.
+- [Enshrouded](https://store.steampowered.com/app/1203620/) — 5 additional publisher screenshots; 10 total.
+- [GreedFall II](https://store.steampowered.com/app/1997660/) — 4 additional publisher screenshots; 9 total.
+- [Grounded](https://store.steampowered.com/app/962130/) — 5 additional publisher screenshots; 10 total.
+- [Grounded 2](https://store.steampowered.com/app/2661300/) — 5 additional publisher screenshots; 10 total.
+- [Nightingale](https://store.steampowered.com/app/1928980/) — 5 additional publisher screenshots; 10 total.
+- [No Rest for the Wicked](https://store.steampowered.com/app/1371980/) — 5 additional publisher screenshots; 10 total.
+- [Palworld](https://store.steampowered.com/app/1623730/) — 5 additional publisher screenshots; 10 total.
+- [Smalland: Survive the Wilds](https://store.steampowered.com/app/768200/) — 5 additional publisher screenshots; 10 total.
+- [State of Decay 2: Juggernaut Edition](https://store.steampowered.com/app/495420/) — 4 additional publisher screenshots; 9 total.
+- [The Outer Worlds: Spacer's Choice Edition](https://store.steampowered.com/app/1920490/) — 4 additional publisher screenshots; 9 total.
+- [Titan Quest II](https://store.steampowered.com/app/1154030/) — 5 additional publisher screenshots; 10 total.
+- [V Rising](https://store.steampowered.com/app/1604030/) — 5 additional publisher screenshots; 10 total.
+
+77 additional screenshots across all 16 games from v1.1.154–155: 59 native 3840 × 2160, six 7680 × 4320, four 4864 × 2736, one 5760 × 3240, one 9600 × 5400, six 1920 × 1080. All exported at 3840 × 2160 with the established light enhancement; original resolutions retained. GreedFall II, State of Decay 2 and The Outer Worlds: Spacer's Choice Edition have four additional suitable screenshots each rather than five, avoiding unavailable or menu-only material. Source URLs, SHA-256 checksums, titles and IDs verified unique against the preceding catalogue. Previous IDs remain unchanged. Per-title collection counts now support expansion while build and gallery regression tests continue to validate exact counts and download routes.
+
+
+## v1.1.157 — ten-wallpaper collection target, combat and scenery expansion
+
+Collection target: ten distinct wallpapers per game. Preserve all previously released images and stable IDs, including existing GTA and Atomic Heart collections, and any collection already larger than ten. Expand in batches, with games below ten remaining on the completion backlog until sufficient distinct suitable sources are verified. No VR titles. A smaller source is accurately labelled and exported at 4K using the existing enhancement; menu images, watermarks and duplications are not used to fill quotas.
+
+- [Anno 1800](https://store.steampowered.com/app/916440/) — 4 added; 9/10.
+- [Crysis 2 Remastered](https://store.steampowered.com/app/2096600/) — 4 added; 9/10.
+- [Crysis 3 Remastered](https://store.steampowered.com/app/2096610/) — 2 added; 7/10.
+- [Crysis Remastered](https://store.steampowered.com/app/1715130/) — 1 added; 6/10.
+- [Diablo IV](https://store.steampowered.com/app/2344520/) — 5 added; 10/10.
+- [Killing Floor 3](https://store.steampowered.com/app/1430190/) — 5 added; 10/10.
+- [Mortal Kombat 1](https://store.steampowered.com/app/1971870/) — 5 added; 10/10.
+- [Mortal Kombat 11](https://store.steampowered.com/app/976310/) — 1 added; 6/10.
+- [Planet Coaster 2](https://store.steampowered.com/app/2688950/) — 5 added; 10/10.
+- [S.T.A.L.K.E.R. 2: Heart of Chornobyl](https://store.steampowered.com/app/1643320/) — 5 added; 10/10.
+- [Sniper Ghost Warrior Contracts](https://store.steampowered.com/app/973580/) — 4 added; 9/10.
+- [Sniper Ghost Warrior Contracts 2](https://store.steampowered.com/app/1338770/) — 3 added; 8/10.
+- [SnowRunner](https://store.steampowered.com/app/1465360/) — 3 added; 8/10.
+- [Soulcalibur VI](https://store.steampowered.com/app/544750/) — 5 added; 10/10.
+- [The Talos Principle 2](https://store.steampowered.com/app/835960/) — 5 added; 10/10.
+- [Trepang2](https://store.steampowered.com/app/1164940/) — 5 added; 10/10.
+
+62 new official storefront screenshots, 45 native 4K, one 5760 × 3240, and 16 smaller or non-16:9 originals with exact source dimensions retained. Eight collections reach ten, eight require additional suitable sources. Local gallery regression, distinct IDs, URLs and SHA-256 hashes checked against the preceding 1,175 verified screenshot entries. Existing games and favourites unchanged.
+
+
+## v1.1.158 — expand action, shooter and RPG collections toward ten each
+
+- [Armored Core VI: Fires of Rubicon](https://store.steampowered.com/app/1888160/) — 5 added; 10/10.
+- [Borderlands 3](https://store.steampowered.com/app/397540/) — 3 added; 8/10.
+- [Borderlands 4](https://store.steampowered.com/app/1285190/) — 5 added; 10/10.
+- [Clair Obscur: Expedition 33](https://store.steampowered.com/app/1903340/) — 5 added; 10/10.
+- [Ghostrunner](https://store.steampowered.com/app/1139900/) — 3 added; 8/10.
+- [Ghostrunner 2](https://store.steampowered.com/app/2144740/) — 5 added; 10/10.
+- [Halo Infinite](https://store.steampowered.com/app/1240440/) — 2 added; 7/10.
+- [Lies of P](https://store.steampowered.com/app/1627720/) — 4 added; 9/10.
+- [Nioh 2 - Complete Edition](https://store.steampowered.com/app/1325200/) — 2 added; 7/10.
+- [Remnant II](https://store.steampowered.com/app/1282100/) — 5 added; 10/10.
+- [Sifu](https://store.steampowered.com/app/2138710/) — 5 added; 10/10.
+- [Sniper Elite 5](https://store.steampowered.com/app/1029690/) — 5 added; 10/10.
+- [Sniper Elite: Resistance](https://store.steampowered.com/app/2169200/) — 5 added; 10/10.
+- [Star Wars Jedi: Fallen Order](https://store.steampowered.com/app/1172380/) — 5 added; 10/10.
+- [The First Berserker: Khazan](https://store.steampowered.com/app/2680010/) — 5 added; 10/10.
+- [The Outer Worlds 2](https://store.steampowered.com/app/1449110/) — 4 added; 9/10.
+- [Tom Clancy's The Division](https://store.steampowered.com/app/365590/) — 2 added; 7/10.
+- [Tom Clancy's The Division 2](https://store.steampowered.com/app/2221490/) — 1 added; 6/10.
+- [Warhammer 40,000: Darktide](https://store.steampowered.com/app/1361210/) — 4 added; 9/10.
+- [Warhammer 40,000: Space Marine 2](https://store.steampowered.com/app/2183900/) — 4 added; 9/10.
+- [Wo Long: Fallen Dynasty](https://store.steampowered.com/app/1448440/) — 4 added; 9/10.
+
+83 distinct publisher screenshots: 55 native 3840 × 2160, four higher-resolution originals, 24 smaller originals. All export at 3840 × 2160 with original source dimensions labelled. Ten games now meet the ten-wallpaper target; 11 expanded games still need more suitable originals. Remnant: From the Ashes, Red Dead Redemption 2 and The First Descendant remain on the backlog, because no suitable additional storefront originals were verified. No games were removed, and no menus or promotional overlaid artwork used just to fill quotas. Existing IDs and favourites retained. GTA and Atomic Heart collections are unchanged. Source URLs, IDs and hashes checked for uniqueness against the preceding 1,237 verified entries; local cumulative gallery regression passed.
+
+
+## v1.1.159 — expand adventure, racing, horror and RPG collections
+
+- [A Plague Tale: Innocence](https://store.steampowered.com/app/752590/) — 5 added; 10/10.
+- [Alan Wake](https://store.steampowered.com/app/108710/) — 1 added; 6/10.
+- [Alien: Isolation](https://store.steampowered.com/app/214490/) — 2 added; 7/10.
+- [Avatar: Frontiers of Pandora](https://store.steampowered.com/app/2840770/) — 5 added; 10/10.
+- [Baldur's Gate 3](https://store.steampowered.com/app/1086940/) — 5 added; 10/10.
+- [Dark Souls III](https://store.steampowered.com/app/374320/) — 5 added; 10/10.
+- [Dishonored](https://store.steampowered.com/app/205100/) — 1 added; 6/10.
+- [Dishonored 2](https://store.steampowered.com/app/403640/) — 3 added; 8/10.
+- [Elden Ring](https://store.steampowered.com/app/1245620/) — 5 added; 10/10.
+- [Forza Horizon 4](https://store.steampowered.com/app/1293830/) — 5 added; 10/10.
+- [Forza Horizon 5](https://store.steampowered.com/app/1551360/) — 5 added; 10/10.
+- [Forza Motorsport](https://store.steampowered.com/app/2440510/) — 2 added; 7/10.
+- [Mad Max](https://store.steampowered.com/app/234140/) — 1 added; 6/10.
+- [Outlast](https://store.steampowered.com/app/238320/) — 5 added; 10/10.
+- [Outlast 2](https://store.steampowered.com/app/414700/) — 5 added; 10/10.
+- [Prey](https://store.steampowered.com/app/480490/) — 2 added; 7/10.
+- [Sleeping Dogs: Definitive Edition](https://store.steampowered.com/app/307690/) — 5 added; 10/10.
+- [Sons of the Forest](https://store.steampowered.com/app/1326470/) — 4 added; 9/10.
+- [The Callisto Protocol](https://store.steampowered.com/app/1544020/) — 4 added; 9/10.
+- [The Crew Motorfest](https://store.steampowered.com/app/2698940/) — 2 added; 7/10.
+- [The Elder Scrolls V: Skyrim Special Edition](https://store.steampowered.com/app/489830/) — 3 added; 8/10.
+- [The Forest](https://store.steampowered.com/app/242760/) — 5 added; 10/10.
+
+80 new distinct publisher screenshots, including 26 native 4K, one 7680 × 4320, and 53 smaller or differently framed originals. All export at 3840 × 2160, with original source dimensions retained honestly. Eleven collections reach ten, eleven other expanded collections need more verified sources. Quantum Break and Sekiro require additional source research; no suitable additional storefront originals found. Existing GTA and Atomic Heart catalogues, stable IDs, favourites, download routing and franchise grouping remain unchanged. Source URLs, IDs and SHA-256 hashes checked against the preceding 1,320 verified entries; local cumulative gallery regression passed.
+
+
+## v1.1.160 — expanded open-world and action collections
+
+- [A Plague Tale: Requiem](https://store.steampowered.com/app/1182900/) — 4 added; 9/10.
+- [Cyberpunk 2077](https://store.steampowered.com/app/1091500/) — 5 added; 10/10.
+- [Days Gone](https://store.steampowered.com/app/1259420/) — 5 added; 10/10.
+- [Dying Light: The Beast](https://store.steampowered.com/app/3008130/) — 2 added; 7/10.
+- [Far Cry 5](https://store.steampowered.com/app/552520/) — 5 added; 10/10.
+- [Far Cry Primal](https://store.steampowered.com/app/371660/) — 5 added; 10/10.
+- [Hellblade II: Senua's Saga](https://store.steampowered.com/app/2461850/) — 3 added; 8/10.
+- [Just Cause 2](https://store.steampowered.com/app/8190/) — 5 added; 10/10.
+- [Just Cause 3](https://store.steampowered.com/app/225540/) — 5 added; 10/10.
+- [Just Cause 4](https://store.steampowered.com/app/517630/) — 1 added; 6/10.
+- [Mafia: Definitive Edition](https://store.steampowered.com/app/1030840/) — 4 added; 9/10.
+- [Marvel's Spider-Man Remastered](https://store.steampowered.com/app/1817070/) — 4 added; 9/10.
+- [Marvel's Spider-Man: Miles Morales](https://store.steampowered.com/app/1817190/) — 3 added; 8/10.
+- [Metro Exodus](https://store.steampowered.com/app/412020/) — 5 added; 10/10.
+- [Middle-earth: Shadow of War](https://store.steampowered.com/app/356190/) — 4 added; 9/10.
+- [Saints Row (2022)](https://store.steampowered.com/app/742420/) — 5 added; 10/10.
+- [Saints Row 2](https://store.steampowered.com/app/9480/) — 3 added; 8/10.
+- [Saints Row IV: Re-Elected](https://store.steampowered.com/app/206420/) — 1 added; 6/10.
+- [Saints Row: Gat out of Hell](https://store.steampowered.com/app/301910/) — 5 added; 10/10.
+- [Saints Row: The Third](https://store.steampowered.com/app/55230/) — 5 added; 10/10.
+- [Saints Row: The Third Remastered](https://store.steampowered.com/app/978300/) — 1 added; 6/10.
+- [Tomb Raider (2013)](https://store.steampowered.com/app/203160/) — 5 added; 10/10.
+
+85 additional publisher screenshots, including 26 native 4K, 7 larger 16:9 originals, additional differently framed classics and nine legacy 720p/near-720p originals from Just Cause 2, Saints Row IV and Shadow of War. These smaller sources are accurately labelled; every individual download still exports 3840 × 2160. Eleven collections now reach ten; eleven need further source research. Watch Dogs 2, Middle-earth: Shadow of Mordor and Kingdom Come: Deliverance remain on the backlog because available unused storefront images were insufficient or visibly watermarked. Existing GTA, Atomic Heart and all other collections preserved. Unique URLs, IDs and SHA-256 hashes checked against the preceding 1,400 verified entries; Shadow of War's press-kit images additionally compared visually. Cumulative gallery regression passed.
