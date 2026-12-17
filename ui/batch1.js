@@ -75,6 +75,11 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const originalFilters=new Map(Object.entries(groups).filter(([name,match])=>
    typeof match==='function'&&!['Explore','Saved',...utilities].includes(name)));
  const seriesRules=[
+   ['Crysis',/^Crysis(?:[:\s]|$)/i],
+   ['S.T.A.L.K.E.R.',/^S\.T\.A\.L\.K\.E\.R\.(?:[:\s]|$)/i],
+   ['Anno',/^Anno(?:[:\s]|$)/i],
+   ['Planet Coaster',/^Planet Coaster(?:[:\s]|$)/i],
+   ['The Talos Principle',/^The Talos Principle(?:[:\s]|$)/i],
    ['Borderlands',/^Borderlands(?:[:\s]|$)/i],
    ['Halo',/^Halo(?:[:\s]|$)/i],
    ['The Division',/^(?:Tom Clancy['’]s )?The Division(?:[:\s]|$)/i],

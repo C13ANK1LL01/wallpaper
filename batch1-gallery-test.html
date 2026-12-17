@@ -64,6 +64,14 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Anno 1800":916440,
+    "Crysis 2 Remastered":2096600,
+    "Crysis 3 Remastered":2096610,
+    "Crysis Remastered":1715130,
+    "Planet Coaster 2":2688950,
+    "S.T.A.L.K.E.R. 2: Heart of Chornobyl":1643320,
+    "SnowRunner":1465360,
+    "The Talos Principle 2":835960,
     "Borderlands 3":397540,
     "Borderlands 4":1285190,
     "Halo Infinite":1240440,
@@ -290,6 +298,7 @@ async function download(item){downloadCalls++}
   filter('');
   // Verify aggregation for all existing multi-game families against the manifest.
   const families=[
+    ["Crysis",["Crysis Remastered","Crysis 2 Remastered","Crysis 3 Remastered"]],
     ["Borderlands",["Borderlands 3","Borderlands 4"]],
     ["The Division",["Tom Clancy's The Division","Tom Clancy's The Division 2"]],
     ["Warhammer 40,000",["Warhammer 40,000: Darktide","Warhammer 40,000: Space Marine 2"]],
@@ -358,6 +367,14 @@ async function download(item){downloadCalls++}
   verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
   // Search individual games (including DLCs) without reintroducing subrows.
   for(const [term,title] of [
+    ["Anno 1800","Anno 1800"],
+    ["Crysis 2 Remastered","Crysis 2 Remastered"],
+    ["Crysis 3 Remastered","Crysis 3 Remastered"],
+    ["Crysis Remastered","Crysis Remastered"],
+    ["Planet Coaster 2","Planet Coaster 2"],
+    ["S.T.A.L.K.E.R. 2: Heart of Chornobyl","S.T.A.L.K.E.R. 2: Heart of Chornobyl"],
+    ["SnowRunner","SnowRunner"],
+    ["The Talos Principle 2","The Talos Principle 2"],
     ["Borderlands 3","Borderlands 3"],
     ["Borderlands 4","Borderlands 4"],
     ["Halo Infinite","Halo Infinite"],
@@ -406,6 +423,12 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([916440,2096600,2096610,2688950,1643320,835960].includes(appId)){
+        verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.152 native 4K source resolution');
+      }
+      if([1715130,1465360].includes(appId)){
+        verify(item.resolution==='1920 × 1080'&&!item.native4k,'Incorrect v1.1.152 1080p source resolution');
+      }
       if([397540,1285190,1240440,2074920,2221490].includes(appId)){
         verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.151 native 4K source resolution');
       }
