@@ -531,3 +531,35 @@ Native source dimensions are retained in the catalogue; the existing Download en
 ## v1.1.166 — remove Palworld
 
 Removed all ten Palworld wallpapers and its game category at the user's request. Exclude Palworld from future batches. All other game collections, wallpaper IDs, and download behaviour are unchanged. Files already downloaded by the user are not deleted.
+
+
+## v1.1.167 — further publisher storefront expansion
+
+Added 59 distinct publisher screenshots across 24 existing games from their official Microsoft Store/Xbox product galleries. Compared preview images against the existing catalogue, excluded repeated or unsuitable frames, verified original download dimensions and SHA-256. Retain 10 existing dynamic rows with unchanged IDs, original URLs and checksums. Palworld remains excluded. GTA, Atomic Heart and existing game collections are preserved.
+
+- [Alan Wake](https://www.xbox.com/en-GB/games/store/x/9NKV44QF1R68) — 8 total
+- [Assassin's Creed](https://www.xbox.com/en-GB/games/store/x/BZC8PXK6S00G) — 10 total
+- [Assassin's Creed II](https://www.xbox.com/en-GB/games/store/x/BNVMH8NVCRCT) — 9 total
+- [Assassin's Creed Brotherhood](https://www.xbox.com/en-GB/games/store/x/9PGMNX4HG2C7) — 10 total
+- [Assassin's Creed Revelations](https://www.xbox.com/en-GB/games/store/x/BX2JJ48F0CKR) — 9 total
+- [Assassin's Creed Syndicate](https://www.xbox.com/en-GB/games/store/x/BXVQ8M4J9HNM) — 10 total
+- [Assassin's Creed Chronicles: India](https://www.xbox.com/en-GB/games/store/x/BTMS1PXLQ6P6) — 10 total
+- [Assassin's Creed Chronicles: Russia](https://www.xbox.com/en-GB/games/store/x/BXQQQQ8HRBSF) — 6 total
+- [Assassin's Creed III Remastered](https://www.xbox.com/en-GB/games/store/x/BPMJ413V6BB2) — 9 total
+- [Assassin's Creed Liberation HD](https://www.xbox.com/en-GB/games/store/x/BTJH13V09GBF) — 7 total
+- [Dishonored](https://www.xbox.com/en-GB/games/store/x/C299QVC2BSJF) — 10 total
+- [Dishonored 2](https://www.xbox.com/en-GB/games/store/x/9MW4RJDRSF78) — 10 total
+- [Metro: Last Light Redux](https://www.xbox.com/en-GB/games/store/x/C03J6WR23XQ9) — 8 total
+- [Rise of the Tomb Raider](https://www.xbox.com/en-GB/games/store/x/BPCN22ZVT05C) — 10 total
+- [Mad Max](https://www.xbox.com/en-GB/games/store/x/BQ2F1LGNL6M1) — 10 total
+- [Prey](https://www.xbox.com/en-GB/games/store/x/9PBC1QFBW563) — 10 total
+- [Saints Row 2](https://www.xbox.com/en-GB/games/store/x/BRSZV60TT078) — 10 total
+- [Crysis 2 Remastered](https://www.xbox.com/en-GB/games/store/x/9P389DSKBJB6) — 10 total
+- [Alien: Isolation](https://www.xbox.com/en-GB/games/store/x/C1H9V6SLK2K5) — 10 total
+- [Warhammer 40,000: Darktide](https://www.xbox.com/en-GB/games/store/x/9NT3WC6RKBVQ) — 10 total
+- [DOOM (2016)](https://www.xbox.com/en-GB/games/store/x/C3QH42WRGM3R) — 10 total
+- [State of Decay 2: Juggernaut Edition](https://www.xbox.com/en-GB/games/store/x/9NT4X7P8B9NB) — 10 total
+- [Hogwarts Legacy](https://www.xbox.com/en-GB/games/store/x/9MT5NJ5W7B8Z) — 10 total
+- [Black Myth: Wukong](https://www.xbox.com/en-GB/games/store/x/9NWQ1Q1FR0C9) — 10 total
+
+Source dimensions retained; existing enhanced 4K export remains 3840 × 2160. New source dimensions: 1920 × 1080: 48, 3840 × 2160: 11. No new game categories. Games without enough suitable distinct originals remain below ten.
