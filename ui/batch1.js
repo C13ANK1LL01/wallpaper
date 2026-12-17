@@ -248,26 +248,46 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    // but never inserts that game as an additional sidebar row.
    return selectNode(exact.length===1?exact[0]:matches.length===1?matches[0]:node);
  }
+ // The original hosted GTA and COD catalogues use relative thumbnail paths.
+ // Give every library row a fixed icon slot, even if an image is unavailable.
+ function libraryIconSource(value){
+   if(typeof value!=='string')return '';
+   const raw=value.trim();
+   if(!raw||raw.startsWith('#')||raw.startsWith('//')||raw.includes('\\'))return '';
+   if(/^https:\/\//i.test(raw))return raw;
+   // Do not accept other URL schemes such as data: or javascript:.
+   if(/^[a-z][a-z0-9+.-]*:/i.test(raw))return '';
+   return raw;
+ }
  function decorate(button,node){
-   const appId=({'Atomic Heart':668580,'GTA V':271590,'S.T.A.L.K.E.R. 2':1643320})[node.key];
    const match=groups[node.key];
-   const shot=data.find(x=>x.group===node.key&&x.thumb)||data.find(x=>x.thumb&&match(x));
-   if(!appId&&!shot?.thumb?.startsWith('https://'))return;
-   const img=document.createElement('img');img.alt='';img.loading='lazy';
-   img.src=appId?'https://cdn.cloudflare.steamstatic.com/steam/apps/'+appId+'/capsule_184x69.jpg':shot.thumb;
-   img.style.cssText='width:25px;height:25px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:9px';
-   img.onerror=()=>{
-     img.remove();
-     if(appId){const icon=document.createElement('span');icon.textContent=node.key==='Atomic Heart'?'⚛':node.key==='GTA V'?'V':'S2';icon.style.cssText='display:inline-block;width:25px;text-align:center';button.prepend(icon)}
-   };
-   button.prepend(img);
+   const slot=document.createElement('span');slot.className='adLibIcon';slot.setAttribute('aria-hidden','true');
+   const fallback=document.createElement('span');fallback.className='adLibFallback';
+   const marks={'Grand Theft Auto':'GTA','Call of Duty':'COD','Atomic Heart':'AH','S.T.A.L.K.E.R. 2':'S2','Movies':'MOV','Real world':'RW','ZIP packs':'ZIP'};
+   const words=node.label.match(/[a-z0-9]+/gi)||[];
+   fallback.dataset.mark=marks[node.label]||(words.length>1?words.slice(0,3).map(word=>word[0]).join(''):words[0]?.slice(0,3)||'•').toUpperCase();
+   slot.append(fallback);button.prepend(slot);
+   const candidates=[];
+   const add=value=>{const source=libraryIconSource(value);if(source&&!candidates.includes(source))candidates.push(source)};
+   // Existing Steam cover images are used where already configured.
+   const appId=({'Atomic Heart':668580,'GTA V':271590,'S.T.A.L.K.E.R. 2':1643320})[node.key];
+   if(appId)add('https://cdn.cloudflare.steamstatic.com/steam/apps/'+appId+'/capsule_184x69.jpg');
+   for(const item of data)if(item.group===node.key&&candidates.length<3)add(item.thumb);
+   for(const item of data)if(candidates.length<3&&match(item))add(item.thumb);
+   if(!candidates.length)return;
+   const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';
+   let index=0;
+   const loadSource=()=>{img.classList.remove('adIconLoaded');img.src=candidates[index]};
+   img.onload=()=>img.classList.add('adIconLoaded');
+   img.onerror=()=>{img.classList.remove('adIconLoaded');if(++index<candidates.length)loadSource();else img.hidden=true};
+   slot.append(img);loadSource();
  }
  function appendNode(node,target){
    const holder=document.createElement('div');holder.className='adLibNode';node.element=holder;
    const row=document.createElement('div');row.className='adLibRow'+(node.children.length?' adLibFolder':'');holder.append(row);
    const b=document.createElement('button');b.type='button';b.dataset.game=node.key;
-   b.title=node.label;b.setAttribute('aria-label',node.label);
-   const label=document.createElement('span');label.textContent=node.label;b.append(label);
+   b.setAttribute('aria-label',node.label);
+   const label=document.createElement('span');label.className='adLibLabel';label.textContent=node.label;b.append(label);
    b.onclick=()=>chooseRoot(node);row.append(b);libraryButtons.set(node.key,b);
    decorate(b,node);target.append(holder);
  }
@@ -377,7 +397,13 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adWelcome .adSlideCaption small{color:#ff4055;letter-spacing:.12em}
  #adWelcome h1{font-size:clamp(26px,5vw,76px);letter-spacing:.12em;margin:0;color:white}#adWelcome div{color:#ff4055;letter-spacing:.24em;font-weight:700}
  #adSteamLibrary button{display:flex;align-items:center;gap:9px;flex-shrink:0;min-height:42px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
- #adSteamLibrary button span{min-width:0;flex:1}#adSteamLibrary button span:not(:last-child){flex:0 0 25px}#adSteamLibrary button img{flex:0 0 25px;margin:0!important}
+ #adSteamLibrary button>.adLibLabel{min-width:0;flex:1}
+ #adSteamLibrary .adLibIcon{position:relative;display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;overflow:hidden;border-radius:5px;background:linear-gradient(145deg,#64768a99,#263344dd);border:1px solid #ffffff22;box-sizing:border-box}
+ #adSteamLibrary .adLibFallback{font:700 9px/1 'Segoe UI',sans-serif;letter-spacing:-.2px;color:#f5f7fa;text-align:center}
+ #adSteamLibrary .adLibFallback::before{content:attr(data-mark)}
+ #adSteamLibrary .adLibIcon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px;opacity:0;margin:0!important}
+ #adSteamLibrary .adLibIcon img.adIconLoaded{opacity:1}
+ #adSteamLibrary .adLibIcon img[hidden]{display:none!important}
  #adSteamLibrary button[hidden]{display:none!important}
  #adSteamLibrary .adLibNode{min-width:0;flex-shrink:0}
  #adSteamLibrary .adLibRow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;align-items:center}
@@ -390,7 +416,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  #adCinemaTabs button{padding:10px 14px;white-space:normal}
  #adSteamLibrary,#adCinemaRail{background:linear-gradient(155deg,#11131bd9,#08090cba);border-color:#ff334f44;box-shadow:0 8px 32px #0008}
  @media(max-width:1100px){body{padding-left:250px!important;padding-right:12px!important}#adCinemaRail{width:42px;left:6px}#adCinemaRail button{width:34px;height:34px}#adSteamLibrary{left:54px;width:184px;padding:8px}#adSteamLibrary button{font-size:13px;padding:8px 6px}#adCinemaTabs{justify-content:flex-start}#grid{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))!important}}
- @media(max-width:620px){body{padding-left:154px!important}#adCinemaRail{display:none}#adSteamLibrary{left:6px;width:138px}#adSteamLibrary button img{display:none}#adCinemaTabs button{font-size:12px;padding:7px}#adCollectionHeading{font-size:22px;padding:12px}}
+ @media(max-width:620px){body{padding-left:154px!important}#adCinemaRail{display:none}#adSteamLibrary{left:6px;width:138px} #adSteamLibrary .adLibIcon{width:21px;height:21px;flex-basis:21px}#adSteamLibrary .adLibFallback{font-size:8px}#adCinemaTabs button{font-size:12px;padding:7px}#adCollectionHeading{font-size:22px;padding:12px}}
 
  .adIdle #grid,.adIdle #adCollectionHeading,.adIdle [hidden]{display:none!important}
   #adCinemaRail{display:none!important}
