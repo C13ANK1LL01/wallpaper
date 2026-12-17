@@ -373,3 +373,29 @@ Collection target: ten distinct wallpapers per game. Preserve all previously rel
 - [Tomb Raider (2013)](https://store.steampowered.com/app/203160/) — 5 added; 10/10.
 
 85 additional publisher screenshots, including 26 native 4K, 7 larger 16:9 originals, additional differently framed classics and nine legacy 720p/near-720p originals from Just Cause 2, Saints Row IV and Shadow of War. These smaller sources are accurately labelled; every individual download still exports 3840 × 2160. Eleven collections now reach ten; eleven need further source research. Watch Dogs 2, Middle-earth: Shadow of Mordor and Kingdom Come: Deliverance remain on the backlog because available unused storefront images were insufficient or visibly watermarked. Existing GTA, Atomic Heart and all other collections preserved. Unique URLs, IDs and SHA-256 hashes checked against the preceding 1,400 verified entries; Shadow of War's press-kit images additionally compared visually. Cumulative gallery regression passed.
+
+
+## v1.1.161 — expanding Assassin's Creed and Batman collections
+
+- [Assassin's Creed](https://store.steampowered.com/app/15100/) — 1 added; 6/10.
+- [Assassin's Creed Black Flag Resynced](https://store.steampowered.com/app/3751950/) — 2 added; 7/10.
+- [Assassin's Creed Brotherhood](https://store.steampowered.com/app/48190/) — 3 added; 8/10.
+- [Assassin's Creed Chronicles: China](https://store.steampowered.com/app/354380/) — 1 added; 6/10.
+- [Assassin's Creed Chronicles: India](https://store.steampowered.com/app/359610/) — 1 added; 6/10.
+- [Assassin's Creed Freedom Cry](https://store.steampowered.com/app/277590/) — 1 added; 6/10.
+- [Assassin's Creed II](https://store.steampowered.com/app/33230/) — 3 added; 8/10.
+- [Assassin's Creed IV Black Flag](https://store.steampowered.com/app/242050/) — 2 added; 7/10.
+- [Assassin's Creed Odyssey](https://store.steampowered.com/app/812140/) — 4 added; 9/10.
+- [Assassin's Creed Revelations](https://store.steampowered.com/app/201870/) — 1 added; 6/10.
+- [Assassin's Creed Shadows](https://store.steampowered.com/app/3159330/) — 1 added; 6/10.
+- [Assassin's Creed Syndicate](https://store.steampowered.com/app/368500/) — 1 added; 6/10.
+- [Assassin's Creed Unity](https://store.steampowered.com/app/289650/) — 1 added; 6/10.
+- [Batman: Arkham Asylum](https://store.steampowered.com/app/35140/) — 3 added; 8/10.
+- [Batman: Arkham City](https://store.steampowered.com/app/200260/) — 5 added; 10/10.
+- [Batman: Arkham Knight](https://store.steampowered.com/app/208650/) — 5 added; 10/10.
+- [Batman: The Enemy Within](https://store.steampowered.com/app/675260/) — 5 added; 10/10.
+- [Batman: The Telltale Series](https://store.steampowered.com/app/498240/) — 5 added; 10/10.
+- [LEGO Batman 3](https://store.steampowered.com/app/313690/) — 5 added; 10/10.
+- [LEGO Batman: Legacy of the Dark Knight](https://store.steampowered.com/app/2215200/) — 3 added; 8/10.
+
+53 new publisher screenshots across 20 existing games. Five titles reach ten, while the remaining titles still need suitable originals. Several legacy sources are HD/near-HD or differently framed; original dimensions are labelled and individual downloads use the established 3840 × 2160 export. Retain 80 existing screenshots from sixteen formerly storefront-derived game collections as pinned originals, sourced from the SHA-256-verified v1.1.160 release archive. Stable IDs, source URLs, image checksums and exact prior title mappings are retained. New images checked against all 1,485 verified released entries by ID, URL, canonical Steam image path and SHA-256. GTA, Atomic Heart, favourites, downloads and franchise navigation remain unchanged.
