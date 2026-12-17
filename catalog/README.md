@@ -500,3 +500,29 @@ Add 48 distinct publisher storefront screenshots across 21 existing games; compa
 - [Assassin's Creed Black Flag Resynced](https://www.playstation.com/en-gb/games/assassins-creed-black-flag-resynced) — 10 total
 
 Native source dimensions are retained in the catalogue; the existing Download enhanced 4K JPG export remains 3840 × 2160. New source dimensions: 1280 × 720: 2, 1920 × 1080: 21, 2560 × 1366: 1, 3840 × 2160: 24. No VR titles, new game categories, or extras. Games with insufficient verified distinct publisher originals remain below ten.
+
+
+## v1.1.165 — additional official Microsoft/Xbox storefront screenshots
+
+Add 52 distinct publisher screenshots across 18 existing games; use publisher-listed screenshot originals from the Microsoft Store/Xbox catalogue, reject repeats and unsuitable frames, verify previews, source dimensions, and SHA-256. Preserve existing titles and IDs, grouping, GTA and Atomic Heart entries. Retain 20 previously released dynamic rows with their original IDs, URLs and checksums.
+
+- [LEGO Batman 2](https://www.xbox.com/en-GB/games/store/x/BVWMP1MBMNCP) — 6 total
+- [Assassin's Creed Rogue](https://www.xbox.com/en-GB/games/store/x/C0VN7PVQJ8C2) — 9 total
+- [Borderlands 3](https://www.xbox.com/en-GB/games/store/x/C34NB0F1B5WQ) — 10 total
+- [Watch Dogs 2](https://www.xbox.com/en-GB/games/store/x/9NLFKBTNP2VJ) — 10 total
+- [Quantum Break](https://www.xbox.com/en-GB/games/store/x/BPNDKQN84N6L) — 10 total
+- [Just Cause 4](https://www.xbox.com/en-GB/games/store/x/BRT72KDT7G43) — 7 total
+- [Assassin's Creed Origins](https://www.xbox.com/en-GB/games/store/x/9P2CHXX6D861) — 7 total
+- [Mortal Kombat 11](https://www.xbox.com/en-GB/games/store/x/BTC0L0BW6LWC) — 10 total
+- [Titanfall 2](https://www.xbox.com/en-GB/games/store/x/C0X2HNVH08FB) — 9 total
+- [Battlefield 3](https://www.xbox.com/en-GB/games/store/x/BRN6BHDHB58J) — 10 total
+- [Battlefield 1](https://www.xbox.com/en-GB/games/store/x/BWTTW53M5B98) — 10 total
+- [Battlefield 4](https://www.xbox.com/en-GB/games/store/x/BP15SF17LH13) — 9 total
+- [Sniper Ghost Warrior Contracts 2](https://www.xbox.com/en-GB/games/store/x/9NV8BWGH15GN) — 10 total
+- [The Outer Worlds 2](https://www.xbox.com/en-GB/games/store/x/9P8RMKXRML7D) — 10 total
+- [Crysis 3 Remastered](https://www.xbox.com/en-GB/games/store/x/9PHV85PRZL7N) — 10 total
+- [Assassin's Creed Valhalla](https://www.xbox.com/en-GB/games/store/x/9NJ2SFHNCCRV) — 10 total
+- [Ghost Recon Breakpoint](https://www.xbox.com/en-GB/games/store/x/9PKJ0532DTCW) — 10 total
+- [Assassin's Creed Mirage](https://www.xbox.com/en-GB/games/store/x/9N4096HX1WWQ) — 10 total
+
+Native source dimensions are retained in the catalogue; the existing Download enhanced 4K JPG export remains 3840 × 2160. New source dimensions: 1920 × 1080: 41, 3820 × 2160: 2, 3840 × 2160: 9. No new game categories. Games with insufficient verified distinct publisher originals remain below ten.

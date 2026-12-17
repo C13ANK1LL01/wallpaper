@@ -59,7 +59,7 @@ partial class Gallery {
     if(host=="www.illumination.com")
       return uri.Query==""&&Regex.IsMatch(uri.AbsolutePath,@"^/wp-content/uploads/2019/11/Minions_(Gallery2|Gallery_4|Images_05)\.png$");
     if(host=="store-images.s-microsoft.com")
-      return uri.Query==""&&Regex.IsMatch(uri.AbsolutePath,@"^/image/apps\.(39254\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.21435598\-46a2\-47ee\-b069\-cebbe060aad6|61829\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.aab5639d\-5b93\-4395\-872d\-66f9e517007a|26363\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.153e4bef\-c6fd\-4de6\-af51\-35e76d0d97f3|7624\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.1ef86d21\-30f1\-4110\-ba12\-c9075a5a0994|21087\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.d1cdccf6\-1e45\-4629\-bbfb\-e0e50e28c9f8)$");
+      return uri.Query==""&&Regex.IsMatch(uri.AbsolutePath,@"^/image/apps\.\d+\.\d+\.[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$");
     if(host=="gmedia.playstation.com")return uri.AbsolutePath.StartsWith("/is/image/SIEPDC/",StringComparison.Ordinal);
     if(host=="website-files.com"||host.EndsWith(".website-files.com",StringComparison.Ordinal)||host=="webflow.com"||host.EndsWith(".webflow.com",StringComparison.Ordinal))return true;
     return new[]{"shared.akamai.steamstatic.com","cdn.akamai.steamstatic.com","cdn.cloudflare.steamstatic.com","shared.fastly.steamstatic.com"}.Contains(host)&&
