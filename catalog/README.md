@@ -526,3 +526,8 @@ Add 52 distinct publisher screenshots across 18 existing games; use publisher-li
 - [Assassin's Creed Mirage](https://www.xbox.com/en-GB/games/store/x/9N4096HX1WWQ) — 10 total
 
 Native source dimensions are retained in the catalogue; the existing Download enhanced 4K JPG export remains 3840 × 2160. New source dimensions: 1920 × 1080: 41, 3820 × 2160: 2, 3840 × 2160: 9. No new game categories. Games with insufficient verified distinct publisher originals remain below ten.
+
+
+## v1.1.166 — remove Palworld
+
+Removed all ten Palworld wallpapers and its game category at the user's request. Exclude Palworld from future batches. All other game collections, wallpaper IDs, and download behaviour are unchanged. Files already downloaded by the user are not deleted.
