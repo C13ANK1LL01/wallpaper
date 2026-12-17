@@ -299,8 +299,25 @@ $combatGames=Get-Content (Join-Path $PSScriptRoot 'catalog/combat-games.json') -
 $survivalRpgGames=Get-Content (Join-Path $PSScriptRoot 'catalog/survival-rpg-games.json') -Raw | ConvertFrom-Json
 $moreSurvivalGames=Get-Content (Join-Path $PSScriptRoot 'catalog/more-survival-games.json') -Raw | ConvertFrom-Json
 $expandedSurvivalGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-survival-games.json') -Raw | ConvertFrom-Json
-$curated=@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+$expandedCombatGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-combat-scenery-games.json') -Raw | ConvertFrom-Json
+$curated=@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
 $curatedCounts=@{
+  '544750'=10
+  '835960'=10
+  '916440'=9
+  '973580'=9
+  '976310'=6
+  '1164940'=10
+  '1338770'=8
+  '1430190'=10
+  '1465360'=8
+  '1643320'=10
+  '1715130'=6
+  '1971870'=10
+  '2096600'=9
+  '2096610'=7
+  '2344520'=10
+  '2688950'=10
   '2239550'=4
   '221100'=10
   '440900'=10
@@ -372,9 +389,11 @@ foreach($id in $games.Keys){
       # Preserve the exact aspect ratio of the studio's original Minions frames.
       $movieFrame=$id -eq '9000019' -and (($row.width -eq 1266 -and $row.height -eq 720) -or
         ($row.width -eq 3550 -and $row.height -eq 1920))
+      # Two new publisher frames have slightly different original aspect ratios; retain and verify exact dimensions.
+      $expandedFrame=($row.id -eq -209661006 -and $row.width -eq 3140 -and $row.height -eq 1788) -or ($row.id -eq -234452008 -and $row.width -eq 2434 -and $row.height -eq 1369)
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
          $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
-         (!$shortFrame -and !$horrorFrame -and !$madMaxFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
+         (!$expandedFrame -and !$shortFrame -and !$horrorFrame -and !$madMaxFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
       # The Gematsu archive has two observed JPEG encodings of the same publisher frame.
       if($row.alternateSha256 -and ($id -ne '9000015' -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
          $row.alternateSha256 -eq $row.sha256 -or @($curated | Where-Object sha256 -eq $row.alternateSha256).Count -ne 0 -or

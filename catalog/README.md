@@ -266,3 +266,27 @@ Forty new wallpapers (five per game), 37 native 3840 × 2160, two 7680 × 4320 a
 - [V Rising](https://store.steampowered.com/app/1604030/) — 5 additional publisher screenshots; 10 total.
 
 77 additional screenshots across all 16 games from v1.1.154–155: 59 native 3840 × 2160, six 7680 × 4320, four 4864 × 2736, one 5760 × 3240, one 9600 × 5400, six 1920 × 1080. All exported at 3840 × 2160 with the established light enhancement; original resolutions retained. GreedFall II, State of Decay 2 and The Outer Worlds: Spacer's Choice Edition have four additional suitable screenshots each rather than five, avoiding unavailable or menu-only material. Source URLs, SHA-256 checksums, titles and IDs verified unique against the preceding catalogue. Previous IDs remain unchanged. Per-title collection counts now support expansion while build and gallery regression tests continue to validate exact counts and download routes.
+
+
+## v1.1.157 — ten-wallpaper collection target, combat and scenery expansion
+
+Collection target: ten distinct wallpapers per game. Preserve all previously released images and stable IDs, including existing GTA and Atomic Heart collections, and any collection already larger than ten. Expand in batches, with games below ten remaining on the completion backlog until sufficient distinct suitable sources are verified. No VR titles. A smaller source is accurately labelled and exported at 4K using the existing enhancement; menu images, watermarks and duplications are not used to fill quotas.
+
+- [Anno 1800](https://store.steampowered.com/app/916440/) — 4 added; 9/10.
+- [Crysis 2 Remastered](https://store.steampowered.com/app/2096600/) — 4 added; 9/10.
+- [Crysis 3 Remastered](https://store.steampowered.com/app/2096610/) — 2 added; 7/10.
+- [Crysis Remastered](https://store.steampowered.com/app/1715130/) — 1 added; 6/10.
+- [Diablo IV](https://store.steampowered.com/app/2344520/) — 5 added; 10/10.
+- [Killing Floor 3](https://store.steampowered.com/app/1430190/) — 5 added; 10/10.
+- [Mortal Kombat 1](https://store.steampowered.com/app/1971870/) — 5 added; 10/10.
+- [Mortal Kombat 11](https://store.steampowered.com/app/976310/) — 1 added; 6/10.
+- [Planet Coaster 2](https://store.steampowered.com/app/2688950/) — 5 added; 10/10.
+- [S.T.A.L.K.E.R. 2: Heart of Chornobyl](https://store.steampowered.com/app/1643320/) — 5 added; 10/10.
+- [Sniper Ghost Warrior Contracts](https://store.steampowered.com/app/973580/) — 4 added; 9/10.
+- [Sniper Ghost Warrior Contracts 2](https://store.steampowered.com/app/1338770/) — 3 added; 8/10.
+- [SnowRunner](https://store.steampowered.com/app/1465360/) — 3 added; 8/10.
+- [Soulcalibur VI](https://store.steampowered.com/app/544750/) — 5 added; 10/10.
+- [The Talos Principle 2](https://store.steampowered.com/app/835960/) — 5 added; 10/10.
+- [Trepang2](https://store.steampowered.com/app/1164940/) — 5 added; 10/10.
+
+62 new official storefront screenshots, 45 native 4K, one 5760 × 3240, and 16 smaller or non-16:9 originals with exact source dimensions retained. Eight collections reach ten, eight require additional suitable sources. Local gallery regression, distinct IDs, URLs and SHA-256 hashes checked against the preceding 1,175 verified screenshot entries. Existing games and favourites unchanged.
