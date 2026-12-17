@@ -49,6 +49,8 @@ function preview(item){
 async function download(item){downloadCalls++}
 </script>
 <script src="test-batch1.js"></script>
+<!-- Simulate repeated navigation completion. -->
+<script src="test-batch1.js"></script>
 <script>
 (async()=>{
   const renamed=data.filter(item=>item.batchOne);
@@ -284,6 +286,13 @@ async function download(item){downloadCalls++}
     "Assassin's Creed Odyssey":812140
   };
   const expandedCounts={
+    379430:10,
+    2561580:7,
+    2210740:10,
+    937890:8,
+    208491:8,
+    3230650:6,
+
     "260210":7,
     "911400":9,
     "359600":6,
@@ -466,6 +475,26 @@ async function download(item){downloadCalls++}
     2661300:10
   };
   const extraResolution={
+    "-37943006":"3840 × 2160",
+    "-37943007":"3840 × 2160",
+    "-37943008":"1920 × 1080",
+    "-37943009":"1920 × 1080",
+    "-37943010":"1920 × 1080",
+    "-256158006":"1920 × 1080",
+    "-256158007":"1920 × 1080",
+    "-221074006":"1920 × 1080",
+    "-221074007":"1920 × 1080",
+    "-221074008":"1920 × 1080",
+    "-221074009":"1920 × 1080",
+    "-221074010":"1920 × 1080",
+    "-93789006":"1920 × 1080",
+    "-93789007":"1920 × 1080",
+    "-93789008":"1920 × 1080",
+    "-20849106":"1920 × 1080",
+    "-20849107":"1920 × 1080",
+    "-20849108":"1920 × 1080",
+    "-323065006":"1920 × 1080",
+
     "-91140001":"1920 × 1080",
     "-91140004":"1920 × 1080",
     "-91140002":"1920 × 1080",
@@ -1538,6 +1567,15 @@ async function download(item){downloadCalls++}
   };
   const expectedDownloads=Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
   function verify(condition,message){if(!condition)throw Error(message)}
+  const cyberpunk=data.filter(groups['Cyberpunk 2077']);
+  verify(cyberpunk.length===10&&new Set(cyberpunk.map(item=>item.id)).size===10,'Duplicate Cyberpunk IDs');
+  for(const field of ['url','thumb']){
+    const keys=cyberpunk.map(item=>item[field].match(/ss_([a-f0-9]{40})/i)?.[1].toLowerCase());
+    verify(keys.every(Boolean)&&new Set(keys).size===10,'Duplicate Cyberpunk '+field);
+  }
+  verify(!data.some(item=>item.id===-109150099),'Mirrored Cyberpunk image was displayed');
+  verify(document.querySelectorAll('#adSteamLibrary').length===1,'Repeated injection duplicated the library');
+  verify(new Set(data.map(item=>item.id)).size===data.length,'Repeated injection duplicated wallpaper IDs');
   for(const [title,appId] of [['God of War',1593500],['God of War Ragnarök',2322010]]){
     const shots=data.filter(item=>Math.floor(-item.id/100)===appId);
     verify(shots.length===(expandedCounts[appId]||5) && shots.every(item=>item.group===title),'Incorrect title for '+title);
