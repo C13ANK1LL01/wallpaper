@@ -174,3 +174,17 @@ The Windows build now retries temporary screenshot or thumbnail download failure
 - [Wo Long: Fallen Dynasty](https://store.steampowered.com/app/1448440/) — 5 native 3840 × 2160 official publisher screenshots.
 
 Forty new unique wallpapers (five each), 24 native 3840 × 2160 and 16 enhanced 4K exports from accurately labelled smaller originals. Original image bytes and preview decoding were verified; original sources are SHA-256 pinned. Clean Ghostrunner frames were preferred over publisher-branded 4K images. Ghostrunner, Sniper Elite and Remnant share one sidebar entry per series with individual game selectors in the main gallery. Existing IDs, sources, favourites and downloads are unchanged; no VR games or DLCs were added.
+
+
+## v1.1.151 — shooter collections
+
+- [Borderlands 3](https://store.steampowered.com/app/397540/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Borderlands 4](https://store.steampowered.com/app/1285190/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Halo Infinite](https://store.steampowered.com/app/1240440/) — 5 native 3840 × 2160 official publisher screenshots.
+- [The First Descendant](https://store.steampowered.com/app/2074920/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Tom Clancy's The Division](https://store.steampowered.com/app/365590/) — 5 1920 × 1080 official publisher screenshots.
+- [Tom Clancy's The Division 2](https://store.steampowered.com/app/2221490/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Warhammer 40,000: Darktide](https://store.steampowered.com/app/1361210/) — 3 1920 × 1080, 2 native 3840 × 2160 official publisher screenshots.
+- [Warhammer 40,000: Space Marine 2](https://store.steampowered.com/app/2183900/) — 5 1920 × 1080 official publisher screenshots.
+
+Forty new wallpapers (five per game), 27 native 3840 × 2160 and 13 enhanced 4K exports from 1920 × 1080 sources. Originals and thumbnail responses were decoded, checked for duplicates and SHA-256 pinned. Publisher roadmaps, menus and logo overlays were avoided. Borderlands, The Division and Warhammer 40,000 share one sidebar entry per franchise and individual game selectors in the main gallery. Existing wallpaper IDs, favourites, downloads and sources remain unchanged. No VR titles or DLCs were added.
