@@ -1,6 +1,39 @@
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName PresentationCore
+
+# A temporary CDN timeout must not invalidate an otherwise pinned catalogue.
+# Download to a partial file, retry only transient failures, and let the original
+# URL, SHA-256, preview and 4K rendering checks run unchanged after success.
+function Get-BuildImage {
+  param([Parameter(Mandatory=$true)][string]$Uri,
+        [Parameter(Mandatory=$true)][string]$Destination)
+  $partial=$Destination+'.partial'
+  for($attempt=1;$attempt -le 3;$attempt++){
+    try{
+      Remove-Item -LiteralPath $partial -Force -ErrorAction SilentlyContinue
+      Invoke-WebRequest -Uri $Uri -UseBasicParsing -OutFile $partial -TimeoutSec 60 -ErrorAction Stop
+      if(!(Test-Path -LiteralPath $partial -PathType Leaf) -or (Get-Item -LiteralPath $partial).Length -le 0){
+        throw "Empty image response from $Uri"
+      }
+      Move-Item -LiteralPath $partial -Destination $Destination -Force -ErrorAction Stop
+      return
+    }catch{
+      $status=$null
+      if($_.Exception.Response){
+        try{$status=[int]$_.Exception.Response.StatusCode}catch{$status=$null}
+      }
+      if($attempt -eq 3 -or ($status -and $status -ne 408 -and $status -ne 429 -and $status -lt 500)){
+        throw
+      }
+      Write-Warning "Temporary image download failure (attempt $attempt/3): $Uri. Retrying."
+      Start-Sleep -Seconds (2*$attempt)
+    }finally{
+      Remove-Item -LiteralPath $partial -Force -ErrorAction SilentlyContinue
+    }
+  }
+}
+
 $games=[ordered]@{
   '1888160'="Armored Core VI: Fires of Rubicon"
   '1903340'="Clair Obscur: Expedition 33"
@@ -307,10 +340,10 @@ foreach($id in $games.Keys){
       }
       $dest=Join-Path $env:RUNNER_TEMP "curated-$($row.id).jpg"
       $previewPath=Join-Path $env:RUNNER_TEMP "curated-$($row.id)-thumb.jpg"
-      Invoke-WebRequest $row.url -UseBasicParsing -OutFile $dest -TimeoutSec 30
+      Get-BuildImage -Uri $row.url -Destination $dest
       $hash=(Get-FileHash $dest -Algorithm SHA256).Hash
       if($hash -ne $row.sha256 -and $hash -ne $row.alternateSha256){throw "Screenshot checksum changed for $($row.name)"}
-      Invoke-WebRequest $row.thumb -UseBasicParsing -OutFile $previewPath -TimeoutSec 30
+      Get-BuildImage -Uri $row.thumb -Destination $previewPath
       $preview=[Drawing.Image]::FromFile($previewPath)
       try{if($preview.Width -lt 320 -or $preview.Height -lt 180){throw "Invalid preview for $($row.name)"}}finally{$preview.Dispose()}
       # Exercise the same native 4K rendering path used by Download enhanced 4K JPG.
@@ -412,7 +445,7 @@ foreach($id in $games.Keys){
        ($tu.AbsolutePath -notmatch "^/(store_item_assets/steam/)?apps/$id/")){continue}
     $dest=Join-Path $env:RUNNER_TEMP "batch-$id-$index.jpg"
     try{
-      Invoke-WebRequest $url -UseBasicParsing -OutFile $dest -TimeoutSec 30
+      Get-BuildImage -Uri $url -Destination $dest
       if($id -eq '9000001'){
         $probe=& magick identify -ping -format '%w %h' $dest 2>$null
         if($LASTEXITCODE -ne 0 -or $probe -notmatch '^\d+ \d+$'){continue}

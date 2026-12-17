@@ -158,3 +158,5 @@ The sidebar now renders only one top-level entry for each franchise and standalo
 ## v1.1.149 — consistent library icons
 
 Grand Theft Auto and Call of Duty now use the existing hosted gallery thumbnails even when their paths are relative. Every sidebar entry has a fixed-size icon slot with a readable abbreviation fallback when an image is unavailable; icons remain aligned and retain a compact size at narrow widths. Removed redundant native sidebar tooltips that could cover neighbouring entries. Franchise grouping, existing wallpapers, downloads, favourites and saved IDs are unchanged.
+
+The Windows build now retries temporary screenshot or thumbnail download failures up to three attempts, with a 60-second per-attempt timeout and partial-file cleanup. The original allowlist, pinned checksums, dimensions and 4K export checks remain mandatory. The timed-out Assassin's Creed Shadows publisher originals were independently re-fetched and matched their existing checksums.
