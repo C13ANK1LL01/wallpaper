@@ -64,6 +64,14 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Borderlands 3":397540,
+    "Borderlands 4":1285190,
+    "Halo Infinite":1240440,
+    "The First Descendant":2074920,
+    "Tom Clancy's The Division":365590,
+    "Tom Clancy's The Division 2":2221490,
+    "Warhammer 40,000: Darktide":1361210,
+    "Warhammer 40,000: Space Marine 2":2183900,
     "Ghostrunner":1139900,
     "Ghostrunner 2":2144740,
     "Nioh 2 - Complete Edition":1325200,
@@ -282,6 +290,9 @@ async function download(item){downloadCalls++}
   filter('');
   // Verify aggregation for all existing multi-game families against the manifest.
   const families=[
+    ["Borderlands",["Borderlands 3","Borderlands 4"]],
+    ["The Division",["Tom Clancy's The Division","Tom Clancy's The Division 2"]],
+    ["Warhammer 40,000",["Warhammer 40,000: Darktide","Warhammer 40,000: Space Marine 2"]],
     ["Ghostrunner — All games",["Ghostrunner","Ghostrunner 2"]],
     ["Sniper Elite",["Sniper Elite 5","Sniper Elite: Resistance"]],
     ["Remnant",["Remnant: From the Ashes","Remnant II"]],
@@ -347,6 +358,14 @@ async function download(item){downloadCalls++}
   verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
   // Search individual games (including DLCs) without reintroducing subrows.
   for(const [term,title] of [
+    ["Borderlands 3","Borderlands 3"],
+    ["Borderlands 4","Borderlands 4"],
+    ["Halo Infinite","Halo Infinite"],
+    ["The First Descendant","The First Descendant"],
+    ["Tom Clancy's The Division","Tom Clancy's The Division"],
+    ["Tom Clancy's The Division 2","Tom Clancy's The Division 2"],
+    ["Warhammer 40,000: Darktide","Warhammer 40,000: Darktide"],
+    ["Warhammer 40,000: Space Marine 2","Warhammer 40,000: Space Marine 2"],
     ["Ghostrunner","Ghostrunner"],
     ["Ghostrunner 2","Ghostrunner 2"],
     ["Nioh 2 - Complete Edition","Nioh 2 - Complete Edition"],
@@ -387,6 +406,16 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([397540,1285190,1240440,2074920,2221490].includes(appId)){
+        verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.151 native 4K source resolution');
+      }
+      if([365590,2183900].includes(appId)){
+        verify(item.resolution==='1920 × 1080'&&!item.native4k,'Incorrect v1.1.151 1080p source resolution');
+      }
+      if(appId===1361210){
+        const native=['Red-Lit Foundry','Green Industrial Walkway'].includes(item.name);
+        verify(item.native4k===native&&item.resolution===(native?'3840 × 2160':'1920 × 1080'),'Incorrect Darktide source resolution');
+      }
       if([1325200,1029690,2169200,1448440].includes(appId)){
         verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.150 native 4K source resolution');
       }

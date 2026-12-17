@@ -75,6 +75,10 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const originalFilters=new Map(Object.entries(groups).filter(([name,match])=>
    typeof match==='function'&&!['Explore','Saved',...utilities].includes(name)));
  const seriesRules=[
+   ['Borderlands',/^Borderlands(?:[:\s]|$)/i],
+   ['Halo',/^Halo(?:[:\s]|$)/i],
+   ['The Division',/^(?:Tom Clancy['’]s )?The Division(?:[:\s]|$)/i],
+   ['Warhammer 40,000',/^Warhammer 40,000(?:[:\s]|$)/i],
    ['Ghostrunner',/^Ghostrunner(?:[:\s]|$)/i],
    ['Sniper Elite',/^Sniper Elite(?:[:\s]|$)/i],
    ['Remnant',/^Remnant(?:[:\s]|$)/i],
