@@ -64,6 +64,14 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Avowed":2457220,
+    "GreedFall II":1997660,
+    "Grounded":962130,
+    "Grounded 2":2661300,
+    "Nightingale":1928980,
+    "No Rest for the Wicked":1371980,
+    "The Outer Worlds: Spacer's Choice Edition":1920490,
+    "Titan Quest II":1154030,
     "Diablo IV":2344520,
     "Killing Floor 3":1430190,
     "Mortal Kombat 1":1971870,
@@ -306,6 +314,8 @@ async function download(item){downloadCalls++}
   filter('');
   // Verify aggregation for all existing multi-game families against the manifest.
   const families=[
+    ["Grounded — All games",["Grounded","Grounded 2"]],
+    ["The Outer Worlds",["The Outer Worlds: Spacer's Choice Edition","The Outer Worlds 2"]],
     ["Mortal Kombat",["Mortal Kombat 1","Mortal Kombat 11"]],
     ["Sniper Ghost Warrior",["Sniper Ghost Warrior Contracts","Sniper Ghost Warrior Contracts 2"]],
     ["Crysis",["Crysis Remastered","Crysis 2 Remastered","Crysis 3 Remastered"]],
@@ -377,6 +387,14 @@ async function download(item){downloadCalls++}
   verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
   // Search individual games (including DLCs) without reintroducing subrows.
   for(const [term,title] of [
+    ["Avowed","Avowed"],
+    ["GreedFall II","GreedFall II"],
+    ["Grounded","Grounded"],
+    ["Grounded 2","Grounded 2"],
+    ["Nightingale","Nightingale"],
+    ["No Rest for the Wicked","No Rest for the Wicked"],
+    ["The Outer Worlds: Spacer's Choice Edition","The Outer Worlds: Spacer's Choice Edition"],
+    ["Titan Quest II","Titan Quest II"],
     ["Diablo IV","Diablo IV"],
     ["Killing Floor 3","Killing Floor 3"],
     ["Mortal Kombat 1","Mortal Kombat 1"],
@@ -441,6 +459,13 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([2457220,1997660,962130,1928980,1371980,1920490,1154030].includes(appId)){
+        verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.154 native 4K source resolution');
+      }
+      if(appId===2661300){
+        const native=!['Mossy Wooden Tunnel','Ladybug in the Golden Leaves'].includes(item.name);
+        verify(item.native4k===native&&item.resolution===(native?'3840 × 2160':'7680 × 4320'),'Incorrect Grounded 2 source resolution');
+      }
       if([2344520,1430190,973580,1338770,544750,1164940].includes(appId)){
         verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.153 native 4K source resolution');
       }
