@@ -40,6 +40,8 @@ partial class Gallery {
     Uri uri;
     if(!Uri.TryCreate(address,UriKind.Absolute,out uri)||uri.Scheme!="https"||!uri.IsDefaultPort||uri.UserInfo.Length!=0)return false;
     string host=uri.Host;
+    // GOG product-gallery originals only (the manifest and SHA-256 pin the exact file).
+    if(host=="images.gog-statics.com")return uri.Query==""&&Regex.IsMatch(uri.AbsolutePath,@"^/[a-f0-9]{64}\.jpg$");
     if(host=="staticctf.ubisoft.com")
       return Regex.IsMatch(uri.AbsolutePath,@"^/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/[A-Za-z0-9]+/[a-f0-9]{32}/[A-Za-z0-9_.-]+\.jpg$");
     if(host=="images.igdb.com")
