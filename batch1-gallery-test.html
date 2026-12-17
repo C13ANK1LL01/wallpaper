@@ -64,6 +64,9 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Watch Dogs: Legion":2239550,
+    "God of War":1593500,
+    "LEGO Batman":21000,
     "Far Cry 3":220240,
     "Dying Light":239140,
     "Watch Dogs":243470,
@@ -274,6 +277,20 @@ async function download(item){downloadCalls++}
     "Assassin's Creed Odyssey":812140
   };
   const expandedCounts={
+    "2369390":10,
+    "2358720":9,
+    "2239550":10,
+    "2074920":10,
+    "1693980":10,
+    "1593500":8,
+    "1174180":10,
+    "1139900":10,
+    "870780":10,
+    "814380":10,
+    "214490":8,
+    "206420":10,
+    "21000":10,
+
     "220240":8,
     "239140":10,
     "243470":8,
@@ -284,10 +301,10 @@ async function download(item){downloadCalls++}
     "460930":5,
     "534380":9,
     "1030830":10,
-    "1693980":9,
+
     "1888930":7,
     "2231380":5,
-    "2369390":5,
+
     "2531310":10,
     "2668510":10,
     "292030":10,
@@ -295,7 +312,7 @@ async function download(item){downloadCalls++}
     "391220":6,
     "750920":10,
     "782330":9,
-    "870780":8,
+
     "1238810":10,
     "1238820":7,
     "1238840":8,
@@ -305,7 +322,7 @@ async function download(item){downloadCalls++}
     "1771300":10,
     "2215430":9,
     "2322010":10,
-    "2358720":6,
+
     "2651280":10,
     "2677660":10,
     "3017860":10,
@@ -333,7 +350,7 @@ async function download(item){downloadCalls++}
     9480:8,
     55230:10,
     203160:10,
-    206420:6,
+
     225540:10,
     301910:10,
     356190:9,
@@ -353,7 +370,7 @@ async function download(item){downloadCalls++}
     3008130:7,
     108710:6,
     205100:6,
-    214490:7,
+
     234140:6,
     238320:10,
     242760:10,
@@ -376,7 +393,7 @@ async function download(item){downloadCalls++}
     365590:7,
     397540:8,
     1029690:10,
-    1139900:8,
+
     1172380:10,
     1240440:7,
     1282100:10,
@@ -428,6 +445,63 @@ async function download(item){downloadCalls++}
     2661300:10
   };
   const extraResolution={
+    "-2100004":"1100 × 619",
+    "-2100005":"1225 × 689",
+    "-2100003":"1280 × 720",
+    "-2100001":"1280 × 720",
+    "-2100002":"1280 × 720",
+    "-159350004":"1920 × 1080",
+    "-159350001":"1920 × 1080",
+    "-159350005":"1920 × 1080",
+    "-159350002":"1920 × 1080",
+    "-159350003":"1920 × 1080",
+    "-2100006":"1920 × 1080",
+    "-2100007":"1920 × 1080",
+    "-2100008":"1920 × 1080",
+    "-2100009":"1920 × 1080",
+    "-2100010":"1920 × 1080",
+    "-20642007":"1920 × 1080",
+    "-20642008":"1920 × 1079",
+    "-20642009":"1920 × 1080",
+    "-20642010":"1920 × 1080",
+    "-21449008":"1912 × 1080",
+    "-81438006":"1920 × 1080",
+    "-81438007":"1920 × 1080",
+    "-81438008":"1920 × 1080",
+    "-81438009":"1920 × 1080",
+    "-81438010":"1920 × 1080",
+    "-87078009":"1920 × 1080",
+    "-87078010":"1920 × 1080",
+    "-113990009":"3840 × 2160",
+    "-113990010":"3840 × 2160",
+    "-117418006":"1920 × 1080",
+    "-117418007":"1920 × 1080",
+    "-117418008":"1920 × 1080",
+    "-117418009":"1920 × 1080",
+    "-117418010":"1920 × 1080",
+    "-159350006":"3840 × 2160",
+    "-159350007":"1920 × 1080",
+    "-159350008":"3840 × 2160",
+    "-169398010":"1920 × 1080",
+    "-207492006":"3840 × 2160",
+    "-207492007":"3840 × 2160",
+    "-207492008":"3840 × 2160",
+    "-207492009":"3840 × 2160",
+    "-207492010":"3840 × 2160",
+    "-223955005":"3840 × 2160",
+    "-223955006":"3840 × 2160",
+    "-223955007":"3840 × 2160",
+    "-223955008":"3840 × 2160",
+    "-223955009":"3840 × 2160",
+    "-223955010":"3840 × 2160",
+    "-235872007":"1920 × 1080",
+    "-235872008":"1920 × 1080",
+    "-235872009":"1920 × 1080",
+    "-236939006":"1920 × 1080",
+    "-236939007":"1920 × 1080",
+    "-236939008":"1920 × 1080",
+    "-236939009":"3840 × 2160",
+    "-236939010":"1920 × 1080",
     "-22024004":"1920 × 1080",
     "-22024003":"1920 × 1080",
     "-22024001":"1920 × 1080",
@@ -1385,7 +1459,7 @@ async function download(item){downloadCalls++}
     matchFamily(key,item=>titles.includes(item.group));
     openFamily(key,titles);
   }
-  verify(data.filter(groups['Saints Row']).length===55,'Saints Row folder must contain 55 wallpapers');
+  verify(data.filter(groups['Saints Row']).length===59,'Saints Row folder must contain 59 wallpapers');
   verify(data.filter(groups['The Forest — All games']).length===19,'Forest collection count changed');
   verify(data.filter(groups.Forza).length===27,'Forza collection count changed');
   verify(data.filter(groups['Outlast — All games']).length===21,'Outlast collection count changed');
@@ -1421,6 +1495,19 @@ async function download(item){downloadCalls++}
   verify(data.filter(groups['God of War']).length===(expandedCounts[1593500]||5),'God of War base game filter changed');
   // Search individual games (including DLCs) without reintroducing subrows.
   for(const [term,title] of [
+    ["LEGO Batman","LEGO Batman"],
+    ["Saints Row IV: Re-Elected","Saints Row IV: Re-Elected"],
+    ["Alien: Isolation","Alien: Isolation"],
+    ["Sekiro: Shadows Die Twice","Sekiro: Shadows Die Twice"],
+    ["Control","Control"],
+    ["Ghostrunner","Ghostrunner"],
+    ["Red Dead Redemption 2","Red Dead Redemption 2"],
+    ["God of War","God of War"],
+    ["Dead Space Remake","Dead Space Remake"],
+    ["The First Descendant","The First Descendant"],
+    ["Watch Dogs: Legion","Watch Dogs: Legion"],
+    ["Black Myth: Wukong","Black Myth: Wukong"],
+    ["Far Cry 6","Far Cry 6"],
     ["Far Cry 3","Far Cry 3"],
     ["Dying Light","Dying Light"],
     ["Watch Dogs","Watch Dogs"],
