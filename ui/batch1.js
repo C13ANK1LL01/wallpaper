@@ -75,6 +75,10 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const originalFilters=new Map(Object.entries(groups).filter(([name,match])=>
    typeof match==='function'&&!['Explore','Saved',...utilities].includes(name)));
  const seriesRules=[
+   ['Grounded',/^Grounded(?:[:\s]|$)/i],
+   ['The Outer Worlds',/^The Outer Worlds(?:[:\s]|$)/i],
+   ['GreedFall',/^GreedFall(?:[:\s]|$)/i],
+   ['Titan Quest',/^Titan Quest(?:[:\s]|$)/i],
    ['Mortal Kombat',/^Mortal Kombat(?:[:\s]|$)/i],
    ['Sniper Ghost Warrior',/^Sniper Ghost Warrior(?:[:\s]|$)/i],
    ['Diablo',/^Diablo(?:[:\s]|$)/i],
