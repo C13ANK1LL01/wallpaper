@@ -290,3 +290,30 @@ Collection target: ten distinct wallpapers per game. Preserve all previously rel
 - [Trepang2](https://store.steampowered.com/app/1164940/) — 5 added; 10/10.
 
 62 new official storefront screenshots, 45 native 4K, one 5760 × 3240, and 16 smaller or non-16:9 originals with exact source dimensions retained. Eight collections reach ten, eight require additional suitable sources. Local gallery regression, distinct IDs, URLs and SHA-256 hashes checked against the preceding 1,175 verified screenshot entries. Existing games and favourites unchanged.
+
+
+## v1.1.158 — expand action, shooter and RPG collections toward ten each
+
+- [Armored Core VI: Fires of Rubicon](https://store.steampowered.com/app/1888160/) — 5 added; 10/10.
+- [Borderlands 3](https://store.steampowered.com/app/397540/) — 3 added; 8/10.
+- [Borderlands 4](https://store.steampowered.com/app/1285190/) — 5 added; 10/10.
+- [Clair Obscur: Expedition 33](https://store.steampowered.com/app/1903340/) — 5 added; 10/10.
+- [Ghostrunner](https://store.steampowered.com/app/1139900/) — 3 added; 8/10.
+- [Ghostrunner 2](https://store.steampowered.com/app/2144740/) — 5 added; 10/10.
+- [Halo Infinite](https://store.steampowered.com/app/1240440/) — 2 added; 7/10.
+- [Lies of P](https://store.steampowered.com/app/1627720/) — 4 added; 9/10.
+- [Nioh 2 - Complete Edition](https://store.steampowered.com/app/1325200/) — 2 added; 7/10.
+- [Remnant II](https://store.steampowered.com/app/1282100/) — 5 added; 10/10.
+- [Sifu](https://store.steampowered.com/app/2138710/) — 5 added; 10/10.
+- [Sniper Elite 5](https://store.steampowered.com/app/1029690/) — 5 added; 10/10.
+- [Sniper Elite: Resistance](https://store.steampowered.com/app/2169200/) — 5 added; 10/10.
+- [Star Wars Jedi: Fallen Order](https://store.steampowered.com/app/1172380/) — 5 added; 10/10.
+- [The First Berserker: Khazan](https://store.steampowered.com/app/2680010/) — 5 added; 10/10.
+- [The Outer Worlds 2](https://store.steampowered.com/app/1449110/) — 4 added; 9/10.
+- [Tom Clancy's The Division](https://store.steampowered.com/app/365590/) — 2 added; 7/10.
+- [Tom Clancy's The Division 2](https://store.steampowered.com/app/2221490/) — 1 added; 6/10.
+- [Warhammer 40,000: Darktide](https://store.steampowered.com/app/1361210/) — 4 added; 9/10.
+- [Warhammer 40,000: Space Marine 2](https://store.steampowered.com/app/2183900/) — 4 added; 9/10.
+- [Wo Long: Fallen Dynasty](https://store.steampowered.com/app/1448440/) — 4 added; 9/10.
+
+83 distinct publisher screenshots: 55 native 3840 × 2160, four higher-resolution originals, 24 smaller originals. All export at 3840 × 2160 with original source dimensions labelled. Ten games now meet the ten-wallpaper target; 11 expanded games still need more suitable originals. Remnant: From the Ashes, Red Dead Redemption 2 and The First Descendant remain on the backlog, because no suitable additional storefront originals were verified. No games were removed, and no menus or promotional overlaid artwork used just to fill quotas. Existing IDs and favourites retained. GTA and Atomic Heart collections are unchanged. Source URLs, IDs and hashes checked for uniqueness against the preceding 1,237 verified entries; local cumulative gallery regression passed.

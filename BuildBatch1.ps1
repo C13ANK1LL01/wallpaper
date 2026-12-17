@@ -300,8 +300,30 @@ $survivalRpgGames=Get-Content (Join-Path $PSScriptRoot 'catalog/survival-rpg-gam
 $moreSurvivalGames=Get-Content (Join-Path $PSScriptRoot 'catalog/more-survival-games.json') -Raw | ConvertFrom-Json
 $expandedSurvivalGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-survival-games.json') -Raw | ConvertFrom-Json
 $expandedCombatGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-combat-scenery-games.json') -Raw | ConvertFrom-Json
-$curated=@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+$expandedActionGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-action-games.json') -Raw | ConvertFrom-Json
+$curated=@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
 $curatedCounts=@{
+  '365590'=7
+  '397540'=8
+  '1029690'=10
+  '1139900'=8
+  '1172380'=10
+  '1240440'=7
+  '1282100'=10
+  '1285190'=10
+  '1325200'=7
+  '1361210'=9
+  '1448440'=9
+  '1449110'=9
+  '1627720'=9
+  '1888160'=10
+  '1903340'=10
+  '2138710'=10
+  '2144740'=10
+  '2169200'=10
+  '2183900'=9
+  '2221490'=6
+  '2680010'=10
   '544750'=10
   '835960'=10
   '916440'=9
@@ -389,8 +411,8 @@ foreach($id in $games.Keys){
       # Preserve the exact aspect ratio of the studio's original Minions frames.
       $movieFrame=$id -eq '9000019' -and (($row.width -eq 1266 -and $row.height -eq 720) -or
         ($row.width -eq 3550 -and $row.height -eq 1920))
-      # Two new publisher frames have slightly different original aspect ratios; retain and verify exact dimensions.
-      $expandedFrame=($row.id -eq -209661006 -and $row.width -eq 3140 -and $row.height -eq 1788) -or ($row.id -eq -234452008 -and $row.width -eq 2434 -and $row.height -eq 1369)
+      # Selected publisher frames have slightly different original aspect ratios; retain and verify exact dimensions.
+      $expandedFrame=($row.id -eq -209661006 -and $row.width -eq 3140 -and $row.height -eq 1788) -or ($row.id -eq -234452008 -and $row.width -eq 2434 -and $row.height -eq 1369) -or ($row.id -eq -162772009 -and $row.width -eq 6724 -and $row.height -eq 3784)
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
          $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
          (!$expandedFrame -and !$shortFrame -and !$horrorFrame -and !$madMaxFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
