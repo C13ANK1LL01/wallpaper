@@ -75,6 +75,10 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const originalFilters=new Map(Object.entries(groups).filter(([name,match])=>
    typeof match==='function'&&!['Explore','Saved',...utilities].includes(name)));
  const seriesRules=[
+   ['Ghostrunner',/^Ghostrunner(?:[:\s]|$)/i],
+   ['Sniper Elite',/^Sniper Elite(?:[:\s]|$)/i],
+   ['Remnant',/^Remnant(?:[:\s]|$)/i],
+   ['Star Wars Jedi',/^Star Wars Jedi(?:[:\s]|$)/i],
    ['A Plague Tale',/^A Plague Tale:/i],
    ['Alan Wake',/^Alan Wake(?:\s|$)/i],
    ['Dishonored',/^Dishonored(?:\s|$)/i],
