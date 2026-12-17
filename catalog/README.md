@@ -244,3 +244,25 @@ Forty new wallpapers (five per game), 38 native 3840 × 2160 and two 7680 × 432
 - [V Rising](https://store.steampowered.com/app/1604030/) — 5 native 3840 × 2160 official publisher screenshots.
 
 Forty new wallpapers (five per game), 37 native 3840 × 2160, two 7680 × 4320 and one 5760 × 3240 originals downsampled to the existing 4K export; no upscaling required. Images and thumbnails decoded; IDs, URLs and SHA-256 hashes are unique against the preceding 1,058 curated screenshots. Existing wallpapers, stable IDs, favourites and download behaviour are unchanged. No VR games or DLCs added. The v1.1.154 collection is retained in this cumulative version.
+
+
+## v1.1.156 — expanded existing survival and RPG collections
+
+- [Avowed](https://store.steampowered.com/app/2457220/) — 5 additional publisher screenshots; 10 total.
+- [Bellwright](https://store.steampowered.com/app/1812450/) — 5 additional publisher screenshots; 10 total.
+- [Conan Exiles](https://store.steampowered.com/app/440900/) — 5 additional publisher screenshots; 10 total.
+- [DayZ](https://store.steampowered.com/app/221100/) — 5 additional publisher screenshots; 10 total.
+- [Enshrouded](https://store.steampowered.com/app/1203620/) — 5 additional publisher screenshots; 10 total.
+- [GreedFall II](https://store.steampowered.com/app/1997660/) — 4 additional publisher screenshots; 9 total.
+- [Grounded](https://store.steampowered.com/app/962130/) — 5 additional publisher screenshots; 10 total.
+- [Grounded 2](https://store.steampowered.com/app/2661300/) — 5 additional publisher screenshots; 10 total.
+- [Nightingale](https://store.steampowered.com/app/1928980/) — 5 additional publisher screenshots; 10 total.
+- [No Rest for the Wicked](https://store.steampowered.com/app/1371980/) — 5 additional publisher screenshots; 10 total.
+- [Palworld](https://store.steampowered.com/app/1623730/) — 5 additional publisher screenshots; 10 total.
+- [Smalland: Survive the Wilds](https://store.steampowered.com/app/768200/) — 5 additional publisher screenshots; 10 total.
+- [State of Decay 2: Juggernaut Edition](https://store.steampowered.com/app/495420/) — 4 additional publisher screenshots; 9 total.
+- [The Outer Worlds: Spacer's Choice Edition](https://store.steampowered.com/app/1920490/) — 4 additional publisher screenshots; 9 total.
+- [Titan Quest II](https://store.steampowered.com/app/1154030/) — 5 additional publisher screenshots; 10 total.
+- [V Rising](https://store.steampowered.com/app/1604030/) — 5 additional publisher screenshots; 10 total.
+
+77 additional screenshots across all 16 games from v1.1.154–155: 59 native 3840 × 2160, six 7680 × 4320, four 4864 × 2736, one 5760 × 3240, one 9600 × 5400, six 1920 × 1080. All exported at 3840 × 2160 with the established light enhancement; original resolutions retained. GreedFall II, State of Decay 2 and The Outer Worlds: Spacer's Choice Edition have four additional suitable screenshots each rather than five, avoiding unavailable or menu-only material. Source URLs, SHA-256 checksums, titles and IDs verified unique against the preceding catalogue. Previous IDs remain unchanged. Per-title collection counts now support expansion while build and gallery regression tests continue to validate exact counts and download routes.

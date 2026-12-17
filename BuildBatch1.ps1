@@ -298,8 +298,32 @@ $sceneryGames=Get-Content (Join-Path $PSScriptRoot 'catalog/scenery-games.json')
 $combatGames=Get-Content (Join-Path $PSScriptRoot 'catalog/combat-games.json') -Raw | ConvertFrom-Json
 $survivalRpgGames=Get-Content (Join-Path $PSScriptRoot 'catalog/survival-rpg-games.json') -Raw | ConvertFrom-Json
 $moreSurvivalGames=Get-Content (Join-Path $PSScriptRoot 'catalog/more-survival-games.json') -Raw | ConvertFrom-Json
-$curated=@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
-if($curated.Count -ne (5*$curatedIds.Count-1) -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
+$expandedSurvivalGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-survival-games.json') -Raw | ConvertFrom-Json
+$curated=@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+$curatedCounts=@{
+  '2239550'=4
+  '221100'=10
+  '440900'=10
+  '495420'=9
+  '768200'=10
+  '962130'=10
+  '1154030'=10
+  '1203620'=10
+  '1371980'=10
+  '1604030'=10
+  '1623730'=10
+  '1812450'=10
+  '1920490'=9
+  '1928980'=10
+  '1997660'=9
+  '2457220'=10
+  '2661300'=10
+}
+$expectedCurated=0
+foreach($curatedId in $curatedIds){
+  $expectedCurated+= $(if($curatedCounts.ContainsKey($curatedId)){$curatedCounts[$curatedId]}else{5})
+}
+if($curated.Count -ne $expectedCurated -or @($curated | Group-Object id | Where-Object Count -ne 1).Count -ne 0 -or
    @($curated | Group-Object sha256 | Where-Object Count -ne 1).Count -ne 0){throw "Invalid curated wallpaper catalog"}
 if(-not ('Wallpaper4k' -as [type])){
   Add-Type -Path (Join-Path $PSScriptRoot 'Wallpaper4k.cs') -ReferencedAssemblies System.Drawing,System.Core
@@ -308,7 +332,7 @@ $manifest=@()
 foreach($id in $games.Keys){
   if($id -in $curatedIds){
     $rows=@($curated | Where-Object game -eq $games[$id] | Sort-Object name)
-    $required=if($id -eq '2239550'){4}else{5}
+    $required=if($curatedCounts.ContainsKey($id)){$curatedCounts[$id]}else{5}
     if($rows.Count -ne $required -or @($rows | Group-Object name | Where-Object Count -ne 1).Count -ne 0){
       throw "Expected $required uniquely titled wallpapers for $($games[$id])"
     }

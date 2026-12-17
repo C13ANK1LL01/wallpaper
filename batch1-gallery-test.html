@@ -222,6 +222,104 @@ async function download(item){downloadCalls++}
     "Assassin's Creed Origins":582160,
     "Assassin's Creed Odyssey":812140
   };
+  const expandedCounts={
+    221100:10,
+    440900:10,
+    495420:9,
+    768200:10,
+    962130:10,
+    1154030:10,
+    1203620:10,
+    1371980:10,
+    1604030:10,
+    1623730:10,
+    1812450:10,
+    1920490:9,
+    1928980:10,
+    1997660:9,
+    2457220:10,
+    2661300:10
+  };
+  const extraResolution={
+    "-245722007":"3840 × 2160",
+    "-245722006":"3840 × 2160",
+    "-245722008":"3840 × 2160",
+    "-245722010":"3840 × 2160",
+    "-245722009":"3840 × 2160",
+    "-181245008":"4864 × 2736",
+    "-181245010":"3840 × 2160",
+    "-181245007":"4864 × 2736",
+    "-181245006":"4864 × 2736",
+    "-181245009":"4864 × 2736",
+    "-44090010":"3840 × 2160",
+    "-44090006":"3840 × 2160",
+    "-44090007":"3840 × 2160",
+    "-44090008":"3840 × 2160",
+    "-44090009":"3840 × 2160",
+    "-22110009":"3840 × 2160",
+    "-22110008":"3840 × 2160",
+    "-22110010":"3840 × 2160",
+    "-22110006":"3840 × 2160",
+    "-22110007":"3840 × 2160",
+    "-120362010":"7680 × 4320",
+    "-120362007":"5760 × 3240",
+    "-120362009":"7680 × 4320",
+    "-120362006":"7680 × 4320",
+    "-120362008":"3840 × 2160",
+    "-199766009":"3840 × 2160",
+    "-199766006":"3840 × 2160",
+    "-199766008":"3840 × 2160",
+    "-199766007":"3840 × 2160",
+    "-96213009":"3840 × 2160",
+    "-96213010":"3840 × 2160",
+    "-96213007":"3840 × 2160",
+    "-96213008":"3840 × 2160",
+    "-96213006":"3840 × 2160",
+    "-266130007":"7680 × 4320",
+    "-266130009":"3840 × 2160",
+    "-266130010":"3840 × 2160",
+    "-266130008":"7680 × 4320",
+    "-266130006":"7680 × 4320",
+    "-192898009":"3840 × 2160",
+    "-192898006":"3840 × 2160",
+    "-192898007":"3840 × 2160",
+    "-192898010":"1920 × 1080",
+    "-192898008":"3840 × 2160",
+    "-137198008":"1920 × 1080",
+    "-137198009":"1920 × 1080",
+    "-137198010":"1920 × 1080",
+    "-137198007":"1920 × 1080",
+    "-137198006":"3840 × 2160",
+    "-162373007":"3840 × 2160",
+    "-162373008":"3840 × 2160",
+    "-162373006":"3840 × 2160",
+    "-162373010":"1920 × 1080",
+    "-162373009":"3840 × 2160",
+    "-76820008":"3840 × 2160",
+    "-76820007":"3840 × 2160",
+    "-76820010":"3840 × 2160",
+    "-76820009":"3840 × 2160",
+    "-76820006":"3840 × 2160",
+    "-49542007":"3840 × 2160",
+    "-49542009":"3840 × 2160",
+    "-49542006":"3840 × 2160",
+    "-49542008":"9600 × 5400",
+    "-192049008":"3840 × 2160",
+    "-192049009":"3840 × 2160",
+    "-192049006":"3840 × 2160",
+    "-192049007":"3840 × 2160",
+    "-115403006":"3840 × 2160",
+    "-115403010":"3840 × 2160",
+    "-115403009":"3840 × 2160",
+    "-115403007":"3840 × 2160",
+    "-115403008":"3840 × 2160",
+    "-160403010":"3840 × 2160",
+    "-160403007":"3840 × 2160",
+    "-160403009":"3840 × 2160",
+    "-160403008":"3840 × 2160",
+    "-160403006":"3840 × 2160"
+  };
+  const expectedDownloads=Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
   function verify(condition,message){if(!condition)throw Error(message)}
   for(const [title,appId] of [['God of War',1593500],['God of War Ragnarök',2322010]]){
     const shots=data.filter(item=>Math.floor(-item.id/100)===appId);
@@ -471,10 +569,15 @@ async function download(item){downloadCalls++}
   }
   for(const [game,appId] of Object.entries(expected)){
     const items=data.filter(groups[game]);
-    verify(items.length===5,game+' must have five wallpapers');
+    const required=expandedCounts[appId]||5;
+    verify(items.length===required,game+' must have '+required+' wallpapers');
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
-    verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
+    verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+required)),game+' IDs changed');
     for(const item of items){
+      if(Object.hasOwn(extraResolution,item.id)){
+        const size=extraResolution[item.id];
+        verify(item.resolution===size&&item.native4k===(size==='3840 × 2160'),'Incorrect expanded collection source resolution '+item.name);
+      }else{
       if([1812450,440900,221100,1623730,768200,495420,1604030].includes(appId)){
         verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.155 native 4K source resolution');
       }
@@ -583,6 +686,7 @@ async function download(item){downloadCalls++}
         verify(item.resolution===(item.native4k?'3840 × 2160':'1920 × 1080'),'Unexpected open-world source dimensions');
         verify(item.native4k===(appId===742420||(appId===517630&&item.name==='Road to the Tornado')),'Incorrect native 4K flag');
       }
+      }
       verify(data[item.id]===item,'Broken item ID lookup');
       verify(item.batchOne&&item.thumb.startsWith('https://')&&item.url.startsWith('https://'),'Missing wallpaper URLs');
       preview(item);
@@ -594,10 +698,10 @@ async function download(item){downloadCalls++}
       verify(messages.at(-1)==='batch1:'+item.id,'Wrong native download message');
     }
   }
-  verify(messages.length===5*Object.keys(expected).length,'Expected five download messages per game');
+  verify(messages.length===expectedDownloads,'Expected one download message for each verified wallpaper');
   verify(groups.Saved===savedGroup&&groups.Saved(data[0]),'Existing saved group changed');
   await download(data[0]);
-  verify(downloadCalls===1&&messages.length===5*Object.keys(expected).length,'Existing download handler changed');
+  verify(downloadCalls===1&&messages.length===expectedDownloads,'Existing download handler changed');
   verify(renderCalls>0,'Gallery was not refreshed');
   document.body.dataset.passed='yes';
 })().catch(error=>{document.body.dataset.error=String(error);console.error(error)});
