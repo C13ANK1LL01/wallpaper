@@ -160,3 +160,17 @@ The sidebar now renders only one top-level entry for each franchise and standalo
 Grand Theft Auto and Call of Duty now use the existing hosted gallery thumbnails even when their paths are relative. Every sidebar entry has a fixed-size icon slot with a readable abbreviation fallback when an image is unavailable; icons remain aligned and retain a compact size at narrow widths. Removed redundant native sidebar tooltips that could cover neighbouring entries. Franchise grouping, existing wallpapers, downloads, favourites and saved IDs are unchanged.
 
 The Windows build now retries temporary screenshot or thumbnail download failures up to three attempts, with a 60-second per-attempt timeout and partial-file cleanup. The original allowlist, pinned checksums, dimensions and 4K export checks remain mandatory. The timed-out Assassin's Creed Shadows publisher originals were independently re-fetched and matched their existing checksums.
+
+
+## v1.1.150 — action adventure collections
+
+- [Ghostrunner](https://store.steampowered.com/app/1139900/) — 5 1920 × 1080 official publisher screenshots.
+- [Ghostrunner 2](https://store.steampowered.com/app/2144740/) — 5 1920 × 1080 official publisher screenshots.
+- [Nioh 2 - Complete Edition](https://store.steampowered.com/app/1325200/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Remnant: From the Ashes](https://store.steampowered.com/app/617290/) — 5 1920 × 1080 official publisher screenshots.
+- [Sniper Elite 5](https://store.steampowered.com/app/1029690/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Sniper Elite: Resistance](https://store.steampowered.com/app/2169200/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Star Wars Jedi: Fallen Order](https://store.steampowered.com/app/1172380/) — 4 native 3840 × 2160, 1 2560 × 1440 official publisher screenshots.
+- [Wo Long: Fallen Dynasty](https://store.steampowered.com/app/1448440/) — 5 native 3840 × 2160 official publisher screenshots.
+
+Forty new unique wallpapers (five each), 24 native 3840 × 2160 and 16 enhanced 4K exports from accurately labelled smaller originals. Original image bytes and preview decoding were verified; original sources are SHA-256 pinned. Clean Ghostrunner frames were preferred over publisher-branded 4K images. Ghostrunner, Sniper Elite and Remnant share one sidebar entry per series with individual game selectors in the main gallery. Existing IDs, sources, favourites and downloads are unchanged; no VR games or DLCs were added.

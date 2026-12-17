@@ -64,6 +64,14 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Ghostrunner":1139900,
+    "Ghostrunner 2":2144740,
+    "Nioh 2 - Complete Edition":1325200,
+    "Remnant: From the Ashes":617290,
+    "Sniper Elite 5":1029690,
+    "Sniper Elite: Resistance":2169200,
+    "Star Wars Jedi: Fallen Order":1172380,
+    "Wo Long: Fallen Dynasty":1448440,
     "Armored Core VI: Fires of Rubicon":1888160,
     "Clair Obscur: Expedition 33":1903340,
     "Lies of P":1627720,
@@ -274,6 +282,9 @@ async function download(item){downloadCalls++}
   filter('');
   // Verify aggregation for all existing multi-game families against the manifest.
   const families=[
+    ["Ghostrunner — All games",["Ghostrunner","Ghostrunner 2"]],
+    ["Sniper Elite",["Sniper Elite 5","Sniper Elite: Resistance"]],
+    ["Remnant",["Remnant: From the Ashes","Remnant II"]],
     ['A Plague Tale',['A Plague Tale: Innocence','A Plague Tale: Requiem']],
     ['Alan Wake — All games',['Alan Wake','Alan Wake 2']],
     ['Dishonored — All games',['Dishonored','Dishonored 2']],
@@ -336,6 +347,14 @@ async function download(item){downloadCalls++}
   verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
   // Search individual games (including DLCs) without reintroducing subrows.
   for(const [term,title] of [
+    ["Ghostrunner","Ghostrunner"],
+    ["Ghostrunner 2","Ghostrunner 2"],
+    ["Nioh 2 - Complete Edition","Nioh 2 - Complete Edition"],
+    ["Remnant: From the Ashes","Remnant: From the Ashes"],
+    ["Sniper Elite 5","Sniper Elite 5"],
+    ["Sniper Elite: Resistance","Sniper Elite: Resistance"],
+    ["Star Wars Jedi: Fallen Order","Star Wars Jedi: Fallen Order"],
+    ["Wo Long: Fallen Dynasty","Wo Long: Fallen Dynasty"],
     ["Baldur's Gate","Baldur's Gate 3"],['Dark Souls','Dark Souls III'],['Elden Ring','Elden Ring'],['Sekiro','Sekiro: Shadows Die Twice'],['Days Gone','Days Gone'],['Cyberpunk','Cyberpunk 2077'],['Requiem','A Plague Tale: Requiem'],['Hellblade',"Hellblade II: Senua's Saga"],
     ['Innocence','A Plague Tale: Innocence'],['Alan Wake','Alan Wake'],['Quantum Break','Quantum Break'],['Mad Max','Mad Max'],['Sleeping Dogs','Sleeping Dogs: Definitive Edition'],['Dishonored','Dishonored'],['Dishonored 2','Dishonored 2'],['Prey','Prey'],
     ['Armored Core','Armored Core VI: Fires of Rubicon'],['Clair Obscur','Clair Obscur: Expedition 33'],['Lies of P','Lies of P'],['Red Dead Redemption 2','Red Dead Redemption 2'],['Remnant II','Remnant II'],['Sifu','Sifu'],['The Outer Worlds 2','The Outer Worlds 2'],['Khazan','The First Berserker: Khazan'],
@@ -368,6 +387,16 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([1325200,1029690,2169200,1448440].includes(appId)){
+        verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.150 native 4K source resolution');
+      }
+      if([1139900,2144740,617290].includes(appId)){
+        verify(item.resolution==='1920 × 1080'&&!item.native4k,'Incorrect v1.1.150 1080p source resolution');
+      }
+      if(appId===1172380){
+        const native=item.name!=='Misty Wreckage';
+        verify(item.native4k===native&&item.resolution===(native?'3840 × 2160':'2560 × 1440'),'Incorrect Fallen Order source resolution');
+      }
       if([1888160,1903340,1627720,1174180,1282100,2138710,1449110,2680010].includes(appId)){
         verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.147 native 4K source resolution');
       }
