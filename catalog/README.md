@@ -426,3 +426,27 @@ Add 76 distinct publisher Steam screenshots across 19 existing games; pin 95 pre
 - DOOM: The Dark Ages: 10 total
 
 Native source dimensions are retained in the catalogue; the existing Download enhanced 4K JPG export remains 3840 × 2160. New source dimensions: 1920 × 1051: 1, 1920 × 1080: 48, 1920 × 1090: 1, 2900 × 1631: 1, 2901 × 1632: 1, 3840 × 2160: 24. No VR titles, new game categories, or extras. Games with insufficient verified distinct publisher originals remain below ten.
+
+
+## v1.1.163 — four-wallpaper collection expansion
+
+Add 63 distinct publisher Steam screenshots across 16 existing games; pin 64 previously released screenshots with unchanged IDs, checksums, names after the existing rename step, and original source URLs. Existing expansions and GTA and Atomic Heart entries are not changed.
+
+- Far Cry 3: 8 total
+- Dying Light: 10 total
+- Watch Dogs: 8 total
+- Metro 2033 Redux: 6 total
+- Metro: Last Light Redux: 6 total
+- Far Cry 4: 9 total
+- Mafia III: Definitive Edition: 10 total
+- Ghost Recon Wildlands: 5 total
+- Dying Light 2: Stay Human: 9 total
+- Mafia II: Definitive Edition: 10 total
+- Dead Space Remake: 9 total
+- The Last of Us Part I: 7 total
+- Ghost Recon Breakpoint: 5 total
+- Far Cry 6: 5 total
+- The Last of Us Part II Remastered: 10 total
+- Red Dead Redemption: 10 total
+
+Native source dimensions are retained in the catalogue; the existing Download enhanced 4K JPG export remains 3840 × 2160. New source dimensions: 1918 × 1079: 1, 1920 × 1080: 32, 3840 × 2160: 30. No VR titles, new game categories, or extras. Games with insufficient verified distinct publisher originals remain below ten.
