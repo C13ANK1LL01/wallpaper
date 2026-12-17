@@ -188,3 +188,17 @@ Forty new unique wallpapers (five each), 24 native 3840 × 2160 and 16 enhanced 
 - [Warhammer 40,000: Space Marine 2](https://store.steampowered.com/app/2183900/) — 5 1920 × 1080 official publisher screenshots.
 
 Forty new wallpapers (five per game), 27 native 3840 × 2160 and 13 enhanced 4K exports from 1920 × 1080 sources. Originals and thumbnail responses were decoded, checked for duplicates and SHA-256 pinned. Publisher roadmaps, menus and logo overlays were avoided. Borderlands, The Division and Warhammer 40,000 share one sidebar entry per franchise and individual game selectors in the main gallery. Existing wallpaper IDs, favourites, downloads and sources remain unchanged. No VR titles or DLCs were added.
+
+
+## v1.1.152 — scenic collections
+
+- [Anno 1800](https://store.steampowered.com/app/916440/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Crysis 2 Remastered](https://store.steampowered.com/app/2096600/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Crysis 3 Remastered](https://store.steampowered.com/app/2096610/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Crysis Remastered](https://store.steampowered.com/app/1715130/) — 5 1920 × 1080 official publisher screenshots.
+- [Planet Coaster 2](https://store.steampowered.com/app/2688950/) — 5 native 3840 × 2160 official publisher screenshots.
+- [S.T.A.L.K.E.R. 2: Heart of Chornobyl](https://store.steampowered.com/app/1643320/) — 5 native 3840 × 2160 official publisher screenshots.
+- [SnowRunner](https://store.steampowered.com/app/1465360/) — 5 1920 × 1080 official publisher screenshots.
+- [The Talos Principle 2](https://store.steampowered.com/app/835960/) — 5 native 3840 × 2160 official publisher screenshots.
+
+Forty unique new wallpapers (five per game), 30 native 3840 × 2160 and 10 enhanced 4K exports from 1920 × 1080 sources. Originals and thumbnails decoded and SHA-256 pinned, checked against the published and preceding v1.1.151 catalogues. Prioritized clean gameplay and scenery over menus and promotional overlays. The Crysis trilogy shares a single franchise sidebar entry with individually selectable game tabs. Existing images, favourites, IDs and downloads remain intact. No VR titles or DLCs added.
