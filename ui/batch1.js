@@ -75,6 +75,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const originalFilters=new Map(Object.entries(groups).filter(([name,match])=>
    typeof match==='function'&&!['Explore','Saved',...utilities].includes(name)));
  const seriesRules=[
+   ['State of Decay',/^State of Decay(?:[:\s]|$)/i],
    ['Grounded',/^Grounded(?:[:\s]|$)/i],
    ['The Outer Worlds',/^The Outer Worlds(?:[:\s]|$)/i],
    ['GreedFall',/^GreedFall(?:[:\s]|$)/i],

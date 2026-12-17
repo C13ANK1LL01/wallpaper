@@ -230,3 +230,17 @@ Forty new wallpapers (five per game), 34 native 3840 × 2160, one 5760 × 3240 o
 - [Titan Quest II](https://store.steampowered.com/app/1154030/) — 5 native 3840 × 2160 official publisher screenshots.
 
 Forty new wallpapers (five per game), 38 native 3840 × 2160 and two 7680 × 4320 originals downsampled to the existing 4K export; no upscaling required in this batch. Original images and previews decoded; IDs, URLs and SHA-256 hashes are unique against the cumulative preceding catalogue. Grounded and The Outer Worlds titles share one franchise entry each with separate game selectors in the main gallery. The preceding v1.1.153 combat batch merged while v1.1.154 was being prepared. All of its entries remain included. Pending future batches may be combined when the prior pull request is still open, per user preference. No VR titles or DLCs added. Existing wallpapers, IDs, favourites and download behaviour are unchanged.
+
+
+## v1.1.155 — more survival and adventure collections
+
+- [Bellwright](https://store.steampowered.com/app/1812450/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Conan Exiles](https://store.steampowered.com/app/440900/) — 5 native 3840 × 2160 official publisher screenshots.
+- [DayZ](https://store.steampowered.com/app/221100/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Enshrouded](https://store.steampowered.com/app/1203620/) — 2 native 3840 × 2160, one 5760 × 3240 and two 7680 × 4320 official publisher screenshots.
+- [Palworld](https://store.steampowered.com/app/1623730/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Smalland: Survive the Wilds](https://store.steampowered.com/app/768200/) — 5 native 3840 × 2160 official publisher screenshots.
+- [State of Decay 2: Juggernaut Edition](https://store.steampowered.com/app/495420/) — 5 native 3840 × 2160 official publisher screenshots.
+- [V Rising](https://store.steampowered.com/app/1604030/) — 5 native 3840 × 2160 official publisher screenshots.
+
+Forty new wallpapers (five per game), 37 native 3840 × 2160, two 7680 × 4320 and one 5760 × 3240 originals downsampled to the existing 4K export; no upscaling required. Images and thumbnails decoded; IDs, URLs and SHA-256 hashes are unique against the preceding 1,058 curated screenshots. Existing wallpapers, stable IDs, favourites and download behaviour are unchanged. No VR games or DLCs added. The v1.1.154 collection is retained in this cumulative version.

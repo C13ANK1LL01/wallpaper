@@ -64,6 +64,14 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Bellwright":1812450,
+    "Conan Exiles":440900,
+    "DayZ":221100,
+    "Enshrouded":1203620,
+    "Palworld":1623730,
+    "Smalland: Survive the Wilds":768200,
+    "State of Decay 2: Juggernaut Edition":495420,
+    "V Rising":1604030,
     "Avowed":2457220,
     "GreedFall II":1997660,
     "Grounded":962130,
@@ -387,6 +395,14 @@ async function download(item){downloadCalls++}
   verify(data.filter(groups['God of War']).length===5,'God of War base game filter changed');
   // Search individual games (including DLCs) without reintroducing subrows.
   for(const [term,title] of [
+    ["Bellwright","Bellwright"],
+    ["Conan Exiles","Conan Exiles"],
+    ["DayZ","DayZ"],
+    ["Enshrouded","Enshrouded"],
+    ["Palworld","Palworld"],
+    ["Smalland: Survive the Wilds","Smalland: Survive the Wilds"],
+    ["State of Decay 2: Juggernaut Edition","State of Decay 2: Juggernaut Edition"],
+    ["V Rising","V Rising"],
     ["Avowed","Avowed"],
     ["GreedFall II","GreedFall II"],
     ["Grounded","Grounded"],
@@ -459,6 +475,13 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+5)),game+' IDs changed');
     for(const item of items){
+      if([1812450,440900,221100,1623730,768200,495420,1604030].includes(appId)){
+        verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.155 native 4K source resolution');
+      }
+      if(appId===1203620){
+        const size=['Moonlit Campfire','Gothic City'].includes(item.name)?'7680 × 4320':item.name==='Gliding Above the Green Ruins'?'5760 × 3240':'3840 × 2160';
+        verify(item.resolution===size&&item.native4k===(size==='3840 × 2160'),'Incorrect Enshrouded source resolution');
+      }
       if([2457220,1997660,962130,1928980,1371980,1920490,1154030].includes(appId)){
         verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.154 native 4K source resolution');
       }
