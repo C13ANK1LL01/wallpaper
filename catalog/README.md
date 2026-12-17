@@ -202,3 +202,17 @@ Forty new wallpapers (five per game), 27 native 3840 × 2160 and 13 enhanced 4K 
 - [The Talos Principle 2](https://store.steampowered.com/app/835960/) — 5 native 3840 × 2160 official publisher screenshots.
 
 Forty unique new wallpapers (five per game), 30 native 3840 × 2160 and 10 enhanced 4K exports from 1920 × 1080 sources. Originals and thumbnails decoded and SHA-256 pinned, checked against the published and preceding v1.1.151 catalogues. Prioritized clean gameplay and scenery over menus and promotional overlays. The Crysis trilogy shares a single franchise sidebar entry with individually selectable game tabs. Existing images, favourites, IDs and downloads remain intact. No VR titles or DLCs added.
+
+
+## v1.1.153 — combat collections
+
+- [Diablo IV](https://store.steampowered.com/app/2344520/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Killing Floor 3](https://store.steampowered.com/app/1430190/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Mortal Kombat 1](https://store.steampowered.com/app/1971870/) — 5 1920 × 1080 official publisher screenshots.
+- [Mortal Kombat 11](https://store.steampowered.com/app/976310/) — 4 native 3840 × 2160, 1 5760 × 3240 official publisher screenshots.
+- [Sniper Ghost Warrior Contracts](https://store.steampowered.com/app/973580/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Sniper Ghost Warrior Contracts 2](https://store.steampowered.com/app/1338770/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Soulcalibur VI](https://store.steampowered.com/app/544750/) — 5 native 3840 × 2160 official publisher screenshots.
+- [Trepang2](https://store.steampowered.com/app/1164940/) — 5 native 3840 × 2160 official publisher screenshots.
+
+Forty new wallpapers (five per game), 34 native 3840 × 2160, one 5760 × 3240 original downsampled to the existing 4K export, and five 1920 × 1080 originals upscaled to 4K. Original JPEG and thumbnail decoding verified, with unique source URLs, IDs and SHA-256 checksums against the full preceding catalogue. Avoided menu images, brand overlays and graphic close-ups where possible. Mortal Kombat and Sniper Ghost Warrior share a single sidebar entry per franchise with individual game selectors in the gallery. Existing IDs, catalogue, downloads and favourites remain unchanged. No VR titles or DLCs added.
