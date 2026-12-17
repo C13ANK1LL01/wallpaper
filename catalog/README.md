@@ -471,3 +471,32 @@ Add 47 distinct publisher storefront screenshots across 13 existing games; compa
 - [Far Cry 6](https://www.playstation.com/en-gb/games/far-cry-6) — 10 total
 
 Native source dimensions are retained in the catalogue; the existing Download enhanced 4K JPG export remains 3840 × 2160. New source dimensions: 1912 × 1080: 1, 1920 × 1079: 1, 1920 × 1080: 29, 3840 × 2160: 16. No VR titles, new game categories, or extras. Games with insufficient verified distinct publisher originals remain below ten.
+
+
+## v1.1.164 — additional official PlayStation gallery expansion
+
+Add 48 distinct publisher storefront screenshots across 21 existing games; compare official PlayStation previews to existing catalogue previews using perceptual and image correlation checks, reject duplicates and visibly unsuitable frames, and pin source URLs, hashes and dimensions. Existing expansions and GTA and Atomic Heart entries are not changed. Retain 10 previously released dynamic rows with their original IDs, URLs and checksums.
+
+- [The Last of Us Part I](https://www.playstation.com/en-gb/games/the-last-of-us-part-i) — 10 total
+- [Ghost of Tsushima](https://www.playstation.com/en-gb/games/ghost-of-tsushima) — 10 total
+- [Assassin's Creed Valhalla](https://www.playstation.com/en-gb/games/assassins-creed-valhalla) — 8 total
+- [Assassin's Creed Mirage](https://www.playstation.com/en-gb/games/assassins-creed-mirage) — 8 total
+- [Assassin's Creed Odyssey](https://www.playstation.com/en-gb/games/assassins-creed-odyssey) — 10 total
+- [Assassin's Creed Shadows](https://www.playstation.com/en-gb/games/assassins-creed-shadows) — 10 total
+- [Death Stranding](https://www.playstation.com/en-gb/games/death-stranding) — 10 total
+- [Hogwarts Legacy](https://www.playstation.com/en-gb/games/hogwarts-legacy) — 6 total
+- [Remnant: From the Ashes](https://www.playstation.com/en-gb/games/remnant-from-the-ashes) — 10 total
+- [The Crew Motorfest](https://www.playstation.com/en-gb/games/the-crew-motorfest) — 10 total
+- [Nioh 2 - Complete Edition](https://www.playstation.com/en-gb/games/nioh-2) — 10 total
+- [The Elder Scrolls V: Skyrim Special Edition](https://www.playstation.com/en-gb/games/the-elder-scrolls-v-skyrim-special-edition) — 10 total
+- [DOOM Eternal](https://www.playstation.com/en-gb/games/doom-eternal) — 10 total
+- [Dying Light 2: Stay Human](https://www.playstation.com/en-gb/games/dying-light-2-stay-human) — 10 total
+- [Lies of P](https://www.playstation.com/en-gb/games/lies-of-p) — 10 total
+- [The Callisto Protocol](https://www.playstation.com/en-gb/games/the-callisto-protocol) — 10 total
+- [Warhammer 40,000: Space Marine 2](https://www.playstation.com/en-gb/games/warhammer-40000-space-marine-2) — 10 total
+- [Wo Long: Fallen Dynasty](https://www.playstation.com/en-gb/games/wo-long-fallen-dynasty) — 10 total
+- [Dying Light: The Beast](https://www.playstation.com/en-gb/games/dying-light-the-beast) — 10 total
+- [LEGO Batman: Legacy of the Dark Knight](https://www.playstation.com/en-gb/games/lego-batman-legacy-of-the-dark-knight) — 10 total
+- [Assassin's Creed Black Flag Resynced](https://www.playstation.com/en-gb/games/assassins-creed-black-flag-resynced) — 10 total
+
+Native source dimensions are retained in the catalogue; the existing Download enhanced 4K JPG export remains 3840 × 2160. New source dimensions: 1280 × 720: 2, 1920 × 1080: 21, 2560 × 1366: 1, 3840 × 2160: 24. No VR titles, new game categories, or extras. Games with insufficient verified distinct publisher originals remain below ten.
