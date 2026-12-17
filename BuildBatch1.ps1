@@ -782,7 +782,7 @@ node -e "const fs=require('fs'),p='ui/batch1.json';const rows=JSON.parse(fs.read
 if($LASTEXITCODE){throw 'Wallpaper sorting failed'}
 # Regression test: append the same screenshot with a new ID and an alternate CDN.
 # This fixture is not written to the released manifest.
-$testRows=@(Get-Content ui/batch1.json -Raw | ConvertFrom-Json)
+$testRows=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
 $duplicate=$testRows | Where-Object id -eq -109150001 | Select-Object -First 1
 $fixture=[pscustomobject]@{id=-109150099;game=$duplicate.game;name='Duplicate test image';
   url=$duplicate.thumb.Replace('shared.akamai.steamstatic.com','shared.fastly.steamstatic.com');
