@@ -567,7 +567,7 @@ Source dimensions retained; existing enhanced 4K export remains 3840 × 2160. Ne
 
 ## v1.1.168 — expand remaining five-wallpaper collections and Cyberpunk display guard
 
-Adds 19 distinct publisher screenshots to six existing collections. The current ten-per-collection target remains gradual; no new games, VR titles or Palworld. All original IDs and titles remain unchanged.
+Adds 35 distinct publisher screenshots to thirteen existing collections (19 Steam originals plus 16 additional PlayStation, Xbox and GOG gallery images). The current ten-per-collection target remains gradual; no new games, VR titles or Palworld. All original IDs and titles remain unchanged.
 
 - [Kingdom Come: Deliverance](https://store.steampowered.com/app/379430/) — 5 added; 10/10.
 - [Horizon Zero Dawn Remastered](https://store.steampowered.com/app/2561580/) — 2 added; 7/10.
@@ -577,3 +577,17 @@ Adds 19 distinct publisher screenshots to six existing collections. The current 
 - [Assassin's Creed Mirage: Deluxe Pack](https://store.steampowered.com/app/3230650/) — 1 added; 6/10.
 
 New originals are 1920 × 1080 or higher and retain their source dimensions; 3840 × 2160 enhanced export, verified preview dimensions and SHA-256 pinning use the existing build pipeline. Cyberpunk retains ten visually distinct original images; thumbnail and full-size source identities match. Repeated injections and resized or CDN-mirrored Cyberpunk source duplicates are ignored; game-tab filters also hide duplicated hosted images without removing saved IDs.
+
+### Follow-up expansion and test fix
+
+The second batch adds 16 further verified originals to seven existing games: 15 native 3840 × 2160 and one 1920 × 1080 source, exported at 4K. Source galleries and matching thumbnails were visually reviewed against all existing images for each collection.
+
+- [Metro 2033 Redux](https://www.xbox.com/en-gb/games/store/Metro-2033-Redux/BPPTRQZRJ341) — 4 added; 10/10.
+- [Marvel's Spider-Man: Miles Morales](https://www.playstation.com/en-gb/games/marvels-spider-man-miles-morales/) — 2 added; 10/10.
+- [Marvel's Spider-Man Remastered](https://www.playstation.com/en-gb/games/marvels-spider-man-remastered/) — 1 added; 10/10.
+- [Horizon Forbidden West](https://www.playstation.com/en-gb/games/horizon-forbidden-west/) — 5 added; 10/10.
+- [A Plague Tale: Requiem](https://www.gog.com/en/game/a_plague_tale_requiem) — 1 added; 10/10.
+- [Crysis Remastered](https://www.gog.com/en/game/crysis_remastered) — 1 added; 7/10.
+- [God of War](https://www.playstation.com/en-gb/games/god-of-war/) — 2 added; 10/10.
+
+Fix Windows PowerShell 5.1 ANSI decoding of the UTF-8 gallery regression manifest. Generate the duplicate-image test fixture directly with Node using UTF-8 and leave the existing God of War Ragnarök title regression assertion intact. No prior wallpaper IDs, title strings or download URLs are changed.

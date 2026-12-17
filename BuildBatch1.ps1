@@ -308,8 +308,10 @@ $expandedClassicGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-cla
 $expandedStorefrontGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-storefront-games.json') -Raw | ConvertFrom-Json
 $expandedXboxGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-xbox-games.json') -Raw | ConvertFrom-Json
 $expandedFiveGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-five-wallpaper-games.json') -Raw | ConvertFrom-Json
-$curated=@($expandedFiveGames)+@($expandedXboxGames)+@($expandedStorefrontGames)+@($expandedClassicGames)+@($expandedLegacyGames)+@($expandedAssassinsBatman)+@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+$expandedFollowupGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-followup-games.json') -Raw | ConvertFrom-Json
+$curated=@($expandedFollowupGames)+@($expandedFiveGames)+@($expandedXboxGames)+@($expandedStorefrontGames)+@($expandedClassicGames)+@($expandedLegacyGames)+@($expandedAssassinsBatman)+@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
 $curatedCounts=@{
+  '2420110'=10
   '379430'=10
   '2561580'=7
   '2210740'=10
@@ -333,14 +335,14 @@ $curatedCounts=@{
   '3035570'=10
   '2208920'=10
   '2074920'=10
-  '1593500'=8
+  '1593500'=10
   '1174180'=10
   '814380'=10
   '21000'=10
   '220240'=8
   '239140'=10
   '243470'=8
-  '286690'=6
+  '286690'=10
   '287390'=8
   '298110'=9
   '360430'=10
@@ -408,10 +410,10 @@ $curatedCounts=@{
   '978300'=6
   '1030840'=9
   '1091500'=10
-  '1182900'=9
+  '1182900'=10
   '1259420'=10
-  '1817070'=9
-  '1817190'=8
+  '1817070'=10
+  '1817190'=10
   '2461850'=8
   '3008130'=10
   '108710'=8
@@ -467,7 +469,7 @@ $curatedCounts=@{
   '1430190'=10
   '1465360'=8
   '1643320'=10
-  '1715130'=6
+  '1715130'=7
   '1971870'=10
   '2096600'=10
   '2096610'=10
@@ -589,15 +591,15 @@ foreach($id in $games.Keys){
         $xboxImage=$id -eq '9000020' -and $uri.Host -eq 'store-images.s-microsoft.com' -and
           $uri.AbsolutePath -cmatch '^/image/apps\.(39254\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.21435598\-46a2\-47ee\-b069\-cebbe060aad6|61829\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.aab5639d\-5b93\-4395\-872d\-66f9e517007a|26363\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.153e4bef\-c6fd\-4de6\-af51\-35e76d0d97f3|7624\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.1ef86d21\-30f1\-4110\-ba12\-c9075a5a0994|21087\.69749811983601191\.f4b19ba6\-85ca\-4a42\-85b0\-94b674b958c3\.d1cdccf6\-1e45\-4629\-bbfb\-e0e50e28c9f8)$' -and $uri.Query -cin @('','?w=600')
         # Exact selected GOG publisher screenshot IDs; preserve their original JPEGs and matching thumbnail paths.
-        $gogImage=$row.id -in @(-2100006,-2100007,-2100008,-2100009,-2100010,-20642007,-20642008,-20642009,-20642010,-21449008) -and $uri.Host -eq 'images.gog-statics.com' -and
+        $gogImage=$row.id -in @(-171513007,-118290010,-2100006,-2100007,-2100008,-2100009,-2100010,-20642007,-20642008,-20642009,-20642010,-21449008) -and $uri.Host -eq 'images.gog-statics.com' -and
           $uri.Query -eq '' -and $uri.AbsolutePath -cmatch '^/[a-f0-9]{64}(_product_card_v2_thumbnail_542)?\.jpg$' -and
           $row.thumb -ceq $row.url.Replace('.jpg','_product_card_v2_thumbnail_542.jpg')
         # Verified PlayStation gallery originals and matching 600px previews.
-        $storefrontPsImage=$row.id -in @(-81438006,-81438007,-81438008,-81438009,-81438010,-87078009,-87078010,-113990009,-113990010,-117418006,-117418007,-117418008,-117418009,-117418010,-159350006,-159350007,-159350008,-169398010,-207492006,-207492007,-207492008,-207492009,-207492010,-223955005,-223955006,-223955007,-223955008,-223955009,-223955010,-235872007,-235872008,-235872009,-236939006,-236939007,-236939008,-236939009,-236939010,-188893008,-188893009,-188893010,-221543010,-220892006,-220892007,-220892008,-303557006,-303557007,-303557008,-81214010,-315933007,-315933008,-315933009,-315933010,-185057006,-185057007,-185057008,-185057009,-185057010,-99008006,-61729006,-61729007,-61729008,-61729009,-61729010,-269894008,-269894009,-269894010,-132520008,-132520009,-132520010,-48983009,-48983010,-78233010,-53438010,-162772010,-154402010,-218390010,-144844010,-300813008,-300813009,-300813010,-221520009,-221520010,-375195008,-375195009,-375195010) -and $uri.Host -eq 'gmedia.playstation.com' -and
+        $storefrontPsImage=$row.id -in @(-242011006,-242011007,-242011008,-242011009,-242011010,-181719009,-181719010,-181707010,-159350009,-159350010,-81438006,-81438007,-81438008,-81438009,-81438010,-87078009,-87078010,-113990009,-113990010,-117418006,-117418007,-117418008,-117418009,-117418010,-159350006,-159350007,-159350008,-169398010,-207492006,-207492007,-207492008,-207492009,-207492010,-223955005,-223955006,-223955007,-223955008,-223955009,-223955010,-235872007,-235872008,-235872009,-236939006,-236939007,-236939008,-236939009,-236939010,-188893008,-188893009,-188893010,-221543010,-220892006,-220892007,-220892008,-303557006,-303557007,-303557008,-81214010,-315933007,-315933008,-315933009,-315933010,-185057006,-185057007,-185057008,-185057009,-185057010,-99008006,-61729006,-61729007,-61729008,-61729009,-61729010,-269894008,-269894009,-269894010,-132520008,-132520009,-132520010,-48983009,-48983010,-78233010,-53438010,-162772010,-154402010,-218390010,-144844010,-300813008,-300813009,-300813010,-221520009,-221520010,-375195008,-375195009,-375195010) -and $uri.Host -eq 'gmedia.playstation.com' -and
           $uri.AbsolutePath -cmatch '^/is/image/SIEPDC/[A-Za-z0-9_-]+$' -and $uri.Query -cin @('?$native$','?fmt=jpg&wid=600') -and
           $row.thumb -ceq $row.url.Replace('?$native$','?fmt=jpg&wid=600')
         # Exact selected Microsoft publisher screenshot IDs and matching preview URLs.
-        $storefrontXboxImage=$row.id -in @(-21333006,-31156006,-31156007,-31156008,-31156009,-39754009,-39754010,-44704006,-44704007,-44704008,-44704009,-44704010,-47496006,-47496007,-47496008,-47496009,-47496010,-51763007,-58216006,-58216007,-97631007,-97631008,-97631009,-97631010,-123797006,-123797007,-123797008,-123797009,-123882008,-123882009,-123882010,-123884009,-123884010,-123886006,-123886007,-123886008,-123886009,-133877009,-133877010,-144911010,-209661008,-209661009,-209661010,-220892009,-220892010,-223138006,-223138007,-223138008,-223138009,-223138010,-303557009,-303557010,-10871007,-10871008,-1510007,-1510008,-1510009,-1510010,-3323009,-4819009,-4819010,-20187007,-20187008,-20187009,-36850007,-36850008,-36850009,-36850010,-35961007,-35961008,-35961009,-35961010,-35960006,-91140006,-91140007,-91140008,-91140009,-26021006,-26021007,-20510007,-20510008,-20510009,-20510010,-40364009,-40364010,-28739007,-28739008,-39122007,-39122008,-39122009,-39122010,-23414007,-23414008,-23414009,-23414010,-48049008,-48049009,-48049010,-948009,-948010,-209660010,-21449009,-21449010,-136121010,-37972010,-49542010,-99008007,-99008008,-99008009,-99008010,-235872010) -and $uri.Host -eq 'store-images.s-microsoft.com' -and
+        $storefrontXboxImage=$row.id -in @(-28669007,-28669008,-28669009,-28669010,-21333006,-31156006,-31156007,-31156008,-31156009,-39754009,-39754010,-44704006,-44704007,-44704008,-44704009,-44704010,-47496006,-47496007,-47496008,-47496009,-47496010,-51763007,-58216006,-58216007,-97631007,-97631008,-97631009,-97631010,-123797006,-123797007,-123797008,-123797009,-123882008,-123882009,-123882010,-123884009,-123884010,-123886006,-123886007,-123886008,-123886009,-133877009,-133877010,-144911010,-209661008,-209661009,-209661010,-220892009,-220892010,-223138006,-223138007,-223138008,-223138009,-223138010,-303557009,-303557010,-10871007,-10871008,-1510007,-1510008,-1510009,-1510010,-3323009,-4819009,-4819010,-20187007,-20187008,-20187009,-36850007,-36850008,-36850009,-36850010,-35961007,-35961008,-35961009,-35961010,-35960006,-91140006,-91140007,-91140008,-91140009,-26021006,-26021007,-20510007,-20510008,-20510009,-20510010,-40364009,-40364010,-28739007,-28739008,-39122007,-39122008,-39122009,-39122010,-23414007,-23414008,-23414009,-23414010,-48049008,-48049009,-48049010,-948009,-948010,-209660010,-21449009,-21449010,-136121010,-37972010,-49542010,-99008007,-99008008,-99008009,-99008010,-235872010) -and $uri.Host -eq 'store-images.s-microsoft.com' -and
           $uri.AbsolutePath -cmatch '^/image/apps\.\d+\.\d+\.[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -and $uri.Query -cin @('','?w=600') -and
           $row.thumb -ceq ($row.url+'?w=600')
         if($uri.Scheme -ne 'https' -or !$uri.IsDefaultPort -or $uri.UserInfo -ne '' -or
@@ -780,21 +782,15 @@ $manifest | ConvertTo-Json -Depth 4 | Set-Content ui/batch1.json -Encoding utf8
 # Match the browser's alphabetical ordering, retain group order, and check uniqueness.
 node -e "const fs=require('fs'),p='ui/batch1.json';const rows=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));const groups=new Map();for(const r of rows){if(!groups.has(r.game))groups.set(r.game,[]);groups.get(r.game).push(r)}for(const [game,items] of groups){if(new Set(items.map(x=>x.name.toLowerCase())).size!==items.length)throw Error('Duplicate wallpaper title in '+game);items.sort((a,b)=>a.name.localeCompare(b.name,'en'))}fs.writeFileSync(p,JSON.stringify(Array.from(groups.values()).flat(),null,2))"
 if($LASTEXITCODE){throw 'Wallpaper sorting failed'}
-# Regression test: append the same screenshot with a new ID and an alternate CDN.
-# This fixture is not written to the released manifest.
-$testRows=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
-$duplicate=$testRows | Where-Object id -eq -109150001 | Select-Object -First 1
-$fixture=[pscustomobject]@{id=-109150099;game=$duplicate.game;name='Duplicate test image';
-  url=$duplicate.thumb.Replace('shared.akamai.steamstatic.com','shared.fastly.steamstatic.com');
-  thumb=$duplicate.thumb;width=$duplicate.width;height=$duplicate.height;sha256=$duplicate.sha256}
-$testRows+=@($fixture)
-$js=[IO.File]::ReadAllText("$pwd\ui\batch1.js").Replace('/*BATCH1_SHOTS*/[]',
-  (ConvertTo-Json -InputObject $testRows -Depth 4 -Compress))
-[IO.File]::WriteAllText("$pwd\test-batch1.js",$js)
+# Regression test: append the same screenshot with a new ID and alternate CDN.
+# Use explicit UTF-8 throughout, preserving accented collection names in the test.
+# Keep the duplicate fixture out of the release manifest.
+node -e "const fs=require('fs'),rows=JSON.parse(fs.readFileSync('ui/batch1.json','utf8'));const original=rows.find(r=>r.id===-109150001);if(!original)throw Error('Missing Cyberpunk fixture image');const fixture={...original,id:-109150099,name:'Duplicate test image',url:original.thumb.replace('shared.akamai.steamstatic.com','shared.fastly.steamstatic.com')};rows.push(fixture);const source=fs.readFileSync('ui/batch1.js','utf8');fs.writeFileSync('test-batch1.js',source.replace('/*BATCH1_SHOTS*/[]',()=>JSON.stringify(rows)),'utf8')"
+if($LASTEXITCODE){throw 'Batch gallery regression fixture generation failed'}
 node --check ui/atomic.js
 if($LASTEXITCODE){throw 'Base gallery script failed syntax test'}
 node --check test-batch1.js
 if($LASTEXITCODE){throw 'Batch 1 gallery script failed syntax test'}
-$roundtrip=Get-Content ui/batch1.json -Raw | ConvertFrom-Json
+$roundtrip=Get-Content ui/batch1.json -Raw -Encoding UTF8 | ConvertFrom-Json
 if($roundtrip.Count -ne $manifest.Count){throw "Manifest verification failed"}
 Write-Host "Batch 1 verified: $($manifest.Count) screenshots / $($games.Count) games"
