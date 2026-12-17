@@ -218,7 +218,7 @@ Forty unique new wallpapers (five per game), 30 native 3840 × 2160 and 10 enhan
 Forty new wallpapers (five per game), 34 native 3840 × 2160, one 5760 × 3240 original downsampled to the existing 4K export, and five 1920 × 1080 originals upscaled to 4K. Original JPEG and thumbnail decoding verified, with unique source URLs, IDs and SHA-256 checksums against the full preceding catalogue. Avoided menu images, brand overlays and graphic close-ups where possible. Mortal Kombat and Sniper Ghost Warrior share a single sidebar entry per franchise with individual game selectors in the gallery. Existing IDs, catalogue, downloads and favourites remain unchanged. No VR titles or DLCs added.
 
 
-## v1.1.154 — survival and role-playing collections (cumulative with v1.1.153)
+## v1.1.154 — survival and role-playing collections
 
 - [Avowed](https://store.steampowered.com/app/2457220/) — 5 native 3840 × 2160 official publisher screenshots.
 - [GreedFall II](https://store.steampowered.com/app/1997660/) — 5 native 3840 × 2160 official publisher screenshots.
@@ -229,4 +229,4 @@ Forty new wallpapers (five per game), 34 native 3840 × 2160, one 5760 × 3240 o
 - [The Outer Worlds: Spacer's Choice Edition](https://store.steampowered.com/app/1920490/) — 5 native 3840 × 2160 official publisher screenshots.
 - [Titan Quest II](https://store.steampowered.com/app/1154030/) — 5 native 3840 × 2160 official publisher screenshots.
 
-Forty new wallpapers (five per game), 38 native 3840 × 2160 and two 7680 × 4320 originals downsampled to the existing 4K export; no upscaling required in this batch. Original images and previews decoded; IDs, URLs and SHA-256 hashes are unique against the cumulative preceding catalogue. Grounded and The Outer Worlds titles share one franchise entry each with separate game selectors in the main gallery. v1.1.154 includes the complete preceding v1.1.153 combat batch as a cumulative release, per user preference. No VR titles or DLCs added. Existing wallpapers, IDs, favourites and download behaviour are unchanged.
+Forty new wallpapers (five per game), 38 native 3840 × 2160 and two 7680 × 4320 originals downsampled to the existing 4K export; no upscaling required in this batch. Original images and previews decoded; IDs, URLs and SHA-256 hashes are unique against the cumulative preceding catalogue. Grounded and The Outer Worlds titles share one franchise entry each with separate game selectors in the main gallery. The preceding v1.1.153 combat batch merged while v1.1.154 was being prepared. All of its entries remain included. Pending future batches may be combined when the prior pull request is still open, per user preference. No VR titles or DLCs added. Existing wallpapers, IDs, favourites and download behaviour are unchanged.
