@@ -128,7 +128,6 @@ async function download(item){downloadCalls++}
     "Conan Exiles":440900,
     "DayZ":221100,
     "Enshrouded":1203620,
-    "Palworld":1623730,
     "Smalland: Survive the Wilds":768200,
     "State of Decay 2: Juggernaut Edition":495420,
     "V Rising":1604030,
@@ -454,7 +453,6 @@ async function download(item){downloadCalls++}
     1203620:10,
     1371980:10,
     1604030:10,
-    1623730:10,
     1812450:10,
     1920490:9,
     1928980:10,
@@ -1440,11 +1438,6 @@ async function download(item){downloadCalls++}
     "-137198010":"1920 × 1080",
     "-137198007":"1920 × 1080",
     "-137198006":"3840 × 2160",
-    "-162373007":"3840 × 2160",
-    "-162373008":"3840 × 2160",
-    "-162373006":"3840 × 2160",
-    "-162373010":"1920 × 1080",
-    "-162373009":"3840 × 2160",
     "-76820008":"3840 × 2160",
     "-76820007":"3840 × 2160",
     "-76820010":"3840 × 2160",
@@ -1483,11 +1476,17 @@ async function download(item){downloadCalls++}
   }
   const library=document.getElementById('adSteamLibrary');
   verify(library,'Missing game library');
+  verify(!data.some(item=>/^Palworld(?:$|[:\s])/i.test(item.group||'')||Math.floor(-item.id/100)===1623730),'Removed Palworld entries remain in gallery');
+  verify(!Object.hasOwn(groups,'Palworld'),'Removed Palworld group remains');
+  verify(![...library.querySelectorAll('button[data-game]')].some(b=>/^Palworld(?:$|[:\s])/i.test(b.dataset.game||'')),'Removed Palworld tab remains');
   const sidebarButtons=()=>[...library.querySelectorAll('button[data-game]')];
   const button=name=>sidebarButtons().find(b=>b.dataset.game===name);
   const visible=b=>!!b&&b.getClientRects().length>0;
   const search=library.querySelector('input');
   function filter(value){search.value=value;search.dispatchEvent(new Event('input'))}
+  filter('Palworld');
+  verify(!sidebarButtons().some(b=>visible(b)&&/palworld/i.test(b.textContent)),'Removed Palworld remains searchable');
+  filter('');
   const seriesTabs=document.getElementById('adSeriesTabs');
   const seriesButton=key=>[...seriesTabs.querySelectorAll('button[data-series-game]')].find(b=>b.dataset.seriesGame===key);
   function matchFamily(key,match){
@@ -1749,7 +1748,6 @@ async function download(item){downloadCalls++}
     ["Conan Exiles","Conan Exiles"],
     ["DayZ","DayZ"],
     ["Enshrouded","Enshrouded"],
-    ["Palworld","Palworld"],
     ["Smalland: Survive the Wilds","Smalland: Survive the Wilds"],
     ["State of Decay 2: Juggernaut Edition","State of Decay 2: Juggernaut Edition"],
     ["V Rising","V Rising"],
@@ -1830,7 +1828,7 @@ async function download(item){downloadCalls++}
         const size=extraResolution[item.id];
         verify(item.resolution===size&&item.native4k===(size==='3840 × 2160'),'Incorrect expanded collection source resolution '+item.name);
       }else{
-      if([1812450,440900,221100,1623730,768200,495420,1604030].includes(appId)){
+      if([1812450,440900,221100,768200,495420,1604030].includes(appId)){
         verify(item.resolution==='3840 × 2160'&&item.native4k,'Incorrect v1.1.155 native 4K source resolution');
       }
       if(appId===1203620){
