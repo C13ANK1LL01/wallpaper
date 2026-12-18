@@ -188,5 +188,115 @@
     "height": 1440,
     "sha256": "87351947f86cb755df7375d41cdb21c8d13414801cbb3e6ab896133131727cad",
     "game": "Horizon Zero Dawn Remastered"
+  },
+  {
+    "id": -323065007,
+    "name": "Sand Outfit above Baghdad",
+    "url": "https://www.gamerguides.com/assets/media/17/315/acmirage_prince_of_persia_dlc-1ea4200a.jpg",
+    "thumb": "https://www.gamerguides.com/images/markup-img-half/17/315/acmirage_prince_of_persia_dlc-1ea4200a.jpg.jpeg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "80c5816b589997a6223f41e87631b397a6254f8510caff8df63647847dc9b473",
+    "game": "Assassin's Creed Mirage: Deluxe Pack"
+  },
+  {
+    "id": -323065008,
+    "name": "Mirage - Smoke and Shadows",
+    "url": "https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_004.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_004-480x270.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "8b909cf7d2dad91a3ee3355144f8350e545e79249e07781ac1f2b13a5541fc2d",
+    "game": "Assassin's Creed Mirage: Deluxe Pack"
+  },
+  {
+    "id": -323065009,
+    "name": "Mirage - Golden Light over Baghdad",
+    "url": "https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_005.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_005-480x270.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "e872182c31c45adc6633261341df66ea692c98ff645c491382b3937d728c7764",
+    "game": "Assassin's Creed Mirage: Deluxe Pack"
+  },
+  {
+    "id": -323065010,
+    "name": "Mirage Character Art - Sleight of Hand",
+    "url": "https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_008.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_008-480x270.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "a9bb6ec5199f185ee4d41430b70d8b8a06f67295398c565bb03c61228e4e4704",
+    "game": "Assassin's Creed Mirage: Deluxe Pack"
+  },
+  {
+    "id": -93789009,
+    "name": "Sunlit Spires of Atlantis",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0004.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0004.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "920c1cfc6a84d3c38ef7b617d3acdde67ee718008a8ed407ed68e21469d4bdbc",
+    "game": "Assassin's Creed Odyssey: Season Pass"
+  },
+  {
+    "id": -93789010,
+    "name": "Battle in the Isu Vault",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0005.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0005.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "479fdd20b6fa33681d1f0e762cef31172da57ed49e1402617f6d5a035b41cf18",
+    "game": "Assassin's Creed Odyssey: Season Pass"
+  },
+  {
+    "id": -20849109,
+    "name": "AC III - Broadside in the Shallows",
+    "url": "https://www.gematsu.com/wp-content/uploads/2012/09/zp-140361_Assassins-Creed-III_2012_09-24-12_002.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2012/09/zp-140361_Assassins-Creed-III_2012_09-24-12_002-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "687aca5e4ed12dd0ad2edb37e0a301859da2507da0902e355a1722a583a23065",
+    "game": "Assassin's Creed III: The Hidden Secrets Pack"
+  },
+  {
+    "id": -20849110,
+    "name": "AC III - Fire on the Ramparts",
+    "url": "https://www.gematsu.com/wp-content/uploads/2012/09/zp-140356_Assassins-Creed-III_2012_09-24-12_004.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2012/09/zp-140356_Assassins-Creed-III_2012_09-24-12_004-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "85c84f4592ac1c71228136ee6b5cfa4dd2f90f68ee5260d25c5516aae47afd02",
+    "game": "Assassin's Creed III: The Hidden Secrets Pack"
+  },
+  {
+    "id": -171513008,
+    "name": "Beach Defences",
+    "url": "https://www.crysis.com/_nuxt/img/2c8c96d-3840.jpg",
+    "thumb": "https://www.crysis.com/_nuxt/img/bf55ef5-960.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "6ecfb2ea373f0abffb058c2b5501f43e89d478a93e5c1da19322fba876b32176",
+    "game": "Crysis Remastered"
+  },
+  {
+    "id": -171513009,
+    "name": "Firefight on the Road",
+    "url": "https://www.crysis.com/_nuxt/img/5ad4060-3840.jpg",
+    "thumb": "https://www.crysis.com/_nuxt/img/965bbe1-960.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "29e2bc5d0a147620caf00141655c74c4278c09ea80a26ab068124acb1c79f932",
+    "game": "Crysis Remastered"
+  },
+  {
+    "id": -171513010,
+    "name": "Beneath the Jungle Canopy",
+    "url": "https://www.crysis.com/_nuxt/img/88dbeab-3840.jpg",
+    "thumb": "https://www.crysis.com/_nuxt/img/aecf1c6-960.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "6d43c57fd991c0f89a71934cb84f6757ac261b65b83b23a2e7a33ec23d73ae7d",
+    "game": "Crysis Remastered"
   }
 ]

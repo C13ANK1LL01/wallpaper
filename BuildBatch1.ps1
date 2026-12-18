@@ -310,14 +310,28 @@ $expandedXboxGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-xbox-g
 $expandedFiveGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-five-wallpaper-games.json') -Raw | ConvertFrom-Json
 $expandedFollowupGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-followup-games.json') -Raw | ConvertFrom-Json
 $curated=@($expandedFollowupGames)+@($expandedFiveGames)+@($expandedXboxGames)+@($expandedStorefrontGames)+@($expandedClassicGames)+@($expandedLegacyGames)+@($expandedAssassinsBatman)+@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+# Exact source and preview pairs for the v1.1.169 gallery additions.
+$gallerySources=@{
+  '-323065007'=@('https://www.gamerguides.com/assets/media/17/315/acmirage_prince_of_persia_dlc-1ea4200a.jpg','https://www.gamerguides.com/images/markup-img-half/17/315/acmirage_prince_of_persia_dlc-1ea4200a.jpg.jpeg')
+  '-323065008'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_004.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_004-480x270.jpg')
+  '-323065009'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_005.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_005-480x270.jpg')
+  '-323065010'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_008.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_008-480x270.jpg')
+  '-93789009'=@('https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0004.jpg','https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0004.jpg')
+  '-93789010'=@('https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0005.jpg','https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0005.jpg')
+  '-20849109'=@('https://www.gematsu.com/wp-content/uploads/2012/09/zp-140361_Assassins-Creed-III_2012_09-24-12_002.jpg','https://www.gematsu.com/wp-content/uploads/2012/09/zp-140361_Assassins-Creed-III_2012_09-24-12_002-480x270.jpg')
+  '-20849110'=@('https://www.gematsu.com/wp-content/uploads/2012/09/zp-140356_Assassins-Creed-III_2012_09-24-12_004.jpg','https://www.gematsu.com/wp-content/uploads/2012/09/zp-140356_Assassins-Creed-III_2012_09-24-12_004-480x270.jpg')
+  '-171513008'=@('https://www.crysis.com/_nuxt/img/2c8c96d-3840.jpg','https://www.crysis.com/_nuxt/img/bf55ef5-960.jpg')
+  '-171513009'=@('https://www.crysis.com/_nuxt/img/5ad4060-3840.jpg','https://www.crysis.com/_nuxt/img/965bbe1-960.jpg')
+  '-171513010'=@('https://www.crysis.com/_nuxt/img/88dbeab-3840.jpg','https://www.crysis.com/_nuxt/img/aecf1c6-960.jpg')
+}
 $curatedCounts=@{
   '2420110'=10
   '379430'=10
   '2561580'=10
   '2210740'=10
-  '937890'=8
-  '208491'=8
-  '3230650'=6
+  '937890'=10
+  '208491'=10
+  '3230650'=10
 
   '260210'=7
   '911400'=9
@@ -469,7 +483,7 @@ $curatedCounts=@{
   '1430190'=10
   '1465360'=8
   '1643320'=10
-  '1715130'=7
+  '1715130'=10
   '1971870'=10
   '2096600'=10
   '2096610'=10
@@ -558,6 +572,8 @@ foreach($id in $games.Keys){
          @($curated | Where-Object alternateSha256 -eq $row.alternateSha256).Count -ne 1)){
         throw "Invalid alternate JPEG checksum for $($row.name)"
       }
+      $pair=$gallerySources[[string]$row.id]
+      $galleryImage=$null -ne $pair -and $row.url -ceq $pair[0] -and $row.thumb -ceq $pair[1]
       foreach($address in @($row.url,$row.thumb)){
         $uri=[uri]$address
         # Only permit the known image paths for each DLC source.
@@ -603,7 +619,7 @@ foreach($id in $games.Keys){
           $uri.AbsolutePath -cmatch '^/image/apps\.\d+\.\d+\.[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -and $uri.Query -cin @('','?w=600') -and
           $row.thumb -ceq ($row.url+'?w=600')
         if($uri.Scheme -ne 'https' -or !$uri.IsDefaultPort -or $uri.UserInfo -ne '' -or
-           !($steamImage -or $publisherImage -or $pressImage -or $reviewImage -or $archiveImage -or $artistImage -or $guideImage -or $movieArt -or $movieStill -or $horizonImage -or $xboxImage -or $storefrontXboxImage -or $mordorImage -or $gogImage -or $storefrontPsImage)){throw "Untrusted screenshot URL for $($row.name)"}
+           !($galleryImage -or $steamImage -or $publisherImage -or $pressImage -or $reviewImage -or $archiveImage -or $artistImage -or $guideImage -or $movieArt -or $movieStill -or $horizonImage -or $xboxImage -or $storefrontXboxImage -or $mordorImage -or $gogImage -or $storefrontPsImage)){throw "Untrusted screenshot URL for $($row.name)"}
       }
       $dest=Join-Path $env:RUNNER_TEMP "curated-$($row.id).jpg"
       $previewPath=Join-Path $env:RUNNER_TEMP "curated-$($row.id)-thumb.jpg"
