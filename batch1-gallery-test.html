@@ -1823,9 +1823,9 @@ async function download(item){downloadCalls++}
     matchFamily(key,item=>titles.includes(item.group));
     openFamily(key,titles);
   }
-  verify(data.filter(groups['Saints Row']).length===61,'Saints Row folder must contain 61 wallpapers');
-  verify(data.filter(groups['The Forest — All games']).length===19,'Forest collection count changed');
-  verify(data.filter(groups.Forza).length===27,'Forza collection count changed');
+  verify(data.filter(groups['Saints Row']).length===65,'Saints Row folder must contain 65 wallpapers');
+  verify(data.filter(groups['The Forest — All games']).length===20,'Forest collection count changed');
+  verify(data.filter(groups.Forza).length===30,'Forza collection count changed');
   verify(data.filter(groups['Outlast — All games']).length===21,'Outlast collection count changed');
   verify(data.filter(groups['Sleeping Dogs — All games']).length===11,'Sleeping Dogs edition count changed');
   matchFamily('Batman',item=>/^(?:LEGO )?Batman[: ]?/.test(item.group));
