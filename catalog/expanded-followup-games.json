@@ -257,6 +257,7 @@
     "width": 2560,
     "height": 1440,
     "sha256": "687aca5e4ed12dd0ad2edb37e0a301859da2507da0902e355a1722a583a23065",
+    "alternateSha256": "0672714999faa042267423e458140f7fac00b2e7a5a95a6ff3ff2e6f90686bb2",
     "game": "Assassin's Creed III: The Hidden Secrets Pack"
   },
   {
@@ -267,6 +268,7 @@
     "width": 2560,
     "height": 1440,
     "sha256": "85c84f4592ac1c71228136ee6b5cfa4dd2f90f68ee5260d25c5516aae47afd02",
+    "alternateSha256": "6d7763d0348098444b8e78a25841ac59cb630644a701f379f8ce4deda863b729",
     "game": "Assassin's Creed III: The Hidden Secrets Pack"
   },
   {
@@ -298,5 +300,161 @@
     "height": 2160,
     "sha256": "6d43c57fd991c0f89a71934cb84f6757ac261b65b83b23a2e7a33ec23d73ae7d",
     "game": "Crysis Remastered"
+  },
+  {
+    "id": -91140010,
+    "name": "Through the Broadside",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_iii_remastered-40156-4211_0003.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_iii_remastered-40156-4211_0003.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "984a00e8ed491ccfbf7845a1c281827a28cfeeb2daaf9a696c9bb31c462cb669",
+    "game": "Assassin's Creed III Remastered"
+  },
+  {
+    "id": -123886010,
+    "name": "Helicopters over the Bay",
+    "url": "https://www.gematsu.com/wp-content/uploads/2013/08/zp-45652_Battlefield-4_2013_08-20-13_001.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2013/08/zp-45652_Battlefield-4_2013_08-20-13_001-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "e0e56834f2a7b145606f8a364c7190b72cb4341a57ff4649ab24981a8a3dff15",
+    "game": "Battlefield 4",
+    "alternateSha256": "5b5ca5ded4fcf06f93195576283a2879e0bdc025d849008aa1a18a4a27275211"
+  },
+  {
+    "id": -123797010,
+    "name": "Clash of Titans",
+    "url": "https://www.gematsu.com/wp-content/uploads/2016/10/zp-83693_Titanfall-2_2016_10-24-16_005.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2016/10/zp-83693_Titanfall-2_2016_10-24-16_005-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "e1b1c232d6c4a72d310c37d3f973d8042e3b6b6386581c475e53e17a76084c6c",
+    "game": "Titanfall 2"
+  },
+  {
+    "id": -31156010,
+    "name": "A Meeting on Deck",
+    "url": "https://www.gematsu.com/wp-content/uploads/2014/09/zp-3580_Assassins-Creed-Rogue_2014_09-02-14_002.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2014/09/zp-3580_Assassins-Creed-Rogue_2014_09-02-14_002-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "f1fa13cbeab188e718de7e8d83b34e6b3155d4d7251270a9bb1668a9c505db50",
+    "game": "Assassin's Creed Rogue"
+  },
+  {
+    "id": -29811010,
+    "name": "Himalayan Outpost",
+    "url": "https://www.gematsu.com/wp-content/uploads/2015/02/zp-73668_Far-Cry-4_2015_02-26-15_003.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2015/02/zp-73668_Far-Cry-4_2015_02-26-15_003-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "47074ed7234b5740253b1a4a680cbc5b7d7cba4990379706624c8e49b69f19cc",
+    "game": "Far Cry 4",
+    "alternateSha256": "60fbf9d3669a1e9ad2fd1980b7b7bc08abd245225324f47911f6bd3c195e7e79"
+  },
+  {
+    "id": -171674010,
+    "name": "Rover in the Snow",
+    "url": "https://www.gematsu.com/wp-content/uploads/2024/08/Starfield_2024_08-20-24_001.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2024/08/Starfield_2024_08-20-24_001-480x270.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "6d89140016ca79a74873b7d9ebdbfaadfd032c4c588435e8b3e06997c94055a3",
+    "game": "Starfield",
+    "alternateSha256": "1984d10af3b6e1798b6fb5442e67ce89a138bd6119a6ecf03331721a4d2419fa"
+  },
+  {
+    "id": -3323010,
+    "name": "Leap through the Arch",
+    "url": "https://www.gematsu.com/wp-content/uploads/2010/07/zp-1546_Assassins-Creed-Brotherhood_2010_07-23-10_05.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2010/07/zp-1546_Assassins-Creed-Brotherhood_2010_07-23-10_05-480x270.jpg",
+    "width": 1280,
+    "height": 720,
+    "sha256": "0da81545568606a7527694bfec9501a197b8f0f30db6c7dec7c531f513899e46",
+    "game": "Assassin's Creed II"
+  },
+  {
+    "id": -20187010,
+    "name": "Rooftops after Sundown",
+    "url": "https://www.gematsu.com/wp-content/uploads/2011/10/zp-138016_Assassins-Creed-Revelations_2011_10-11-11_002.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2011/10/zp-138016_Assassins-Creed-Revelations_2011_10-11-11_002-480x270.jpg",
+    "width": 1280,
+    "height": 720,
+    "sha256": "6cd004f5e045b1bc68ea76bbe3b4ae88c54f4290a82af311db4ef5e59bc577b6",
+    "game": "Assassin's Creed Revelations",
+    "alternateSha256": "733d7ad4c1a0d68ea6ee4733807b7b660cbeb043b896a458c3e24e5c3a77117f"
+  },
+  {
+    "id": -35619010,
+    "name": "The Forest Path",
+    "url": "https://images.gamersyde.com/image_la_terre_du_milieu_l_ombre_de_la_guerre-35872-3806_0003.jpg",
+    "thumb": "https://images.gamersyde.com/image_la_terre_du_milieu_l_ombre_de_la_guerre-35872-3806_0003.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "9a909c484fcb336be7cc6e18964fe698cf485086695df237e8c5f15852e17d96",
+    "game": "Middle-earth: Shadow of War"
+  },
+  {
+    "id": -103084010,
+    "name": "Rain on the Tram Lines",
+    "url": "https://www.gematsu.com/wp-content/uploads/2020/09/zp-276865_Mafia-Definitive-Edition_2020_09-03-20_001.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2020/09/zp-276865_Mafia-Definitive-Edition_2020_09-03-20_001-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "a9658ae64c3147602c249fa85e4725e50267b3aa480cd7ef90a9b0f49a627ff2",
+    "game": "Mafia: Definitive Edition",
+    "alternateSha256": "6e5529b0a6dcb58a40921897fa2a404117bbac2bdf067928548ea45d611c826e"
+  },
+  {
+    "id": -132647010,
+    "name": "Violet Machinery",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/ss_6f0f7bfcdbc556142b42c9b1411dd28a64d45623.1920x1080.jpg?t=1708624856",
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/ss_6f0f7bfcdbc556142b42c9b1411dd28a64d45623.600x338.jpg?t=1708624856",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "ecd3ff9d6380cf27a869520c8bf4fd57da6fded561f450efd274d6096cb4227c",
+    "game": "Sons of the Forest"
+  },
+  {
+    "id": -91644010,
+    "name": "Harbour below the Cliffs",
+    "url": "https://cdn2.unrealengine.com/Diesel/product/oregano/home/Anno1800_Gamescom2018_Screenshot_AI_Island_1440x2560-2560x1440-d6d7b78bdb415f3938b41393b2d277db732a0ddc.jpg",
+    "thumb": "https://cdn2.unrealengine.com/Diesel/product/oregano/home/Anno1800_Gamescom2018_Screenshot_AI_Island_1440x2560-2560x1440-d6d7b78bdb415f3938b41393b2d277db732a0ddc.jpg?resize=1&w=640&h=360",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "f3a1d2e70c78e19a27a8aeb18749f09d5631d627825aa7481b2f506407b22465",
+    "game": "Anno 1800"
+  },
+  {
+    "id": -97358010,
+    "name": "Through the Scope",
+    "url": "https://image.api.playstation.com/vulcan/img/cfn/11307OKHOkFCuhuWdCftMl41AvdJmhdvlRuvs_pJVB1S_q4kJQ98EJMqFb_y8NwyKUuWdMNp7tpqFZdrOG1qwr5rs40D5Mnw.jpg",
+    "thumb": "https://image.api.playstation.com/vulcan/img/cfn/11307OKHOkFCuhuWdCftMl41AvdJmhdvlRuvs_pJVB1S_q4kJQ98EJMqFb_y8NwyKUuWdMNp7tpqFZdrOG1qwr5rs40D5Mnw.jpg?w=640&h=360",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "05677ec710382065f7d3c1c34b615747979db11f3807248256f3621a3db38d22",
+    "game": "Sniper Ghost Warrior Contracts"
+  },
+  {
+    "id": -199766010,
+    "name": "Dawn on the Coast",
+    "url": "https://www.gematsu.com/wp-content/uploads/2024/02/GreedFall-II-The-Dying-World_2024_02-29-24_002.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2024/02/GreedFall-II-The-Dying-World_2024_02-29-24_002-480x270.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "7ef58347cd1bd3419b256a3ad159bb6e553b7541f321dbd9a60024355be354a3",
+    "game": "GreedFall II",
+    "alternateSha256": "36c059c3fb6ecd7b0995714e49c5a58bb2f2685b5feffaaf87ea6925677ae60c"
+  },
+  {
+    "id": -192049010,
+    "name": "Spacer's Choice - Official Key Art",
+    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202208/3117/DlXVNQlhFyuWbQnA9zBHrc8r.jpg",
+    "thumb": "https://image.api.playstation.com/vulcan/ap/rnd/202208/3117/DlXVNQlhFyuWbQnA9zBHrc8r.jpg?w=640&h=360",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "bee9fbe72adddd11b10015bfd1d5e8db91ef77e2c04235e7c1ccce17a327f4b9",
+    "game": "The Outer Worlds: Spacer's Choice Edition"
   }
 ]

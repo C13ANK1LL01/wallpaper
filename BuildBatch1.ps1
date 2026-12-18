@@ -312,6 +312,21 @@ $expandedFollowupGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-fo
 $curated=@($expandedFollowupGames)+@($expandedFiveGames)+@($expandedXboxGames)+@($expandedStorefrontGames)+@($expandedClassicGames)+@($expandedLegacyGames)+@($expandedAssassinsBatman)+@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
 # Exact source and preview pairs for the v1.1.169 gallery additions.
 $gallerySources=@{
+  '-91140010'=@('https://images.gamersyde.com/image_assassin_s_creed_iii_remastered-40156-4211_0003.jpg','https://images.gamersyde.com/image_assassin_s_creed_iii_remastered-40156-4211_0003.jpg')
+  '-123886010'=@('https://www.gematsu.com/wp-content/uploads/2013/08/zp-45652_Battlefield-4_2013_08-20-13_001.jpg','https://www.gematsu.com/wp-content/uploads/2013/08/zp-45652_Battlefield-4_2013_08-20-13_001-480x270.jpg')
+  '-123797010'=@('https://www.gematsu.com/wp-content/uploads/2016/10/zp-83693_Titanfall-2_2016_10-24-16_005.jpg','https://www.gematsu.com/wp-content/uploads/2016/10/zp-83693_Titanfall-2_2016_10-24-16_005-480x270.jpg')
+  '-31156010'=@('https://www.gematsu.com/wp-content/uploads/2014/09/zp-3580_Assassins-Creed-Rogue_2014_09-02-14_002.jpg','https://www.gematsu.com/wp-content/uploads/2014/09/zp-3580_Assassins-Creed-Rogue_2014_09-02-14_002-480x270.jpg')
+  '-29811010'=@('https://www.gematsu.com/wp-content/uploads/2015/02/zp-73668_Far-Cry-4_2015_02-26-15_003.jpg','https://www.gematsu.com/wp-content/uploads/2015/02/zp-73668_Far-Cry-4_2015_02-26-15_003-480x270.jpg')
+  '-171674010'=@('https://www.gematsu.com/wp-content/uploads/2024/08/Starfield_2024_08-20-24_001.jpg','https://www.gematsu.com/wp-content/uploads/2024/08/Starfield_2024_08-20-24_001-480x270.jpg')
+  '-3323010'=@('https://www.gematsu.com/wp-content/uploads/2010/07/zp-1546_Assassins-Creed-Brotherhood_2010_07-23-10_05.jpg','https://www.gematsu.com/wp-content/uploads/2010/07/zp-1546_Assassins-Creed-Brotherhood_2010_07-23-10_05-480x270.jpg')
+  '-20187010'=@('https://www.gematsu.com/wp-content/uploads/2011/10/zp-138016_Assassins-Creed-Revelations_2011_10-11-11_002.jpg','https://www.gematsu.com/wp-content/uploads/2011/10/zp-138016_Assassins-Creed-Revelations_2011_10-11-11_002-480x270.jpg')
+  '-35619010'=@('https://images.gamersyde.com/image_la_terre_du_milieu_l_ombre_de_la_guerre-35872-3806_0003.jpg','https://images.gamersyde.com/image_la_terre_du_milieu_l_ombre_de_la_guerre-35872-3806_0003.jpg')
+  '-103084010'=@('https://www.gematsu.com/wp-content/uploads/2020/09/zp-276865_Mafia-Definitive-Edition_2020_09-03-20_001.jpg','https://www.gematsu.com/wp-content/uploads/2020/09/zp-276865_Mafia-Definitive-Edition_2020_09-03-20_001-480x270.jpg')
+  '-132647010'=@('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/ss_6f0f7bfcdbc556142b42c9b1411dd28a64d45623.1920x1080.jpg?t=1708624856','https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/ss_6f0f7bfcdbc556142b42c9b1411dd28a64d45623.600x338.jpg?t=1708624856')
+  '-91644010'=@('https://cdn2.unrealengine.com/Diesel/product/oregano/home/Anno1800_Gamescom2018_Screenshot_AI_Island_1440x2560-2560x1440-d6d7b78bdb415f3938b41393b2d277db732a0ddc.jpg','https://cdn2.unrealengine.com/Diesel/product/oregano/home/Anno1800_Gamescom2018_Screenshot_AI_Island_1440x2560-2560x1440-d6d7b78bdb415f3938b41393b2d277db732a0ddc.jpg?resize=1&w=640&h=360')
+  '-97358010'=@('https://image.api.playstation.com/vulcan/img/cfn/11307OKHOkFCuhuWdCftMl41AvdJmhdvlRuvs_pJVB1S_q4kJQ98EJMqFb_y8NwyKUuWdMNp7tpqFZdrOG1qwr5rs40D5Mnw.jpg','https://image.api.playstation.com/vulcan/img/cfn/11307OKHOkFCuhuWdCftMl41AvdJmhdvlRuvs_pJVB1S_q4kJQ98EJMqFb_y8NwyKUuWdMNp7tpqFZdrOG1qwr5rs40D5Mnw.jpg?w=640&h=360')
+  '-199766010'=@('https://www.gematsu.com/wp-content/uploads/2024/02/GreedFall-II-The-Dying-World_2024_02-29-24_002.jpg','https://www.gematsu.com/wp-content/uploads/2024/02/GreedFall-II-The-Dying-World_2024_02-29-24_002-480x270.jpg')
+  '-192049010'=@('https://image.api.playstation.com/vulcan/ap/rnd/202208/3117/DlXVNQlhFyuWbQnA9zBHrc8r.jpg','https://image.api.playstation.com/vulcan/ap/rnd/202208/3117/DlXVNQlhFyuWbQnA9zBHrc8r.jpg?w=640&h=360')
   '-323065007'=@('https://www.gamerguides.com/assets/media/17/315/acmirage_prince_of_persia_dlc-1ea4200a.jpg','https://www.gamerguides.com/images/markup-img-half/17/315/acmirage_prince_of_persia_dlc-1ea4200a.jpg.jpeg')
   '-323065008'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_004.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_004-480x270.jpg')
   '-323065009'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_005.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_005-480x270.jpg')
@@ -334,14 +349,14 @@ $curatedCounts=@{
   '3230650'=10
 
   '260210'=7
-  '911400'=9
+  '911400'=10
   '359600'=6
-  '1238860'=9
-  '1237970'=9
+  '1238860'=10
+  '1237970'=10
   '582160'=7
   '474960'=10
   '447040'=10
-  '311560'=9
+  '311560'=10
   '213330'=6
   '617290'=10
   '990080'=10
@@ -358,7 +373,7 @@ $curatedCounts=@{
   '243470'=8
   '286690'=10
   '287390'=8
-  '298110'=9
+  '298110'=10
   '360430'=10
   '460930'=5
   '534380'=10
@@ -380,7 +395,7 @@ $curatedCounts=@{
   '1238840'=10
   '1517290'=10
   '1659420'=10
-  '1716740'=9
+  '1716740'=10
   '1771300'=10
   '2215430'=10
   '2322010'=10
@@ -389,11 +404,11 @@ $curatedCounts=@{
   '2677660'=10
   '3017860'=10
   '15100'=10
-  '33230'=9
+  '33230'=10
   '35140'=8
   '48190'=10
   '200260'=10
-  '201870'=9
+  '201870'=10
   '208650'=10
   '242050'=7
   '277590'=6
@@ -415,14 +430,14 @@ $curatedCounts=@{
   '206420'=10
   '225540'=10
   '301910'=10
-  '356190'=9
+  '356190'=10
   '371660'=10
   '412020'=10
   '517630'=7
   '552520'=10
   '742420'=10
   '978300'=6
-  '1030840'=9
+  '1030840'=10
   '1091500'=10
   '1182900'=10
   '1259420'=10
@@ -446,7 +461,7 @@ $curatedCounts=@{
   '1086940'=10
   '1245620'=10
   '1293830'=10
-  '1326470'=9
+  '1326470'=10
   '1544020'=10
   '1551360'=10
   '2440510'=7
@@ -475,8 +490,8 @@ $curatedCounts=@{
   '2680010'=10
   '544750'=10
   '835960'=10
-  '916440'=9
-  '973580'=9
+  '916440'=10
+  '973580'=10
   '976310'=10
   '1164940'=10
   '1338770'=10
@@ -500,9 +515,9 @@ $curatedCounts=@{
   '1371980'=10
   '1604030'=10
   '1812450'=10
-  '1920490'=9
+  '1920490'=10
   '1928980'=10
-  '1997660'=9
+  '1997660'=10
   '2457220'=10
   '2661300'=10
 }
@@ -562,12 +577,12 @@ foreach($id in $games.Keys){
       # Selected publisher frames have slightly different original aspect ratios; retain and verify exact dimensions.
       $expandedFrame=($row.id -eq -209661006 -and $row.width -eq 3140 -and $row.height -eq 1788) -or ($row.id -eq -234452008 -and $row.width -eq 2434 -and $row.height -eq 1369) -or ($row.id -eq -162772009 -and $row.width -eq 6724 -and $row.height -eq 3784) -or ($row.id -eq -21449006 -and $row.width -eq 3961 -and $row.height -eq 2259) -or ($row.id -eq -40364007 -and $row.width -eq 3200 -and $row.height -eq 1801) -or ($row.id -eq -23414006 -and $row.width -eq 4096 -and $row.height -eq 2160) -or ($row.id -eq -23832008 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832009 -and $row.width -eq 2449 -and $row.height -eq 1531) -or ($row.id -eq -23832007 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -23832010 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832006 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -41470007 -and $row.width -eq 4096 -and $row.height -eq 2076) -or ($row.id -eq -154402007 -and $row.width -eq 2382 -and $row.height -eq 1288) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -948006 -and $row.width -eq 4204 -and $row.height -eq 2365) -or ($row.id -eq -948008 -and $row.width -eq 4274 -and $row.height -eq 2404) -or ($row.id -eq -30191008 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -30191007 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -30191010 -and $row.width -eq 7680 -and $row.height -eq 4800) -or ($row.id -eq -20316010 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316008 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316006 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316009 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -4819006 -and $row.width -eq 1280 -and $row.height -eq 721) -or ($row.id -eq -4819008 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -4819007 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -35438006 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -20187006 -and $row.width -eq 1289 -and $row.height -eq 930) -or ($row.id -eq -36850006 -and $row.width -eq 1904 -and $row.height -eq 1042) -or ($row.id -eq -28965006 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -20865009 -and $row.width -eq 1703 -and $row.height -eq 826) -or ($row.id -eq -20865010 -and $row.width -eq 1660 -and $row.height -eq 820) -or ($row.id -eq -20187003 -and $row.width -eq 1920 -and $row.height -eq 1079) -or ($row.id -eq -28965001 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -28965003 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -28965004 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -28965005 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -28965002 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438004 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438002 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438003 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438001 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438005 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -37972006 -and $row.width -eq 1920 -and $row.height -eq 1051) -or ($row.id -eq -78233006 -and $row.width -eq 1920 -and $row.height -eq 1090) -or ($row.id -eq -177130009 -and $row.width -eq 2901 -and $row.height -eq 1632) -or ($row.id -eq -177130010 -and $row.width -eq 2900 -and $row.height -eq 1631) -or ($row.id -eq -24347002 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347004 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347003 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347008 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -2100004 -and $row.width -eq 1100 -and $row.height -eq 619) -or ($row.id -eq -2100005 -and $row.width -eq 1225 -and $row.height -eq 689) -or ($row.id -eq -20642008 -and $row.width -eq 1920 -and $row.height -eq 1079) -or ($row.id -eq -21449008 -and $row.width -eq 1912 -and $row.height -eq 1080) -or ($row.id -eq -185057010 -and $row.width -eq 2560 -and $row.height -eq 1366) -or ($row.id -eq -21333005 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333001 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333003 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333002 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333004 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -31156002 -and $row.width -eq 1576 -and $row.height -eq 886) -or ($row.id -eq -209661009 -and $row.width -eq 3820 -and $row.height -eq 2160) -or ($row.id -eq -209661010 -and $row.width -eq 3820 -and $row.height -eq 2160) -or ($row.id -eq -26021005 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021001 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021004 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021003 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021002 -and $row.width -eq 1631 -and $row.height -eq 955)
       # Pin the exact dimensions of legacy HD originals; upscale only at export.
-      $expandedLowRes=($row.id -eq -819008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -35619006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20642006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -1510006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819006 -and $row.width -eq 1280 -and $row.height -eq 721) -or ($row.id -eq -4819008 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -4819007 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -27759006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187006 -and $row.width -eq 1289 -and $row.height -eq 930) -or ($row.id -eq -36850006 -and $row.width -eq 1904 -and $row.height -eq 1042) -or ($row.id -eq -3514006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026009 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026010 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20865009 -and $row.width -eq 1703 -and $row.height -eq 826) -or ($row.id -eq -20865010 -and $row.width -eq 1660 -and $row.height -eq 820) -or ($row.id -eq -1510003 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510002 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510001 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -1510005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -24347002 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347004 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347003 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347008 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -2100004 -and $row.width -eq 1100 -and $row.height -eq 619) -or ($row.id -eq -2100005 -and $row.width -eq 1225 -and $row.height -eq 689) -or ($row.id -eq -2100003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -2100001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -2100002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -21449008 -and $row.width -eq 1912 -and $row.height -eq 1080) -or ($row.id -eq -48983009 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -48983010 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -21333005 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333001 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333003 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333002 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333004 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -31156002 -and $row.width -eq 1576 -and $row.height -eq 886) -or ($row.id -eq -26021005 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021001 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021004 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021003 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021002 -and $row.width -eq 1631 -and $row.height -eq 955)
+      $expandedLowRes=($row.id -in @(-3323010,-20187010) -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -35619006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20642006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -1510006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819006 -and $row.width -eq 1280 -and $row.height -eq 721) -or ($row.id -eq -4819008 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -4819007 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -27759006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187006 -and $row.width -eq 1289 -and $row.height -eq 930) -or ($row.id -eq -36850006 -and $row.width -eq 1904 -and $row.height -eq 1042) -or ($row.id -eq -3514006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026009 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026010 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20865009 -and $row.width -eq 1703 -and $row.height -eq 826) -or ($row.id -eq -20865010 -and $row.width -eq 1660 -and $row.height -eq 820) -or ($row.id -eq -1510003 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510002 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510001 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -1510005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -24347002 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347004 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347003 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347008 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -2100004 -and $row.width -eq 1100 -and $row.height -eq 619) -or ($row.id -eq -2100005 -and $row.width -eq 1225 -and $row.height -eq 689) -or ($row.id -eq -2100003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -2100001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -2100002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -21449008 -and $row.width -eq 1912 -and $row.height -eq 1080) -or ($row.id -eq -48983009 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -48983010 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -21333005 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333001 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333003 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333002 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333004 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -31156002 -and $row.width -eq 1576 -and $row.height -eq 886) -or ($row.id -eq -26021005 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021001 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021004 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021003 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021002 -and $row.width -eq 1631 -and $row.height -eq 955)
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
          $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$expandedLowRes -and !$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
          (!$expandedFrame -and !$shortFrame -and !$horrorFrame -and !$madMaxFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
       # The Gematsu archive has two observed JPEG encodings of the same publisher frame.
-      if($row.alternateSha256 -and ($id -ne '9000015' -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+      if($row.alternateSha256 -and (($id -ne '9000015' -and $row.id -notin @(-123886010,-29811010,-171674010,-20187010,-103084010,-199766010,-20849109,-20849110)) -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
          $row.alternateSha256 -eq $row.sha256 -or @($curated | Where-Object sha256 -eq $row.alternateSha256).Count -ne 0 -or
          @($curated | Where-Object alternateSha256 -eq $row.alternateSha256).Count -ne 1)){
         throw "Invalid alternate JPEG checksum for $($row.name)"
