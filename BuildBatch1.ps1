@@ -312,6 +312,27 @@ $expandedFollowupGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-fo
 $curated=@($expandedFollowupGames)+@($expandedFiveGames)+@($expandedXboxGames)+@($expandedStorefrontGames)+@($expandedClassicGames)+@($expandedLegacyGames)+@($expandedAssassinsBatman)+@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
 # Exact source and preview pairs for the v1.1.169 gallery additions.
 $gallerySources=@{
+  '-26021008'=@('https://www.gematsu.com/wp-content/uploads/2014/01/zp-171716_Assassins-Creed-Liberation-HD_2014_01-15-14_002.jpg','https://www.gematsu.com/wp-content/uploads/2014/01/zp-171716_Assassins-Creed-Liberation-HD_2014_01-15-14_002-480x270.jpg')
+  '-26021009'=@('https://www.gematsu.com/wp-content/uploads/2014/01/zp-171712_Assassins-Creed-Liberation-HD_2014_01-15-14_004.jpg','https://www.gematsu.com/wp-content/uploads/2014/01/zp-171712_Assassins-Creed-Liberation-HD_2014_01-15-14_004-480x270.jpg')
+  '-26021010'=@('https://www.gematsu.com/wp-content/uploads/2014/01/zp-171714_Assassins-Creed-Liberation-HD_2014_01-15-14_005.jpg','https://www.gematsu.com/wp-content/uploads/2014/01/zp-171714_Assassins-Creed-Liberation-HD_2014_01-15-14_005-480x270.jpg')
+  '-24205008'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0001.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0001.jpg')
+  '-24205009'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0003.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0003.jpg')
+  '-24205010'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0009.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0009.jpg')
+  '-51763008'=@('https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_05-1920x1080-c152fd1213d98fa891fafafe3b6ef1eeb3b405a8.jpg','https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_05-1920x1080-c152fd1213d98fa891fafafe3b6ef1eeb3b405a8.jpg?resize=1&w=640&h=360')
+  '-51763009'=@('https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_08-1920x1080-2ef6d7dd09d28377f6af72e007d2dcaf270de8b7.jpg','https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_08-1920x1080-2ef6d7dd09d28377f6af72e007d2dcaf270de8b7.jpg?resize=1&w=640&h=360')
+  '-51763010'=@('https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_09-1920x1080-c75075bc0022a03f44a0944d8a1ab92320864435.jpg','https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_09-1920x1080-c75075bc0022a03f44a0944d8a1ab92320864435.jpg?resize=1&w=640&h=360')
+  '-244051008'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_006.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_006-480x270.jpg')
+  '-244051009'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_007.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_007-480x270.jpg')
+  '-244051010'=@('https://www.gematsu.com/wp-content/uploads/2023/01/Forza-Motorsport-2023_2023_01-25-23_005.jpg','https://www.gematsu.com/wp-content/uploads/2023/01/Forza-Motorsport-2023_2023_01-25-23_005-480x270.jpg')
+  '-36559008'=@('https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0001.jpg','https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0001.jpg')
+  '-36559009'=@('https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0004.jpg','https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0004.jpg')
+  '-36559010'=@('https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0006.jpg','https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0006.jpg')
+  '-124044008'=@('https://www.gematsu.com/wp-content/uploads/2020/07/zp-274002_Halo-Infinite_2020_07-23-20_004.jpg','https://www.gematsu.com/wp-content/uploads/2020/07/zp-274002_Halo-Infinite_2020_07-23-20_004-480x270.jpg')
+  '-124044009'=@('https://www.gematsu.com/wp-content/uploads/2020/07/zp-273998_Halo-Infinite_2020_07-23-20_005.jpg','https://www.gematsu.com/wp-content/uploads/2020/07/zp-273998_Halo-Infinite_2020_07-23-20_005-480x270.jpg')
+  '-124044010'=@('https://www.gematsu.com/wp-content/uploads/2021/06/Halo-Infinite_2021_06-13-21_004.jpg','https://www.gematsu.com/wp-content/uploads/2021/06/Halo-Infinite_2021_06-13-21_004-480x270.jpg')
+  '-58216008'=@('https://www.gematsu.com/wp-content/uploads/2017/06/zp-47112_Assassins-Creed-Origins_2017_06-11-17_003.jpg','https://www.gematsu.com/wp-content/uploads/2017/06/zp-47112_Assassins-Creed-Origins_2017_06-11-17_003-480x270.jpg')
+  '-58216009'=@('https://www.gematsu.com/wp-content/uploads/2017/10/zp-120297_Assassins-Creed-Origins_2017_10-10-17_004.jpg','https://www.gematsu.com/wp-content/uploads/2017/10/zp-120297_Assassins-Creed-Origins_2017_10-10-17_004-480x270.jpg')
+  '-58216010'=@('https://www.gematsu.com/wp-content/uploads/2017/06/zp-47096_Assassins-Creed-Origins_2017_06-11-17_005.jpg','https://www.gematsu.com/wp-content/uploads/2017/06/zp-47096_Assassins-Creed-Origins_2017_06-11-17_005-480x270.jpg')
   '-22024009'=@('https://www.gematsu.com/wp-content/uploads/2012/10/zp-229478_Far-Cry-3_2012_10-23-12_001.jpg','https://www.gematsu.com/wp-content/uploads/2012/10/zp-229478_Far-Cry-3_2012_10-23-12_001-480x270.jpg')
   '-22024010'=@('https://cdn2.unrealengine.com/Diesel/productv2/far-cry-3/home/FC3_DSV_SCREENSHOT_4-1920x1080-2cdc696be6805db1b56a9a657c10185a50384de3.jpg','https://cdn2.unrealengine.com/Diesel/productv2/far-cry-3/home/FC3_DSV_SCREENSHOT_4-1920x1080-2cdc696be6805db1b56a9a657c10185a50384de3.jpg?resize=1&w=640&h=360')
   '-24347009'=@('https://www.gematsu.com/wp-content/uploads/2014/04/zp-124048_Watch-Dogs_2014_04-23-14_006.jpg','https://www.gematsu.com/wp-content/uploads/2014/04/zp-124048_Watch-Dogs_2014_04-23-14_006-480x270.jpg')
@@ -362,12 +383,12 @@ $curatedCounts=@{
   '208491'=10
   '3230650'=10
 
-  '260210'=7
+  '260210'=10
   '911400'=10
   '359600'=6
   '1238860'=10
   '1237970'=10
-  '582160'=7
+  '582160'=10
   '474960'=10
   '447040'=10
   '311560'=10
@@ -424,7 +445,7 @@ $curatedCounts=@{
   '200260'=10
   '201870'=10
   '208650'=10
-  '242050'=7
+  '242050'=10
   '277590'=6
   '289650'=6
   '313690'=10
@@ -447,7 +468,7 @@ $curatedCounts=@{
   '356190'=10
   '371660'=10
   '412020'=10
-  '517630'=7
+  '517630'=10
   '552520'=10
   '742420'=10
   '978300'=6
@@ -478,15 +499,15 @@ $curatedCounts=@{
   '1326470'=10
   '1544020'=10
   '1551360'=10
-  '2440510'=7
+  '2440510'=10
   '2698940'=10
   '2840770'=10
-  '365590'=7
+  '365590'=10
   '397540'=10
   '1029690'=10
   '1139900'=10
   '1172380'=10
-  '1240440'=7
+  '1240440'=10
   '1282100'=10
   '1285190'=10
   '1325200'=10
@@ -596,7 +617,7 @@ foreach($id in $games.Keys){
          $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$expandedLowRes -and !$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
          (!$expandedFrame -and !$shortFrame -and !$horrorFrame -and !$madMaxFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
       # The Gematsu archive has two observed JPEG encodings of the same publisher frame.
-      if($row.alternateSha256 -and (($id -ne '9000015' -and $row.id -notin @(-22024009,-24347009,-24347010,-123886010,-29811010,-171674010,-20187010,-103084010,-199766010,-20849109,-20849110)) -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+      if($row.alternateSha256 -and (($id -ne '9000015' -and $row.id -notin @(-26021008,-26021009,-26021010,-244051008,-244051009,-244051010,-58216008,-58216009,-58216010,-22024009,-24347009,-24347010,-123886010,-29811010,-171674010,-20187010,-103084010,-199766010,-20849109,-20849110)) -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
          $row.alternateSha256 -eq $row.sha256 -or @($curated | Where-Object sha256 -eq $row.alternateSha256).Count -ne 0 -or
          @($curated | Where-Object alternateSha256 -eq $row.alternateSha256).Count -ne 1)){
         throw "Invalid alternate JPEG checksum for $($row.name)"

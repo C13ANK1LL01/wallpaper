@@ -599,5 +599,224 @@
     "height": 1080,
     "sha256": "6a8bb596ec7107f2c07fc1ecfe18a3fa0134f33c822d35648de717f10f7c0a7c",
     "game": "SnowRunner"
+  },
+  {
+    "id": -26021008,
+    "name": "Rooftops of New Orleans",
+    "url": "https://www.gematsu.com/wp-content/uploads/2014/01/zp-171716_Assassins-Creed-Liberation-HD_2014_01-15-14_002.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2014/01/zp-171716_Assassins-Creed-Liberation-HD_2014_01-15-14_002-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "b0f1808c72c0123cb98701e0a9e8d17ebc76a6c5efd1f18cd19c5d313a3737d6",
+    "game": "Assassin's Creed Liberation HD",
+    "alternateSha256": "31e70e6b336239a33a0506b5e6810921d406ade404ee85dfbe9afe7a53353047"
+  },
+  {
+    "id": -26021009,
+    "name": "Crossing the Ravine",
+    "url": "https://www.gematsu.com/wp-content/uploads/2014/01/zp-171712_Assassins-Creed-Liberation-HD_2014_01-15-14_004.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2014/01/zp-171712_Assassins-Creed-Liberation-HD_2014_01-15-14_004-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "00c23cbb8383151b0043a782577390cfff19ca351119c7e2da05b6295eaadc78",
+    "game": "Assassin's Creed Liberation HD",
+    "alternateSha256": "6f743383bced2d4c37e31fc20b7bd77c0ce126b991781378c92d7ef8fb23631c"
+  },
+  {
+    "id": -26021010,
+    "name": "Snowfall in the Woods",
+    "url": "https://www.gematsu.com/wp-content/uploads/2014/01/zp-171714_Assassins-Creed-Liberation-HD_2014_01-15-14_005.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2014/01/zp-171714_Assassins-Creed-Liberation-HD_2014_01-15-14_005-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "be72562423e6ff9f6d757431764fd7a82dd0fb9161ea17960eff40ca2815e505",
+    "game": "Assassin's Creed Liberation HD",
+    "alternateSha256": "17cc5dc6e87289df114d2934eb7ef91b7bc57334cdaaab2e28b147d180a4dba6"
+  },
+  {
+    "id": -24205008,
+    "name": "The Hidden Cove",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0001.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0001.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "ae7cdff749dbe9163c34e3e6285bb7195e8b0ce2c95fca940605426cce18cd7d",
+    "game": "Assassin's Creed IV Black Flag"
+  },
+  {
+    "id": -24205009,
+    "name": "Dive into the Wreck",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0003.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0003.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "fa5391c868b3977c3416ebe4d54d97e024d933570aa86f1226287fb17d79b32e",
+    "game": "Assassin's Creed IV Black Flag"
+  },
+  {
+    "id": -24205010,
+    "name": "Battle on the High Seas",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0009.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0009.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "f66b8110cb88fa78f542c3d4136863f7b8d0c115bc31844f4a9c4b4449d46c97",
+    "game": "Assassin's Creed IV Black Flag"
+  },
+  {
+    "id": -51763008,
+    "name": "Fire in the Sky",
+    "url": "https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_05-1920x1080-c152fd1213d98fa891fafafe3b6ef1eeb3b405a8.jpg",
+    "thumb": "https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_05-1920x1080-c152fd1213d98fa891fafafe3b6ef1eeb3b405a8.jpg?resize=1&w=640&h=360",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "656c2e88249aea4f2178b631d6e4dbd2423eb37785724d25f1d584d0a249eeef",
+    "game": "Just Cause 4"
+  },
+  {
+    "id": -51763009,
+    "name": "Above the Valley",
+    "url": "https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_08-1920x1080-2ef6d7dd09d28377f6af72e007d2dcaf270de8b7.jpg",
+    "thumb": "https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_08-1920x1080-2ef6d7dd09d28377f6af72e007d2dcaf270de8b7.jpg?resize=1&w=640&h=360",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "e18a6f99d7d2790edfa754672094660bdf9e7bb24a39b87a0b5700ad5584ec3b",
+    "game": "Just Cause 4"
+  },
+  {
+    "id": -51763010,
+    "name": "Storm over the Peaks",
+    "url": "https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_09-1920x1080-c75075bc0022a03f44a0944d8a1ab92320864435.jpg",
+    "thumb": "https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_09-1920x1080-c75075bc0022a03f44a0944d8a1ab92320864435.jpg?resize=1&w=640&h=360",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "99847d59e0a6d024163730b2eeb1609a7e4963165d8be30a70998cd6f64752e1",
+    "game": "Just Cause 4"
+  },
+  {
+    "id": -244051008,
+    "name": "Starting Grid",
+    "url": "https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_006.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_006-480x270.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "d9f78320a2c1df98437803ea5bed107b509b1482c2f125ae93b594e5cf33e82b",
+    "game": "Forza Motorsport",
+    "alternateSha256": "52c68a1f5527037461640ec2cf5e62e6852ad0075d5015d08a93fb96b525d6cb"
+  },
+  {
+    "id": -244051009,
+    "name": "Behind the Wheel",
+    "url": "https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_007.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_007-480x270.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "9fa49673f171742b5fbe3600d7944e9228b9902d7f83881ff588266ec30a0450",
+    "game": "Forza Motorsport",
+    "alternateSha256": "56293635a54bcabecdeaaa488184fda9a87f5f2fcdd5ef0b41ff6130c832c663"
+  },
+  {
+    "id": -244051010,
+    "name": "Racing in the Rain",
+    "url": "https://www.gematsu.com/wp-content/uploads/2023/01/Forza-Motorsport-2023_2023_01-25-23_005.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2023/01/Forza-Motorsport-2023_2023_01-25-23_005-480x270.jpg",
+    "width": 3840,
+    "height": 2160,
+    "sha256": "97996e55819e28128ad38f781f8ca2b6e5eb2782ff374d5d335b0cf33c215feb",
+    "game": "Forza Motorsport",
+    "alternateSha256": "022064008200ea90f1baa45ddbcc2472163e9ca2787efec9f93f19c00686f9c8"
+  },
+  {
+    "id": -36559008,
+    "name": "Message on the Wall",
+    "url": "https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0001.jpg",
+    "thumb": "https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0001.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "287f0d28dbf319a9e9ab8f40df41785b5064cdbb32d30222b86777be7a6016fc",
+    "game": "Tom Clancy's The Division"
+  },
+  {
+    "id": -36559009,
+    "name": "Red Light in the Tunnel",
+    "url": "https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0004.jpg",
+    "thumb": "https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0004.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "9e5f37fab011ac0d3848867e61a287a9fc522447398bc846e14c5c07878ff0d6",
+    "game": "Tom Clancy's The Division"
+  },
+  {
+    "id": -36559010,
+    "name": "Winter Convoy",
+    "url": "https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0006.jpg",
+    "thumb": "https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0006.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "dabd0e7ae9a52a9f64cc26144502ecb473a5920c892cd6ee31e082cefcf33d49",
+    "game": "Tom Clancy's The Division"
+  },
+  {
+    "id": -124044008,
+    "name": "Overlooking the Ring",
+    "url": "https://www.gematsu.com/wp-content/uploads/2020/07/zp-274002_Halo-Infinite_2020_07-23-20_004.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2020/07/zp-274002_Halo-Infinite_2020_07-23-20_004-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "2690730138e93e2ebd4c9205ffc705e0795fdaa979ceabc7ff51100ea1412077",
+    "game": "Halo Infinite"
+  },
+  {
+    "id": -124044009,
+    "name": "Master Chief in the Smoke",
+    "url": "https://www.gematsu.com/wp-content/uploads/2020/07/zp-273998_Halo-Infinite_2020_07-23-20_005.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2020/07/zp-273998_Halo-Infinite_2020_07-23-20_005-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "9b33fdcecc2029d0736f70d5f9d68651046df24c569cc78309ac82dace5bfe95",
+    "game": "Halo Infinite"
+  },
+  {
+    "id": -124044010,
+    "name": "Banshee on the Beach",
+    "url": "https://www.gematsu.com/wp-content/uploads/2021/06/Halo-Infinite_2021_06-13-21_004.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2021/06/Halo-Infinite_2021_06-13-21_004-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "06f8c499b996f535cf72c3f12a164e3e995a3d4b5aad3e0f75143f83d6a7a27f",
+    "game": "Halo Infinite"
+  },
+  {
+    "id": -58216008,
+    "name": "Ruins in the Sun",
+    "url": "https://www.gematsu.com/wp-content/uploads/2017/06/zp-47112_Assassins-Creed-Origins_2017_06-11-17_003.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2017/06/zp-47112_Assassins-Creed-Origins_2017_06-11-17_003-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "40d86c365f91f475e1cac8c8b2b8c99470f618268576f196e869f54866a9be65",
+    "game": "Assassin's Creed Origins",
+    "alternateSha256": "24257b74704df59fa2a9eb14c109105e4072ac3fa38b3bdd61664c44d5e24374"
+  },
+  {
+    "id": -58216009,
+    "name": "Above the Valley of Kings",
+    "url": "https://www.gematsu.com/wp-content/uploads/2017/10/zp-120297_Assassins-Creed-Origins_2017_10-10-17_004.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2017/10/zp-120297_Assassins-Creed-Origins_2017_10-10-17_004-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "b1e4a2312778b955e4c3b2f3413906eec0636693a3f4078957f9eeef3d6d5a22",
+    "game": "Assassin's Creed Origins",
+    "alternateSha256": "300c43019f66b0103c627ed8b4c7aa148b672294a64da29a0033b3b8fc983791"
+  },
+  {
+    "id": -58216010,
+    "name": "Beneath the Surface",
+    "url": "https://www.gematsu.com/wp-content/uploads/2017/06/zp-47096_Assassins-Creed-Origins_2017_06-11-17_005.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2017/06/zp-47096_Assassins-Creed-Origins_2017_06-11-17_005-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "f06c598b3671d1950961c50546a7c19347007f143cdb71384a8c6f4ec9db8044",
+    "game": "Assassin's Creed Origins",
+    "alternateSha256": "6526febb05d5ce84fdfdaf77b9004cf825225f256517b0408a02b2d46c57365d"
   }
 ]
