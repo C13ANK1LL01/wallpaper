@@ -818,5 +818,254 @@
     "sha256": "f06c598b3671d1950961c50546a7c19347007f143cdb71384a8c6f4ec9db8044",
     "game": "Assassin's Creed Origins",
     "alternateSha256": "6526febb05d5ce84fdfdaf77b9004cf825225f256517b0408a02b2d46c57365d"
+  },
+  {
+    "id": -27759007,
+    "name": "A Pact in the Rain",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23946-2670_0001.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23946-2670_0001.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "46a8c390ab75c0e6239f93a0cff84541c26ee2c64f9314e1154cb4936b216c59",
+    "game": "Assassin's Creed Freedom Cry"
+  },
+  {
+    "id": -27759008,
+    "name": "Fight in the Square",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23946-2670_0002.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23946-2670_0002.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "1807585b20e0c05ece095740878f6b72f0178b77e036c54377c290b26d8dceea",
+    "game": "Assassin's Creed Freedom Cry"
+  },
+  {
+    "id": -27759009,
+    "name": "Above the Plantation",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23956-2670_0004.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23956-2670_0004.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "c3b4c84dd5c7dbf77e4adcb604d5ecc8600b2b0af8dbc44ddd7a871162ddded4",
+    "game": "Assassin's Creed Freedom Cry"
+  },
+  {
+    "id": -27759010,
+    "name": "Sailing between Islands",
+    "url": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23956-2670_0006.jpg",
+    "thumb": "https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23956-2670_0006.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "348d6f0be69b9a4da8d3547e32ff26407876b7ec3fd4c0a61018a12ab048606b",
+    "game": "Assassin's Creed Freedom Cry"
+  },
+  {
+    "id": -28965007,
+    "name": "Rooftops of Franciade",
+    "url": "https://www.gematsu.com/wp-content/uploads/2015/01/zp-163838_Assassins-Creed-Unity_2015_01-06-15_001.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2015/01/zp-163838_Assassins-Creed-Unity_2015_01-06-15_001-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "e9378f28f1f5fcedcb5f6dfd491f1a0860f8572d4177ef6c19719e68aa9ad962",
+    "game": "Assassin's Creed Unity",
+    "alternateSha256": "2f928ea75d7cd93450dc5d7a398853d65eb9665e32639c3f04cad041bc8372ab"
+  },
+  {
+    "id": -28965008,
+    "name": "Into the Catacombs",
+    "url": "https://www.gematsu.com/wp-content/uploads/2015/01/zp-163837_Assassins-Creed-Unity_2015_01-06-15_003.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2015/01/zp-163837_Assassins-Creed-Unity_2015_01-06-15_003-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "39dbb211dcc780e60dfa9d9137856bd58667f4cfc3152d0e0361f4e993ba5e88",
+    "game": "Assassin's Creed Unity"
+  },
+  {
+    "id": -28965009,
+    "name": "The Tower at Night",
+    "url": "https://www.gematsu.com/wp-content/uploads/2014/10/zp-42592_Assassins-Creed-Unity_2014_10-06-14_001.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2014/10/zp-42592_Assassins-Creed-Unity_2014_10-06-14_001-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "2e79fc69cebc51572d640257378fa711485ba73a0539f907dba18a052c2da88e",
+    "game": "Assassin's Creed Unity"
+  },
+  {
+    "id": -28965010,
+    "name": "Trouble in the Street",
+    "url": "https://www.gematsu.com/wp-content/uploads/2014/10/zp-42587_Assassins-Creed-Unity_2014_10-06-14_002.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2014/10/zp-42587_Assassins-Creed-Unity_2014_10-06-14_002-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "00c0b4b7f5430a083eb53e24211299ea97ca4327f21142bfe1e43671ebfd8473",
+    "game": "Assassin's Creed Unity",
+    "alternateSha256": "0a659483ce1f16bc19df983ca97e388f370dcfeede1829c9be20a266ad4520ee"
+  },
+  {
+    "id": -35438007,
+    "name": "Crossing the Gallery",
+    "url": "https://www.gematsu.com/wp-content/uploads/2015/03/zp-93327_Assassins-Creed-Chronicles-China_2015_03-31-15_001.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2015/03/zp-93327_Assassins-Creed-Chronicles-China_2015_03-31-15_001-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "0b7099fa453291ffc2d76bb6234a726c6f5995652db87bddabe490ef8a71d6bd",
+    "game": "Assassin's Creed Chronicles: China"
+  },
+  {
+    "id": -35438008,
+    "name": "Shao Jun - Character Art",
+    "url": "https://www.gematsu.com/wp-content/uploads/2015/03/zp-93324_Assassins-Creed-Chronicles-China_2015_03-31-15_005.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2015/03/zp-93324_Assassins-Creed-Chronicles-China_2015_03-31-15_005-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "0266fdb15c45dca367d6457fa3b02659f67d650f778a49b4d969e94ed7f960be",
+    "game": "Assassin's Creed Chronicles: China"
+  },
+  {
+    "id": -35438009,
+    "name": "Waterfall - Concept Art",
+    "url": "https://www.gematsu.com/wp-content/uploads/2015/03/zp-93323_Assassins-Creed-Chronicles-China_2015_03-31-15_007.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2015/03/zp-93323_Assassins-Creed-Chronicles-China_2015_03-31-15_007-480x270.jpg",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "e8524e6f57940a551e1d7e1fa1e55ad6ba7b82cc439ba82ac23efa905bed55c3",
+    "game": "Assassin's Creed Chronicles: China"
+  },
+  {
+    "id": -35438010,
+    "name": "Moonlit Duel",
+    "url": "https://www.gematsu.com/wp-content/uploads/2014/09/zp-57857_Assassins-Creed-Chronicles-China_2014_09-22-14_001.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2014/09/zp-57857_Assassins-Creed-Chronicles-China_2014_09-22-14_001-480x270.jpg",
+    "width": 1280,
+    "height": 720,
+    "sha256": "439794a815b8129e6316d2a619abb1e6e00b04f8931d989be23dc8d5e18afc58",
+    "game": "Assassin's Creed Chronicles: China",
+    "alternateSha256": "11152b6443f940eebd06bf4e79bd1dcd66303744dbca5498bfa7cd0014a48e5d"
+  },
+  {
+    "id": -97830007,
+    "name": "Downtown Showdown",
+    "url": "https://www.gematsu.com/wp-content/uploads/2020/04/zp-267736_Saints-Row-The-Third-Remastered_2020_04-06-20_001-scaled.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2020/04/zp-267736_Saints-Row-The-Third-Remastered_2020_04-06-20_001-scaled-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "4d274f596e8705125e48c1d3d3f223b885a945b5bb7d12b9e400f6784e0cd176",
+    "game": "Saints Row: The Third Remastered",
+    "alternateSha256": "d262583341eb9c96ccabca04013b7f605d72a787c8f9e6793baa191000c946e2"
+  },
+  {
+    "id": -97830008,
+    "name": "Riot Squad",
+    "url": "https://www.gematsu.com/wp-content/uploads/2020/04/zp-267732_Saints-Row-The-Third-Remastered_2020_04-06-20_003-scaled.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2020/04/zp-267732_Saints-Row-The-Third-Remastered_2020_04-06-20_003-scaled-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "4ab86169460f8699ab7fff42e1c9d0e5c87ae36bb89abbae7188f0eb876e8d6d",
+    "game": "Saints Row: The Third Remastered"
+  },
+  {
+    "id": -97830009,
+    "name": "Street of Fire",
+    "url": "https://www.gematsu.com/wp-content/uploads/2020/04/zp-267737_Saints-Row-The-Third-Remastered_2020_04-06-20_005-scaled.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2020/04/zp-267737_Saints-Row-The-Third-Remastered_2020_04-06-20_005-scaled-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "2cb6ab8392ec19baeb211512727aa9c1633de4305bfa32c018eaf503ed0edd75",
+    "game": "Saints Row: The Third Remastered"
+  },
+  {
+    "id": -97830010,
+    "name": "Neon Ride",
+    "url": "https://www.gematsu.com/wp-content/uploads/2020/04/zp-267734_Saints-Row-The-Third-Remastered_2020_04-06-20_006-scaled.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2020/04/zp-267734_Saints-Row-The-Third-Remastered_2020_04-06-20_006-scaled-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "6e8759d5a6bfb565405f89398c13c6d52fa912cb20b53ec158bc12c3d74c920a",
+    "game": "Saints Row: The Third Remastered",
+    "alternateSha256": "48c7a59e4c9e131430636aeb97dbb99322c6c0e0beef6c136a70e3145a95cb5b"
+  },
+  {
+    "id": -222149007,
+    "name": "Descent into the Atrium",
+    "url": "https://www.gematsu.com/wp-content/uploads/2018/06/zp-92258_The-Division-2_2018_06-11-18_001-scaled.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2018/06/zp-92258_The-Division-2_2018_06-11-18_001-scaled-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "6bdd4f07ef23b9506353a12b30abb0ba271bf64c51a4af4b821364f845688903",
+    "game": "Tom Clancy's The Division 2",
+    "alternateSha256": "e48112cefd0173b9d305e814485de903f66db6292e09b9cd60184db326b47730"
+  },
+  {
+    "id": -222149008,
+    "name": "Street Patrol",
+    "url": "https://www.gematsu.com/wp-content/uploads/2018/06/zp-92260_The-Division-2_2018_06-11-18_003-scaled.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2018/06/zp-92260_The-Division-2_2018_06-11-18_003-scaled-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "35e530ddd2e462a39de72765d501ebdf11e8ce52a0907fbfe29ec8df5f8d93dc",
+    "game": "Tom Clancy's The Division 2",
+    "alternateSha256": "2aa57bf8ca24be8182dd5bb081beffd2d3df3250d47000cd7e3f3cb7174c94bd"
+  },
+  {
+    "id": -222149009,
+    "name": "Cover under Fire",
+    "url": "https://www.gematsu.com/wp-content/uploads/2018/06/zp-92253_The-Division-2_2018_06-11-18_004-scaled.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2018/06/zp-92253_The-Division-2_2018_06-11-18_004-scaled-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "9f1f29d6031cfb71f886cf20b571bf37809c16d1d5e21067671da0fb651276d8",
+    "game": "Tom Clancy's The Division 2",
+    "alternateSha256": "97a4ea88c119cc9058f0928476fe31c251521a8b6179ee50403ac86623d61ec7"
+  },
+  {
+    "id": -222149010,
+    "name": "Approaching the Checkpoint",
+    "url": "https://www.gematsu.com/wp-content/uploads/2018/08/zp-44844_The-Division-2_2018_08-21-18_008-scaled.jpg",
+    "thumb": "https://www.gematsu.com/wp-content/uploads/2018/08/zp-44844_The-Division-2_2018_08-21-18_008-scaled-480x270.jpg",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "632f1e85906c376613d6ad10473aa5ea84bd7aca24d704a1810c83b1507cd27d",
+    "game": "Tom Clancy's The Division 2",
+    "alternateSha256": "23e1a379daa00151e3796b22b4f284db441c89aff1feefc19a777d94762d7358"
+  },
+  {
+    "id": -21333007,
+    "name": "Heat Vision",
+    "url": "https://worthplaying.com/wpimages/l/e/legobatman2/335154.jpg",
+    "thumb": "https://worthplaying.com/wpimages/l/e/legobatman2/335154.jpg",
+    "width": 1280,
+    "height": 720,
+    "sha256": "32ffd3e032a62d0dca9eba30bbfb5826f542f9faa2a3fcb97919ca537ce345e4",
+    "game": "LEGO Batman 2"
+  },
+  {
+    "id": -21333008,
+    "name": "Lanterns in Gotham",
+    "url": "https://worthplaying.com/wpimages/l/e/legobatman2/335153.jpg",
+    "thumb": "https://worthplaying.com/wpimages/l/e/legobatman2/335153.jpg",
+    "width": 1280,
+    "height": 720,
+    "sha256": "7e5a678bab1177cf4599da7096ca7857c2dcc0a50e00568094df5f36400d90c0",
+    "game": "LEGO Batman 2"
+  },
+  {
+    "id": -21333009,
+    "name": "Heroes in the Batcave",
+    "url": "https://worthplaying.com/wpimages/l/e/legobatman2/335149.jpg",
+    "thumb": "https://worthplaying.com/wpimages/l/e/legobatman2/335149.jpg",
+    "width": 1280,
+    "height": 720,
+    "sha256": "62ade4a4cee201dd5f1d4778683633f11f5c0ef6be5fe197548b8c292400350e",
+    "game": "LEGO Batman 2"
+  },
+  {
+    "id": -21333010,
+    "name": "Together in the Rain",
+    "url": "https://worthplaying.com/wpimages/l/e/legobatman2/335144.jpg",
+    "thumb": "https://worthplaying.com/wpimages/l/e/legobatman2/335144.jpg",
+    "width": 1280,
+    "height": 720,
+    "sha256": "165202c33f5cfa118970ccbd5123f222075e57512098fab193569f440af45bdf",
+    "game": "LEGO Batman 2"
   }
 ]
