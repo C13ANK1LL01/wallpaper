@@ -310,25 +310,113 @@ $expandedXboxGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-xbox-g
 $expandedFiveGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-five-wallpaper-games.json') -Raw | ConvertFrom-Json
 $expandedFollowupGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-followup-games.json') -Raw | ConvertFrom-Json
 $curated=@($expandedFollowupGames)+@($expandedFiveGames)+@($expandedXboxGames)+@($expandedStorefrontGames)+@($expandedClassicGames)+@($expandedLegacyGames)+@($expandedAssassinsBatman)+@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
+# Exact source and preview pairs for the v1.1.169 gallery additions.
+$gallerySources=@{
+  '-27759007'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23946-2670_0001.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23946-2670_0001.jpg')
+  '-27759008'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23946-2670_0002.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23946-2670_0002.jpg')
+  '-27759009'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23956-2670_0004.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23956-2670_0004.jpg')
+  '-27759010'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23956-2670_0006.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23956-2670_0006.jpg')
+  '-28965007'=@('https://www.gematsu.com/wp-content/uploads/2015/01/zp-163838_Assassins-Creed-Unity_2015_01-06-15_001.jpg','https://www.gematsu.com/wp-content/uploads/2015/01/zp-163838_Assassins-Creed-Unity_2015_01-06-15_001-480x270.jpg')
+  '-28965008'=@('https://www.gematsu.com/wp-content/uploads/2015/01/zp-163837_Assassins-Creed-Unity_2015_01-06-15_003.jpg','https://www.gematsu.com/wp-content/uploads/2015/01/zp-163837_Assassins-Creed-Unity_2015_01-06-15_003-480x270.jpg')
+  '-28965009'=@('https://www.gematsu.com/wp-content/uploads/2014/10/zp-42592_Assassins-Creed-Unity_2014_10-06-14_001.jpg','https://www.gematsu.com/wp-content/uploads/2014/10/zp-42592_Assassins-Creed-Unity_2014_10-06-14_001-480x270.jpg')
+  '-28965010'=@('https://www.gematsu.com/wp-content/uploads/2014/10/zp-42587_Assassins-Creed-Unity_2014_10-06-14_002.jpg','https://www.gematsu.com/wp-content/uploads/2014/10/zp-42587_Assassins-Creed-Unity_2014_10-06-14_002-480x270.jpg')
+  '-35438007'=@('https://www.gematsu.com/wp-content/uploads/2015/03/zp-93327_Assassins-Creed-Chronicles-China_2015_03-31-15_001.jpg','https://www.gematsu.com/wp-content/uploads/2015/03/zp-93327_Assassins-Creed-Chronicles-China_2015_03-31-15_001-480x270.jpg')
+  '-35438008'=@('https://www.gematsu.com/wp-content/uploads/2015/03/zp-93324_Assassins-Creed-Chronicles-China_2015_03-31-15_005.jpg','https://www.gematsu.com/wp-content/uploads/2015/03/zp-93324_Assassins-Creed-Chronicles-China_2015_03-31-15_005-480x270.jpg')
+  '-35438009'=@('https://www.gematsu.com/wp-content/uploads/2015/03/zp-93323_Assassins-Creed-Chronicles-China_2015_03-31-15_007.jpg','https://www.gematsu.com/wp-content/uploads/2015/03/zp-93323_Assassins-Creed-Chronicles-China_2015_03-31-15_007-480x270.jpg')
+  '-35438010'=@('https://www.gematsu.com/wp-content/uploads/2014/09/zp-57857_Assassins-Creed-Chronicles-China_2014_09-22-14_001.jpg','https://www.gematsu.com/wp-content/uploads/2014/09/zp-57857_Assassins-Creed-Chronicles-China_2014_09-22-14_001-480x270.jpg')
+  '-97830007'=@('https://www.gematsu.com/wp-content/uploads/2020/04/zp-267736_Saints-Row-The-Third-Remastered_2020_04-06-20_001-scaled.jpg','https://www.gematsu.com/wp-content/uploads/2020/04/zp-267736_Saints-Row-The-Third-Remastered_2020_04-06-20_001-scaled-480x270.jpg')
+  '-97830008'=@('https://www.gematsu.com/wp-content/uploads/2020/04/zp-267732_Saints-Row-The-Third-Remastered_2020_04-06-20_003-scaled.jpg','https://www.gematsu.com/wp-content/uploads/2020/04/zp-267732_Saints-Row-The-Third-Remastered_2020_04-06-20_003-scaled-480x270.jpg')
+  '-97830009'=@('https://www.gematsu.com/wp-content/uploads/2020/04/zp-267737_Saints-Row-The-Third-Remastered_2020_04-06-20_005-scaled.jpg','https://www.gematsu.com/wp-content/uploads/2020/04/zp-267737_Saints-Row-The-Third-Remastered_2020_04-06-20_005-scaled-480x270.jpg')
+  '-97830010'=@('https://www.gematsu.com/wp-content/uploads/2020/04/zp-267734_Saints-Row-The-Third-Remastered_2020_04-06-20_006-scaled.jpg','https://www.gematsu.com/wp-content/uploads/2020/04/zp-267734_Saints-Row-The-Third-Remastered_2020_04-06-20_006-scaled-480x270.jpg')
+  '-222149007'=@('https://www.gematsu.com/wp-content/uploads/2018/06/zp-92258_The-Division-2_2018_06-11-18_001-scaled.jpg','https://www.gematsu.com/wp-content/uploads/2018/06/zp-92258_The-Division-2_2018_06-11-18_001-scaled-480x270.jpg')
+  '-222149008'=@('https://www.gematsu.com/wp-content/uploads/2018/06/zp-92260_The-Division-2_2018_06-11-18_003-scaled.jpg','https://www.gematsu.com/wp-content/uploads/2018/06/zp-92260_The-Division-2_2018_06-11-18_003-scaled-480x270.jpg')
+  '-222149009'=@('https://www.gematsu.com/wp-content/uploads/2018/06/zp-92253_The-Division-2_2018_06-11-18_004-scaled.jpg','https://www.gematsu.com/wp-content/uploads/2018/06/zp-92253_The-Division-2_2018_06-11-18_004-scaled-480x270.jpg')
+  '-222149010'=@('https://www.gematsu.com/wp-content/uploads/2018/08/zp-44844_The-Division-2_2018_08-21-18_008-scaled.jpg','https://www.gematsu.com/wp-content/uploads/2018/08/zp-44844_The-Division-2_2018_08-21-18_008-scaled-480x270.jpg')
+  '-21333007'=@('https://worthplaying.com/wpimages/l/e/legobatman2/335154.jpg','https://worthplaying.com/wpimages/l/e/legobatman2/335154.jpg')
+  '-21333008'=@('https://worthplaying.com/wpimages/l/e/legobatman2/335153.jpg','https://worthplaying.com/wpimages/l/e/legobatman2/335153.jpg')
+  '-21333009'=@('https://worthplaying.com/wpimages/l/e/legobatman2/335149.jpg','https://worthplaying.com/wpimages/l/e/legobatman2/335149.jpg')
+  '-21333010'=@('https://worthplaying.com/wpimages/l/e/legobatman2/335144.jpg','https://worthplaying.com/wpimages/l/e/legobatman2/335144.jpg')
+  '-26021008'=@('https://www.gematsu.com/wp-content/uploads/2014/01/zp-171716_Assassins-Creed-Liberation-HD_2014_01-15-14_002.jpg','https://www.gematsu.com/wp-content/uploads/2014/01/zp-171716_Assassins-Creed-Liberation-HD_2014_01-15-14_002-480x270.jpg')
+  '-26021009'=@('https://www.gematsu.com/wp-content/uploads/2014/01/zp-171712_Assassins-Creed-Liberation-HD_2014_01-15-14_004.jpg','https://www.gematsu.com/wp-content/uploads/2014/01/zp-171712_Assassins-Creed-Liberation-HD_2014_01-15-14_004-480x270.jpg')
+  '-26021010'=@('https://www.gematsu.com/wp-content/uploads/2014/01/zp-171714_Assassins-Creed-Liberation-HD_2014_01-15-14_005.jpg','https://www.gematsu.com/wp-content/uploads/2014/01/zp-171714_Assassins-Creed-Liberation-HD_2014_01-15-14_005-480x270.jpg')
+  '-24205008'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0001.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0001.jpg')
+  '-24205009'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0003.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0003.jpg')
+  '-24205010'=@('https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0009.jpg','https://images.gamersyde.com/image_assassin_s_creed_iv_black_flag-23439-2670_0009.jpg')
+  '-51763008'=@('https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_05-1920x1080-c152fd1213d98fa891fafafe3b6ef1eeb3b405a8.jpg','https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_05-1920x1080-c152fd1213d98fa891fafafe3b6ef1eeb3b405a8.jpg?resize=1&w=640&h=360')
+  '-51763009'=@('https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_08-1920x1080-2ef6d7dd09d28377f6af72e007d2dcaf270de8b7.jpg','https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_08-1920x1080-2ef6d7dd09d28377f6af72e007d2dcaf270de8b7.jpg?resize=1&w=640&h=360')
+  '-51763010'=@('https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_09-1920x1080-c75075bc0022a03f44a0944d8a1ab92320864435.jpg','https://cdn2.unrealengine.com/Diesel/productv2/just-cause-4-reloaded/home/EGS_AvalancheStudios_JustCause4Reloaded_G1A_09-1920x1080-c75075bc0022a03f44a0944d8a1ab92320864435.jpg?resize=1&w=640&h=360')
+  '-244051008'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_006.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_006-480x270.jpg')
+  '-244051009'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_007.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Forza-Motorsport_2023_06-11-23_007-480x270.jpg')
+  '-244051010'=@('https://www.gematsu.com/wp-content/uploads/2023/01/Forza-Motorsport-2023_2023_01-25-23_005.jpg','https://www.gematsu.com/wp-content/uploads/2023/01/Forza-Motorsport-2023_2023_01-25-23_005-480x270.jpg')
+  '-36559008'=@('https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0001.jpg','https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0001.jpg')
+  '-36559009'=@('https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0004.jpg','https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0004.jpg')
+  '-36559010'=@('https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0006.jpg','https://images.gamersyde.com/image_tom_clancy_s_the_division-30941-2751_0006.jpg')
+  '-124044008'=@('https://www.gematsu.com/wp-content/uploads/2020/07/zp-274002_Halo-Infinite_2020_07-23-20_004.jpg','https://www.gematsu.com/wp-content/uploads/2020/07/zp-274002_Halo-Infinite_2020_07-23-20_004-480x270.jpg')
+  '-124044009'=@('https://www.gematsu.com/wp-content/uploads/2020/07/zp-273998_Halo-Infinite_2020_07-23-20_005.jpg','https://www.gematsu.com/wp-content/uploads/2020/07/zp-273998_Halo-Infinite_2020_07-23-20_005-480x270.jpg')
+  '-124044010'=@('https://www.gematsu.com/wp-content/uploads/2021/06/Halo-Infinite_2021_06-13-21_004.jpg','https://www.gematsu.com/wp-content/uploads/2021/06/Halo-Infinite_2021_06-13-21_004-480x270.jpg')
+  '-58216008'=@('https://www.gematsu.com/wp-content/uploads/2017/06/zp-47112_Assassins-Creed-Origins_2017_06-11-17_003.jpg','https://www.gematsu.com/wp-content/uploads/2017/06/zp-47112_Assassins-Creed-Origins_2017_06-11-17_003-480x270.jpg')
+  '-58216009'=@('https://www.gematsu.com/wp-content/uploads/2017/10/zp-120297_Assassins-Creed-Origins_2017_10-10-17_004.jpg','https://www.gematsu.com/wp-content/uploads/2017/10/zp-120297_Assassins-Creed-Origins_2017_10-10-17_004-480x270.jpg')
+  '-58216010'=@('https://www.gematsu.com/wp-content/uploads/2017/06/zp-47096_Assassins-Creed-Origins_2017_06-11-17_005.jpg','https://www.gematsu.com/wp-content/uploads/2017/06/zp-47096_Assassins-Creed-Origins_2017_06-11-17_005-480x270.jpg')
+  '-22024009'=@('https://www.gematsu.com/wp-content/uploads/2012/10/zp-229478_Far-Cry-3_2012_10-23-12_001.jpg','https://www.gematsu.com/wp-content/uploads/2012/10/zp-229478_Far-Cry-3_2012_10-23-12_001-480x270.jpg')
+  '-22024010'=@('https://cdn2.unrealengine.com/Diesel/productv2/far-cry-3/home/FC3_DSV_SCREENSHOT_4-1920x1080-2cdc696be6805db1b56a9a657c10185a50384de3.jpg','https://cdn2.unrealengine.com/Diesel/productv2/far-cry-3/home/FC3_DSV_SCREENSHOT_4-1920x1080-2cdc696be6805db1b56a9a657c10185a50384de3.jpg?resize=1&w=640&h=360')
+  '-24347009'=@('https://www.gematsu.com/wp-content/uploads/2014/04/zp-124048_Watch-Dogs_2014_04-23-14_006.jpg','https://www.gematsu.com/wp-content/uploads/2014/04/zp-124048_Watch-Dogs_2014_04-23-14_006-480x270.jpg')
+  '-24347010'=@('https://www.gematsu.com/wp-content/uploads/2014/07/zp-124035_Watch-Dogs_2014_07-01-14_001.jpg','https://www.gematsu.com/wp-content/uploads/2014/07/zp-124035_Watch-Dogs_2014_07-01-14_001-480x270.jpg')
+  '-28739009'=@('https://cdn2.unrealengine.com/Diesel/product/speedwell/home/MLL-Redux_Screenshot_05-1920x1080-59b629dc22502aa039e565a1771ccb707ee9e134.jpg','https://cdn2.unrealengine.com/Diesel/product/speedwell/home/MLL-Redux_Screenshot_05-1920x1080-59b629dc22502aa039e565a1771ccb707ee9e134.jpg?resize=1&w=640&h=360')
+  '-28739010'=@('https://image.api.playstation.com/vulcan/ap/rnd/202610/0908/cb4c63958454dd2d8845a699fd89c6546fdbb349f49607b9.jpg','https://image.api.playstation.com/vulcan/ap/rnd/202610/0908/cb4c63958454dd2d8845a699fd89c6546fdbb349f49607b9.jpg?w=640&h=360')
+  '-3514009'=@('https://www.gematsu.com/wp-content/uploads/2009/08/zp-168746_Batman-Arkham-Asylum_2008_09-12-08_03.jpg','https://www.gematsu.com/wp-content/uploads/2009/08/zp-168746_Batman-Arkham-Asylum_2008_09-12-08_03-480x270.jpg')
+  '-3514010'=@('https://www.gematsu.com/wp-content/uploads/2009/08/zp-168736_Batman-Arkham-Asylum_2008_09-12-08_04.jpg','https://www.gematsu.com/wp-content/uploads/2009/08/zp-168736_Batman-Arkham-Asylum_2008_09-12-08_04-480x270.jpg')
+  '-246185009'=@('https://images.gamersyde.com/image_senua_s_saga_hellblade_ii-45186-4396_0005.jpg','https://images.gamersyde.com/image_senua_s_saga_hellblade_ii-45186-4396_0005.jpg')
+  '-246185010'=@('https://images.gamersyde.com/image_hellblade_senua_s_sacrifice-44046-3053_0002.jpg','https://images.gamersyde.com/image_hellblade_senua_s_sacrifice-44046-3053_0002.jpg')
+  '-10871009'=@('https://www.gematsu.com/wp-content/uploads/2010/03/zp-142188_Alan-Wake_2010_03-16-10_01.jpg','https://www.gematsu.com/wp-content/uploads/2010/03/zp-142188_Alan-Wake_2010_03-16-10_01-480x270.jpg')
+  '-10871010'=@('https://www.gematsu.com/wp-content/uploads/2010/04/zp-142175_Alan-Wake_2010_04-16-10_08.jpg','https://www.gematsu.com/wp-content/uploads/2010/04/zp-142175_Alan-Wake_2010_04-16-10_08-480x270.jpg')
+  '-146536009'=@('https://cdn2.unrealengine.com/egs-snowrunner5yearanniversaryedition-saberinteractive-editions-g1a-10-1920x1080-add335803233.jpg','https://cdn2.unrealengine.com/egs-snowrunner5yearanniversaryedition-saberinteractive-editions-g1a-10-1920x1080-add335803233.jpg?resize=1&w=640&h=360')
+  '-146536010'=@('https://cdn2.unrealengine.com/egs-snowrunner5yearanniversaryedition-saberinteractive-editions-g1a-08-1920x1080-2cc771b6a117.jpg','https://cdn2.unrealengine.com/egs-snowrunner5yearanniversaryedition-saberinteractive-editions-g1a-08-1920x1080-2cc771b6a117.jpg?resize=1&w=640&h=360')
+  '-91140010'=@('https://images.gamersyde.com/image_assassin_s_creed_iii_remastered-40156-4211_0003.jpg','https://images.gamersyde.com/image_assassin_s_creed_iii_remastered-40156-4211_0003.jpg')
+  '-123886010'=@('https://www.gematsu.com/wp-content/uploads/2013/08/zp-45652_Battlefield-4_2013_08-20-13_001.jpg','https://www.gematsu.com/wp-content/uploads/2013/08/zp-45652_Battlefield-4_2013_08-20-13_001-480x270.jpg')
+  '-123797010'=@('https://www.gematsu.com/wp-content/uploads/2016/10/zp-83693_Titanfall-2_2016_10-24-16_005.jpg','https://www.gematsu.com/wp-content/uploads/2016/10/zp-83693_Titanfall-2_2016_10-24-16_005-480x270.jpg')
+  '-31156010'=@('https://www.gematsu.com/wp-content/uploads/2014/09/zp-3580_Assassins-Creed-Rogue_2014_09-02-14_002.jpg','https://www.gematsu.com/wp-content/uploads/2014/09/zp-3580_Assassins-Creed-Rogue_2014_09-02-14_002-480x270.jpg')
+  '-29811010'=@('https://www.gematsu.com/wp-content/uploads/2015/02/zp-73668_Far-Cry-4_2015_02-26-15_003.jpg','https://www.gematsu.com/wp-content/uploads/2015/02/zp-73668_Far-Cry-4_2015_02-26-15_003-480x270.jpg')
+  '-171674010'=@('https://www.gematsu.com/wp-content/uploads/2024/08/Starfield_2024_08-20-24_001.jpg','https://www.gematsu.com/wp-content/uploads/2024/08/Starfield_2024_08-20-24_001-480x270.jpg')
+  '-3323010'=@('https://www.gematsu.com/wp-content/uploads/2010/07/zp-1546_Assassins-Creed-Brotherhood_2010_07-23-10_05.jpg','https://www.gematsu.com/wp-content/uploads/2010/07/zp-1546_Assassins-Creed-Brotherhood_2010_07-23-10_05-480x270.jpg')
+  '-20187010'=@('https://www.gematsu.com/wp-content/uploads/2011/10/zp-138016_Assassins-Creed-Revelations_2011_10-11-11_002.jpg','https://www.gematsu.com/wp-content/uploads/2011/10/zp-138016_Assassins-Creed-Revelations_2011_10-11-11_002-480x270.jpg')
+  '-35619010'=@('https://images.gamersyde.com/image_la_terre_du_milieu_l_ombre_de_la_guerre-35872-3806_0003.jpg','https://images.gamersyde.com/image_la_terre_du_milieu_l_ombre_de_la_guerre-35872-3806_0003.jpg')
+  '-103084010'=@('https://www.gematsu.com/wp-content/uploads/2020/09/zp-276865_Mafia-Definitive-Edition_2020_09-03-20_001.jpg','https://www.gematsu.com/wp-content/uploads/2020/09/zp-276865_Mafia-Definitive-Edition_2020_09-03-20_001-480x270.jpg')
+  '-132647010'=@('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/ss_6f0f7bfcdbc556142b42c9b1411dd28a64d45623.1920x1080.jpg?t=1708624856','https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/ss_6f0f7bfcdbc556142b42c9b1411dd28a64d45623.600x338.jpg?t=1708624856')
+  '-91644010'=@('https://cdn2.unrealengine.com/Diesel/product/oregano/home/Anno1800_Gamescom2018_Screenshot_AI_Island_1440x2560-2560x1440-d6d7b78bdb415f3938b41393b2d277db732a0ddc.jpg','https://cdn2.unrealengine.com/Diesel/product/oregano/home/Anno1800_Gamescom2018_Screenshot_AI_Island_1440x2560-2560x1440-d6d7b78bdb415f3938b41393b2d277db732a0ddc.jpg?resize=1&w=640&h=360')
+  '-97358010'=@('https://image.api.playstation.com/vulcan/img/cfn/11307OKHOkFCuhuWdCftMl41AvdJmhdvlRuvs_pJVB1S_q4kJQ98EJMqFb_y8NwyKUuWdMNp7tpqFZdrOG1qwr5rs40D5Mnw.jpg','https://image.api.playstation.com/vulcan/img/cfn/11307OKHOkFCuhuWdCftMl41AvdJmhdvlRuvs_pJVB1S_q4kJQ98EJMqFb_y8NwyKUuWdMNp7tpqFZdrOG1qwr5rs40D5Mnw.jpg?w=640&h=360')
+  '-199766010'=@('https://www.gematsu.com/wp-content/uploads/2024/02/GreedFall-II-The-Dying-World_2024_02-29-24_002.jpg','https://www.gematsu.com/wp-content/uploads/2024/02/GreedFall-II-The-Dying-World_2024_02-29-24_002-480x270.jpg')
+  '-192049010'=@('https://image.api.playstation.com/vulcan/ap/rnd/202208/3117/DlXVNQlhFyuWbQnA9zBHrc8r.jpg','https://image.api.playstation.com/vulcan/ap/rnd/202208/3117/DlXVNQlhFyuWbQnA9zBHrc8r.jpg?w=640&h=360')
+  '-323065007'=@('https://www.gamerguides.com/assets/media/17/315/acmirage_prince_of_persia_dlc-1ea4200a.jpg','https://www.gamerguides.com/images/markup-img-half/17/315/acmirage_prince_of_persia_dlc-1ea4200a.jpg.jpeg')
+  '-323065008'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_004.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_004-480x270.jpg')
+  '-323065009'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_005.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_005-480x270.jpg')
+  '-323065010'=@('https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_008.jpg','https://www.gematsu.com/wp-content/uploads/2023/06/Assassins-Creed-Mirage_2023_06-12-23_008-480x270.jpg')
+  '-93789009'=@('https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0004.jpg','https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0004.jpg')
+  '-93789010'=@('https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0005.jpg','https://images.gamersyde.com/image_assassin_s_creed_odyssey-40706-4079_0005.jpg')
+  '-20849109'=@('https://www.gematsu.com/wp-content/uploads/2012/09/zp-140361_Assassins-Creed-III_2012_09-24-12_002.jpg','https://www.gematsu.com/wp-content/uploads/2012/09/zp-140361_Assassins-Creed-III_2012_09-24-12_002-480x270.jpg')
+  '-20849110'=@('https://www.gematsu.com/wp-content/uploads/2012/09/zp-140356_Assassins-Creed-III_2012_09-24-12_004.jpg','https://www.gematsu.com/wp-content/uploads/2012/09/zp-140356_Assassins-Creed-III_2012_09-24-12_004-480x270.jpg')
+  '-171513008'=@('https://www.crysis.com/_nuxt/img/2c8c96d-3840.jpg','https://www.crysis.com/_nuxt/img/bf55ef5-960.jpg')
+  '-171513009'=@('https://www.crysis.com/_nuxt/img/5ad4060-3840.jpg','https://www.crysis.com/_nuxt/img/965bbe1-960.jpg')
+  '-171513010'=@('https://www.crysis.com/_nuxt/img/88dbeab-3840.jpg','https://www.crysis.com/_nuxt/img/aecf1c6-960.jpg')
+}
 $curatedCounts=@{
   '2420110'=10
   '379430'=10
-  '2561580'=7
+  '2561580'=10
   '2210740'=10
-  '937890'=8
-  '208491'=8
-  '3230650'=6
+  '937890'=10
+  '208491'=10
+  '3230650'=10
 
-  '260210'=7
-  '911400'=9
+  '260210'=10
+  '911400'=10
   '359600'=6
-  '1238860'=9
-  '1237970'=9
-  '582160'=7
+  '1238860'=10
+  '1237970'=10
+  '582160'=10
   '474960'=10
   '447040'=10
-  '311560'=9
-  '213330'=6
+  '311560'=10
+  '213330'=10
   '617290'=10
   '990080'=10
   '1850570'=10
@@ -339,12 +427,12 @@ $curatedCounts=@{
   '1174180'=10
   '814380'=10
   '21000'=10
-  '220240'=8
+  '220240'=10
   '239140'=10
-  '243470'=8
+  '243470'=10
   '286690'=10
-  '287390'=8
-  '298110'=9
+  '287390'=10
+  '298110'=10
   '360430'=10
   '460930'=5
   '534380'=10
@@ -366,7 +454,7 @@ $curatedCounts=@{
   '1238840'=10
   '1517290'=10
   '1659420'=10
-  '1716740'=9
+  '1716740'=10
   '1771300'=10
   '2215430'=10
   '2322010'=10
@@ -375,17 +463,17 @@ $curatedCounts=@{
   '2677660'=10
   '3017860'=10
   '15100'=10
-  '33230'=9
-  '35140'=8
+  '33230'=10
+  '35140'=10
   '48190'=10
   '200260'=10
-  '201870'=9
+  '201870'=10
   '208650'=10
-  '242050'=7
-  '277590'=6
-  '289650'=6
+  '242050'=10
+  '277590'=10
+  '289650'=10
   '313690'=10
-  '354380'=6
+  '354380'=10
   '359610'=10
   '368500'=10
   '498240'=10
@@ -401,22 +489,22 @@ $curatedCounts=@{
   '206420'=10
   '225540'=10
   '301910'=10
-  '356190'=9
+  '356190'=10
   '371660'=10
   '412020'=10
-  '517630'=7
+  '517630'=10
   '552520'=10
   '742420'=10
-  '978300'=6
-  '1030840'=9
+  '978300'=10
+  '1030840'=10
   '1091500'=10
   '1182900'=10
   '1259420'=10
   '1817070'=10
   '1817190'=10
-  '2461850'=8
+  '2461850'=10
   '3008130'=10
-  '108710'=8
+  '108710'=10
   '205100'=10
   '214490'=10
   '234140'=10
@@ -432,18 +520,18 @@ $curatedCounts=@{
   '1086940'=10
   '1245620'=10
   '1293830'=10
-  '1326470'=9
+  '1326470'=10
   '1544020'=10
   '1551360'=10
-  '2440510'=7
+  '2440510'=10
   '2698940'=10
   '2840770'=10
-  '365590'=7
+  '365590'=10
   '397540'=10
   '1029690'=10
   '1139900'=10
   '1172380'=10
-  '1240440'=7
+  '1240440'=10
   '1282100'=10
   '1285190'=10
   '1325200'=10
@@ -457,19 +545,19 @@ $curatedCounts=@{
   '2144740'=10
   '2169200'=10
   '2183900'=10
-  '2221490'=6
+  '2221490'=10
   '2680010'=10
   '544750'=10
   '835960'=10
-  '916440'=9
-  '973580'=9
+  '916440'=10
+  '973580'=10
   '976310'=10
   '1164940'=10
   '1338770'=10
   '1430190'=10
-  '1465360'=8
+  '1465360'=10
   '1643320'=10
-  '1715130'=7
+  '1715130'=10
   '1971870'=10
   '2096600'=10
   '2096610'=10
@@ -486,9 +574,9 @@ $curatedCounts=@{
   '1371980'=10
   '1604030'=10
   '1812450'=10
-  '1920490'=9
+  '1920490'=10
   '1928980'=10
-  '1997660'=9
+  '1997660'=10
   '2457220'=10
   '2661300'=10
 }
@@ -548,16 +636,18 @@ foreach($id in $games.Keys){
       # Selected publisher frames have slightly different original aspect ratios; retain and verify exact dimensions.
       $expandedFrame=($row.id -eq -209661006 -and $row.width -eq 3140 -and $row.height -eq 1788) -or ($row.id -eq -234452008 -and $row.width -eq 2434 -and $row.height -eq 1369) -or ($row.id -eq -162772009 -and $row.width -eq 6724 -and $row.height -eq 3784) -or ($row.id -eq -21449006 -and $row.width -eq 3961 -and $row.height -eq 2259) -or ($row.id -eq -40364007 -and $row.width -eq 3200 -and $row.height -eq 1801) -or ($row.id -eq -23414006 -and $row.width -eq 4096 -and $row.height -eq 2160) -or ($row.id -eq -23832008 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832009 -and $row.width -eq 2449 -and $row.height -eq 1531) -or ($row.id -eq -23832007 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -23832010 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -23832006 -and $row.width -eq 2560 -and $row.height -eq 1600) -or ($row.id -eq -41470007 -and $row.width -eq 4096 -and $row.height -eq 2076) -or ($row.id -eq -154402007 -and $row.width -eq 2382 -and $row.height -eq 1288) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -948006 -and $row.width -eq 4204 -and $row.height -eq 2365) -or ($row.id -eq -948008 -and $row.width -eq 4274 -and $row.height -eq 2404) -or ($row.id -eq -30191008 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -30191007 -and $row.width -eq 1920 -and $row.height -eq 1200) -or ($row.id -eq -30191010 -and $row.width -eq 7680 -and $row.height -eq 4800) -or ($row.id -eq -20316010 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316008 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316006 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -20316009 -and $row.width -eq 2500 -and $row.height -eq 1406) -or ($row.id -eq -4819006 -and $row.width -eq 1280 -and $row.height -eq 721) -or ($row.id -eq -4819008 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -4819007 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -35438006 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -20187006 -and $row.width -eq 1289 -and $row.height -eq 930) -or ($row.id -eq -36850006 -and $row.width -eq 1904 -and $row.height -eq 1042) -or ($row.id -eq -28965006 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -20865009 -and $row.width -eq 1703 -and $row.height -eq 826) -or ($row.id -eq -20865010 -and $row.width -eq 1660 -and $row.height -eq 820) -or ($row.id -eq -20187003 -and $row.width -eq 1920 -and $row.height -eq 1079) -or ($row.id -eq -28965001 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -28965003 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -28965004 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -28965005 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -28965002 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438004 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438002 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438003 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438001 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -35438005 -and $row.width -eq 5000 -and $row.height -eq 2812) -or ($row.id -eq -37972006 -and $row.width -eq 1920 -and $row.height -eq 1051) -or ($row.id -eq -78233006 -and $row.width -eq 1920 -and $row.height -eq 1090) -or ($row.id -eq -177130009 -and $row.width -eq 2901 -and $row.height -eq 1632) -or ($row.id -eq -177130010 -and $row.width -eq 2900 -and $row.height -eq 1631) -or ($row.id -eq -24347002 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347004 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347003 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347008 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -2100004 -and $row.width -eq 1100 -and $row.height -eq 619) -or ($row.id -eq -2100005 -and $row.width -eq 1225 -and $row.height -eq 689) -or ($row.id -eq -20642008 -and $row.width -eq 1920 -and $row.height -eq 1079) -or ($row.id -eq -21449008 -and $row.width -eq 1912 -and $row.height -eq 1080) -or ($row.id -eq -185057010 -and $row.width -eq 2560 -and $row.height -eq 1366) -or ($row.id -eq -21333005 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333001 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333003 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333002 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333004 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -31156002 -and $row.width -eq 1576 -and $row.height -eq 886) -or ($row.id -eq -209661009 -and $row.width -eq 3820 -and $row.height -eq 2160) -or ($row.id -eq -209661010 -and $row.width -eq 3820 -and $row.height -eq 2160) -or ($row.id -eq -26021005 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021001 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021004 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021003 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021002 -and $row.width -eq 1631 -and $row.height -eq 955)
       # Pin the exact dimensions of legacy HD originals; upscale only at export.
-      $expandedLowRes=($row.id -eq -819008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -35619006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20642006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -1510006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819006 -and $row.width -eq 1280 -and $row.height -eq 721) -or ($row.id -eq -4819008 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -4819007 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -27759006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187006 -and $row.width -eq 1289 -and $row.height -eq 930) -or ($row.id -eq -36850006 -and $row.width -eq 1904 -and $row.height -eq 1042) -or ($row.id -eq -3514006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026009 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026010 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20865009 -and $row.width -eq 1703 -and $row.height -eq 826) -or ($row.id -eq -20865010 -and $row.width -eq 1660 -and $row.height -eq 820) -or ($row.id -eq -1510003 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510002 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510001 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -1510005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -24347002 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347004 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347003 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347008 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -2100004 -and $row.width -eq 1100 -and $row.height -eq 619) -or ($row.id -eq -2100005 -and $row.width -eq 1225 -and $row.height -eq 689) -or ($row.id -eq -2100003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -2100001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -2100002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -21449008 -and $row.width -eq 1912 -and $row.height -eq 1080) -or ($row.id -eq -48983009 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -48983010 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -21333005 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333001 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333003 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333002 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333004 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -31156002 -and $row.width -eq 1576 -and $row.height -eq 886) -or ($row.id -eq -26021005 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021001 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021004 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021003 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021002 -and $row.width -eq 1631 -and $row.height -eq 955)
+      $expandedLowRes=($row.id -in @(-35438010,-21333007,-21333008,-21333009,-21333010) -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -in @(-10871009,-10871010) -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -in @(-3323010,-20187010) -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -819009 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -819010 -and $row.width -eq 1284 -and $row.height -eq 722) -or ($row.id -eq -35619006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -35619008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20642006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -1510006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819006 -and $row.width -eq 1280 -and $row.height -eq 721) -or ($row.id -eq -4819008 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -4819007 -and $row.width -eq 1280 -and $row.height -eq 700) -or ($row.id -eq -27759006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187006 -and $row.width -eq 1289 -and $row.height -eq 930) -or ($row.id -eq -36850006 -and $row.width -eq 1904 -and $row.height -eq 1042) -or ($row.id -eq -3514006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026007 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026009 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026010 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026006 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026008 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20865009 -and $row.width -eq 1703 -and $row.height -eq 826) -or ($row.id -eq -20865010 -and $row.width -eq 1660 -and $row.height -eq 820) -or ($row.id -eq -1510003 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510002 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510001 -and $row.width -eq 1680 -and $row.height -eq 945) -or ($row.id -eq -1510004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -1510005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3323002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -4819002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20187002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -3514004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026005 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -20026004 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -24347002 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347004 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347003 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -24347008 -and $row.width -eq 1918 -and $row.height -eq 1079) -or ($row.id -eq -2100004 -and $row.width -eq 1100 -and $row.height -eq 619) -or ($row.id -eq -2100005 -and $row.width -eq 1225 -and $row.height -eq 689) -or ($row.id -eq -2100003 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -2100001 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -2100002 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -21449008 -and $row.width -eq 1912 -and $row.height -eq 1080) -or ($row.id -eq -48983009 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -48983010 -and $row.width -eq 1280 -and $row.height -eq 720) -or ($row.id -eq -21333005 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333001 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333003 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333002 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -21333004 -and $row.width -eq 1000 -and $row.height -eq 562) -or ($row.id -eq -31156002 -and $row.width -eq 1576 -and $row.height -eq 886) -or ($row.id -eq -26021005 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021001 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021004 -and $row.width -eq 1512 -and $row.height -eq 920) -or ($row.id -eq -26021003 -and $row.width -eq 1631 -and $row.height -eq 955) -or ($row.id -eq -26021002 -and $row.width -eq 1631 -and $row.height -eq 955)
       if($row.id -notin $validIds -or [string]::IsNullOrWhiteSpace($row.name) -or
          $row.sha256 -notmatch '^[a-f0-9]{64}$' -or (!$expandedLowRes -and !$legacyHD -and !$legacyPromo -and !$movieFrame -and !$syndicateFrame -and $row.width -lt 1920) -or
          (!$expandedFrame -and !$shortFrame -and !$horrorFrame -and !$madMaxFrame -and !$movieFrame -and !$syndicateFrame -and !$wideOriginal -and !$battleHardened -and !$saintsFrame -and !$mordorFrame -and $row.width*9 -ne $row.height*16)){throw "Invalid pinned wallpaper $($row.name)"}
       # The Gematsu archive has two observed JPEG encodings of the same publisher frame.
-      if($row.alternateSha256 -and ($id -ne '9000015' -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+      if($row.alternateSha256 -and (($id -ne '9000015' -and $row.id -notin @(-28965007,-28965010,-35438010,-97830007,-97830010,-222149007,-222149008,-222149009,-222149010,-26021008,-26021009,-26021010,-244051008,-244051009,-244051010,-58216008,-58216009,-58216010,-22024009,-24347009,-24347010,-123886010,-29811010,-171674010,-20187010,-103084010,-199766010,-20849109,-20849110)) -or $row.alternateSha256 -cnotmatch '^[a-f0-9]{64}$' -or
          $row.alternateSha256 -eq $row.sha256 -or @($curated | Where-Object sha256 -eq $row.alternateSha256).Count -ne 0 -or
          @($curated | Where-Object alternateSha256 -eq $row.alternateSha256).Count -ne 1)){
         throw "Invalid alternate JPEG checksum for $($row.name)"
       }
+      $pair=$gallerySources[[string]$row.id]
+      $galleryImage=$null -ne $pair -and $row.url -ceq $pair[0] -and $row.thumb -ceq $pair[1]
       foreach($address in @($row.url,$row.thumb)){
         $uri=[uri]$address
         # Only permit the known image paths for each DLC source.
@@ -595,7 +685,7 @@ foreach($id in $games.Keys){
           $uri.Query -eq '' -and $uri.AbsolutePath -cmatch '^/[a-f0-9]{64}(_product_card_v2_thumbnail_542)?\.jpg$' -and
           $row.thumb -ceq $row.url.Replace('.jpg','_product_card_v2_thumbnail_542.jpg')
         # Verified PlayStation gallery originals and matching 600px previews.
-        $storefrontPsImage=$row.id -in @(-242011006,-242011007,-242011008,-242011009,-242011010,-181719009,-181719010,-181707010,-159350009,-159350010,-81438006,-81438007,-81438008,-81438009,-81438010,-87078009,-87078010,-113990009,-113990010,-117418006,-117418007,-117418008,-117418009,-117418010,-159350006,-159350007,-159350008,-169398010,-207492006,-207492007,-207492008,-207492009,-207492010,-223955005,-223955006,-223955007,-223955008,-223955009,-223955010,-235872007,-235872008,-235872009,-236939006,-236939007,-236939008,-236939009,-236939010,-188893008,-188893009,-188893010,-221543010,-220892006,-220892007,-220892008,-303557006,-303557007,-303557008,-81214010,-315933007,-315933008,-315933009,-315933010,-185057006,-185057007,-185057008,-185057009,-185057010,-99008006,-61729006,-61729007,-61729008,-61729009,-61729010,-269894008,-269894009,-269894010,-132520008,-132520009,-132520010,-48983009,-48983010,-78233010,-53438010,-162772010,-154402010,-218390010,-144844010,-300813008,-300813009,-300813010,-221520009,-221520010,-375195008,-375195009,-375195010) -and $uri.Host -eq 'gmedia.playstation.com' -and
+        $storefrontPsImage=$row.id -in @(-256158008,-256158009,-256158010,-242011006,-242011007,-242011008,-242011009,-242011010,-181719009,-181719010,-181707010,-159350009,-159350010,-81438006,-81438007,-81438008,-81438009,-81438010,-87078009,-87078010,-113990009,-113990010,-117418006,-117418007,-117418008,-117418009,-117418010,-159350006,-159350007,-159350008,-169398010,-207492006,-207492007,-207492008,-207492009,-207492010,-223955005,-223955006,-223955007,-223955008,-223955009,-223955010,-235872007,-235872008,-235872009,-236939006,-236939007,-236939008,-236939009,-236939010,-188893008,-188893009,-188893010,-221543010,-220892006,-220892007,-220892008,-303557006,-303557007,-303557008,-81214010,-315933007,-315933008,-315933009,-315933010,-185057006,-185057007,-185057008,-185057009,-185057010,-99008006,-61729006,-61729007,-61729008,-61729009,-61729010,-269894008,-269894009,-269894010,-132520008,-132520009,-132520010,-48983009,-48983010,-78233010,-53438010,-162772010,-154402010,-218390010,-144844010,-300813008,-300813009,-300813010,-221520009,-221520010,-375195008,-375195009,-375195010) -and $uri.Host -eq 'gmedia.playstation.com' -and
           $uri.AbsolutePath -cmatch '^/is/image/SIEPDC/[A-Za-z0-9_-]+$' -and $uri.Query -cin @('?$native$','?fmt=jpg&wid=600') -and
           $row.thumb -ceq $row.url.Replace('?$native$','?fmt=jpg&wid=600')
         # Exact selected Microsoft publisher screenshot IDs and matching preview URLs.
@@ -603,7 +693,7 @@ foreach($id in $games.Keys){
           $uri.AbsolutePath -cmatch '^/image/apps\.\d+\.\d+\.[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -and $uri.Query -cin @('','?w=600') -and
           $row.thumb -ceq ($row.url+'?w=600')
         if($uri.Scheme -ne 'https' -or !$uri.IsDefaultPort -or $uri.UserInfo -ne '' -or
-           !($steamImage -or $publisherImage -or $pressImage -or $reviewImage -or $archiveImage -or $artistImage -or $guideImage -or $movieArt -or $movieStill -or $horizonImage -or $xboxImage -or $storefrontXboxImage -or $mordorImage -or $gogImage -or $storefrontPsImage)){throw "Untrusted screenshot URL for $($row.name)"}
+           !($galleryImage -or $steamImage -or $publisherImage -or $pressImage -or $reviewImage -or $archiveImage -or $artistImage -or $guideImage -or $movieArt -or $movieStill -or $horizonImage -or $xboxImage -or $storefrontXboxImage -or $mordorImage -or $gogImage -or $storefrontPsImage)){throw "Untrusted screenshot URL for $($row.name)"}
       }
       $dest=Join-Path $env:RUNNER_TEMP "curated-$($row.id).jpg"
       $previewPath=Join-Path $env:RUNNER_TEMP "curated-$($row.id)-thumb.jpg"
