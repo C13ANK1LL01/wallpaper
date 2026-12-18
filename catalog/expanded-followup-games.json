@@ -158,5 +158,35 @@
     "width": 3840,
     "height": 2160,
     "sha256": "60bbe80840694a88042c3da5d73e7eb3a2e5330af6d368718f698ea457d22c17"
+  },
+  {
+    "id": -256158008,
+    "name": "Charge through the Red Grass",
+    "url": "https://gmedia.playstation.com/is/image/SIEPDC/horizon-zero-dawn-remastered-screenshot-01-en-30sep24?$native$",
+    "thumb": "https://gmedia.playstation.com/is/image/SIEPDC/horizon-zero-dawn-remastered-screenshot-01-en-30sep24?fmt=jpg&wid=600",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "cb36c405aa3370cb7ecb02fb7a4a703cc53a26879f6be52152faae6f0fbf0627",
+    "game": "Horizon Zero Dawn Remastered"
+  },
+  {
+    "id": -256158009,
+    "name": "Riding into the Valley",
+    "url": "https://gmedia.playstation.com/is/image/SIEPDC/horizon-zero-dawn-remastered-screenshot-02-en-30sep24?$native$",
+    "thumb": "https://gmedia.playstation.com/is/image/SIEPDC/horizon-zero-dawn-remastered-screenshot-02-en-30sep24?fmt=jpg&wid=600",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "8de7428d1caba0fa3e58b7ddcdf8fe2bd548418c9c478c80cc4a72295f6a9589",
+    "game": "Horizon Zero Dawn Remastered"
+  },
+  {
+    "id": -256158010,
+    "name": "Standoff on the Ice",
+    "url": "https://gmedia.playstation.com/is/image/SIEPDC/horizon-zero-dawn-remastered-screenshot-06-en-30sep24?$native$",
+    "thumb": "https://gmedia.playstation.com/is/image/SIEPDC/horizon-zero-dawn-remastered-screenshot-06-en-30sep24?fmt=jpg&wid=600",
+    "width": 2560,
+    "height": 1440,
+    "sha256": "87351947f86cb755df7375d41cdb21c8d13414801cbb3e6ab896133131727cad",
+    "game": "Horizon Zero Dawn Remastered"
   }
 ]
