@@ -591,3 +591,27 @@ The second batch adds 16 further verified originals to seven existing games: 15 
 - [God of War](https://www.playstation.com/en-gb/games/god-of-war/) — 2 added; 10/10.
 
 Fix Windows PowerShell 5.1 ANSI decoding of the UTF-8 gallery regression manifest. Generate the duplicate-image test fixture directly with Node using UTF-8 and leave the existing God of War Ragnarök title regression assertion intact. No prior wallpaper IDs, title strings or download URLs are changed.
+
+
+## v1.1.169 — Square One creator network collection
+
+Added a dedicated Square One tab containing 18 original generated monochrome wallpapers: the original, five prior designs, and twelve new designs. Original image dimensions are 1672 × 941; each downloads through the existing enhanced 3840 × 2160 JPG export. The rejected purple draft is not included. All images and 600 × 338 previews are checked in under art/square-one with content-addressed filenames and SHA-256 originals. The Windows build validates the checked-in bytes, previews and 4K renderer. Existing catalogue IDs, counts and favourites are preserved.
+
+- Original Monochrome
+- Obsidian Architecture
+- Liquid Chrome
+- Smokeshow
+- Carbon Fibre
+- Eclipse
+- Black Marble
+- Whiteout
+- Ink
+- Black Glass
+- Night Skyline
+- Frost
+- Origami
+- Brushed Steel
+- Digital Glitch
+- Alpine
+- Circuit
+- Concrete

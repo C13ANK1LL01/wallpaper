@@ -66,6 +66,7 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "Square One":9000030,
     "Assassin's Creed Liberation HD":260210,
     "Assassin's Creed III Remastered":911400,
     "Battlefield 4":1238860,
@@ -286,6 +287,7 @@ async function download(item){downloadCalls++}
     "Assassin's Creed Odyssey":812140
   };
   const expandedCounts={
+    "9000030":18,
     2420110:10,
     379430:10,
     2561580:7,
@@ -476,6 +478,24 @@ async function download(item){downloadCalls++}
     2661300:10
   };
   const extraResolution={
+    "-900003001":"1672 × 941",
+    "-900003002":"1672 × 941",
+    "-900003003":"1672 × 941",
+    "-900003004":"1672 × 941",
+    "-900003005":"1672 × 941",
+    "-900003006":"1672 × 941",
+    "-900003007":"1672 × 941",
+    "-900003008":"1672 × 941",
+    "-900003009":"1672 × 941",
+    "-900003010":"1672 × 941",
+    "-900003011":"1672 × 941",
+    "-900003012":"1672 × 941",
+    "-900003013":"1672 × 941",
+    "-900003014":"1672 × 941",
+    "-900003015":"1672 × 941",
+    "-900003016":"1672 × 941",
+    "-900003017":"1672 × 941",
+    "-900003018":"1672 × 941",
     "-242011006":"3840 × 2160",
     "-242011007":"3840 × 2160",
     "-242011008":"3840 × 2160",
@@ -1771,6 +1791,7 @@ async function download(item){downloadCalls++}
   verify(data.filter(groups['God of War']).length===(expandedCounts[1593500]||5),'God of War base game filter changed');
   // Search individual games (including DLCs) without reintroducing subrows.
   for(const [term,title] of [
+    ["Square One","Square One"],
     ["Alan Wake","Alan Wake"],
     ["Assassin's Creed","Assassin's Creed"],
     ["Assassin's Creed II","Assassin's Creed II"],
@@ -2096,6 +2117,7 @@ async function download(item){downloadCalls++}
       verify(document.querySelector('#detail img').src===item.url,'Full preview is not wired');
       verify(document.querySelector('#detail p').textContent.includes('Enhanced 4K'),'Missing 4K description');
       if(game==='Minions')verify(document.querySelector('#detail p').textContent.includes('Official movie image'),'Incorrect movie source label');
+      if(game==='Square One')verify(document.querySelector('#detail p').textContent.includes('Generated artwork')&&!item.native4k,'Incorrect Square One generated and upscale label');
       verify(document.querySelector('#detail button').textContent==='Download enhanced 4K','Wrong download action');
       await download(item);
       verify(messages.at(-1)==='batch1:'+item.id,'Wrong native download message');
