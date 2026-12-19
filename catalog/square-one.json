@@ -1398,5 +1398,105 @@
     "sha256": "611e61b01e8685732ce96eadf58a8b2835e9f16901c8290e78bf91a516931217",
     "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/139-neon-desert-bloom-611e61b01e86.jpg",
     "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/139-neon-desert-bloom-611e61b01e86-thumb.jpg"
+  },
+  {
+    "id": -900003141,
+    "name": "Silverstone - Club Corner",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "ecf7501574518c5b198a3d29451faa2e8b45c9e109e86a1b484ae983944bcd80",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/140-silverstone-club-ecf750157451.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/140-silverstone-club-ecf750157451-thumb.jpg"
+  },
+  {
+    "id": -900003142,
+    "name": "Monza - Parabolica",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "71d15fef8e0d73934f3ef86f23fc120490695f47582d4ed954e45e93e301d652",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/141-monza-parabolica-71d15fef8e0d.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/141-monza-parabolica-71d15fef8e0d-thumb.jpg"
+  },
+  {
+    "id": -900003143,
+    "name": "Suzuka - S Curves",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "4a1b9f105030c6b7da57abde995202a3120e39d6b55a279e425cb0938cabef56",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/142-suzuka-esses-4a1b9f105030.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/142-suzuka-esses-4a1b9f105030-thumb.jpg"
+  },
+  {
+    "id": -900003144,
+    "name": "Interlagos - Senna S",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "924d4a0e3436faeefdb5a8eab7a6dd48dc5c2212b373f9b07f823ce6daeaefa2",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/143-interlagos-senna-s-924d4a0e3436.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/143-interlagos-senna-s-924d4a0e3436-thumb.jpg"
+  },
+  {
+    "id": -900003145,
+    "name": "Montreal - Wall of Champions",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "b302975cb7191e3f6b81d7e7d73924b80aea360a7cb350e7dfd164f17415a2a4",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/144-montreal-wall-of-champions-b302975cb719.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/144-montreal-wall-of-champions-b302975cb719-thumb.jpg"
+  },
+  {
+    "id": -900003146,
+    "name": "Spa - Eau Rouge and Raidillon",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "923668f199af42799954bbd6022cbacbd7a18495431fa3a0161c0a0b59075eb2",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/145-spa-raidillon-923668f199af.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/145-spa-raidillon-923668f199af-thumb.jpg"
+  },
+  {
+    "id": -900003147,
+    "name": "Monaco - Swimming Pool Chicane",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "b6054dd01e24632792424206b55f2fd71acda0a6b2195a17daf43c8aa8dfdf24",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/146-monaco-swimming-pool-b6054dd01e24.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/146-monaco-swimming-pool-b6054dd01e24-thumb.jpg"
+  },
+  {
+    "id": -900003148,
+    "name": "Bahrain - Sakhir Night Race",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "d367b7e6d253423abb3b0fd303d0555c3c0394e856b63e81cf57ccfd4413789b",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/147-bahrain-sakhir-d367b7e6d253.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/147-bahrain-sakhir-d367b7e6d253-thumb.jpg"
+  },
+  {
+    "id": -900003149,
+    "name": "Baku - Castle Section",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "2631b7eaa219eec9a90f2e7f0ee01e5dffde85236eb39cd94ed32e5dfd966391",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/148-baku-castle-2631b7eaa219.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/148-baku-castle-2631b7eaa219-thumb.jpg"
+  },
+  {
+    "id": -900003150,
+    "name": "Austin - COTA Turn One",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "2b1ec28bb995c7a0c236bfc11d7e75a5460c242a90514a449f9185f23bdad51c",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/149-austin-turn-one-2b1ec28bb995.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/149-austin-turn-one-2b1ec28bb995-thumb.jpg"
   }
 ]

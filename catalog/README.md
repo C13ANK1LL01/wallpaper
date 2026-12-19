@@ -789,3 +789,18 @@ Ten additional standard designs, five monochrome and five vibrant, including six
 - Neon Pit Stop
 - Sunflower Horizon
 - Neon Desert Bloom
+
+## Square One — realistic Grand Prix circuits
+
+Ten new normal Square One wallpapers, five monochrome and five natural-color photographic-style original artworks inspired by recognizable real Grand Prix circuits and fictional open-wheel cars. Generated artwork, not official race photography. All normal designs use the Square One emblem and wordmark only. Normal categories: 45 each; Personalized: 30 each; 150 total. Existing wallpaper IDs, favourites, categories and enhanced 3840 × 2160 downloads preserved.
+
+- Silverstone - Club Corner
+- Monza - Parabolica
+- Suzuka - S Curves
+- Interlagos - Senna S
+- Montreal - Wall of Champions
+- Spa - Eau Rouge and Raidillon
+- Monaco - Swimming Pool Chicane
+- Bahrain - Sakhir Night Race
+- Baku - Castle Section
+- Austin - COTA Turn One
