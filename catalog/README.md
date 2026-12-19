@@ -774,3 +774,18 @@ Ten new standard Square One designs (five monochrome and five vibrant), totaling
 - Flamingo Lagoon
 - Glassblown Spectrum
 - Candy Kingdom
+
+## Square One — second normal batch (motorsport-inspired)
+
+Ten additional standard designs, five monochrome and five vibrant, including six original Formula-style motor racing scenes with fictional unbranded open-wheel cars. The normal categories now contain 40 each, while the Personalized categories remain 30 each; 140 total. No personal wording on normal designs. Existing identity, category, favourites, and enhanced 3840 × 2160 exports remain intact.
+
+- Monochrome Grid
+- Carbon Pit Garage
+- Silver Hairpin
+- Phantom Manta
+- Silver Scorpion
+- Singapore Night Race
+- Emerald Raceway
+- Neon Pit Stop
+- Sunflower Horizon
+- Neon Desert Bloom
