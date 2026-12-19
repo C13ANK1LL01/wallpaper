@@ -649,3 +649,28 @@ Append 2 monochrome and 8 vibrant designs to the existing Square One tab, retain
 - Sapphire Storm
 - Colourburst
 - Lavender Lounge
+
+## Square One — 60-wallpaper collection
+
+Ten new monochrome and ten new colour designs, with dramatic raised logos, varied materials, and environments. All 40 existing identities are preserved. Four Creator Editions identify C13ANK1LL AFTERDARK as A SQUARE ONE CREATOR, not as wallpaper authorship. All new 1672 × 941 generated artwork is content-pinned and eligible for the existing enhanced 3840 × 2160 export.
+
+- Brutalist Monument (Creator Edition)
+- Midnight Metro
+- Blueprint
+- Shattered Porcelain
+- Chrome Rain
+- Paper Sculpture
+- Ink Calligraphy
+- Noir Observatory
+- Vinyl Grooves (Creator Edition)
+- Halftone Relief
+- Neon Arcade (Creator Edition)
+- Stained Glass
+- Pink Salt Flats
+- Solar Forge
+- Festival Lasers (Creator Edition)
+- Graffiti Alley
+- Pixel Paradise
+- Comic Pop
+- Koi Reflection
+- Chromatic Origami
