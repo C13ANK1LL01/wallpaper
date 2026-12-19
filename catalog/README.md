@@ -730,3 +730,32 @@ Ten additional designs bring the complete Square One collection to 96 wallpapers
 - Balloon Festival (Creator Edition)
 - Electric Peacock (Creator Edition)
 - Dragonfruit Mirage (Creator Edition)
+
+## v1.1.172 — Equal personalized categories
+
+Twenty-four original Team Elite Creator Editions (12 monochrome and 12 vibrant) now bring each of the four Square One categories to 30 wallpapers, totaling 120: 60 normal and 60 personalized. Existing IDs, favourites, categories and enhanced 3840 × 2160 downloads are kept. The checksum and original-file validator now accepts sequential artwork indices above 99 without wrapping. All new artwork includes the exact personalized wording C13ANK1LL AFTERDARK / TEAM ELITE / A SQUARE ONE CREATOR.
+
+- Obsidian Viaduct (Creator Edition)
+- Porcelain Lotus (Creator Edition)
+- Silver Sandstorm (Creator Edition)
+- Icebound Lighthouse (Creator Edition)
+- Noir Railway (Creator Edition)
+- Obsidian Rose (Creator Edition)
+- Moonlit Waterfall (Creator Edition)
+- Steel Samurai (Creator Edition)
+- Crystal Avalanche (Creator Edition)
+- Ink and Ivory (Creator Edition)
+- Raven Moon (Creator Edition)
+- Piano Nocturne (Creator Edition)
+- Saffron Canyon (Creator Edition)
+- Neon Sakura (Creator Edition)
+- Crystal Volcano (Creator Edition)
+- Psychedelic Butterfly (Creator Edition)
+- Synthwave Superhighway (Creator Edition)
+- Polar Lights Harbour (Creator Edition)
+- Tropical Waterpark (Creator Edition)
+- Galactic Lotus (Creator Edition)
+- Citrus Blast (Creator Edition)
+- Underwater Treasure (Creator Edition)
+- Cyber Samurai Garden (Creator Edition)
+- Golden Hour Festival (Creator Edition)

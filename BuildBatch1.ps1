@@ -313,7 +313,7 @@ $expandedFollowupGames=Get-Content (Join-Path $PSScriptRoot 'catalog/expanded-fo
 $squareOne=Get-Content (Join-Path $PSScriptRoot 'catalog/square-one.json') -Raw | ConvertFrom-Json
 $curated=@($squareOne)+@($expandedFollowupGames)+@($expandedFiveGames)+@($expandedXboxGames)+@($expandedStorefrontGames)+@($expandedClassicGames)+@($expandedLegacyGames)+@($expandedAssassinsBatman)+@($expandedOpenWorldGames)+@($expandedAdventureGames)+@($expandedActionGames)+@($expandedCombatGames)+@($expandedSurvivalGames)+@($moreSurvivalGames)+@($survivalRpgGames)+@($combatGames)+@($sceneryGames)+@($shooterGames)+@($nextGames)+@($nativeGames)+@($actionGames)+@($survivalGames)+@($racingGames)+@($horrorGames)+@($rpgGames)+@($cinematicGames)+@($assassins)+@($movies)+@($legion)+@($openWorld)+@($playstation)+@($saints)+@($moreGames)+@($seriesGames)+@($adventureGames)
 $curatedCounts=@{
-  '9000030'=96
+  '9000030'=120
   '2420110'=10
   '379430'=10
   '2561580'=7
@@ -610,7 +610,8 @@ foreach($id in $games.Keys){
           $row.thumb -ceq ($row.url+'?w=600')
         # Square One artwork is owned by this catalogue and stored with a content-addressed filename.
         $squareOneBase='https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/'
-        $squareOneIndex=((([Math]::Abs([int]$row.id))%100)-1).ToString('00')
+        # Reserve contiguous Square One artwork IDs; modulo 100 wraps at the 100th wallpaper.
+        $squareOneIndex=if($id -eq '9000030'){([Math]::Abs([int]$row.id)-900003001).ToString('00')}else{''}
         $squareOneFile=$squareOneIndex+'-[a-z0-9-]+-'+$row.sha256.Substring(0,12)+'\.jpg'
         $squareOneImage=$id -eq '9000030' -and $uri.Host -eq 'raw.githubusercontent.com' -and $uri.Query -eq '' -and
           $row.url -cmatch ('^'+[Regex]::Escape($squareOneBase)+$squareOneFile+'$') -and
