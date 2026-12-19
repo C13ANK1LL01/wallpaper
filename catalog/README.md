@@ -715,3 +715,18 @@ Five monochrome and five vibrant designs with C13ANK1LL AFTERDARK / TEAM ELITE /
 - Lantern Sky (Creator Edition)
 - Opal Reef (Creator Edition)
 - Paint Symphony (Creator Edition)
+
+## Square One — category balance correction
+
+Ten additional designs bring the complete Square One collection to 96 wallpapers: 48 monochrome and 48 colour. The normal categories now contain 30 Black & White and 30 Vibe Colours wallpapers. Six new vibrant Team Elite Creator Editions bring the Personalized categories to 18 each (36 total). All previous identities and favourites are retained, with unchanged enhanced 3840 × 2160 downloads and separate category selectors. The normal designs do not include personalization text.
+
+- Ferrofluid Spires
+- Alabaster Cavern
+- Crimson Dragon Forge
+- Tropical Parrot Atrium
+- Jellyfish Cathedral (Creator Edition)
+- Carnival Wheel (Creator Edition)
+- Retro Roller Rink (Creator Edition)
+- Balloon Festival (Creator Edition)
+- Electric Peacock (Creator Edition)
+- Dragonfruit Mirage (Creator Edition)
