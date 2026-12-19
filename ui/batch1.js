@@ -31,7 +31,7 @@ for(const shot of batch){
   existingIds.add(shot.id);
   const native=shot.width===3840&&shot.height===2160;
   const squareIndex=-shot.id-900003000;
-  const squareStyle=shot.game==='Square One'?(squareIndex<=18||squareIndex===31||squareIndex===32||(squareIndex>=41&&squareIndex<=50)?'Monochrome':'Colour'):'';
+  const squareStyle=shot.game==='Square One'?(squareIndex<=18||squareIndex===31||squareIndex===32||(squareIndex>=41&&squareIndex<=50)||(squareIndex>=61&&squareIndex<=66)?'Monochrome':'Colour'):'';
   const item={
     id:shot.id,name:shot.name,group:shot.game,
     path:shot.game+' / '+(shot.game==='Square One'?'Generated artwork / '+squareStyle:shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+

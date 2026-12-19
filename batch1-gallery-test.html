@@ -287,7 +287,7 @@ async function download(item){downloadCalls++}
     "Assassin's Creed Odyssey":812140
   };
   const expandedCounts={
-    "9000030":60,
+    "9000030":66,
     2420110:10,
     379430:10,
     2561580:7,
@@ -538,6 +538,12 @@ async function download(item){downloadCalls++}
     "-900003058":"1672 × 941",
     "-900003059":"1672 × 941",
     "-900003060":"1672 × 941",
+    "-900003061":"1672 × 941",
+    "-900003062":"1672 × 941",
+    "-900003063":"1672 × 941",
+    "-900003064":"1672 × 941",
+    "-900003065":"1672 × 941",
+    "-900003066":"1672 × 941",
     "-242011006":"3840 × 2160",
     "-242011007":"3840 × 2160",
     "-242011008":"3840 × 2160",
@@ -2040,11 +2046,11 @@ async function download(item){downloadCalls++}
     verify(items.every((item,i)=>i===0||items[i-1].name.localeCompare(item.name)<=0),game+' titles are not alphabetical');
     verify(items.every(item=>item.id<=-(appId*100+1)&&item.id>=-(appId*100+required)),game+' IDs changed');
     if(game==='Square One'){
-      verify(items.filter(item=>item.path.includes('Generated artwork / Monochrome')).length===30,'Square One must contain 30 monochrome designs');
+      verify(items.filter(item=>item.path.includes('Generated artwork / Monochrome')).length===36,'Square One must contain 36 monochrome designs');
       verify(items.filter(item=>item.path.includes('Generated artwork / Colour')).length===30,'Square One must contain 30 colour designs');
-      verify(items.filter(item=>item.name.endsWith(' (Creator Edition)')&&item.path.includes('Generated artwork / Monochrome')).length===2,'Expected two monochrome creator editions');
+      verify(items.filter(item=>item.name.endsWith(' (Creator Edition)')&&item.path.includes('Generated artwork / Monochrome')).length===8,'Expected eight monochrome creator editions');
       verify(items.filter(item=>item.name.endsWith(' (Creator Edition)')&&item.path.includes('Generated artwork / Colour')).length===2,'Expected two colour creator editions');
-      const identity=[[-900003001,"Original Monochrome"],[-900003002,"Obsidian Architecture"],[-900003003,"Liquid Chrome"],[-900003004,"Smokeshow"],[-900003005,"Carbon Fibre"],[-900003006,"Eclipse"],[-900003007,"Black Marble"],[-900003008,"Whiteout"],[-900003009,"Ink"],[-900003010,"Black Glass"],[-900003011,"Night Skyline"],[-900003012,"Frost"],[-900003013,"Origami"],[-900003014,"Brushed Steel"],[-900003015,"Digital Glitch"],[-900003016,"Alpine"],[-900003017,"Circuit"],[-900003018,"Concrete"],[-900003019,"Sunset Drive"],[-900003020,"Cosmic Bloom"],[-900003021,"Acid Pulse"],[-900003022,"Miami Dusk"],[-900003023,"Aurora"],[-900003024,"Rose Dream"],[-900003025,"Lava Flow"],[-900003026,"Holo Prism"],[-900003027,"Ocean Glow"],[-900003028,"Neon Nights"],[-900003029,"Pastel Waves"],[-900003030,"Spectrum Afterglow"],[-900003031,"Lunar Noir"],[-900003032,"Silk Noir"],[-900003033,"Amethyst Geode"],[-900003034,"Golden Canyon"],[-900003035,"Electric Cherry"],[-900003036,"Jade Canopy"],[-900003037,"Bubblegum Pop"],[-900003038,"Sapphire Storm"],[-900003039,"Colourburst"],[-900003040,"Lavender Lounge"],[-900003041,"Brutalist Monument (Creator Edition)"],[-900003042,"Midnight Metro"],[-900003043,"Blueprint"],[-900003044,"Shattered Porcelain"],[-900003045,"Chrome Rain"],[-900003046,"Paper Sculpture"],[-900003047,"Ink Calligraphy"],[-900003048,"Noir Observatory"],[-900003049,"Vinyl Grooves (Creator Edition)"],[-900003050,"Halftone Relief"],[-900003051,"Neon Arcade (Creator Edition)"],[-900003052,"Stained Glass"],[-900003053,"Pink Salt Flats"],[-900003054,"Solar Forge"],[-900003055,"Festival Lasers (Creator Edition)"],[-900003056,"Graffiti Alley"],[-900003057,"Pixel Paradise"],[-900003058,"Comic Pop"],[-900003059,"Koi Reflection"],[-900003060,"Chromatic Origami"]];
+      const identity=[[-900003001,"Original Monochrome"],[-900003002,"Obsidian Architecture"],[-900003003,"Liquid Chrome"],[-900003004,"Smokeshow"],[-900003005,"Carbon Fibre"],[-900003006,"Eclipse"],[-900003007,"Black Marble"],[-900003008,"Whiteout"],[-900003009,"Ink"],[-900003010,"Black Glass"],[-900003011,"Night Skyline"],[-900003012,"Frost"],[-900003013,"Origami"],[-900003014,"Brushed Steel"],[-900003015,"Digital Glitch"],[-900003016,"Alpine"],[-900003017,"Circuit"],[-900003018,"Concrete"],[-900003019,"Sunset Drive"],[-900003020,"Cosmic Bloom"],[-900003021,"Acid Pulse"],[-900003022,"Miami Dusk"],[-900003023,"Aurora"],[-900003024,"Rose Dream"],[-900003025,"Lava Flow"],[-900003026,"Holo Prism"],[-900003027,"Ocean Glow"],[-900003028,"Neon Nights"],[-900003029,"Pastel Waves"],[-900003030,"Spectrum Afterglow"],[-900003031,"Lunar Noir"],[-900003032,"Silk Noir"],[-900003033,"Amethyst Geode"],[-900003034,"Golden Canyon"],[-900003035,"Electric Cherry"],[-900003036,"Jade Canopy"],[-900003037,"Bubblegum Pop"],[-900003038,"Sapphire Storm"],[-900003039,"Colourburst"],[-900003040,"Lavender Lounge"],[-900003041,"Brutalist Monument (Creator Edition)"],[-900003042,"Midnight Metro"],[-900003043,"Blueprint"],[-900003044,"Shattered Porcelain"],[-900003045,"Chrome Rain"],[-900003046,"Paper Sculpture"],[-900003047,"Ink Calligraphy"],[-900003048,"Noir Observatory"],[-900003049,"Vinyl Grooves (Creator Edition)"],[-900003050,"Halftone Relief"],[-900003051,"Neon Arcade (Creator Edition)"],[-900003052,"Stained Glass"],[-900003053,"Pink Salt Flats"],[-900003054,"Solar Forge"],[-900003055,"Festival Lasers (Creator Edition)"],[-900003056,"Graffiti Alley"],[-900003057,"Pixel Paradise"],[-900003058,"Comic Pop"],[-900003059,"Koi Reflection"],[-900003060,"Chromatic Origami"],[-900003061,"Black Diamond (Creator Edition)"],[-900003062,"Mechanical Heart (Creator Edition)"],[-900003063,"Cloud Temple (Creator Edition)"],[-900003064,"Afterdark City (Creator Edition)"],[-900003065,"Molten Silver (Creator Edition)"],[-900003066,"Blackout Studio (Creator Edition)"]];
       for(const [id,name] of identity){
         const item=items.find(x=>x.id===id);
         verify(item?.name===name,'Square One artwork identity changed '+id);

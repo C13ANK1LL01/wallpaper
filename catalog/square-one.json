@@ -598,5 +598,65 @@
     "sha256": "4b54f2d9a5f5acff2ab775a398c2893fcf0159c228bac2d7cbc92f409c1a5634",
     "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/59-chromatic-origami-4b54f2d9a5f5.jpg",
     "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/59-chromatic-origami-4b54f2d9a5f5-thumb.jpg"
+  },
+  {
+    "id": -900003061,
+    "name": "Black Diamond (Creator Edition)",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "61c096f3526e34ecd7653f3b37ca895354e6d8918b23b20ca85751aaa7a53250",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/60-black-diamond-61c096f3526e.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/60-black-diamond-61c096f3526e-thumb.jpg"
+  },
+  {
+    "id": -900003062,
+    "name": "Mechanical Heart (Creator Edition)",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "7a90c20326ffac3c9ee78b8ec8c0d0f9aeec80dee16e7106e3bb05002ecc1250",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/61-mechanical-heart-7a90c20326ff.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/61-mechanical-heart-7a90c20326ff-thumb.jpg"
+  },
+  {
+    "id": -900003063,
+    "name": "Cloud Temple (Creator Edition)",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "2a71ca2f4b5e0aaadf42a82d827ba2ac72c36c0421734f16f2ab35bcb67c0ae4",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/62-cloud-temple-2a71ca2f4b5e.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/62-cloud-temple-2a71ca2f4b5e-thumb.jpg"
+  },
+  {
+    "id": -900003064,
+    "name": "Afterdark City (Creator Edition)",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "800340d0e63f0e7c14e4952ea172aabde369434fd05fe71967a1ec3f0a63f6da",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/63-afterdark-city-800340d0e63f.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/63-afterdark-city-800340d0e63f-thumb.jpg"
+  },
+  {
+    "id": -900003065,
+    "name": "Molten Silver (Creator Edition)",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "7d447d720ee11e0046a682046e67946ecaffd44de9778bac2adc7e4928e9f103",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/64-molten-silver-7d447d720ee1.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/64-molten-silver-7d447d720ee1-thumb.jpg"
+  },
+  {
+    "id": -900003066,
+    "name": "Blackout Studio (Creator Edition)",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "0d4a415637c96bd356067c74ff9c2392201ae835b6358a189d5ae9396786e97e",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/65-blackout-studio-0d4a415637c9.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/65-blackout-studio-0d4a415637c9-thumb.jpg"
   }
 ]

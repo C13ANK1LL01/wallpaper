@@ -674,3 +674,14 @@ Ten new monochrome and ten new colour designs, with dramatic raised logos, varie
 - Comic Pop
 - Koi Reflection
 - Chromatic Origami
+
+## Six additional monochrome Creator Editions
+
+Expanded to 66 wallpapers in the same v1.1.171 cumulative release: 36 monochrome and 30 colour. Ten Creator Editions (eight monochrome, two colour), spelling C13ANK1LL AFTERDARK / A SQUARE ONE CREATOR. All earlier wallpaper identities and enhanced 4K export preserved.
+
+- Black Diamond (Creator Edition)
+- Mechanical Heart (Creator Edition)
+- Cloud Temple (Creator Edition)
+- Afterdark City (Creator Edition)
+- Molten Silver (Creator Edition)
+- Blackout Studio (Creator Edition)
