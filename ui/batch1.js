@@ -31,12 +31,15 @@ for(const shot of batch){
   existingIds.add(shot.id);
   const native=shot.width===3840&&shot.height===2160;
   const squareIndex=-shot.id-900003000;
-  const squareStyle=shot.game==='Square One'?(squareIndex<=18||squareIndex===31||squareIndex===32||(squareIndex>=41&&squareIndex<=50)||(squareIndex>=61&&squareIndex<=66)?'Monochrome':'Colour'):'';
+  const squareStyle=shot.game==='Square One'?(squareIndex<=18||squareIndex===31||squareIndex===32||(squareIndex>=41&&squareIndex<=50)||(squareIndex>=61&&squareIndex<=71)||(squareIndex>=77&&squareIndex<=81)?'Monochrome':'Colour'):'';
+  const squarePersonalized=shot.game==='Square One'&&shot.name.endsWith(' (Creator Edition)');
+  const squareTeamElite=squarePersonalized&&squareIndex>=67;
   const item={
     id:shot.id,name:shot.name,group:shot.game,
-    path:shot.game+' / '+(shot.game==='Square One'?'Generated artwork / '+squareStyle:shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+
+    path:shot.game+' / '+(shot.game==='Square One'?'Generated artwork / '+squareStyle+(squarePersonalized?' / Personalized'+(squareTeamElite?' / Team Elite':''):''):shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+
       (native?'Native 3840 × 2160 source':'3840 × 2160 export from '+shot.width+' × '+shot.height),
     thumb:shot.thumb,url:shot.url,links:[],pack:'',fresh:true,
+    squareStyle,squarePersonalized,squareTeamElite,
     batchOne:true,resolution:shot.width+' × '+shot.height,native4k:native
   };
   data.push(item);
@@ -243,7 +246,26 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    }
    return [...titles].sort(titleOrder).map(title=>entry(title));
  }
- const gameEntries=standalone.map(name=>entry(name));
+ // Keep Square One as one sidebar collection.  The personalized editions have
+ // their own main-gallery category and palette subfilters, with no duplicate IDs.
+ function squareOneEntries(){
+   const square=originalFilters.get('Square One');
+   const isPersonal=item=>square(item)&&item.squarePersonalized===true;
+   const palette=(style,personal)=>item=>square(item)&&item.squareStyle===style&&Boolean(item.squarePersonalized)===personal;
+   const mono='Square One — Black & White',colour='Square One — Vibe Colours';
+   const personalized='Square One — Personalized';
+   const personalMono=personalized+' — Black & White',personalColour=personalized+' — Vibe Colours';
+   groups[mono]=palette('Monochrome',false);
+   groups[colour]=palette('Colour',false);
+   groups[personalized]=isPersonal;
+   groups[personalMono]=palette('Monochrome',true);
+   groups[personalColour]=palette('Colour',true);
+   return entry('Square One','Square One',[
+     entry(mono,'Black & White'),entry(colour,'Vibe Colours'),
+     entry(personalized,'Personalized',[entry(personalMono,'Black & White'),entry(personalColour,'Vibe Colours')])
+   ]);
+ }
+ const gameEntries=standalone.map(name=>name==='Square One'?squareOneEntries():entry(name));
  for(const [family,members] of families){
    members.sort(titleOrder);
    if(family==='Grand Theft Auto'&&members.includes(family)){

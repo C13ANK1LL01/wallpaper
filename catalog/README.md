@@ -685,3 +685,18 @@ Expanded to 66 wallpapers in the same v1.1.171 cumulative release: 36 monochrome
 - Afterdark City (Creator Edition)
 - Molten Silver (Creator Edition)
 - Blackout Studio (Creator Edition)
+
+## Team Elite Creator Editions — batch 1
+
+Five monochrome and five vibrant designs with C13ANK1LL AFTERDARK / TEAM ELITE / A SQUARE ONE CREATOR. Square One now has 76 wallpapers (41 monochrome, 35 colour), including 20 personalized editions. A dedicated Personalized category with its own Black & White and Vibe Colours selectors keeps these distinct from standard wallpapers; all IDs, favourites and enhanced 4K downloads are preserved.
+
+- Eclipse Crown (Creator Edition)
+- Graphite Wings (Creator Edition)
+- Glacial Shatter (Creator Edition)
+- White Noise (Creator Edition)
+- Obsidian Sand (Creator Edition)
+- Aurora Club (Creator Edition)
+- Candy Chrome (Creator Edition)
+- Tokyo Rain (Creator Edition)
+- Prism Portal (Creator Edition)
+- Velvet Sunset (Creator Edition)
