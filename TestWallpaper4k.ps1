@@ -22,6 +22,11 @@ try {
       if([Convert]::ToBase64String($bytes) -ne $before){throw 'Original was modified'}
     }finally{$out.Dispose()}
   }finally{$resultStream.Dispose()}
+  $native=[Wallpaper4k]::NativeJpeg($jpeg)
+  if([Convert]::ToBase64String($native) -cne [Convert]::ToBase64String($jpeg)){throw 'Native JPEG was changed'}
+  $failedNative=$false
+  try{[Wallpaper4k]::NativeJpeg($bytes)|Out-Null}catch{$failedNative=$true}
+  if(!$failedNative){throw 'Native JPEG accepted a smaller source'}
   $failed=$false
   try{[Wallpaper4k]::Render($bytes,801,600)|Out-Null}catch{$failed=$true}
   if(!$failed){throw 'Expected dimension check failed'}

@@ -72,9 +72,10 @@ partial class Gallery {
     try{shot=BatchOne().SingleOrDefault(x=>x.id==id);}
     catch(Exception ex){MessageBox.Show(this,ex.Message,"Afterdark Wallpapers");return;}
     if(shot==null)return;
+    bool nativeSquareOne=shot.game=="Square One"&&shot.width==Wallpaper4k.Width&&shot.height==Wallpaper4k.Height;
     string name=String.Concat(shot.game.Where(c=>!Path.GetInvalidFileNameChars().Contains(c)))+" - "+
       String.Concat(shot.name.Where(c=>!Path.GetInvalidFileNameChars().Contains(c)))+
-      " - enhanced 4K.jpg";
+      (nativeSquareOne?" - native 4K.jpg":" - enhanced 4K.jpg");
     using(var dialog=new SaveFileDialog{Title="Download wallpaper",FileName=name,Filter="JPEG image|*.jpg",OverwritePrompt=true}){
       if(dialog.ShowDialog(this)!=DialogResult.OK)return;
       downloads++;
@@ -91,8 +92,14 @@ partial class Gallery {
           }
           return original;
         });
-        Text="Afterdark Wallpapers | Enhancing "+shot.game+"…";
-        byte[] jpg=await Enhance4K(bytes,shot.width,shot.height);
+        byte[] jpg;
+        if(nativeSquareOne){
+          Text="Afterdark Wallpapers | Saving "+shot.game+"…";
+          jpg=await Task.Run(()=>Wallpaper4k.NativeJpeg(bytes));
+        }else{
+          Text="Afterdark Wallpapers | Enhancing "+shot.game+"…";
+          jpg=await Enhance4K(bytes,shot.width,shot.height);
+        }
         await Task.Run(()=>Wallpaper4k.Save(destination,jpg,true));
         if(!IsDisposed)Text="Afterdark Wallpapers | Saved "+name;
       }catch(Exception ex){
