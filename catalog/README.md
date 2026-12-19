@@ -759,3 +759,18 @@ Twenty-four original Team Elite Creator Editions (12 monochrome and 12 vibrant) 
 - Underwater Treasure (Creator Edition)
 - Cyber Samurai Garden (Creator Edition)
 - Golden Hour Festival (Creator Edition)
+
+## v1.1.173 — Square One normal collection
+
+Ten new standard Square One designs (five monochrome and five vibrant), totaling 130 wallpapers: 35 normal Black & White, 35 normal Vibe Colours, and 30 each Personalized. No personalized names or Creator Edition wording is included in the ten normal artworks. All existing artwork, IDs, favourites, category placement, and enhanced 3840 × 2160 downloads are preserved.
+
+- Frost Wolf
+- Lunar Explorer
+- Zen Sand Garden
+- Silver Soundwave
+- Marble Labyrinth
+- Phoenix Rebirth
+- Neon Circuit Racer
+- Flamingo Lagoon
+- Glassblown Spectrum
+- Candy Kingdom

@@ -1198,5 +1198,105 @@
     "sha256": "c129ee0c1822ca1fb675ba153cf4fb25f8116ab50fd25fb5045cd5579a5b4938",
     "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/119-golden-hour-festival-c129ee0c1822.jpg",
     "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/119-golden-hour-festival-c129ee0c1822-thumb.jpg"
+  },
+  {
+    "id": -900003121,
+    "name": "Frost Wolf",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "d91bb7bb1dcb59c601d6d42d029121ab0a32e0ee667bcf47f624d96ef6d75794",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/120-frost-wolf-d91bb7bb1dcb.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/120-frost-wolf-d91bb7bb1dcb-thumb.jpg"
+  },
+  {
+    "id": -900003122,
+    "name": "Lunar Explorer",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "b10c4632b7cac3d691a1ad046ed7524a576d668c4e3f701d3ad64ff6a6fefde2",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/121-lunar-explorer-b10c4632b7ca.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/121-lunar-explorer-b10c4632b7ca-thumb.jpg"
+  },
+  {
+    "id": -900003123,
+    "name": "Zen Sand Garden",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "d3ba3d6d21e1301aa282eb5990c49d80702103d2432f0dd29cc44b748e1db7d8",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/122-zen-sand-garden-d3ba3d6d21e1.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/122-zen-sand-garden-d3ba3d6d21e1-thumb.jpg"
+  },
+  {
+    "id": -900003124,
+    "name": "Silver Soundwave",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "6dd7905b1765fab57fd9db30c2c32cefbb55bb34afe5feda4e0297fc49547c06",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/123-silver-soundwave-6dd7905b1765.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/123-silver-soundwave-6dd7905b1765-thumb.jpg"
+  },
+  {
+    "id": -900003125,
+    "name": "Marble Labyrinth",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "60a7628b42a33e3be9c5ac914016db3aae9800119a0b09276fe2d889398f3020",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/124-marble-labyrinth-60a7628b42a3.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/124-marble-labyrinth-60a7628b42a3-thumb.jpg"
+  },
+  {
+    "id": -900003126,
+    "name": "Phoenix Rebirth",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "7f4ed360228d76005b4c993a98ceac5c8e61c85b1fb9ff8a785985350095ef81",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/125-phoenix-rebirth-7f4ed360228d.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/125-phoenix-rebirth-7f4ed360228d-thumb.jpg"
+  },
+  {
+    "id": -900003127,
+    "name": "Neon Circuit Racer",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "8146a74603caacb065ca0ca4019da986ad02c6f0598b99008e6a7a7db9c8ef19",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/126-neon-circuit-racer-8146a74603ca.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/126-neon-circuit-racer-8146a74603ca-thumb.jpg"
+  },
+  {
+    "id": -900003128,
+    "name": "Flamingo Lagoon",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "ec5f5444b95c97b0d3ae9b1b57d214bcdd51105dada0e4ab6ec2778e8c1b4a23",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/127-flamingo-lagoon-ec5f5444b95c.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/127-flamingo-lagoon-ec5f5444b95c-thumb.jpg"
+  },
+  {
+    "id": -900003129,
+    "name": "Glassblown Spectrum",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "2606358f9b59e068e59c1277f1ccb07abf791c0e3240572998e81474a2a4ec6d",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/128-glassblown-spectrum-2606358f9b59.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/128-glassblown-spectrum-2606358f9b59-thumb.jpg"
+  },
+  {
+    "id": -900003130,
+    "name": "Candy Kingdom",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "2b5648ad6b4e87196b5fb92cfd1b66f672e7596ed1edcfd51443c47cb1d347f2",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/129-candy-kingdom-2b5648ad6b4e.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/129-candy-kingdom-2b5648ad6b4e-thumb.jpg"
   }
 ]

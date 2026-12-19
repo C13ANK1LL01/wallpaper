@@ -31,7 +31,7 @@ for(const shot of batch){
   existingIds.add(shot.id);
   const native=shot.width===3840&&shot.height===2160;
   const squareIndex=-shot.id-900003000;
-  const squareStyle=shot.game==='Square One'?(squareIndex<=18||squareIndex===31||squareIndex===32||(squareIndex>=41&&squareIndex<=50)||(squareIndex>=61&&squareIndex<=71)||(squareIndex>=77&&squareIndex<=81)||(squareIndex>=87&&squareIndex<=88)||(squareIndex>=97&&squareIndex<=108)?'Monochrome':'Colour'):'';
+  const squareStyle=shot.game==='Square One'?(squareIndex<=18||squareIndex===31||squareIndex===32||(squareIndex>=41&&squareIndex<=50)||(squareIndex>=61&&squareIndex<=71)||(squareIndex>=77&&squareIndex<=81)||(squareIndex>=87&&squareIndex<=88)||(squareIndex>=97&&squareIndex<=108)||(squareIndex>=121&&squareIndex<=125)?'Monochrome':'Colour'):'';
   const squarePersonalized=shot.game==='Square One'&&shot.name.endsWith(' (Creator Edition)');
   const squareTeamElite=squarePersonalized&&squareIndex>=67;
   const item={
