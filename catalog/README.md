@@ -819,3 +819,5 @@ Ten additional original normal wallpapers, inspired by real past and present Gra
 - Indianapolis - Banked Oval
 - Istanbul Park - Turn Eight
 - Zandvoort - Banked Dunes
+
+Branding revision: the ten heritage circuit wallpapers use the large, centred Square One logo and wordmark from the earlier racing batch. Their titles, IDs and categories are unchanged. Previous content-addressed image files remain available for existing cached URLs; only the revised editions appear in the current catalogue.
