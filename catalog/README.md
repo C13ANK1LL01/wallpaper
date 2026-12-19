@@ -700,3 +700,18 @@ Five monochrome and five vibrant designs with C13ANK1LL AFTERDARK / TEAM ELITE /
 - Tokyo Rain (Creator Edition)
 - Prism Portal (Creator Edition)
 - Velvet Sunset (Creator Edition)
+
+## Team Elite Creator Editions — batch 2
+
+Five monochrome and five vibrant designs with C13ANK1LL AFTERDARK / TEAM ELITE / A SQUARE ONE CREATOR. Square One now has 86 wallpapers (46 monochrome, 40 colour), including 30 personalized editions. A dedicated Personalized category with its own Black & White and Vibe Colours selectors keeps these distinct from standard wallpapers; all IDs, favourites and enhanced 4K downloads are preserved.
+
+- Checkmate (Creator Edition)
+- Ebony Botanical (Creator Edition)
+- Mirror Maze (Creator Edition)
+- Volcanic Ash (Creator Edition)
+- Silver Mechanical Watch (Creator Edition)
+- Enchanted Grove (Creator Edition)
+- Papaya Pop (Creator Edition)
+- Lantern Sky (Creator Edition)
+- Opal Reef (Creator Edition)
+- Paint Symphony (Creator Edition)
