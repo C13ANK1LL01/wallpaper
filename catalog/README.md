@@ -649,3 +649,84 @@ Append 2 monochrome and 8 vibrant designs to the existing Square One tab, retain
 - Sapphire Storm
 - Colourburst
 - Lavender Lounge
+
+## Square One — 60-wallpaper collection
+
+Ten new monochrome and ten new colour designs, with dramatic raised logos, varied materials, and environments. All 40 existing identities are preserved. Four Creator Editions identify C13ANK1LL AFTERDARK as A SQUARE ONE CREATOR, not as wallpaper authorship. All new 1672 × 941 generated artwork is content-pinned and eligible for the existing enhanced 3840 × 2160 export.
+
+- Brutalist Monument (Creator Edition)
+- Midnight Metro
+- Blueprint
+- Shattered Porcelain
+- Chrome Rain
+- Paper Sculpture
+- Ink Calligraphy
+- Noir Observatory
+- Vinyl Grooves (Creator Edition)
+- Halftone Relief
+- Neon Arcade (Creator Edition)
+- Stained Glass
+- Pink Salt Flats
+- Solar Forge
+- Festival Lasers (Creator Edition)
+- Graffiti Alley
+- Pixel Paradise
+- Comic Pop
+- Koi Reflection
+- Chromatic Origami
+
+## Six additional monochrome Creator Editions
+
+Expanded to 66 wallpapers in the same v1.1.171 cumulative release: 36 monochrome and 30 colour. Ten Creator Editions (eight monochrome, two colour), spelling C13ANK1LL AFTERDARK / A SQUARE ONE CREATOR. All earlier wallpaper identities and enhanced 4K export preserved.
+
+- Black Diamond (Creator Edition)
+- Mechanical Heart (Creator Edition)
+- Cloud Temple (Creator Edition)
+- Afterdark City (Creator Edition)
+- Molten Silver (Creator Edition)
+- Blackout Studio (Creator Edition)
+
+## Team Elite Creator Editions — batch 1
+
+Five monochrome and five vibrant designs with C13ANK1LL AFTERDARK / TEAM ELITE / A SQUARE ONE CREATOR. Square One now has 76 wallpapers (41 monochrome, 35 colour), including 20 personalized editions. A dedicated Personalized category with its own Black & White and Vibe Colours selectors keeps these distinct from standard wallpapers; all IDs, favourites and enhanced 4K downloads are preserved.
+
+- Eclipse Crown (Creator Edition)
+- Graphite Wings (Creator Edition)
+- Glacial Shatter (Creator Edition)
+- White Noise (Creator Edition)
+- Obsidian Sand (Creator Edition)
+- Aurora Club (Creator Edition)
+- Candy Chrome (Creator Edition)
+- Tokyo Rain (Creator Edition)
+- Prism Portal (Creator Edition)
+- Velvet Sunset (Creator Edition)
+
+## Team Elite Creator Editions — batch 2
+
+Five monochrome and five vibrant designs with C13ANK1LL AFTERDARK / TEAM ELITE / A SQUARE ONE CREATOR. Square One now has 86 wallpapers (46 monochrome, 40 colour), including 30 personalized editions. A dedicated Personalized category with its own Black & White and Vibe Colours selectors keeps these distinct from standard wallpapers; all IDs, favourites and enhanced 4K downloads are preserved.
+
+- Checkmate (Creator Edition)
+- Ebony Botanical (Creator Edition)
+- Mirror Maze (Creator Edition)
+- Volcanic Ash (Creator Edition)
+- Silver Mechanical Watch (Creator Edition)
+- Enchanted Grove (Creator Edition)
+- Papaya Pop (Creator Edition)
+- Lantern Sky (Creator Edition)
+- Opal Reef (Creator Edition)
+- Paint Symphony (Creator Edition)
+
+## Square One — category balance correction
+
+Ten additional designs bring the complete Square One collection to 96 wallpapers: 48 monochrome and 48 colour. The normal categories now contain 30 Black & White and 30 Vibe Colours wallpapers. Six new vibrant Team Elite Creator Editions bring the Personalized categories to 18 each (36 total). All previous identities and favourites are retained, with unchanged enhanced 3840 × 2160 downloads and separate category selectors. The normal designs do not include personalization text.
+
+- Ferrofluid Spires
+- Alabaster Cavern
+- Crimson Dragon Forge
+- Tropical Parrot Atrium
+- Jellyfish Cathedral (Creator Edition)
+- Carnival Wheel (Creator Edition)
+- Retro Roller Rink (Creator Edition)
+- Balloon Festival (Creator Edition)
+- Electric Peacock (Creator Edition)
+- Dragonfruit Mirage (Creator Edition)
