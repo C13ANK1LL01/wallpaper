@@ -633,3 +633,19 @@ Append twelve new, full-colour generated wallpapers to the same Square One tab (
 - Neon Nights
 - Pastel Waves
 - Spectrum Afterglow
+
+
+## Square One — balanced 40-wallpaper collection
+
+Append 2 monochrome and 8 vibrant designs to the existing Square One tab, retaining the existing 30 artwork identities, with 20 monochrome and 20 colour designs in total. Style is labelled in artwork details; the existing upscaled 3840 × 2160 export is preserved. All new files are content-pinned.
+
+- Lunar Noir
+- Silk Noir
+- Amethyst Geode
+- Golden Canyon
+- Electric Cherry
+- Jade Canopy
+- Bubblegum Pop
+- Sapphire Storm
+- Colourburst
+- Lavender Lounge

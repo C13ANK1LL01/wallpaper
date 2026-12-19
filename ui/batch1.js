@@ -30,9 +30,11 @@ for(const shot of batch){
   }
   existingIds.add(shot.id);
   const native=shot.width===3840&&shot.height===2160;
+  const squareIndex=-shot.id-900003000;
+  const squareStyle=shot.game==='Square One'?(squareIndex<=18||squareIndex===31||squareIndex===32?'Monochrome':'Colour'):'';
   const item={
     id:shot.id,name:shot.name,group:shot.game,
-    path:shot.game+' / '+(shot.game==='Square One'?'Generated artwork':shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+
+    path:shot.game+' / '+(shot.game==='Square One'?'Generated artwork / '+squareStyle:shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+
       (native?'Native 3840 × 2160 source':'3840 × 2160 export from '+shot.width+' × '+shot.height),
     thumb:shot.thumb,url:shot.url,links:[],pack:'',fresh:true,
     batchOne:true,resolution:shot.width+' × '+shot.height,native4k:native
