@@ -759,3 +759,65 @@ Twenty-four original Team Elite Creator Editions (12 monochrome and 12 vibrant) 
 - Underwater Treasure (Creator Edition)
 - Cyber Samurai Garden (Creator Edition)
 - Golden Hour Festival (Creator Edition)
+
+## v1.1.173 — Square One normal collection
+
+Ten new standard Square One designs (five monochrome and five vibrant), totaling 130 wallpapers: 35 normal Black & White, 35 normal Vibe Colours, and 30 each Personalized. No personalized names or Creator Edition wording is included in the ten normal artworks. All existing artwork, IDs, favourites, category placement, and enhanced 3840 × 2160 downloads are preserved.
+
+- Frost Wolf
+- Lunar Explorer
+- Zen Sand Garden
+- Silver Soundwave
+- Marble Labyrinth
+- Phoenix Rebirth
+- Neon Circuit Racer
+- Flamingo Lagoon
+- Glassblown Spectrum
+- Candy Kingdom
+
+## Square One — second normal batch (motorsport-inspired)
+
+Ten additional standard designs, five monochrome and five vibrant, including six original Formula-style motor racing scenes with fictional unbranded open-wheel cars. The normal categories now contain 40 each, while the Personalized categories remain 30 each; 140 total. No personal wording on normal designs. Existing identity, category, favourites, and enhanced 3840 × 2160 exports remain intact.
+
+- Monochrome Grid
+- Carbon Pit Garage
+- Silver Hairpin
+- Phantom Manta
+- Silver Scorpion
+- Singapore Night Race
+- Emerald Raceway
+- Neon Pit Stop
+- Sunflower Horizon
+- Neon Desert Bloom
+
+## Square One — realistic Grand Prix circuits
+
+Ten new normal Square One wallpapers, five monochrome and five natural-color photographic-style original artworks inspired by recognizable real Grand Prix circuits and fictional open-wheel cars. Generated artwork, not official race photography. All normal designs use the Square One emblem and wordmark only. Normal categories: 45 each; Personalized: 30 each; 150 total. Existing wallpaper IDs, favourites, categories and enhanced 3840 × 2160 downloads preserved.
+
+- Silverstone - Club Corner
+- Monza - Parabolica
+- Suzuka - S Curves
+- Interlagos - Senna S
+- Montreal - Wall of Champions
+- Spa - Eau Rouge and Raidillon
+- Monaco - Swimming Pool Chicane
+- Bahrain - Sakhir Night Race
+- Baku - Castle Section
+- Austin - COTA Turn One
+
+### Square One — Grand Prix heritage circuits
+
+Ten additional original normal wallpapers, inspired by real past and present Grand Prix venues with period-style original unbranded cars. Generated photorealistic interpretations, not real race photographs or exact track reproductions. Five Black & White and five Vibe Colours; existing Square One logo and wordmark; no personalization. Enhanced 4K downloads use the existing renderer.
+
+- Nurburgring - Nordschleife
+- Brands Hatch - Paddock Hill Bend
+- Kyalami - Crowthorne
+- Adelaide - East Terrace
+- Watkins Glen - Esses
+- Hockenheim - Forest Straight
+- Sepang - Final Hairpin
+- Indianapolis - Banked Oval
+- Istanbul Park - Turn Eight
+- Zandvoort - Banked Dunes
+
+Branding revision: the ten heritage circuit wallpapers use the large, centred Square One logo and wordmark from the earlier racing batch. Their titles, IDs and categories are unchanged. Previous content-addressed image files remain available for existing cached URLs; only the revised editions appear in the current catalogue.
