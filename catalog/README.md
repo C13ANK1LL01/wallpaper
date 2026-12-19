@@ -615,3 +615,21 @@ Added a dedicated Square One tab containing 18 original generated monochrome wal
 - Alpine
 - Circuit
 - Concrete
+
+
+## v1.1.170 — Square One vibrant collection
+
+Append twelve new, full-colour generated wallpapers to the same Square One tab (30 total), preserving the eighteen original monochrome wallpapers and their IDs. Colour originals are pinned 1672 × 941 JPEGs, with 600 × 338 previews and the existing enhanced 3840 × 2160 JPG export. Windows build checks dimensions, original SHA-256 and export rendering. All previous collections, IDs and favourites are unchanged.
+
+- Sunset Drive
+- Cosmic Bloom
+- Acid Pulse
+- Miami Dusk
+- Aurora
+- Rose Dream
+- Lava Flow
+- Holo Prism
+- Ocean Glow
+- Neon Nights
+- Pastel Waves
+- Spectrum Afterglow
