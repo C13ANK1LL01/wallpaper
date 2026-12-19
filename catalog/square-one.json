@@ -1598,5 +1598,35 @@
     "sha256": "e4525bc242376f7dc74d57b1974aac47d6dd66668e5bd8079ac579b13170991a",
     "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/159-zandvoort-banked-dunes-e4525bc24237.jpg",
     "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/159-zandvoort-banked-dunes-e4525bc24237-thumb.jpg"
+  },
+  {
+    "id": -900003161,
+    "name": "Monza - Team Elite (Creator Edition)",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "be86034fcbbcb7e78e1d70be1466fcc6d66c4d72d9277c9da81b53ec69b5a833",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/160-monza-team-elite-be86034fcbbc.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/160-monza-team-elite-be86034fcbbc-thumb.jpg"
+  },
+  {
+    "id": -900003162,
+    "name": "Imola - Team Elite (Creator Edition)",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "559c1cef1924248bd7796e444d73f123b88ae1fa775fe3f746afb136ce691e14",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/161-imola-team-elite-559c1cef1924.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/161-imola-team-elite-559c1cef1924-thumb.jpg"
+  },
+  {
+    "id": -900003163,
+    "name": "Abu Dhabi - Team Elite (Creator Edition)",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "d12dafc69a1b683cdbd342c3c0f744f40705c4bd3d8f170a0ad4f338e57e512d",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/162-abu-dhabi-team-elite-d12dafc69a1b.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/162-abu-dhabi-team-elite-d12dafc69a1b-thumb.jpg"
   }
 ]
