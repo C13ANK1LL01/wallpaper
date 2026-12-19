@@ -1498,5 +1498,105 @@
     "sha256": "2b1ec28bb995c7a0c236bfc11d7e75a5460c242a90514a449f9185f23bdad51c",
     "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/149-austin-turn-one-2b1ec28bb995.jpg",
     "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/149-austin-turn-one-2b1ec28bb995-thumb.jpg"
+  },
+  {
+    "id": -900003151,
+    "name": "Nurburgring - Nordschleife",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "3632384e4f45e7b480d6da5318301f942cee247ca93ff072eca8e295d27c2b3d",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/150-nurburgring-nordschleife-3632384e4f45.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/150-nurburgring-nordschleife-3632384e4f45-thumb.jpg"
+  },
+  {
+    "id": -900003152,
+    "name": "Brands Hatch - Paddock Hill Bend",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "ebaf24fd4c429fe247b51275da707a951e276e6ffdf7e1ac953693ccafeaf7a3",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/151-brands-hatch-paddock-hill-ebaf24fd4c42.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/151-brands-hatch-paddock-hill-ebaf24fd4c42-thumb.jpg"
+  },
+  {
+    "id": -900003153,
+    "name": "Kyalami - Crowthorne",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "7382c2b711899637065ec0c6b8ebfda91c8a0125a6f263e73914c388804130c9",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/152-kyalami-crowthorne-7382c2b71189.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/152-kyalami-crowthorne-7382c2b71189-thumb.jpg"
+  },
+  {
+    "id": -900003154,
+    "name": "Adelaide - East Terrace",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "2932fd8d01c9142a19bafcfa9c1a021b68fc12dae4eaf2dab8709ee4ea04348e",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/153-adelaide-east-terrace-2932fd8d01c9.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/153-adelaide-east-terrace-2932fd8d01c9-thumb.jpg"
+  },
+  {
+    "id": -900003155,
+    "name": "Watkins Glen - Esses",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "24381008e7bdb8706e4170df7253ac655b8d167172702d34eeb88911daac5b33",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/154-watkins-glen-esses-24381008e7bd.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/154-watkins-glen-esses-24381008e7bd-thumb.jpg"
+  },
+  {
+    "id": -900003156,
+    "name": "Hockenheim - Forest Straight",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "efafeaf743bf4e109134eab14171e0b2fddf40c6867ebde835f35b05357e8168",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/155-hockenheim-forest-efafeaf743bf.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/155-hockenheim-forest-efafeaf743bf-thumb.jpg"
+  },
+  {
+    "id": -900003157,
+    "name": "Sepang - Final Hairpin",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "9ec68ffa459e584f1e102dc540e24be16d2fd1b31977a0d1d57cda699bab7d12",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/156-sepang-double-frontage-9ec68ffa459e.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/156-sepang-double-frontage-9ec68ffa459e-thumb.jpg"
+  },
+  {
+    "id": -900003158,
+    "name": "Indianapolis - Banked Oval",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "7dad8fc412ff95c5a9090248ff1d682299d377ea86284e8f2b06f4f766cd97da",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/157-indianapolis-banked-oval-7dad8fc412ff.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/157-indianapolis-banked-oval-7dad8fc412ff-thumb.jpg"
+  },
+  {
+    "id": -900003159,
+    "name": "Istanbul Park - Turn Eight",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "3cb7c806c4637e76de858c031b80d1082a7ce394dd945803d2217f9521e11a22",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/158-istanbul-turn-eight-3cb7c806c463.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/158-istanbul-turn-eight-3cb7c806c463-thumb.jpg"
+  },
+  {
+    "id": -900003160,
+    "name": "Zandvoort - Banked Dunes",
+    "game": "Square One",
+    "width": 1672,
+    "height": 941,
+    "sha256": "4d6ea89e003aae029a413844625593bc7dc09f15615869b9bdbb139aa40b72ef",
+    "url": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/159-zandvoort-banked-dunes-4d6ea89e003a.jpg",
+    "thumb": "https://raw.githubusercontent.com/C13ANK1LL01/wallpaper/main/art/square-one/159-zandvoort-banked-dunes-4d6ea89e003a-thumb.jpg"
   }
 ]

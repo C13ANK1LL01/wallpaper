@@ -804,3 +804,18 @@ Ten new normal Square One wallpapers, five monochrome and five natural-color pho
 - Bahrain - Sakhir Night Race
 - Baku - Castle Section
 - Austin - COTA Turn One
+
+### Square One — Grand Prix heritage circuits
+
+Ten additional original normal wallpapers, inspired by real past and present Grand Prix venues with period-style original unbranded cars. Generated photorealistic interpretations, not real race photographs or exact track reproductions. Five Black & White and five Vibe Colours; existing Square One logo and wordmark; no personalization. Enhanced 4K downloads use the existing renderer.
+
+- Nurburgring - Nordschleife
+- Brands Hatch - Paddock Hill Bend
+- Kyalami - Crowthorne
+- Adelaide - East Terrace
+- Watkins Glen - Esses
+- Hockenheim - Forest Straight
+- Sepang - Final Hairpin
+- Indianapolis - Banked Oval
+- Istanbul Park - Turn Eight
+- Zandvoort - Banked Dunes
