@@ -19,6 +19,16 @@ public static class Wallpaper4k {
     int dw=Math.Max(1,(int)Math.Round(w*scale)),dh=Math.Max(1,(int)Math.Round(h*scale));
     return new Rectangle((Width-dw)/2,(Height-dh)/2,dw,dh);
   }
+  // A supplied 4K JPEG needs neither resampling nor colour grading.
+  public static byte[] NativeJpeg(byte[] bytes) {
+    using(var stream=new MemoryStream(bytes))
+    using(var image=Image.FromStream(stream,true,true)){
+      ValidateDimensions(image.Width,image.Height,Width,Height);
+      if(image.RawFormat.Guid!=ImageFormat.Jpeg.Guid)
+        throw new InvalidDataException("Expected a native 4K JPEG.");
+    }
+    return bytes;
+  }
   public static byte[] Render(byte[] bytes,int expectedWidth,int expectedHeight) {
     using(var stream=new MemoryStream(bytes)) {
       Image image;

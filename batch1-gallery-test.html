@@ -478,9 +478,9 @@ async function download(item){downloadCalls++}
     2661300:10
   };
   const extraResolution={
-    "-900003161":"1672 × 941",
-    "-900003162":"1672 × 941",
-    "-900003163":"1672 × 941",
+    "-900003161":"3840 × 2160",
+    "-900003162":"3840 × 2160",
+    "-900003163":"3840 × 2160",
     "-900003001":"1672 × 941",
     "-900003002":"1672 × 941",
     "-900003003":"1672 × 941",
@@ -1959,7 +1959,7 @@ async function download(item){downloadCalls++}
   verify(mode===squarePersonalColour&&data.filter(groups[mode]).length===33,'Vibe Colours personalized tab failed');
   for(const id of [-900003161,-900003162,-900003163]){
     const item=data.find(row=>row.id===id);
-    verify(item && groups[squarePersonalColour](item) && item.squareTeamElite && !item.native4k && !groups[squareColour](item),'Team Elite placement changed '+id);
+    verify(item && groups[squarePersonalColour](item) && item.squareTeamElite && item.native4k && item.resolution==='3840 × 2160' && !groups[squareColour](item),'Team Elite placement changed '+id);
   }
   selectGame('Personalized',squarePersonal);
 
@@ -2303,10 +2303,14 @@ async function download(item){downloadCalls++}
       verify(item.batchOne&&item.thumb.startsWith('https://')&&item.url.startsWith('https://'),'Missing wallpaper URLs');
       preview(item);
       verify(document.querySelector('#detail img').src===item.url,'Full preview is not wired');
-      verify(document.querySelector('#detail p').textContent.includes('Enhanced 4K'),'Missing 4K description');
+      const nativeSquareOne=game==='Square One'&&item.native4k;
+      verify(document.querySelector('#detail p').textContent.includes(nativeSquareOne?'Direct 4K JPG download':'Enhanced 4K'),'Missing 4K description');
       if(game==='Minions')verify(document.querySelector('#detail p').textContent.includes('Official movie image'),'Incorrect movie source label');
-      if(game==='Square One')verify(document.querySelector('#detail p').textContent.includes('Generated artwork')&&!item.native4k,'Incorrect Square One generated and upscale label');
-      verify(document.querySelector('#detail button').textContent==='Download enhanced 4K','Wrong download action');
+      if(game==='Square One'){
+        verify(item.native4k===[-900003161,-900003162,-900003163].includes(item.id),'Incorrect Square One source resolution flag');
+        verify(document.querySelector('#detail p').textContent.includes('Generated artwork')&&document.querySelector('#detail p').textContent.includes(nativeSquareOne?'Native 3840 × 2160 source':'3840 × 2160 export from 1672 × 941'),'Incorrect Square One source label');
+      }
+      verify(document.querySelector('#detail button').textContent===(nativeSquareOne?'Download native 4K':'Download enhanced 4K'),'Wrong download action');
       await download(item);
       verify(messages.at(-1)==='batch1:'+item.id,'Wrong native download message');
     }

@@ -821,3 +821,7 @@ Ten additional original normal wallpapers, inspired by real past and present Gra
 - Zandvoort - Banked Dunes
 
 Branding revision: the ten heritage circuit wallpapers use the large, centred Square One logo and wordmark from the earlier racing batch. Their titles, IDs and categories are unchanged. Previous content-addressed image files remain available for existing cached URLs; only the revised editions appear in the current catalogue.
+
+## v1.1.175 — Square One Team Elite 4K source downloads
+
+Monza, Imola and Abu Dhabi Creator Editions use the supplied 3840 × 2160 PNG files, encoded once as quality-97 full-resolution JPEGs without resizing or grading. Their existing IDs and Personalized / Vibe Colours membership are unchanged. The app validates the source checksum and dimensions and saves these three JPEGs directly, without enhancement or upscaling. The other 160 Square One designs retain their existing source resolutions and export path. The previous artwork URLs remain available for older installed versions.

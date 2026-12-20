@@ -64,8 +64,9 @@ preview=item=>{
   if(!detail)return;
   const photo=detail.querySelector('img'),description=detail.querySelector('p'),button=detail.querySelector('button[data-dl]');
   if(photo){photo.src=item.url;photo.alt=item.name+' · '+item.group;}
-  if(description)description.textContent=item.path+' · Enhanced 4K export available';
-  if(button)button.textContent='Download enhanced 4K JPG';
+  const nativeSquareOne=item.group==='Square One'&&item.native4k;
+  if(description)description.textContent=item.path+(nativeSquareOne?' · Direct 4K JPG download':' · Enhanced 4K export available');
+  if(button)button.textContent=nativeSquareOne?'Download native 4K JPG':'Download enhanced 4K JPG';
 };
 const previousDownload=download;
 download=async item=>{
@@ -531,13 +532,13 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  }
 }
 
-// Make the enhancement option explicit while retaining the original preview.
+// Make the appropriate download option explicit while retaining the original preview.
 const basePreview4k=preview;
 preview=item=>{
   basePreview4k(item);
   const detail=document.getElementById('detail');
   if(!detail||!window.chrome?.webview)return;
   const btn=detail.querySelector('button[data-dl]');
-  if(btn)btn.textContent='Download enhanced 4K';
+  if(btn)btn.textContent=item.group==='Square One'&&item.native4k?'Download native 4K':'Download enhanced 4K';
 };
 })();
