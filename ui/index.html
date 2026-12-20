@@ -34,7 +34,7 @@ $('freeCloud').onclick=()=>bridge.postMessage('cloud-free')
 const nameOf=n=>n.split('\\').pop()
 const atomicTitles=new Map()
 const titleOf=n=>atomicTitles.get(nameOf(n))||nameOf(n).replace(/\.[^.]+$/,'').replaceAll('-',' ')
-const sourceOf=n=>linked.has(n)?'https://linked.invalid/'+linked.get(n):'https://pictures.invalid/'+encodeURIComponent(n)
+const sourceOf=n=>linked.has(n)?'http://linked.localhost/'+linked.get(n):'https://pictures.invalid/'+encodeURIComponent(n)
 $('addFolder').onclick=()=>bridge.postMessage('add-folder')
 $('removeFolder').onclick=()=>{if(folders.has(scope.value))bridge.postMessage('remove-folder:'+scope.value)}
 scope.onchange=()=>{
@@ -111,7 +111,7 @@ function draw(){
  const img=card.querySelector('img'),[heart,view]=card.querySelectorAll('button')
  const item=cloud.get(n)
  if(item){
-  if(item.thumb)img.src='https://linked.invalid/'+item.thumb
+  if(item.thumb)img.src='http://linked.localhost/'+item.thumb
   else img.style.background='linear-gradient(120deg,#25203b,#28466c)'
   const badge=document.createElement('div')
   badge.style.cssText='padding:8px 12px;color:var(--a)'
@@ -155,7 +155,7 @@ if(!atomicMode){
  $('heading').textContent='Afterdark Wallpapers';$('brand').textContent='ON THIS PC';
  const hero=document.createElement('section');hero.id='adLocalHero';hero.innerHTML='<img alt=""><div><b>AFTERDARK / WALLPAPER SHOWCASE</b><h2>My wallpapers</h2></div>';grid.before(hero);
  let idle=true,last='',signature='',timer;
- function showcase(){if(!idle||(document.hidden||window.afterdarkMinimized))return;const choices=files.filter(n=>!cloud.has(n)||cloud.get(n).thumb);if(!choices.length)return;const n=choices[Math.floor(Math.random()*choices.length)];const image=hero.querySelector('img');image.src=cloud.has(n)?'https://linked.invalid/'+cloud.get(n).thumb:sourceOf(n);hero.querySelector('h2').textContent=nameOf(n).replace(/\.[^.]+$/,'').replaceAll('_',' ');}
+ function showcase(){if(!idle||(document.hidden||window.afterdarkMinimized))return;const choices=files.filter(n=>!cloud.has(n)||cloud.get(n).thumb);if(!choices.length)return;const n=choices[Math.floor(Math.random()*choices.length)];const image=hero.querySelector('img');image.src=cloud.has(n)?'http://linked.localhost/'+cloud.get(n).thumb:sourceOf(n);hero.querySelector('h2').textContent=nameOf(n).replace(/\.[^.]+$/,'').replaceAll('_',' ');}
  function selectFolder(value){idle=false;hero.hidden=true;hero.querySelector('img').removeAttribute('src');grid.hidden=false;scope.value=value;scope.onchange();scheduleShowcase()}
  window.adLocalRefresh=()=>{const sig=Array.from(scope.options).map(o=>o.value+'|'+o.text).join(';');if(sig!==signature){signature=sig;const list=$('adLocalFolders');list.replaceChildren();for(const o of scope.options){const b=document.createElement('button');b.textContent=o.value&&folders.has(o.value)?nameOf(o.text):o.text;b.title=o.text;b.onclick=()=>selectFolder(o.value);list.append(b)}}
  if(idle&&!last&&files.length&&!(document.hidden||window.afterdarkMinimized)){last='started';showcase()}};
