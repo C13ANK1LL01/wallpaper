@@ -11,7 +11,7 @@ header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header
 <dialog><img id="preview"><footer><strong id="label"></strong><button id="apply">Set desktop background</button><button id="closeBtn">Close · Esc</button></footer></dialog>
 <script>
 const $=id=>document.getElementById(id),grid=document.querySelector('main'),d=document.querySelector('dialog'),files=[],saved=new Set(JSON.parse(localStorage.saved||'[]')),bridge=window.chrome.webview
-let selected,only=false,mode='all'
+let selected,only=false,mode='all',shown=72,lastFilter='',pageObserver
 const shot=n=>/^Atomic Heart - (?:Game|Annihilation Instinct|Trapped in Limbo|Enchantment Under the Sea|Blood on Crystal) Screenshot \d+\.jpg$/.test(n)
 for(const id of ['all','shots','art'])$(id).onclick=()=>{mode=id;for(const k of ['all','shots','art'])$(k).classList.toggle('active',k===id);draw()}
 $('preview').onload=()=>{$('label').textContent=titleOf(selected)+' · '+$('preview').naturalWidth+' × '+$('preview').naturalHeight}
@@ -64,13 +64,21 @@ function receiveFolder(m){
   }
   if(m.complete)done.set(m.folder,m.skipped)
  }
- cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)
+ scheduleDraw()
 }
 
 function show(n){if(cloud.get(n)?.status==='Unavailable'){alert('This OneDrive file is unavailable. Check OneDrive and refresh.');return}selected=n;$('preview').src=sourceOf(n);$('label').textContent=titleOf(n);d.showModal()}
-$('closeBtn').onclick=$('preview').onclick=()=>d.close()
+$('closeBtn').onclick=$('preview').onclick=()=>d.close();d.addEventListener('close',()=>$('preview').removeAttribute('src'))
 $('apply').onclick=()=>bridge.postMessage(linked.has(selected)?'linked:'+linked.get(selected):selected)
+const pageMarker=document.createElement('div');pageMarker.style.cssText='height:2px;width:100%';pageMarker.hidden=true;pageMarker.setAttribute('aria-hidden','true');grid.after(pageMarker);
+pageObserver=new IntersectionObserver(entries=>{
+ if(entries.some(e=>e.isIntersecting)&&!pageMarker.hidden&&!grid.hidden&&!(document.hidden||window.afterdarkMinimized)){shown+=72;draw()}
+},{rootMargin:'300px 0px'});
+const resumePage=()=>{if(!(document.hidden||window.afterdarkMinimized)){pageObserver.unobserve(pageMarker);if(!pageMarker.hidden)pageObserver.observe(pageMarker)}};document.addEventListener('visibilitychange',resumePage);window.addEventListener('afterdark-visibility',resumePage);
 function draw(){
+ if(filesDirty){files.sort((a,b)=>Number(shot(b))-Number(shot(a))||a.localeCompare(b));filesDirty=false}
+ const key=JSON.stringify([scope.value,mode,only,$('query').value]);
+ if(key!==lastFilter){lastFilter=key;shown=72}
  grid.replaceChildren()
  if(window.adLocalRefresh)window.adLocalRefresh()
  const chosen=folders.get(scope.value)
@@ -85,11 +93,13 @@ function draw(){
  const list=scope.value==='cloud'?[...cloud.keys()]:chosen?[...chosen]:scope.value==='downloads'?files.filter(n=>!linked.has(n)):files
  const skipped=chosen?done.get(scope.value):[...done.values()].reduce((a,b)=>a+b,0)
  $('scan').textContent=done.size<folders.size?'Scanning folders…':skipped?'Some files or folders are unavailable. Refresh to retry.':''
+ let matched=0;
  for(const n of (atomicMode?[...list].sort((a,b)=>titleOf(a).localeCompare(titleOf(b),undefined,{numeric:true})):list)){
  if(mode==='shots'&&!shot(n)||mode==='art'&&shot(n))continue
  if(only&&!saved.has(n)||!(titleOf(n)+' '+n).toLowerCase().includes($('query').value.toLowerCase()))continue
+ matched++;if(grid.hidden||matched>shown)continue;
  const card=document.createElement('article')
- card.innerHTML='<img loading="lazy" tabindex="0"><footer><strong></strong><button></button><button>Preview</button></footer>'
+ card.innerHTML='<img loading="lazy" decoding="async" tabindex="0"><footer><strong></strong><button></button><button>Preview</button></footer>'
  const img=card.querySelector('img'),[heart,view]=card.querySelectorAll('button')
  const item=cloud.get(n)
  if(item){
@@ -108,7 +118,8 @@ function draw(){
  heart.onclick=()=>{saved.has(n)?saved.delete(n):saved.add(n);localStorage.saved=JSON.stringify([...saved]);draw()}
  grid.append(card)
  }
- $('total').textContent=grid.childElementCount ? grid.childElementCount+' of '+list.length : only ? 'No matching favourites' : list.length?'No matching wallpapers':chosen?'No supported images in this folder':scope.value==='cloud'?'No OneDrive wallpapers shown':scope.value?'No downloads yet':'Add a wallpaper folder to get started.'
+ pageObserver.unobserve(pageMarker);pageMarker.hidden=grid.hidden||matched<=shown;if(!pageMarker.hidden)pageObserver.observe(pageMarker);
+ $('total').textContent=matched ? matched+' of '+list.length : only ? 'No matching favourites' : list.length?'No matching wallpapers':chosen?'No supported images in this folder':scope.value==='cloud'?'No OneDrive wallpapers shown':scope.value?'No downloads yet':'Add a wallpaper folder to get started.'
 }
 $('fav').onclick=()=>{$('fav').classList.toggle('active',only=!only);draw()}
 $('query').oninput=draw
@@ -116,10 +127,10 @@ const atomicNames=["Chelomey.jpg", "Hedgie.jpg", "Twins-Overlook.jpg", "Twins-Th
 const atomicMode=location.search==='?atomic'
 if(atomicMode){$('cloudTools').style.display='none';$('folders').style.display='none';$('filters').style.display='flex';$('heading').textContent='Atomic Heart (2023)';$('brand').textContent='C13ANK1LL   /   GAME COLLECTION';$('query').placeholder='Search Atomic Heart'}
 else {document.body.classList.add('adLocal');$('total').textContent='Your downloaded wallpapers will appear here.'}
-let frame;bridge.addEventListener('message',e=>{if(typeof e.data==='object'){receiveFolder(e.data);return}if(e.data.startsWith(':shots:')){const [, ,count,failed]=e.data.split(':').map(Number);$('status').textContent=(count-failed)+' of '+count+' Steam screenshots saved'+(failed?' · Refresh to retry':'');return}
+let frame, filesDirty=false;function scheduleDraw(){if(frame!=null)return;frame=setTimeout(()=>{frame=null;draw()},100)}bridge.addEventListener('message',e=>{if(typeof e.data==='object'){receiveFolder(e.data);return}if(e.data.startsWith(':shots:')){const [, ,count,failed]=e.data.split(':').map(Number);$('status').textContent=(count-failed)+' of '+count+' Steam screenshots saved'+(failed?' · Refresh to retry':'');return}
  if((atomicNames.includes(e.data)||shot(e.data))!==atomicMode||files.includes(e.data))return;
- files.push(e.data);files.sort((a,b)=>Number(shot(b))-Number(shot(a))||a.localeCompare(b));
- if(atomicMode&&location.hash==='#'+atomicNames.indexOf(e.data))show(e.data);cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)});bridge.postMessage('list')
+ files.push(e.data);filesDirty=true;
+ if(atomicMode&&location.hash==='#'+atomicNames.indexOf(e.data))show(e.data);scheduleDraw()});bridge.postMessage('list')
 </script>
 
 
@@ -136,13 +147,13 @@ if(!atomicMode){
  $('heading').textContent='Afterdark Wallpapers';$('brand').textContent='ON THIS PC';
  const hero=document.createElement('section');hero.id='adLocalHero';hero.innerHTML='<img alt=""><div><b>AFTERDARK / WALLPAPER SHOWCASE</b><h2>My wallpapers</h2></div>';grid.before(hero);
  let idle=true,last='',signature='',timer;
- function showcase(){if(!idle)return;const choices=files.filter(n=>!cloud.has(n)||cloud.get(n).thumb);if(!choices.length)return;const n=choices[Math.floor(Math.random()*choices.length)];const image=hero.querySelector('img');image.src=cloud.has(n)?'https://linked.invalid/'+cloud.get(n).thumb:sourceOf(n);hero.querySelector('h2').textContent=nameOf(n).replace(/\.[^.]+$/,'').replaceAll('_',' ');}
- function selectFolder(value){idle=false;hero.hidden=true;grid.hidden=false;scope.value=value;scope.onchange()}
+ function showcase(){if(!idle||(document.hidden||window.afterdarkMinimized))return;const choices=files.filter(n=>!cloud.has(n)||cloud.get(n).thumb);if(!choices.length)return;const n=choices[Math.floor(Math.random()*choices.length)];const image=hero.querySelector('img');image.src=cloud.has(n)?'https://linked.invalid/'+cloud.get(n).thumb:sourceOf(n);hero.querySelector('h2').textContent=nameOf(n).replace(/\.[^.]+$/,'').replaceAll('_',' ');}
+ function selectFolder(value){idle=false;hero.hidden=true;hero.querySelector('img').removeAttribute('src');grid.hidden=false;scope.value=value;scope.onchange();scheduleShowcase()}
  window.adLocalRefresh=()=>{const sig=Array.from(scope.options).map(o=>o.value+'|'+o.text).join(';');if(sig!==signature){signature=sig;const list=$('adLocalFolders');list.replaceChildren();for(const o of scope.options){const b=document.createElement('button');b.textContent=o.value&&folders.has(o.value)?nameOf(o.text):o.text;b.title=o.text;b.onclick=()=>selectFolder(o.value);list.append(b)}}
- if(idle&&!last&&files.length){last='started';showcase()}};
- const home=document.createElement('button');home.textContent='Wallpaper showcase';sidebar.insertBefore(home,$('adLocalFolders'));home.onclick=()=>{idle=true;hero.hidden=false;grid.hidden=true;showcase()};
+ if(idle&&!last&&files.length&&!(document.hidden||window.afterdarkMinimized)){last='started';showcase()}};
+ const home=document.createElement('button');home.textContent='Wallpaper showcase';sidebar.insertBefore(home,$('adLocalFolders'));home.onclick=()=>{idle=true;hero.hidden=false;grid.hidden=true;grid.replaceChildren();pageMarker.hidden=true;showcase();scheduleShowcase()};
  const add=document.createElement('button');add.textContent='+ Add folder';add.onclick=()=>$('addFolder').click();sidebar.append(add);
- const fitHero=()=>{if(hero.hidden)return;hero.style.minHeight='0';hero.style.height=Math.max(220,window.innerHeight-hero.getBoundingClientRect().top-window.scrollY-12)+'px'};window.addEventListener('resize',fitHero);new ResizeObserver(fitHero).observe(document.body);requestAnimationFrame(fitHero);grid.hidden=true;timer=setInterval(showcase,15000);$('query').oninput=()=>{idle=false;hero.hidden=true;grid.hidden=false;draw()};const favHandler=$('fav').onclick;$('fav').onclick=()=>{idle=false;hero.hidden=true;grid.hidden=false;favHandler()};
+ const fitHero=()=>{if(hero.hidden)return;hero.style.minHeight='0';hero.style.height=Math.max(220,window.innerHeight-hero.getBoundingClientRect().top-window.scrollY-12)+'px'};window.addEventListener('resize',fitHero);requestAnimationFrame(fitHero);grid.hidden=true;function scheduleShowcase(){clearInterval(timer);if(idle&&!(document.hidden||window.afterdarkMinimized)&&!hero.querySelector('img').hasAttribute('src'))showcase();if(idle&&!(document.hidden||window.afterdarkMinimized)&&!window.afterdarkLowResource)timer=setInterval(showcase,15000)}document.addEventListener('visibilitychange',scheduleShowcase);window.addEventListener('afterdark-visibility',scheduleShowcase);window.addEventListener('afterdark-performance',scheduleShowcase);window.addEventListener('pagehide',()=>clearInterval(timer));scheduleShowcase();$('query').oninput=()=>{idle=false;hero.hidden=true;hero.querySelector('img').removeAttribute('src');grid.hidden=false;scheduleShowcase();draw()};const favHandler=$('fav').onclick;$('fav').onclick=()=>{idle=false;hero.hidden=true;hero.querySelector('img').removeAttribute('src');grid.hidden=false;scheduleShowcase();favHandler()};
  window.adLocalRefresh();bridge.postMessage('toolbar:ready');
 }
 </script>
