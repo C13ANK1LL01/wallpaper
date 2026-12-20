@@ -41,7 +41,7 @@ partial class Gallery {
     if(!Uri.TryCreate(address,UriKind.Absolute,out uri)||uri.Scheme!="https"||!uri.IsDefaultPort||uri.UserInfo.Length!=0)return false;
     string host=uri.Host;
     // Only content-addressed Square One original artwork from this repository.
-    if(host=="raw.githubusercontent.com")return uri.Query==""&&Regex.IsMatch(uri.AbsolutePath,@"^/C13ANK1LL01/wallpaper/main/art/square-one/(?:[0-9]{2}|1[0-6][0-9]|17[0-2])-[a-z0-9-]+-[a-f0-9]{12}\.jpg$");
+    if(host=="raw.githubusercontent.com")return uri.Query==""&&Regex.IsMatch(uri.AbsolutePath,@"^/C13ANK1LL01/wallpaper/main/art/square-one/(?:[0-9]{2}|1[0-8][0-9]|19[0-2])-[a-z0-9-]+-[a-f0-9]{12}\.jpg$");
     // GOG product-gallery originals only (the manifest and SHA-256 pin the exact file).
     if(host=="images.gog-statics.com")return uri.Query==""&&Regex.IsMatch(uri.AbsolutePath,@"^/[a-f0-9]{64}\.jpg$");
     if(host=="staticctf.ubisoft.com")

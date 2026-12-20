@@ -831,3 +831,15 @@ Monza, Imola and Abu Dhabi Creator Editions use the supplied 3840 × 2160 PNG fi
 Ten new original generated creator editions, inspired by distinct race circuits (fictional cars and scenes, not official racing photographs). They carry the Square One wordmark, C13ANK1LL AFTERDARK creator name and Team Elite branding. Five are Black & White (Mugello, Portimao, Donington Park, Fuji Speedway, Bathurst); five Vibe Colours (Las Vegas, Miami, Jeddah, Lusail, Albert Park). The catalogue now has 173 entries: 50 standard monochrome, 50 standard colour, 35 personalized monochrome and 38 personalized colour.
 
 Source dimensions are preserved and reported accurately. The new artwork was generated at 1672 × 941, so downloads use the existing enhanced 3840 × 2160 output rather than being labelled native. The previously supplied three 3840 × 2160 Team Elite files retain direct 4K downloads, and all 163 earlier IDs and sources are unchanged.
+
+## v1.1.177 — More Team Elite creator circuit wallpapers
+
+Ten new original generated creator editions, inspired by distinct circuits with fictional race scenes (not official racing photographs). All feature the Square One wordmark, C13ANK1LL AFTERDARK creator name and Team Elite branding. Five are Black & White (Le Mans, Laguna Seca, Road America, Oulton Park, Goodwood); five Vibe Colours (Long Beach, Mexico City, Barcelona, Hungaroring, Red Bull Ring). The catalogue now has 183 entries: 50 standard monochrome, 50 standard colour, 40 personalized monochrome and 43 personalized colour.
+
+Source dimensions are preserved and reported accurately. The new artwork was generated at 1672 × 941, so downloads use the existing enhanced 3840 × 2160 output rather than being labelled native. The previously supplied three 3840 × 2160 Team Elite files retain direct 4K downloads, and all 173 earlier IDs and sources are unchanged.
+
+## Additional Team Elite creator circuit wallpapers
+
+Ten new original generated creator editions, inspired by distinct circuits with fictional race scenes (not official racing photographs). All feature the Square One wordmark, C13ANK1LL AFTERDARK creator name and Team Elite branding. Five are Black & White (Thruxton, Snetterton, Zolder, Dijon-Prenois, Mosport); five Vibe Colours (Shanghai, Paul Ricard, Buddh International, Buenos Aires, Korea International). The catalogue now has 193 entries: 50 standard monochrome, 50 standard colour, 45 personalized monochrome and 48 personalized colour.
+
+Source dimensions are preserved and reported accurately. The new artwork was generated at 1672 × 941, so downloads use the existing enhanced 3840 × 2160 output rather than being labelled native. The previously supplied three 3840 × 2160 Team Elite files retain direct 4K downloads, and all 183 earlier IDs and sources are unchanged.
