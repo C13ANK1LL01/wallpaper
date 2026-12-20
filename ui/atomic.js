@@ -580,9 +580,6 @@
  const style=document.createElement('style')
  style.textContent=`
  #more{display:none!important}
- .adLowResource *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
- .adLowResource #adRain{display:none!important}
- .adLowResource #adWelcome .adSlideImage{transition:none!important}
  #grid article,.adLocal main article{content-visibility:auto;contain-intrinsic-size:auto 240px}
  #adAutoPageSentinel[hidden]{display:none!important}
  #adAutoPageSentinel{height:2px;width:100%;pointer-events:none}
@@ -632,23 +629,7 @@
  const [theme,settings,motion]=controls.children,[icon,speed]=panel.querySelectorAll('select'),[size,opacity]=panel.querySelectorAll('input'),[pick,done]=panel.querySelectorAll('button'),status=panel.querySelector('[role=status]')
  let prefs={theme:['Afterdark','Atomic Heart','Vice City','Liberty Night','Tactical'][+localStorage.theme]||'Afterdark',icon:'Automatic',speed:0,size:72,opacity:72,on:localStorage.motion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches}
  try{Object.assign(prefs,JSON.parse(localStorage.adAppearance||'{}'))}catch{}
- // Default to lower resource usage, keeping the user's appearance settings.
- let low=true;try{low=localStorage.getItem('afterdark.performance.v1')!=='off'}catch{}
- const performanceButton=document.createElement('button');
- controls.append(performanceButton);
- function applyPerformance(){
-   document.body.classList.toggle('adLowResource',low);
-   performanceButton.textContent=low?'Performance on':'Performance off';
-   performanceButton.setAttribute('aria-pressed',String(low));
-   motion.disabled=low;
-   motion.title=low?'Turn Performance off to enable falling icons':'Toggle falling icons';
-   window.afterdarkLowResource=low;
- }
- applyPerformance();
- performanceButton.onclick=()=>{
-   low=!low;try{localStorage.setItem('afterdark.performance.v1',low?'on':'off')}catch{}
-   applyPerformance();draw();window.dispatchEvent(new Event('afterdark-performance'));
- };
+ motion.title='Toggle falling icons';
  document.addEventListener('visibilitychange',draw);window.addEventListener('afterdark-visibility',draw);
  window.addEventListener('pagehide',()=>rain.replaceChildren());
  let extra=[]
@@ -675,7 +656,7 @@
    document.body.style.setProperty('--a',accent==='#8b2929'?'#eb8585':accent)
    document.body.style.setProperty('--adShade',t.name==='Ruthless 1% Clubhouse'?'#401c20':shade)
    document.body.style.setProperty('--adInk',ink)
-   motion.textContent=prefs.on&&!low?'Effects on':'Effects off';motion.setAttribute('aria-pressed',String(prefs.on&&!low))
+   motion.textContent=prefs.on?'Effects on':'Effects off';motion.setAttribute('aria-pressed',String(prefs.on))
    rain.replaceChildren()
 
    const key=icon.value==='Automatic'?(coverNames.get(t.name)||matches.get(t.name)||t.symbol||t.name):icon.value
@@ -688,7 +669,7 @@
      if(image&&/^data:image\/(webp|png|jpeg);base64,/.test(image))s.style.backgroundImage='url("'+image+'")'
      else s.style.backgroundImage=enamelIcon
      if(!i)panel.querySelector('#adSample').style.backgroundImage=s.style.backgroundImage
-     if(!prefs.on||low||(document.hidden||window.afterdarkMinimized))return
+     if(!prefs.on||(document.hidden||window.afterdarkMinimized))return
      Object.assign(s.style,{left:'calc('+((i+.5)*100/9)+'% - .5em)',fontSize:size.value+'px',opacity:opacity.value/100,animationDuration:duration+'s',animationDelay:-(i*97%(innerHeight+Number(size.value)))/(30*(speed.selectedIndex+1))+'s'})
      rain.append(s)
    }
@@ -745,7 +726,7 @@ try{if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='fu
  // No Show more button; use the host's own limit and filtering so IDs,
  // favourites, sort order and click handlers remain exactly the same.
  if(typeof limit==='number'&&typeof IntersectionObserver==='function'){
-   const renderGallery=render, pageSize=72;
+   const renderGallery=render, pageSize=window.adBatchSize||72;
    const sentinel=document.createElement('div');
    sentinel.id='adAutoPageSentinel';sentinel.hidden=true;
    sentinel.setAttribute('aria-hidden','true');grid.after(sentinel);
