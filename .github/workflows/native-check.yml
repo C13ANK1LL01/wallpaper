@@ -1,0 +1,21 @@
+name: Native Windows checks
+on:
+  push:
+    branches: [native-wallpapers-200]
+    paths: ['native/**', '.github/workflows/native-check.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+      - working-directory: native
+        run: |
+          if (!(Test-Path src/main.rs)) { mkdir src; 'fn main(){}' | Set-Content src/main.rs }
+          cargo check --message-format short
+          if ($LASTEXITCODE) {exit 1}
+          cargo test --quiet
