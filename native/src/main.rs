@@ -736,7 +736,13 @@ fn run() -> Result<()> {
     let catalog = Arc::new(catalog);
     let atomic = Arc::new(atomic);
     let events = EventLoopBuilder::<Msg>::with_user_event().build();
+    use tao::platform::windows::WindowBuilderExtWindows;
+    let icon = tao::window::Icon::from_rgba(
+        include_bytes!(concat!(env!("OUT_DIR"), "/window.rgba")).to_vec(), 64, 64
+    ).expect("embedded application icon");
     let window = WindowBuilder::new()
+        .with_window_icon(Some(icon.clone()))
+        .with_taskbar_icon(Some(icon))
         .with_visible(!smoke)
         .with_title(TITLE)
         .with_inner_size(LogicalSize::new(1280, 850))
