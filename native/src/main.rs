@@ -1,6 +1,7 @@
 #![windows_subsystem = "windows"]
 use anyhow::{ensure, Context, Result};
 use fs2::FileExt;
+use std::sync::atomic::{AtomicU64, Ordering};
 use rfd::{FileDialog, MessageButtons, MessageDialog as Dialog, MessageDialogResult};
 use serde_json::{json, Value as V};
 use sha2::{Digest, Sha256};
@@ -89,7 +90,12 @@ fn decode(b: &[u8]) -> Result<image::DynamicImage> {
 }
 fn jpeg(im: &image::DynamicImage) -> Result<Vec<u8>> {
     let mut out = vec![];
-    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, 96).encode_image(&im.to_rgb8())?;
+    let mut encoder = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, 96);
+    if let Some(rgb) = im.as_rgb8() {
+        encoder.encode_image(rgb)?;
+    } else {
+        encoder.encode_image(&im.to_rgb8())?;
+    }
     Ok(out)
 }
 fn render(b: &[u8], native: bool) -> Result<Vec<u8>> {
@@ -101,9 +107,9 @@ fn render(b: &[u8], native: bool) -> Result<Vec<u8>> {
         );
         return Ok(b.to_vec());
     }
-    let out = im
-        .resize_to_fill(3840, 2160, image::imageops::FilterType::Lanczos3)
-        .adjust_contrast(2.0)
+    let resized = im.resize_to_fill(3840, 2160, image::imageops::FilterType::Lanczos3);
+    drop(im);
+    let out = resized.adjust_contrast(2.0)
         .unsharpen(0.7, 4);
     jpeg(&out)
 }
@@ -284,7 +290,7 @@ fn synced(p: &Path) -> bool {
             && b[4..8] == [1, 0, 0, 0]
     }
 }
-fn cloud(data: &Path) -> Vec<(PathBuf, String, String)> {
+fn cloud(data: &Path, cancelled: impl Fn() -> bool) -> Vec<(PathBuf, String, String)> {
     let mut rows = vec![];
     let Ok(base) = drive() else { return rows };
     for e in fs::read_dir(data.join("cloud-library"))
@@ -306,6 +312,7 @@ fn cloud(data: &Path) -> Vec<(PathBuf, String, String)> {
             continue;
         }
         for line in lines {
+            if cancelled() { return vec![]; }
             let f: Vec<_> = line.split('\t').collect();
             if f.len() < 3
                 || f[1].len() != 95
@@ -347,7 +354,7 @@ fn cloud_action(msg: &str, data: &Path) -> Result<String> {
             "Cancelled"
         );
         let mut count = 0;
-        for (p, h, s) in cloud(data) {
+        for (p, h, s) in cloud(data, || false) {
             if s == "Synced"
                 && fingerprint(&p)? == h
                 && synced(&p)
@@ -561,19 +568,41 @@ fn catalogues(root: &Path) -> Result<(V, V, String)> {
     let catalogue: V = serde_json::from_str(&read("batch1.json")?)?;
     ensure!(catalogue.as_array().is_some_and(|a| !a.is_empty()));
     let atomic = read("atomic.js")?.replace("/*LOCAL_ITEMS*/[]", &serde_json::to_string(&items)?);
-    let batch = read("batch1.js")?.replace("/*BATCH1_SHOTS*/[]", &catalogue.to_string());
+    let batch = read("batch1.js")?;
+    ensure!(batch.contains("/*BATCH1_SHOTS*/[]"));
     let js=["(()=>{let n=0;function load(){if(!document.getElementById('grid')||!document.getElementById('title')||typeof render!=='function'){if(++n<120)setTimeout(load,250);return;}try{\n",&atomic,"\n}catch(e){console.error(e);}try{\n",&batch,"\n}catch(e){console.error(e);}}load();})()"].concat();
     Ok((catalogue, V::Array(rows), js))
 }
+fn top_images(dir: &Path) -> impl Iterator<Item = PathBuf> {
+    fs::read_dir(dir).into_iter().flatten().flatten()
+        .filter(|e| e.file_type().is_ok_and(|t| t.is_file()))
+        .map(|e| e.path()).filter(|p| image_file(p))
+}
+
+#[test]
+fn local_listing_skips_subfolders() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path();
+    fs::create_dir(path.join("nested"))?;
+    for file in ["cover.JPG", "notes.txt", "nested/hidden.png"] {
+        fs::write(path.join(file), [])?;
+    }
+    assert_eq!(top_images(path).collect::<Vec<_>>(), vec![path.join("cover.JPG")]);
+    assert_eq!(scan(path).count(), 2);
+    Ok(())
+}
+
 fn listing(
     proxy: Proxy,
     generation: u64,
+    current: Arc<AtomicU64>,
     root: PathBuf,
     data: PathBuf,
     links: Links,
     atomic: Arc<V>,
     only: bool,
 ) {
+    let cancelled = || current.load(Ordering::Relaxed) != generation;
     let send = |v| {
         let _ = proxy.send_event(Msg::List(generation, v));
     };
@@ -581,9 +610,8 @@ fn listing(
     send(
         json!({"kind":"atomicTitles","rows":rows.iter().map(|r|json!([r["file"],r["name"]])).collect::<Vec<_>>()}),
     );
-    for p in scan(&root.join("Wallpapers"))
-        .filter(|p| p.parent() == Some(root.join("Wallpapers").as_path()))
-    {
+    for p in top_images(&root.join("Wallpapers")) {
+        if cancelled() { return; }
         let file = p.file_name().unwrap().to_string_lossy();
         if only == rows.iter().any(|r| r["file"] == file.as_ref()) {
             send(json!(file))
@@ -592,6 +620,7 @@ fn listing(
     if only {
         let mut missing = 0;
         for row in rows.iter().skip(6) {
+            if cancelled() { return; }
             let Some(name) = row["file"].as_str() else {continue};
             let target = root.join("Wallpapers").join(name);
             if target.exists() { continue; }
@@ -611,6 +640,7 @@ fn listing(
     for dir in dirs {
         let mut chunk = vec![];
         for p in scan(&dir) {
+            if cancelled() { return; }
             chunk.push(json!([link(&links, p.clone()), p]));
             if chunk.len() == 100 {
                 send(json!({"kind":"images","folder":dir,"rows":chunk,"complete":false}));
@@ -619,7 +649,8 @@ fn listing(
         }
         send(json!({"kind":"images","folder":dir,"rows":chunk,"complete":true,"skipped":0}));
     }
-    for group in cloud(&data).chunks(100) {
+    for group in cloud(&data, cancelled).chunks(100) {
+        if cancelled() { return; }
         let mut chunk = vec![];
         for (p, h, s) in group {
             let thumb = data.join(format!("cloud-library/{h}.jpg"));
@@ -758,6 +789,8 @@ fn run() -> Result<()> {
     let mut checking = false;
     let mut busy = 0usize;
     let mut generation = 0u64;
+    let current = Arc::new(AtomicU64::new(0));
+    let mut minimized = false;
     let tick = proxy.clone();
     if !smoke {
         std::thread::spawn(move || {
@@ -773,7 +806,11 @@ fn run() -> Result<()> {
  match event{
  Event::WindowEvent{event:WindowEvent::CloseRequested,..}=>if idle{*flow=ControlFlow::Exit}else{window.set_title("Afterdark Wallpapers | Waiting for downloads to finish")},
  Event::WindowEvent{event:WindowEvent::Focused(f),..}=>{let _=view.set_memory_usage_level(if f{MemoryUsageLevel::Normal}else{MemoryUsageLevel::Low});},
- Event::WindowEvent{event:WindowEvent::Resized(_),..}=>{let _=view.evaluate_script(&format!("window.afterdarkMinimized={};window.dispatchEvent(new Event('afterdark-visibility'))",window.is_minimized()));},
+ Event::WindowEvent{event:WindowEvent::Resized(_),..}=>{
+ let now=window.is_minimized();
+ if now==minimized{return}
+ minimized=now;
+ let _=view.evaluate_script(&format!("window.afterdarkMinimized={};window.dispatchEvent(new Event('afterdark-visibility'))",window.is_minimized()));},
  Event::UserEvent(msg)=>match msg{
  Msg::Fallback=>if waiting{waiting=false;let _=view.load_url(&format!("{LOCAL}?atomic"));},
  Msg::List(g,v)=>if g==generation&&view.url().is_ok_and(|s|s.starts_with(LOCAL)){post(&view,v)},
@@ -800,12 +837,17 @@ fn run() -> Result<()> {
  let local=url.starts_with(LOCAL);let live=url.starts_with(SITE);
  if !(local||live)||!view.url().is_ok_and(|s|s==url){return}
  if m=="native-ready"{
+ if window.is_minimized(){let _=view.evaluate_script("window.afterdarkMinimized=true");}
  if local&&!started{
  started=true;if fs::write(root.join("native-started.txt"),VERSION).is_err(){return}
  if smoke{*flow=ControlFlow::Exit;return}
  waiting=true;let _=view.load_url(SITE);let p=proxy.clone();std::thread::spawn(move||{std::thread::sleep(Duration::from_secs(20));let _=p.send_event(Msg::Fallback);});
  }else if live{
- waiting=false;let _=view.evaluate_script(&script);
+ generation+=1;current.store(generation,Ordering::Relaxed);
+ *links.lock().unwrap()=HashMap::new();
+ waiting=false;
+ let injected=script.replace("/*BATCH1_SHOTS*/[]",&catalog.to_string());
+ let _=view.evaluate_script(&injected);
  }else if url.contains("?atomic"){
  let _=view.evaluate_script(r#"(()=>{const nav=document.createElement('nav');for(const [key,label] of [['live','Live gallery'],['local','On this PC'],['refresh','Refresh'],['update','Check for updates'],['folder','Open folder']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>window.chrome.webview.postMessage('toolbar:'+key);nav.append(b)}document.querySelector('header').after(nav)})()"#);
  }
@@ -819,9 +861,10 @@ fn run() -> Result<()> {
  "toolbar:folder"=>{let _=open::that(&pics);},
  "toolbar:ready"=>{},
  "list" if local&&!waiting=>{
- generation+=1;links.lock().unwrap().clear();
+ generation+=1;current.store(generation,Ordering::Relaxed);links.lock().unwrap().clear();
+ let active_scan=current.clone();
  let args=(proxy.clone(),generation,root.clone(),data.clone(),links.clone(),atomic.clone(),url.contains("?atomic"));
- std::thread::spawn(move||listing(args.0,args.1,args.2,args.3,args.4,args.5,args.6));},
+ std::thread::spawn(move||listing(args.0,args.1,active_scan,args.2,args.3,args.4,args.5,args.6));},
  "list"=>{},
  _ if local||m.starts_with("batch1:")||m.starts_with("export:")||m.starts_with("wallpaper:")=>{
  if !idle{alert("Please wait for the current operation to finish.");return}
