@@ -79,7 +79,9 @@ partial class Gallery {
     using(var dialog=new SaveFileDialog{Title="Download wallpaper",FileName=name,Filter="JPEG image|*.jpg",OverwritePrompt=true}){
       if(dialog.ShowDialog(this)!=DialogResult.OK)return;
       downloads++;
+      await exportGate.WaitAsync();
       try{
+        if(IsDisposed)return;
         Text="Afterdark Wallpapers | Downloading "+shot.game+"…";
         string destination=dialog.FileName;
         byte[] bytes=await Task.Run(()=>{
@@ -104,7 +106,7 @@ partial class Gallery {
         if(!IsDisposed)Text="Afterdark Wallpapers | Saved "+name;
       }catch(Exception ex){
         if(!IsDisposed)MessageBox.Show(this,"Download failed. Existing files were not changed.\n"+ex.Message,"Afterdark Wallpapers");
-      }finally{downloads--;if(!IsDisposed)check.Enabled=true;}
+      }finally{exportGate.Release();downloads--;if(!IsDisposed)check.Enabled=true;}
     }
   }
 }

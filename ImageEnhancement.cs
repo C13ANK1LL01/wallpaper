@@ -19,11 +19,14 @@ partial class Gallery {
   async Task<byte[]> Enhance4K(byte[] bytes,int expectedWidth=0,int expectedHeight=0){
     await enhancementGate.WaitAsync();
     try{
-      byte[] result=await Task.Run(()=>Wallpaper4k.Render(bytes,expectedWidth,expectedHeight));
-      if(result!=null)return result;
-      if(IsDisposed)throw new InvalidOperationException("Wallpaper gallery closed.");
-      return await DecodeWithWebView(bytes,expectedWidth,expectedHeight);
+      return await RenderEnhanced4K(bytes,expectedWidth,expectedHeight);
     }finally{enhancementGate.Release();}
+  }
+  async Task<byte[]> RenderEnhanced4K(byte[] bytes,int expectedWidth,int expectedHeight){
+    byte[] result=await Task.Run(()=>Wallpaper4k.Render(bytes,expectedWidth,expectedHeight));
+    if(result!=null)return result;
+    if(IsDisposed)throw new InvalidOperationException("Wallpaper gallery closed.");
+    return await DecodeWithWebView(bytes,expectedWidth,expectedHeight);
   }
   async Task<byte[]> DecodeWithWebView(byte[] bytes,int expectedWidth,int expectedHeight) {
     const string origin="https://enhance.invalid/";
@@ -88,11 +91,17 @@ partial class Gallery {
     public int w{get;set;} public int h{get;set;} public string jpeg{get;set;} public string error{get;set;}
   }
   async Task<string> SaveEnhancedCopy(string original,byte[] bytes=null){
-    if(bytes==null)bytes=await Task.Run(()=>{
-      if(new FileInfo(original).Length>32*1024*1024)throw new InvalidDataException("Image is too large to enhance.");
-      return File.ReadAllBytes(original);
-    });
-    byte[] jpg=await Enhance4K(bytes);
+    byte[] jpg;
+    await enhancementGate.WaitAsync();
+    try{
+      if(IsDisposed)throw new InvalidOperationException("Wallpaper gallery closed.");
+      if(bytes==null)bytes=await Task.Run(()=>{
+        if(new FileInfo(original).Length>32*1024*1024)throw new InvalidDataException("Image is too large to enhance.");
+        return File.ReadAllBytes(original);
+      });
+      jpg=await RenderEnhanced4K(bytes,0,0);
+      bytes=null;
+    }finally{enhancementGate.Release();}
     string folder=Path.GetDirectoryName(original),baseName=Path.GetFileNameWithoutExtension(original);
     return await Task.Run(()=>{
       for(int n=1;;n++){

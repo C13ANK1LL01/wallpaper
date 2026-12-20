@@ -34,6 +34,20 @@ partial class Gallery : Form {
  check=Add("Check for updates",delegate{CheckNow(true);});schedule.Tick+=delegate{CheckNow(false);};
  Add("Open folder",delegate{System.Diagnostics.Process.Start(Path.Combine(root,"Wallpapers"));});
  web.Dock=DockStyle.Fill;Controls.Add(web);Controls.Add(bar);Shown+=Start;
+ Resize+=delegate{UpdateWindowVisibility();};
+ }
+ bool? lastMinimized;
+ async void UpdateWindowVisibility(bool force=false){
+   bool minimized=WindowState==FormWindowState.Minimized;
+   if(!force&&lastMinimized==minimized)return;
+   lastMinimized=minimized;
+   if(IsDisposed)return;
+   web.Visible=!minimized;
+   var core=web.CoreWebView2;
+   if(core==null)return;
+   try{
+     await core.ExecuteScriptAsync("window.afterdarkMinimized="+(minimized?"true":"false")+";window.dispatchEvent(new Event('afterdark-visibility'));");
+   }catch(Exception){/* Navigation or shutdown can interrupt this optional update. */}
  }
  bool cloudBusy;
  string DriveRoot {
@@ -409,6 +423,7 @@ partial class Gallery : Form {
  var batch=File.Exists(scriptPath)&&File.Exists(manifestPath)?File.ReadAllText(scriptPath).Replace("/*BATCH1_SHOTS*/[]",File.ReadAllText(manifestPath)):"";
  await c.ExecuteScriptAsync("(()=>{let n=0;function load(){if(!document.getElementById('grid')||!document.getElementById('title')||typeof render!=='function'){if(++n<120)setTimeout(load,250);return;}try{"+atomic+"}catch(e){console.error('Afterdark legacy gallery',e);}try{"+batch+"}catch(e){console.error('Afterdark batch gallery',e);}}load();})()");
  }
+ UpdateWindowVisibility(true);
  library.BackColor=!disk||game?Color.FromArgb(40,35,53):Color.DarkSlateBlue;
  if(!e.IsSuccess&&!disk&&e.WebErrorStatus!=CoreWebView2WebErrorStatus.OperationCanceled)c.Navigate(local+"index.html?atomic");
  };
@@ -512,7 +527,8 @@ partial class Gallery : Form {
  }catch(Exception ex){MessageBox.Show(ex.Message);}
  };
  c.SetVirtualHostNameToFolderMapping("pictures.invalid",Path.Combine(root,"Wallpapers"),CoreWebView2HostResourceAccessKind.DenyCors);
- bar.Enabled=true;c.Navigate(site);LoadShots();
+ // Only the offline Atomic Heart view requests the optional screenshot cache.
+ bar.Enabled=true;c.Navigate(site);
  schedule.Start();CheckNow(false);
  }catch(Exception ex){MessageBox.Show("Check Microsoft Edge WebView2 Runtime installation.\n"+ex.Message);Close();}
  }
@@ -561,7 +577,9 @@ partial class Gallery : Form {
     MessageBox.Show(this,"Choose a different filename to keep the original wallpaper.");return;
   }
   downloads++;
+  await exportGate.WaitAsync();
   try{
+    if(IsDisposed)return;
     byte[] bytes=await System.Threading.Tasks.Task.Run(()=>{
       if(File.Exists(path)){
         if(new FileInfo(path).Length>32*1024*1024)throw new InvalidDataException("Image is too large to enhance.");
@@ -574,7 +592,7 @@ partial class Gallery : Form {
     await System.Threading.Tasks.Task.Run(()=>Wallpaper4k.Save(dest,jpg,true));
     if(!IsDisposed)Text="Afterdark Wallpapers | Saved "+Path.GetFileName(dest);
   }catch(Exception ex){if(!IsDisposed)MessageBox.Show(this,ex.Message);}
-  finally{downloads--;}
+  finally{exportGate.Release();downloads--;}
   }
   }
   // Only accept verified originals from the Live gallery. The page supplies
@@ -780,6 +798,7 @@ partial class Gallery : Form {
    {"9bdfa7ab86d5.webp",new[]{"GTA San Andreas - San Fierro Police Headquarters - 4K","624b61d4867877f31ce9b31897aae0b9e5e630fa5a01445f1ffe1a50d4cc9c2b"}},
    {"61177ad2542b.webp",new[]{"GTA San Andreas - San Fierro Tower - 4K","ca9aae63d74c230967de5c5aa6bc1c8bb043d84d69bb9ecc6e8a1ff8857302e3"}},
  };
+ readonly System.Threading.SemaphoreSlim exportGate=new System.Threading.SemaphoreSlim(1,1);
  readonly HashSet<string> savingOriginals=new HashSet<string>();
  static string StoreOriginal(string folder,string key,byte[] bytes){
    string[] entry=Originals[key];
@@ -804,7 +823,9 @@ partial class Gallery : Form {
  async void SaveOriginal(string key){
    if(!savingOriginals.Add(key))return;
    downloads++;
+   await exportGate.WaitAsync();
    try{
+     if(IsDisposed)return;
      Text="Afterdark Wallpapers | Downloading "+Originals[key][0];
      byte[] bytes=await System.Threading.Tasks.Task.Run(()=>Fetch(GalleryAssets+key,32*1024*1024));
       string folder=Path.Combine(root,"Wallpapers");
@@ -826,13 +847,13 @@ partial class Gallery : Form {
        Text="Afterdark Wallpapers | Download failed";
        MessageBox.Show(this,"Could not save "+Originals[key][0]+".\n"+ex.Message,"Afterdark Wallpapers");
      }
-   }finally{downloads--;savingOriginals.Remove(key);}
+   }finally{exportGate.Release();downloads--;savingOriginals.Remove(key);}
  }
  string AtomicScript(){
  var items=new System.Collections.Generic.List<string[]>();
  foreach(string n in new[]{"Chelomey","Hedgie","Twins-Overlook","Twins-Theatre","Vavilov","Winter-Station"}){
  string path=Path.Combine(root,"ui","Thumbnails",n+".jpg");
- items.Add(new[]{n.Replace("-"," "),File.Exists(path)?"data:image/jpeg;base64,"+Convert.ToBase64String(File.ReadAllBytes(path)):"",n+".jpg",""});
+ items.Add(new[]{n.Replace("-"," "),File.Exists(path)?"https://afterdark.invalid/Thumbnails/"+Uri.EscapeDataString(n+".jpg"):"",n+".jpg",""});
  }
  for(int i=0;i<shotUrls.Length;i++){
  string file=AtomicFile(i+6);

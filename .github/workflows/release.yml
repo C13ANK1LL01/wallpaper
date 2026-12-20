@@ -19,6 +19,8 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $ProgressPreference='SilentlyContinue'
+          node TestPerformance.js
+          if($LASTEXITCODE -ne 0){throw "Performance regression test failed"}
           . .\TestWallpaper4k.ps1
           # Retain the exact v1.1.139 Atomic Heart URLs/order and legacy cache
           # keys. Display labels are separate so saved favourites still work.

@@ -580,6 +580,13 @@
  const style=document.createElement('style')
  style.textContent=`
  #more{display:none!important}
+ .adLowResource *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .adLowResource #adRain{display:none!important}
+ .adLowResource #adWelcome .adSlideImage{transition:none!important}
+ #grid article,.adLocal main article{content-visibility:auto;contain-intrinsic-size:auto 240px}
+ #adAutoPageSentinel[hidden]{display:none!important}
+ #adAutoPageSentinel{height:2px;width:100%;pointer-events:none}
+
  /* Keep game tabs visible at desktop zoom levels and narrow window sizes. */
  main #nav,main #nav+.bar{background:linear-gradient(105deg,#100f19,color-mix(in srgb,var(--adShade) 44%,#100f19));margin:0;padding:16px;gap:8px}
  main #nav{display:flex;flex-wrap:wrap;overflow:visible;border-radius:16px 16px 0 0;border-bottom:1px solid #ffffff18}
@@ -625,6 +632,25 @@
  const [theme,settings,motion]=controls.children,[icon,speed]=panel.querySelectorAll('select'),[size,opacity]=panel.querySelectorAll('input'),[pick,done]=panel.querySelectorAll('button'),status=panel.querySelector('[role=status]')
  let prefs={theme:['Afterdark','Atomic Heart','Vice City','Liberty Night','Tactical'][+localStorage.theme]||'Afterdark',icon:'Automatic',speed:0,size:72,opacity:72,on:localStorage.motion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches}
  try{Object.assign(prefs,JSON.parse(localStorage.adAppearance||'{}'))}catch{}
+ // Default to lower resource usage, keeping the user's appearance settings.
+ let low=true;try{low=localStorage.getItem('afterdark.performance.v1')!=='off'}catch{}
+ const performanceButton=document.createElement('button');
+ controls.append(performanceButton);
+ function applyPerformance(){
+   document.body.classList.toggle('adLowResource',low);
+   performanceButton.textContent=low?'Performance on':'Performance off';
+   performanceButton.setAttribute('aria-pressed',String(low));
+   motion.disabled=low;
+   motion.title=low?'Turn Performance off to enable falling icons':'Toggle falling icons';
+   window.afterdarkLowResource=low;
+ }
+ applyPerformance();
+ performanceButton.onclick=()=>{
+   low=!low;try{localStorage.setItem('afterdark.performance.v1',low?'on':'off')}catch{}
+   applyPerformance();draw();window.dispatchEvent(new Event('afterdark-performance'));
+ };
+ document.addEventListener('visibilitychange',draw);window.addEventListener('afterdark-visibility',draw);
+ window.addEventListener('pagehide',()=>rain.replaceChildren());
  let extra=[]
  try{extra=JSON.parse(localStorage.adHubPack||'[]')}catch{}
  const valid=t=>t&&typeof t.name==='string'&&t.name.trim()&&Array.isArray(t.colors)&&t.colors.length===3&&t.colors.every(c=>/^#[a-f0-9]{6}$/i.test(c))
@@ -649,7 +675,7 @@
    document.body.style.setProperty('--a',accent==='#8b2929'?'#eb8585':accent)
    document.body.style.setProperty('--adShade',t.name==='Ruthless 1% Clubhouse'?'#401c20':shade)
    document.body.style.setProperty('--adInk',ink)
-   motion.textContent=prefs.on?'Effects on':'Effects off';motion.setAttribute('aria-pressed',prefs.on)
+   motion.textContent=prefs.on&&!low?'Effects on':'Effects off';motion.setAttribute('aria-pressed',String(prefs.on&&!low))
    rain.replaceChildren()
 
    const key=icon.value==='Automatic'?(coverNames.get(t.name)||matches.get(t.name)||t.symbol||t.name):icon.value
@@ -662,7 +688,7 @@
      if(image&&/^data:image\/(webp|png|jpeg);base64,/.test(image))s.style.backgroundImage='url("'+image+'")'
      else s.style.backgroundImage=enamelIcon
      if(!i)panel.querySelector('#adSample').style.backgroundImage=s.style.backgroundImage
-     if(!prefs.on)return
+     if(!prefs.on||low||(document.hidden||window.afterdarkMinimized))return
      Object.assign(s.style,{left:'calc('+((i+.5)*100/9)+'% - .5em)',fontSize:size.value+'px',opacity:opacity.value/100,animationDuration:duration+'s',animationDelay:-(i*97%(innerHeight+Number(size.value)))/(30*(speed.selectedIndex+1))+'s'})
      rain.append(s)
    }
@@ -715,15 +741,40 @@ try{if(typeof data!=='undefined' && Array.isArray(data) && typeof download==='fu
  locations['Dukes Park']=['park','https://wikiassets.net/gta-wiki-aef1ab/images/0cc05cf11345a05afa393acc04b6cff3.webp','gta-iv-dukes-park']
  locations['Tudor Bridge']=['bridge','https://wikiassets.net/gta-wiki-aef1ab/images/f3467350dcd4c2690192c719470810a0.webp','gta-iv-tudor-bridge']
  const sanAndreas={"Los Santos Storm Drain": [null, "https://static.wikia.nocookie.net/gtawiki/images/d/df/JustBusiness-GTASA-SS77.png/revision/latest?cb=20190407092617", "gtasa-los-santos-storm-drain"], "Easter Tunnel": [null, "https://gtwfilesie.grandtheftwiki.com/EasterTunnel-GTASA-mouth.jpg", "gtasa-easter-tunnel"], "El Castillo del Diablo": [null, "https://gtwfilesie.grandtheftwiki.com/ElCastillodelDiablo-GTASA.jpg", "gtasa-el-castillo-del-diablo"], "El Quebrados": [null, "https://gtwfilesie.grandtheftwiki.com/ElQuebrados-GTASA-southwestwards.jpg", "gtasa-el-quebrados"], "Fallen Tree": [null, "https://gtwfilesie.grandtheftwiki.com/FallenTree-GTASA-freightdepot.jpg", "gtasa-fallen-tree"], "Fern Ridge": [null, "https://gtwfilesie.grandtheftwiki.com/FernRidge-GTASA-northwestwards.jpg", "gtasa-fern-ridge"], "Fisher's Lagoon": [null, "https://gtwfilesie.grandtheftwiki.com/Fisher%27sLagoon-GTASA.jpg", "gtasa-fisher-s-lagoon"], "Flint County": [null, "https://gtwfilesie.grandtheftwiki.com/FlintCounty-GTASA.jpg", "gtasa-flint-county"], "Flint Intersection": [null, "https://gtwfilesie.grandtheftwiki.com/FlintIntersection-GTASA.jpg", "gtasa-flint-intersection"], "Flint Range": [null, "https://gtwfilesie.grandtheftwiki.com/FlintRange-GTASA-northwards.jpg", "gtasa-flint-range"], "Flint Water": [null, "https://gtwfilesie.grandtheftwiki.com/FlintWater-GTASA.jpg", "gtasa-flint-water"], "Fort Carson": [null, "https://gtwfilesie.grandtheftwiki.com/FortCarson-GTASA-aerial-southeastwards.jpg", "gtasa-fort-carson"], "Green Palms": [null, "https://gtwfilesie.grandtheftwiki.com/GreenPalms-GTASA.jpg", "gtasa-green-palms"], "Hampton Barns": [null, "https://gtwfilesie.grandtheftwiki.com/HamptonBarns-GTASA.jpg", "gtasa-hampton-barns"], "Hanky Panky Point": [null, "https://gtwfilesie.grandtheftwiki.com/HankypankyPoint-GTASA-westwards.jpg", "gtasa-hanky-panky-point"], "Hilltop Farms": [null, "https://gtwfilesie.grandtheftwiki.com/HilltopFarm-GTASA-northeastwards.jpg", "gtasa-hilltop-farms"], "Hunter Quarry": [null, "https://gtwfilesie.grandtheftwiki.com/HunterQuarry-GTASA.jpg", "gtasa-hunter-quarry"], "Las Barrancas": [null, "https://gtwfilesie.grandtheftwiki.com/LasBarrancas-GTASA.jpg", "gtasa-las-barrancas"], "Las Brujas": [null, "https://gtwfilesie.grandtheftwiki.com/LasBrujas-GTASA-southwestwards.jpg", "gtasa-las-brujas"], "Las Payasadas": [null, "https://gtwfilesie.grandtheftwiki.com/LasPayasadas-GTASA.jpg", "gtasa-las-payasadas"], "Leafy Hollow": [null, "https://gtwfilesie.grandtheftwiki.com/LeafyHollow-GTASA.jpg", "gtasa-leafy-hollow"], "Lil' Probe'Inn": [null, "https://gtwfilesie.grandtheftwiki.com/Lil%27Probe%27Inn-GTASA-exterior.jpg", "gtasa-lil-probe-inn"], "Los Santos Inlet": [null, "https://gtwfilesie.grandtheftwiki.com/LosSantosInlet-GTASA-northwestwards.jpg", "gtasa-los-santos-inlet"], "Montgomery": [null, "https://gtwfilesie.grandtheftwiki.com/Montgomery-GTASA.jpg", "gtasa-montgomery"], "Montgomery Intersection": [null, "https://gtwfilesie.grandtheftwiki.com/MontgomeryIntersection-GTASA.jpg", "gtasa-montgomery-intersection"], "Mount Chiliad": [null, "https://gtwfilesie.grandtheftwiki.com/MountChiliad-GTASA.jpg", "gtasa-mount-chiliad"], "No Fly Zone (Area 69)": [null, "https://gtwfilesie.grandtheftwiki.com/Area69-GTASA.jpg", "gtasa-no-fly-zone-area-69"], "North Rock": [null, "https://gtwfilesie.grandtheftwiki.com/NorthstarRock-GTASA-westwards.jpg", "gtasa-north-rock"], "Octane Springs": [null, "https://gtwfilesie.grandtheftwiki.com/OctaneSprings-GTASA.jpg", "gtasa-octane-springs"], "Palomino Creek": [null, "https://gtwfilesie.grandtheftwiki.com/PalominoCreek-GTASA.jpg", "gtasa-palomino-creek"], "RC Battle Ground": [null, "https://gtwfilesie.grandtheftwiki.com/NewModelArmy-GTASA2.png", "gtasa-rc-battle-ground"], "Red County": [null, "https://gtwfilesie.grandtheftwiki.com/RedCounty-GTASA.jpg", "gtasa-red-county"], "Regular Tom": [null, "https://gtwfilesie.grandtheftwiki.com/RegularTom-GTASA.jpg", "gtasa-regular-tom"], "Robada Intersection": [null, "https://gtwfilesie.grandtheftwiki.com/RobadaIntersection-GTASA.jpg", "gtasa-robada-intersection"], "San Andreas": [null, "https://gtwfilesie.grandtheftwiki.com/LosSantos-GTASA-sunrise.jpg", "gtasa-san-andreas"], "San Andreas Sound": [null, "https://gtwfilesie.grandtheftwiki.com/SanAndreasSound-GTASA-FallowBridge.jpg", "gtasa-san-andreas-sound"], "San Fierro Bay": [null, "https://gtwfilesie.grandtheftwiki.com/SanFierroBay-GTASA.jpg", "gtasa-san-fierro-bay"], "Shady Cabin": [null, "https://gtwfilesie.grandtheftwiki.com/ShadyCabin-GTASA.jpg", "gtasa-shady-cabin"], "Shady Creeks": [null, "https://gtwfilesie.grandtheftwiki.com/ShadyCreeks-GTASA.jpg", "gtasa-shady-creeks"], "Sherman Dam": [null, "https://gtwfilesie.grandtheftwiki.com/ShermanDam-GTASA.jpg", "gtasa-sherman-dam"], "Sherman Reservoir": [null, "https://gtwfilesie.grandtheftwiki.com/ShermanReservoir-GTASA.jpg", "gtasa-sherman-reservoir"], "Snake Farm": [null, "https://gtwfilesie.grandtheftwiki.com/SnakeFarm-GTA-SA.jpg", "gtasa-snake-farm"], "The Big Ear": [null, "https://gtwfilesie.grandtheftwiki.com/TheBigEar-GTASA.jpg", "gtasa-the-big-ear"], "The Farm": [null, "https://gtwfilesie.grandtheftwiki.com/TheFarm-GTASA-farmhouse.jpg", "gtasa-the-farm"], "The Panopticon": [null, "https://gtwfilesie.grandtheftwiki.com/ThePanopticon-GTASA-southwards.jpg", "gtasa-the-panopticon"], "The Sherman Dam": [null, "https://gtwfilesie.grandtheftwiki.com/ShermanDam-GTASA.jpg", "gtasa-the-sherman-dam"], "Tierra Robada": [null, "https://gtwfilesie.grandtheftwiki.com/TierraRobada-GTASA.jpg", "gtasa-tierra-robada"], "Valle Ocultado": [null, "https://gtwfilesie.grandtheftwiki.com/ValleOcultado-GTASA.jpg", "gtasa-valle-ocultado"], "Verdant Meadows": [null, "https://gtwfilesie.grandtheftwiki.com/VerdantMeadows-GTASA-aircraftgarage.jpg", "gtasa-verdant-meadows"], "Verdant Meadows Aircraft Graveyard": [null, "https://gtwfilesie.grandtheftwiki.com/VerdantMeadows-GTASA-westward.jpg", "gtasa-verdant-meadows-aircraft-graveyard"], "Whetstone": [null, "https://gtwfilesie.grandtheftwiki.com/ShadyCreeks-GTASA.jpg", "gtasa-whetstone"], "World's Largest Cock": [null, "https://gtwfilesie.grandtheftwiki.com/Pecker%27sFeed%26Seed-GTASA-chicken.jpg", "gtasa-world-s-largest-cock"]}
- // The hosted gallery resets its page size on navigation, search and sorting.
- // Render the complete filtered list each time, keeping native lazy image loading.
- if(typeof limit==='number'){
-   const renderGallery=render
-   if(by('more'))by('more').style.display='none'
+ // Keep the full searchable catalogue, but render in scroll-driven chunks.
+ // No Show more button; use the host's own limit and filtering so IDs,
+ // favourites, sort order and click handlers remain exactly the same.
+ if(typeof limit==='number'&&typeof IntersectionObserver==='function'){
+   const renderGallery=render, pageSize=72;
+   const sentinel=document.createElement('div');
+   sentinel.id='adAutoPageSentinel';sentinel.hidden=true;
+   sentinel.setAttribute('aria-hidden','true');grid.after(sentinel);
+   let signature='',shown=pageSize,remaining=false,loading=false;
+   const observe=new IntersectionObserver(entries=>{
+     if(!entries.some(e=>e.isIntersecting)||(document.hidden||window.afterdarkMinimized)||grid.hidden||
+        document.body.classList.contains('adIdle')||!remaining||loading)return;
+     shown+=pageSize;render();
+   },{rootMargin:'300px 0px'});
+   const refreshObserver=()=>{
+     observe.unobserve(sentinel);
+     sentinel.hidden=!remaining||grid.hidden;
+     if(!sentinel.hidden)observe.observe(sentinel);
+   };
    render=function(...args){
-     limit=Number.MAX_SAFE_INTEGER
-     return renderGallery.apply(this,args)
-   }
+     const key=JSON.stringify([typeof mode==='undefined'?'':mode,by('q')?.value,by('sub')?.value,by('order')?.value]);
+     if(key!==signature){signature=key;shown=pageSize}
+     limit=shown;loading=true;
+     try{
+       const result=renderGallery.apply(this,args);
+       for(const img of grid.querySelectorAll('article img')){
+         img.loading='lazy';img.decoding='async';
+       }
+       remaining=typeof results!=='undefined'&&Array.isArray(results)?results.length>shown:
+         !!by('more')&&!by('more').hidden&&grid.querySelectorAll('article').length>=shown;
+       return result;
+     }finally{loading=false;refreshObserver()}
+   };
+   document.addEventListener('visibilitychange',()=>{if(!(document.hidden||window.afterdarkMinimized))refreshObserver()});window.addEventListener('afterdark-visibility',()=>{if(!window.afterdarkMinimized)refreshObserver()});
  }
  const priorDownload=download,priorPreview=preview
  async function saveFog(x,original=false){
@@ -4587,7 +4638,7 @@ const saved=new Set(JSON.parse(localStorage.getItem('afterdark.atomic.saved')||'
 const cards=items.map(([name,src,file,fallback],i)=>{
  const a=document.createElement('article')
  a.dataset.atomic=String(i)
- a.innerHTML='<button class="cover"><img loading="lazy"></button><button class="heart"></button><div class="line"><b></b><a class="download-link" href="#">↓</a></div><div class="meta">Atomic Heart (2023)</div>'
+ a.innerHTML='<button class="cover"><img loading="lazy" decoding="async"></button><button class="heart"></button><div class="line"><b></b><a class="download-link" href="#">↓</a></div><div class="meta">Atomic Heart (2023)</div>'
  const img=a.querySelector('img'),heart=a.querySelector('.heart'),link=a.querySelector('a'),b=a.querySelector('b')
  b.title=b.textContent=img.alt=name
  img.onerror=()=>{img.onerror=null;if(fallback)img.src=fallback}
@@ -4658,7 +4709,7 @@ function sync(){
    if(heading)heading.style.display='none'
  }else if(heading)heading.style.removeProperty('display')
  if(searchAll&&typeof results!=='undefined')count.textContent=String(results.length+chosen.length)
- if(atomic||fav)count.textContent=String(grid.querySelectorAll('article').length)
+ if(atomic||fav)count.textContent=String(typeof results!=='undefined'&&Array.isArray(results)?results.length+chosen.length:grid.querySelectorAll('article').length)
  }finally{observer.observe(grid,{childList:true});observer.observe(title,{childList:true,subtree:true})}
 }
 window.afterdarkAtomic=()=>{const tab=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Atomic Heart');if(tab)tab.click();else if((window.atomicAttempts=(window.atomicAttempts||0)+1)<60)setTimeout(window.afterdarkAtomic,250)}
