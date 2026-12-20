@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: [Updates.cs, .github/workflows/release.yml]
+    paths: ['native/**', .github/workflows/release.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,6 +12,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+          shared-key: wallpapers-native-release
+      - name: Compile and test Windows host
+        working-directory: native
+        run: |
+          cargo test --locked --release
+          if ($LASTEXITCODE) {exit 1}
+          cargo build --locked --release
       - name: Build and publish stable release
         shell: powershell
         env:
@@ -80,26 +90,8 @@ jobs:
           $batchTest=([uri](Resolve-Path .\batch1-gallery-test.html).Path).AbsoluteUri
           $batchDom=& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --headless --disable-gpu "--user-data-dir=$env:RUNNER_TEMP\batch-gallery-test" --virtual-time-budget=4000 --dump-dom $batchTest | Out-String
           if(!$batchDom.Contains('data-passed="yes"')){throw "Assassin's Creed gallery test failed: $batchDom"}
-          . .\Setup.ps1 -BuildOnly
-          $app="$work\AfterdarkWallpapers.exe"
-          $version=[Reflection.AssemblyName]::GetAssemblyName($app).Version.ToString(3)
-          Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $zip=[IO.Compression.ZipFile]::Open("$pwd\Afterdark.zip",'Create')
-          try {
-            foreach($entry in 'AfterdarkWallpapers.exe','Apply.exe','ui/index.html','ui/atomic.js','ui/batch1.js','ui/batch1.json'){
-              $inputPath=if($entry -like '*.exe'){"$work\$entry"}else{"$pwd\$entry"}
-              [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$inputPath,$entry) | Out-Null
-            }
-          }finally{$zip.Dispose()}
-          $checkZip=[IO.Compression.ZipFile]::OpenRead("$pwd\Afterdark.zip")
-          try {
-            foreach($required in 'AfterdarkWallpapers.exe','Apply.exe','ui/index.html','ui/atomic.js','ui/batch1.js','ui/batch1.json'){
-              $item=$checkZip.GetEntry($required)
-              if($null -eq $item -or $item.Length -le 0){throw "Missing or invalid $required"}
-            }
-          }finally{$checkZip.Dispose()}
-          (Get-FileHash Afterdark.zip -Algorithm SHA256).Hash | Set-Content Afterdark.sha256 -Encoding ascii
-          if($env:GITHUB_EVENT_NAME -eq "push" -or $env:GITHUB_EVENT_NAME -eq "workflow_dispatch"){
+          . .\native\package.ps1
+          if($env:GITHUB_REF -eq "refs/heads/main" -and $env:GITHUB_EVENT_NAME -ne "pull_request"){
             gh release create "v$version" Afterdark.zip Afterdark.sha256 --target $env:GITHUB_SHA --title "Afterdark Wallpapers $version" --generate-notes
             if($LASTEXITCODE){throw 'Publish failed'}
           }
