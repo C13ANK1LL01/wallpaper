@@ -1,5 +1,5 @@
 #![windows_subsystem = "windows"]
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{ensure, Context, Result};
 use fs2::FileExt;
 use rfd::{FileDialog, MessageButtons, MessageDialog as Dialog, MessageDialogResult};
 use serde_json::{json, Value as V};
@@ -178,7 +178,7 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V) -> Result<String> {
         let Some(path) = FileDialog::new()
             .set_directory(&pics)
             .add_filter("JPEG", &["jpg"])
-            .set_file_name(format!("{title} - 4K.jpg"))
+            .set_file_name(format!("{title} - {} 4K.jpg",if native {"native"} else {"enhanced"}))
             .save_file()
         else {
             return Ok("Cancelled".into());
@@ -192,7 +192,7 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V) -> Result<String> {
             let b = get(url, 33554432)?;
             let h = hash(&b);
             ensure!(
-                row["sha256"] == h || row["alternateSha256"] == h,
+                ["sha256","alternateSha256"].iter().any(|&key|row[key].as_str().is_some_and(|s|s.eq_ignore_ascii_case(&h))),
                 "Screenshot verification failed"
             );
             b
@@ -589,6 +589,23 @@ fn listing(
             send(json!(file))
         }
     }
+    if only {
+        let mut missing = 0;
+        for row in rows.iter().skip(6) {
+            let Some(name) = row["file"].as_str() else {continue};
+            let target = root.join("Wallpapers").join(name);
+            if target.exists() { continue; }
+            let result = (|| -> Result<()> {
+                let bytes = get(row["url"].as_str().context("Missing URL")?, 16777216)?;
+                ensure!(row["sha256"] == hash(&bytes));
+                save(&target, &bytes, false)
+            })();
+            if result.is_ok() {send(json!(name));} else {missing += 1;}
+        }
+        send(json!(format!(":shots:{}:{missing}", rows.len()-6)));
+        send(json!({"kind":"syncDone"}));
+        return;
+    }
     let dirs = folders(&data);
     send(json!({"kind":"folders","folders":dirs}));
     for dir in dirs {
@@ -758,7 +775,7 @@ fn run() -> Result<()> {
  Event::WindowEvent{event:WindowEvent::Focused(f),..}=>{let _=view.set_memory_usage_level(if f{MemoryUsageLevel::Normal}else{MemoryUsageLevel::Low});},
  Event::WindowEvent{event:WindowEvent::Resized(_),..}=>{let _=view.evaluate_script(&format!("window.afterdarkMinimized={};window.dispatchEvent(new Event('afterdark-visibility'))",window.is_minimized()));},
  Event::UserEvent(msg)=>match msg{
- Msg::Fallback=>if waiting{waiting=false;let _=view.load_url(LOCAL);},
+ Msg::Fallback=>if waiting{waiting=false;let _=view.load_url(&format!("{LOCAL}?atomic"));},
  Msg::List(g,v)=>if g==generation&&view.url().is_ok_and(|s|s.starts_with(LOCAL)){post(&view,v)},
  Msg::Check(manual)=>if !checking&&idle{
  checking=true;let p=proxy.clone();let r=root.clone();if manual{window.set_title("Afterdark Wallpapers | Checking for updates")}
@@ -787,11 +804,15 @@ fn run() -> Result<()> {
  started=true;if fs::write(root.join("native-started.txt"),VERSION).is_err(){return}
  if smoke{*flow=ControlFlow::Exit;return}
  waiting=true;let _=view.load_url(SITE);let p=proxy.clone();std::thread::spawn(move||{std::thread::sleep(Duration::from_secs(20));let _=p.send_event(Msg::Fallback);});
- }else if live{waiting=false;let _=view.evaluate_script(&script);}
+ }else if live{
+ waiting=false;let _=view.evaluate_script(&script);
+ }else if url.contains("?atomic"){
+ let _=view.evaluate_script(r#"(()=>{const nav=document.createElement('nav');for(const [key,label] of [['live','Live gallery'],['local','On this PC'],['refresh','Refresh'],['update','Check for updates'],['folder','Open folder']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>window.chrome.webview.postMessage('toolbar:'+key);nav.append(b)}document.querySelector('header').after(nav)})()"#);
+ }
  return}
  if !started||smoke{return}
  match m.as_str(){
- "toolbar:live"=>{let _=view.load_url(SITE);},
+ "toolbar:live"=>{waiting=true;let _=view.load_url(SITE);let p=proxy.clone();std::thread::spawn(move||{std::thread::sleep(Duration::from_secs(20));let _=p.send_event(Msg::Fallback);});},
  "toolbar:local"=>{waiting=false;let _=view.load_url(LOCAL);},
  "toolbar:refresh"|"cloud-refresh"=>{let _=view.reload();},
  "toolbar:update"=>{let _=proxy.send_event(Msg::Check(true));},
