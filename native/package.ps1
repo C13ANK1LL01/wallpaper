@@ -39,6 +39,19 @@ $body=$body.Substring($body.IndexOf(' using(var sha='),$body.IndexOf(' VerifyOwn
 $validator="using System; using System.IO; using System.IO.Compression; using System.Security.Cryptography; public class ValidatePackage { public static void Prepare(Version version,string dir,string hash,byte[] payload){ $body } }"
 Add-Type -TypeDefinition $validator -ReferencedAssemblies System.IO.Compression,System.Core,System
 $env:AFTERDARK_MIGRATION_TEST='1'
+# First install the published native application over the legacy fixture.
+$previous="$work\published"
+gh release download v2.0.0 -p Afterdark.zip -p Afterdark.sha256 -D "$previous"
+if($LASTEXITCODE){throw 'Previous native release missing'}
+$id=[Guid]::NewGuid().ToString('N')
+$stage="$install\update-$id"
+[ValidatePackage]::Prepare([Version]'2.0.0',$stage,(Get-Content "$previous\Afterdark.sha256" -Raw).Trim(),[IO.File]::ReadAllBytes("$previous\Afterdark.zip"))
+Copy-Item "$stage\Apply.exe" "$stage\ApplyRunner.exe"
+$child=Start-Process "$stage\ApplyRunner.exe" -ArgumentList "0 $id" -PassThru
+if(!$child.WaitForExit(95000)){throw 'Previous release timed out'}
+$child.Refresh()
+if($child.ExitCode -ne 0 -or (Get-Content "$install\native-started.txt" -Raw) -ne '2.0.0'){throw 'Previous release startup failed'}
+$prior=(Get-FileHash "$install\AfterdarkWallpapers.exe").Hash
 foreach($broken in $true,$false){
  $id=[Guid]::NewGuid().ToString('N')
  $stage="$install\update-$id"
@@ -58,4 +71,4 @@ foreach($broken in $true,$false){
  }
  if((Get-Content "$install\Wallpapers\preserve.txt") -ne 'fixture'){throw 'User file changed'}
 }
-Write-Host "Upgrade from 1.1.179 to $version, startup and rollback passed"
+Write-Host "Upgrade from 1.1.179 through 2.0.0 to $version, startup and rollback passed"
