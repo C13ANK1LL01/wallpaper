@@ -237,20 +237,29 @@ fn scan(p: &Path) -> impl Iterator<Item = PathBuf> {
         .filter(|e| e.file_type().is_file() && image_file(e.path()))
         .map(|e| e.into_path())
 }
-fn drive() -> Result<PathBuf> {
-    let p = std::env::var_os("OneDriveConsumer")
-        .map(PathBuf::from)
-        .or_else(|| {
-            winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER)
-                .open_subkey(r"Software\Microsoft\OneDrive\Accounts\Personal")
-                .ok()?
-                .get_value::<String, _>("UserFolder")
-                .ok()
-                .map(PathBuf::from)
-        })
-        .context("Connect personal OneDrive first")?;
-    ensure!(p.is_dir());
-    Ok(p.join("Afterdark Wallpapers"))
+fn drive(data: &Path) -> Result<PathBuf> {
+    let path = fs::read_to_string(data.join("google-drive-folder.txt"))
+        .context("Choose your Google Drive for desktop folder first")?;
+    let root = PathBuf::from(path);
+    ensure!(root.is_absolute() && root.is_dir(), "Google Drive folder unavailable. Start Drive for desktop or choose your folder again.");
+    Ok(root.join("Afterdark Wallpapers"))
+}
+fn choose_drive(data: &Path) -> Result<String> {
+    let root = FileDialog::new().set_title("Google Drive for desktop — choose My Drive or a synced folder").pick_folder().context("Cancelled")?;
+    ensure!(ask(&format!("Use {} for Google Drive copies? Choose a folder synced by Google Drive for desktop. The app cannot verify cloud sync.",root.display())), "Cancelled");
+    fs::create_dir_all(root.join("Afterdark Wallpapers"))?;
+    fs::write(data.join("google-drive-folder.txt"), root.to_str().context("Unsupported path")?)?;
+    Ok("Google Drive folder saved".into())
+}
+#[test]
+fn drive_requires_an_available_selection() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path().join("My Drive");
+    assert!(drive(tmp.path()).is_err());
+    fs::write(tmp.path().join("google-drive-folder.txt"),root.to_str().unwrap()).unwrap();
+    assert!(drive(tmp.path()).is_err());
+    fs::create_dir(&root).unwrap();
+    assert_eq!(drive(tmp.path()).unwrap(),root.join("Afterdark Wallpapers"));
 }
 fn fingerprint(p: &Path) -> Result<String> {
     let mut f = fs::File::open(p)?;
@@ -266,34 +275,10 @@ fn fingerprint(p: &Path) -> Result<String> {
 extern "system" {
     fn SystemParametersInfoW(action: u32, param: u32, value: *const u16, flags: u32) -> i32;
 }
-fn synced(p: &Path) -> bool {
-    use std::os::windows::fs::OpenOptionsExt;
-    use std::os::windows::io::AsRawHandle;
-    #[link(name = "CldApi")]
-    extern "system" {
-        fn CfGetPlaceholderInfo(
-            file: *mut std::ffi::c_void,
-            class: i32,
-            buf: *mut u8,
-            len: u32,
-            returned: *mut u32,
-        ) -> i32;
-    }
-    let Ok(f) = fs::OpenOptions::new().access_mode(128).open(p) else {
-        return false;
-    };
-    let mut b = [0u8; 8192];
-    let mut n = 0;
-    unsafe {
-        CfGetPlaceholderInfo(f.as_raw_handle(), 0, b.as_mut_ptr(), 8192, &mut n) == 0
-            && n >= 8
-            && b[4..8] == [1, 0, 0, 0]
-    }
-}
 fn cloud(data: &Path, cancelled: impl Fn() -> bool) -> Vec<(PathBuf, String, String)> {
     let mut rows = vec![];
-    let Ok(base) = drive() else { return rows };
-    for e in fs::read_dir(data.join("cloud-library"))
+    let Ok(base) = drive(data) else { return rows };
+    for e in fs::read_dir(data.join("google-drive-library"))
         .into_iter()
         .flatten()
         .flatten()
@@ -330,9 +315,7 @@ fn cloud(data: &Path, cancelled: impl Fn() -> bool) -> Vec<(PathBuf, String, Str
             let status = match p.metadata() {
                 Err(_) => "Unavailable",
                 Ok(m) if m.len().to_string() != f[2] => "Changed since import",
-                Ok(m) if m.file_attributes() & 0x401000 != 0 => "Online only",
-                Ok(_) if synced(&p) => "Synced",
-                _ => "Status unavailable",
+                _ => "Available in folder",
             };
             rows.push((p, f[1].into(), status.into()));
         }
@@ -340,43 +323,14 @@ fn cloud(data: &Path, cancelled: impl Fn() -> bool) -> Vec<(PathBuf, String, Str
     rows
 }
 fn cloud_action(msg: &str, data: &Path) -> Result<String> {
-    let base = drive()?;
-    let catalog = data.join("cloud-library");
+    if msg == "cloud-choose" { return choose_drive(data); }
+    let base = drive(data)?;
+    let catalog = data.join("google-drive-library");
     if msg == "cloud-open" {
         open::that(base)?;
-        return Ok("Opened OneDrive".into());
+        return Ok("Opened Google Drive folder".into());
     }
-    if msg == "cloud-free" {
-        ensure!(
-            ask(
-                "Make verified synced OneDrive copies online-only? Original files remain in place."
-            ),
-            "Cancelled"
-        );
-        let mut count = 0;
-        for (p, h, s) in cloud(data, || false) {
-            if s == "Synced"
-                && fingerprint(&p)? == h
-                && synced(&p)
-                && p.canonicalize()?.starts_with(base.canonicalize()?)
-            {
-                let tool = PathBuf::from(
-                    std::env::var_os("SystemRoot").context("Windows folder missing")?,
-                )
-                .join("System32/attrib.exe");
-                if Command::new(tool)
-                    .args(["+u", "-p"])
-                    .arg(p)
-                    .creation_flags(0x08000000)
-                    .status()?
-                    .success()
-                {
-                    count += 1
-                }
-            }
-        }
-        return Ok(format!("Requested online-only storage for {count} files"));
-    }
+    ensure!(msg == "cloud-all" || msg.starts_with("cloud-copy:"), "Unknown Google Drive action");
     let mut dirs = folders(data);
     if let Some(v) = msg.strip_prefix("cloud-copy:") {
         dirs = if v.is_empty() {
@@ -407,7 +361,7 @@ fn cloud_action(msg: &str, data: &Path) -> Result<String> {
         let dest = base.join(dir.file_name().context("Choose a subfolder")?);
         fs::create_dir_all(&dest)?;
         let mut index = fs::File::create(catalog.join(format!("{}.list", id())))?;
-        let normal = drive()?.join(dir.file_name().unwrap());
+        let normal = drive(data)?.join(dir.file_name().unwrap());
         writeln!(index, "{}", normal.display())?;
         for p in scan(&dir) {
             let rel = p.strip_prefix(&dir)?;
@@ -440,7 +394,7 @@ fn cloud_action(msg: &str, data: &Path) -> Result<String> {
             count += 1;
         }
     }
-    Ok(format!("Copied and verified {count} new images"))
+    Ok(format!("Verified {count} new local copies. Check sync in Google Drive."))
 }
 fn link(links: &Links, p: PathBuf) -> String {
     let key = id();
@@ -653,7 +607,7 @@ fn listing(
         if cancelled() { return; }
         let mut chunk = vec![];
         for (p, h, s) in group {
-            let thumb = data.join(format!("cloud-library/{h}.jpg"));
+            let thumb = data.join(format!("google-drive-library/{h}.jpg"));
             let key = if thumb.exists() {
                 link(&links, thumb)
             } else {
