@@ -667,6 +667,7 @@ fn export_sizes() -> Result<()> {
     Ok(())
 }
 
+mod taskbar;
 fn run() -> Result<()> {
     let smoke = std::env::args().any(|a| a == "--smoke");
     let root = std::env::current_exe()?.parent().unwrap().to_path_buf();
@@ -697,7 +698,7 @@ fn run() -> Result<()> {
     let window = WindowBuilder::new()
         .with_window_icon(Some(icon.clone()))
         .with_taskbar_icon(Some(icon))
-        .with_visible(!smoke)
+        .with_visible(false)
         .with_title(TITLE)
         .with_inner_size(LogicalSize::new(1280, 850))
         .build(&events)?;
@@ -730,6 +731,9 @@ fn run() -> Result<()> {
  *path=p;active.fetch_add(1,std::sync::atomic::Ordering::SeqCst);true})
  .with_download_completed_handler(move|_,p,ok|{let _=dl.send_event(Msg::Download(if ok{p}else{None}));})
  .build(&window)?;
+    let icons_ok = taskbar::apply(&window);
+    if smoke { assert!(icons_ok, "Windows did not load both embedded icons"); }
+    else { taskbar::refresh(); window.set_visible(true); }
     let core = view.webview().cast::<ICoreWebView2_3>()?;
     for (host, dir) in [
         ("afterdark.invalid", root.join("ui")),
@@ -764,7 +768,8 @@ fn run() -> Result<()> {
  let _=(&ctx,&lock);*flow=ControlFlow::Wait;
  let idle=busy==0&&count.load(std::sync::atomic::Ordering::SeqCst)==0;
  match event{
- Event::WindowEvent{event:WindowEvent::CloseRequested,..}=>if idle{*flow=ControlFlow::Exit}else{window.set_title("Afterdark Wallpapers | Waiting for downloads to finish")},
+ Event::WindowEvent{event:WindowEvent::ScaleFactorChanged{..},..}=>{taskbar::apply(&window);}
+            Event::WindowEvent{event:WindowEvent::CloseRequested,..}=>if idle{*flow=ControlFlow::Exit}else{window.set_title("Afterdark Wallpapers | Waiting for downloads to finish")},
  Event::WindowEvent{event:WindowEvent::Focused(f),..}=>{let _=view.set_memory_usage_level(if f{MemoryUsageLevel::Normal}else{MemoryUsageLevel::Low});},
  Event::WindowEvent{event:WindowEvent::Resized(_),..}=>{
  let now=window.is_minimized();

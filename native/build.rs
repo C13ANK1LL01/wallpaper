@@ -36,7 +36,15 @@ fn main() {
         for row in rgba.chunks_exact(4*n).rev() {
             for c in row.chunks_exact(4) { images.extend([c[2],c[1],c[0],c[3]]); }
         }
-        images.resize(images.len()+mask,0);
+        // Bottom-up, DWORD-aligned AND mask for shell icon readers.
+        let stride = mask/n;
+        let offset = images.len();
+        images.resize(offset+mask,0);
+        for (y,row) in rgba.chunks_exact(4*n).rev().enumerate() {
+            for (x,c) in row.chunks_exact(4).enumerate() {
+                if c[3] == 0 { images[offset+y*stride+x/8] |= 0x80 >> (x%8); }
+            }
+        }
     }
     ico.extend(images);
     fs::write(out.join("app.ico"), ico).unwrap();
