@@ -46,3 +46,40 @@ pub fn refresh() {
         unsafe {SHChangeNotify(0x2000,0x0005,name.as_ptr(),std::ptr::null())}
     }
 }
+
+fn repair_links(data: &std::path::Path, fixture: bool) -> std::io::Result<()> {
+    use std::{env,fs,os::windows::process::CommandExt,process::Command};
+    let exe = env::current_exe()?;
+    let marker = data.join("aurora-205.done");
+    let icon = data.join("aurora-205.ico");
+    if icon.is_file() && fs::read_to_string(&marker).ok().as_deref() == exe.to_str() && exe.to_str().is_some() {
+        return Ok(());
+    }
+    fs::write(&icon,include_bytes!("../afterdark.ico"))?;
+    let system = std::path::PathBuf::from(env::var_os("SystemRoot").ok_or_else(||std::io::Error::other("Windows directory missing"))?);
+    let mut cmd = Command::new(system.join("System32/WindowsPowerShell/v1.0/powershell.exe"));
+    cmd.env_remove("AD_WP_FIXTURE");
+    if fixture { cmd.env("AD_WP_FIXTURE",data); }
+    let result = cmd.env("AD_WP_EXE",&exe).env("AD_WP_ICON",&icon)
+        .args(["-NoProfile","-NonInteractive","-Command",include_str!("shortcuts.ps1")])
+        .creation_flags(0x08000000).output()?;
+    if !result.status.success() {
+        return Err(std::io::Error::other(String::from_utf8_lossy(&result.stderr).into_owned()));
+    }
+    fs::write(marker,exe.to_string_lossy().as_bytes())
+}
+
+pub fn repair(data: std::path::PathBuf) {
+    std::thread::spawn(move || {
+        if let Err(e) = repair_links(&data,false) {
+            let _ = std::fs::write(data.join("shortcut-repair.log"),e.to_string());
+        }
+        refresh();
+    });
+}
+
+#[test]
+fn repair_only_our_shortcuts() {
+    let dir=tempfile::tempdir().unwrap();
+    repair_links(dir.path(),true).unwrap();
+}
