@@ -733,7 +733,7 @@ fn run() -> Result<()> {
  .build(&window)?;
     let icons_ok = taskbar::apply(&window);
     if smoke { assert!(icons_ok, "Windows did not load both embedded icons"); }
-    else { taskbar::refresh(); window.set_visible(true); }
+    else { taskbar::repair(data.clone()); window.set_visible(true); }
     let core = view.webview().cast::<ICoreWebView2_3>()?;
     for (host, dir) in [
         ("afterdark.invalid", root.join("ui")),
