@@ -19,8 +19,13 @@ const cyberpunkMedia=new Set(data.filter(item=>item.group==='Cyberpunk 2077')
   .flatMap(item=>[mediaKey(item.url),mediaKey(item.thumb)]).filter(Boolean));
 const oldSaved=groups.Saved;
 delete groups.Saved;
+const priorVI=groups['GTA VI'],priorGTA=groups['Grand Theft Auto'];
 for(const game of new Set(batch.map(item=>item.game)))
   groups[game]=item=>item.group===game;
+if(groups['GTA VI']&&typeof priorGTA==='function'){
+  groups['Grand Theft Auto']=item=>item.batchOne&&item.group==='GTA VI'||priorGTA(item);
+  groups['GTA VI']=item=>item.batchOne&&item.group==='GTA VI'||(typeof priorVI==='function'?priorVI(item):priorGTA(item)&&((item.path||'').split(' / ')[0].trim()||item.group)==='GTA VI');
+}
 for(const shot of batch){
   if(!Number.isSafeInteger(shot.id)||existingIds.has(shot.id))continue;
   if(shot.game==='Cyberpunk 2077'){
@@ -64,7 +69,7 @@ preview=item=>{
   if(!detail)return;
   const photo=detail.querySelector('img'),description=detail.querySelector('p'),button=detail.querySelector('button[data-dl]');
   if(photo){photo.src=item.url;photo.alt=item.name+' · '+item.group;}
-  const nativeSquareOne=item.group==='Square One'&&item.native4k;
+  const nativeSquareOne=(item.group==='Square One'||item.group==='GTA VI')&&item.native4k;
   if(description)description.textContent=item.path+(nativeSquareOne?' · Direct 4K JPG download':' · Enhanced 4K export available');
   if(button)button.textContent=nativeSquareOne?'Download native 4K JPG':'Download enhanced 4K JPG';
 };
@@ -543,6 +548,6 @@ preview=item=>{
   const detail=document.getElementById('detail');
   if(!detail||!window.chrome?.webview)return;
   const btn=detail.querySelector('button[data-dl]');
-  if(btn)btn.textContent=item.group==='Square One'&&item.native4k?'Download native 4K':'Download enhanced 4K';
+  if(btn)btn.textContent=(item.group==='Square One'||item.group==='GTA VI')&&item.native4k?'Download native 4K':'Download enhanced 4K';
 };
 })();
