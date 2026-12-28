@@ -19,12 +19,18 @@ const cyberpunkMedia=new Set(data.filter(item=>item.group==='Cyberpunk 2077')
   .flatMap(item=>[mediaKey(item.url),mediaKey(item.thumb)]).filter(Boolean));
 const oldSaved=groups.Saved;
 delete groups.Saved;
-const priorVI=groups['GTA VI'],priorGTA=groups['Grand Theft Auto'];
+// Keep hosted ID lookups and saved items intact while retiring postcard artwork.
+const isPostcard=item=>/^(GTA VI|Grand Theft Auto VI)$/i.test(item.group)||/^(GTA VI|Grand Theft Auto VI)(?:\s*\/|$)/i.test(item.path||'')&&/^Grand Theft Auto/.test(item.group);
+const retired=new Set(data.filter(isPostcard));
+for(const [key,match] of Object.entries(groups)){
+  if(typeof match==='function')groups[key]=item=>!retired.has(item)&&match(item);
+}
+const priorGTA=groups['Grand Theft Auto'];
 for(const game of new Set(batch.map(item=>item.game)))
   groups[game]=item=>item.group===game;
 if(groups['GTA VI']&&typeof priorGTA==='function'){
   groups['Grand Theft Auto']=item=>item.batchOne&&item.group==='GTA VI'||priorGTA(item);
-  groups['GTA VI']=item=>item.batchOne&&item.group==='GTA VI'||(typeof priorVI==='function'?priorVI(item):priorGTA(item)&&((item.path||'').split(' / ')[0].trim()||item.group)==='GTA VI');
+  groups['GTA VI']=item=>item.batchOne===true&&item.group==='GTA VI';
 }
 for(const shot of batch){
   if(!Number.isSafeInteger(shot.id)||existingIds.has(shot.id))continue;
@@ -353,8 +359,8 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
    // Existing Steam cover images are used where already configured.
    const appId=({'Atomic Heart':668580,'GTA V':271590,'S.T.A.L.K.E.R. 2':1643320})[node.key];
    if(appId)add('https://cdn.cloudflare.steamstatic.com/steam/apps/'+appId+'/capsule_184x69.jpg');
-   for(const item of data){if(candidates.length>=3)break;if(item.group===node.key)add(item.thumb)}
-   if(candidates.length<3)for(const item of data){if(candidates.length>=3)break;if(match(item))add(item.thumb)}
+   for(const item of data){if(candidates.length>=3)break;if(retired.has(item))continue;if(item.group===node.key)add(item.thumb)}
+   if(candidates.length<3)for(const item of data){if(candidates.length>=3)break;if(retired.has(item))continue;if(match(item))add(item.thumb)}
    if(!candidates.length)return;
    const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';
    let index=0;
@@ -424,7 +430,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  if(featured){for(let el=featured.parentElement;el&&el!==document.body;el=el.parentElement){if(el.contains(original)||el.contains(gallery))break;if([...el.querySelectorAll('button,a')].some(b=>b.textContent.trim()==='Preview')&&el.textContent.includes('FEATURED')){el.style.display='none';break}}}
  const welcome=document.createElement('section');welcome.id='adWelcome';welcome.innerHTML='<div> C13 / AFTERDARK </div><h1>WALLPAPERS</h1><p>Select a game from your library</p>';if(gallery)gallery.before(welcome);
  let slideTimer,slideIndex=0,slideToken=0,slideImage=null;
- const pools=new Map();for(const item of data){if(!bgUrl(item)||!item.group||!item.name||/zip|reference/i.test(item.group))continue;if(!pools.has(item.group))pools.set(item.group,[]);pools.get(item.group).push(item)}
+ const pools=new Map();for(const item of data){if(retired.has(item)||!bgUrl(item)||!item.group||!item.name||/zip|reference/i.test(item.group))continue;if(!pools.has(item.group))pools.set(item.group,[]);pools.get(item.group).push(item)}
  const slideGroups=[...pools.keys()];let activeLayer=0;
  welcome.innerHTML='<div class="adSlideImage"></div><div class="adSlideImage"></div><div class="adSlideCaption"><small>AFTERDARK / WALLPAPER SHOWCASE</small><h1></h1><p></p></div>';
  const layers=welcome.querySelectorAll('.adSlideImage');
