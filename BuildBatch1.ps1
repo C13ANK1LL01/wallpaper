@@ -784,6 +784,35 @@ foreach($id in $games.Keys){
   $required=if($id -in $newGames){5}elseif($id -in @('2239550','1888930','2531310','9000001','1693980','286690')){4}else{2}
   if($index -lt $required){throw "Incomplete verified screenshots for $($games[$id]): $index"}
 }
+# Rockstar's location gallery. IDs are fixed even when the gallery order changes.
+$places=Get-Content (Join-Path $PSScriptRoot 'catalog/gta-vi-locations.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if($places.Count -ne 71){throw 'Incomplete GTA VI location list'}
+$placeHashes=@{}
+foreach($existing in $manifest){$placeHashes[$existing.sha256]=$true}
+$nativePlaces=0
+foreach($place in $places){
+  if($place.url -cnotmatch '^https://www\.rockstargames\.com/VI/_next/static/media/[A-Za-z0-9_~.-]+\.jpg$'){throw 'Unexpected location source'}
+  $full=$place.url+'?akim=1&imdensity=1&imwidth=3840'
+  $small=$place.url+'?akim=1&imdensity=1&imwidth=640'
+  $file=Join-Path $env:RUNNER_TEMP 'gta-vi-location.jpg'
+  $previewFile=Join-Path $env:RUNNER_TEMP 'gta-vi-preview.jpg'
+  Get-BuildImage -Uri $full -Destination $file
+  Get-BuildImage -Uri $small -Destination $previewFile
+  $view=[Drawing.Image]::FromFile($previewFile)
+  try{if($view.Width -lt 240){throw 'Invalid GTA VI thumbnail'}}finally{$view.Dispose()}
+  $image=[Drawing.Image]::FromFile($file)
+  try{
+    $width=$image.Width
+    $height=$image.Height
+    if($image.RawFormat.Guid -ne [Drawing.Imaging.ImageFormat]::Jpeg.Guid -or $width -lt 1920 -or $height -lt 1080 -or (Get-Item $file).Length -gt 33554432){throw "Invalid GTA VI source $($place.name)"}
+  }finally{$image.Dispose()}
+  $digest=(Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+  if($placeHashes.ContainsKey($digest)){throw "Duplicate GTA VI image $($place.name)"}
+  $placeHashes[$digest]=$true
+  if($width -eq 3840 -and $height -eq 2160){$nativePlaces++}
+  $manifest+=@{id=$place.id;name=$place.name;game='GTA VI';thumb=$small;url=$full;sha256=$digest;width=$width;height=$height}
+}
+Write-Host "GTA VI verified: $($places.Count) location views, $nativePlaces native 4K"
 # Rename the exact previously released images, not whatever happens to occupy
 # the same Steam screenshot position in a later build. Keep all saved IDs.
 $renames=Get-Content (Join-Path $PSScriptRoot 'catalog/screenshot-titles.json') -Raw | ConvertFrom-Json

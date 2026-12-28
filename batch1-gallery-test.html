@@ -1782,7 +1782,9 @@ async function download(item){downloadCalls++}
     "-160403008":"3840 × 2160",
     "-160403006":"3840 × 2160"
   };
-  const expectedDownloads=Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
+  const vi=data.filter(item=>item.batchOne&&item.group==='GTA VI');
+  verify(vi.length===71&&new Set(vi.map(x=>x.url)).size===71,'GTA VI locations missing or duplicated');
+  const expectedDownloads=vi.length+Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
   function verify(condition,message){if(!condition)throw Error(message)}
   const cyberpunk=data.filter(groups['Cyberpunk 2077']);
   verify(cyberpunk.length===10&&new Set(cyberpunk.map(item=>item.id)).size===10,'Duplicate Cyberpunk IDs');
@@ -1962,7 +1964,7 @@ async function download(item){downloadCalls++}
   button('Existing game').click();
   verify(seriesTabs.hidden,'Standalone games should not have a series strip');
   matchFamily('Grand Theft Auto',item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView);
-  const gtaGames={'GTA III':[8],'GTA Vice City':[14],'GTA San Andreas':[15,19],'GTA IV & Episodes from Liberty City':[16],'GTA V':[9],'GTA VI':[17]};
+  const gtaGames={'GTA III':[8],'GTA Vice City':[14],'GTA San Andreas':[15,19],'GTA IV & Episodes from Liberty City':[16],'GTA V':[9],'GTA VI':[17,...vi.map(x=>x.id)]};
   for(const [game,ids] of Object.entries(gtaGames))matchFamily(game,item=>ids.includes(item.id));
   openFamily('Grand Theft Auto',Object.keys(gtaGames));
   verify(!seriesButton('GTA Liberty City Stories'),'Reference-only GTA collection should not show an empty tab');
@@ -2219,6 +2221,14 @@ async function download(item){downloadCalls++}
       const bounds=label.parentElement.getBoundingClientRect(),text=label.getBoundingClientRect();
       verify(text.top>=bounds.top-1&&text.bottom<=bounds.bottom+1&&text.left>=bounds.left-1&&text.right<=bounds.right+1,'Overflowing library title '+label.textContent+' at '+width+'px');
     }
+  }
+  for(const item of vi){
+    verify(item.thumb.startsWith('https://www.rockstargames.com/VI/')&&data[item.id]===item,'Invalid GTA VI thumbnail or ID');
+    preview(item);
+    verify(document.querySelector('#detail img').src===item.url,'GTA VI preview failed');
+    verify(document.querySelector('#detail button').textContent===(item.native4k?'Download native 4K':'Download enhanced 4K'),'GTA VI export quality');
+    await download(item);
+    verify(messages.at(-1)==='batch1:'+item.id,'Wrong GTA VI 4K action');
   }
   for(const [game,appId] of Object.entries(expected)){
     const items=data.filter(groups[game]);

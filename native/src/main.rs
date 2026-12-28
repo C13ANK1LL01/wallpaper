@@ -177,7 +177,7 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V, desktop_dir: Option<&Pa
                 )
                 .context("Unknown screenshot")?
         };
-        let native = row["game"] == "Square One" && row["width"] == 3840 && row["height"] == 2160;
+        let native = (row["game"] == "Square One" || row["game"] == "GTA VI") && row["width"] == 3840 && row["height"] == 2160;
         let title = clean(&format!(
             "{} - {}",
             row["game"].as_str().unwrap_or("Atomic Heart"),
