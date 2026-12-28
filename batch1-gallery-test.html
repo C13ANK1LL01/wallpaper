@@ -1783,7 +1783,7 @@ async function download(item){downloadCalls++}
     "-160403008":"3840 × 2160",
     "-160403006":"3840 × 2160"
   };
-  verify(!groups.Artwork&&!data.filter(groups.Explore).some(x=>x.id===17||x.id===29),'Retired artwork remains visible');
+  verify(data.filter(groups.Artwork).some(x=>x.id===29)&&data.filter(groups.Explore).some(x=>x.id===29)&&!data.filter(groups.Explore).some(x=>x.id===17),'Retired artwork remains visible');
   const vi=data.filter(item=>item.batchOne&&item.group==='GTA VI');
   verify(vi.length===97&&new Set(vi.map(x=>x.url)).size===97,'GTA VI locations missing or duplicated');
   const expectedDownloads=vi.length+Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);

@@ -21,8 +21,7 @@ const oldSaved=groups.Saved;
 delete groups.Saved;
 // Keep hosted ID lookups and saved items intact while retiring postcard artwork.
 const isPostcard=item=>/^(GTA VI|Grand Theft Auto VI)$/i.test(item.group)||/^(GTA VI|Grand Theft Auto VI)(?:\s*\/|$)/i.test(item.path||'')&&/^Grand Theft Auto/.test(item.group);
-const retired=new Set(data.filter(item=>isPostcard(item)||groups.Artwork?.(item)));
-delete groups.Artwork;
+const retired=new Set(data.filter(isPostcard));
 for(const [key,match] of Object.entries(groups)){
   if(typeof match==='function')groups[key]=item=>!retired.has(item)&&match(item);
 }
