@@ -132,7 +132,8 @@ fn free(dir: &Path, base: &str, ext: &str) -> PathBuf {
     }
     unreachable!()
 }
-fn export(m: &str, root: &Path, catalog: &V, atomic: &V) -> Result<String> {
+mod desktop;
+fn export(m: &str, root: &Path, catalog: &V, atomic: &V, desktop_dir: Option<&Path>) -> Result<String> {
     let pics = root.join("Wallpapers");
     if let Some(k) = m.strip_prefix("wallpaper:") {
         let refs: V = serde_json::from_str(include_str!("../originals.json"))?;
@@ -145,6 +146,7 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V) -> Result<String> {
             row[1].as_str() == Some(hash(&b).as_str()),
             "Original checksum failed"
         );
+        if let Some(dir)=desktop_dir { return desktop::set(dir,&b,false); }
         let name = clean(row[0].as_str().unwrap());
         save(
             &free(&pics, &name, k.rsplit('.').next().unwrap()),
@@ -181,6 +183,7 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V) -> Result<String> {
             row["game"].as_str().unwrap_or("Atomic Heart"),
             row["name"].as_str().context("Missing title")?
         ));
+        let output = if desktop_dir.is_some() { None } else {
         let Some(path) = FileDialog::new()
             .set_directory(&pics)
             .add_filter("JPEG", &["jpg"])
@@ -194,6 +197,8 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V) -> Result<String> {
                 .is_some_and(|e| e.eq_ignore_ascii_case("jpg")),
             "Choose a .jpg file"
         );
+            Some(path)
+        };
         let b = if let Some(url) = row["url"].as_str() {
             let b = get(url, 33554432)?;
             let h = hash(&b);
@@ -205,7 +210,8 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V) -> Result<String> {
         } else {
             fs::read(pics.join(row["file"].as_str().context("Missing file")?))?
         };
-        save(&path, &render(&b, native)?, true)?;
+        if let Some(dir)=desktop_dir { return desktop::set(dir,&b,native); }
+        save(&output.context("Missing output path")?, &render(&b, native)?, true)?;
     }
     Ok("Saved 4K wallpaper".into())
 }
@@ -708,6 +714,10 @@ fn run() -> Result<()> {
     let dl = proxy.clone();
     let links: Links = Default::default();
     let paths = links.clone();
+    use tao::platform::windows::WindowExtWindows;
+    let owner=window.hwnd() as isize;
+    let staged=tempfile::Builder::new().prefix("background-").tempdir_in(&data)?;
+    let incoming=staged.path().to_path_buf();
     let dest = pics.clone();
     let count = Arc::new(std::sync::atomic::AtomicUsize::new(0));
     let active = count.clone();
@@ -727,6 +737,16 @@ fn run() -> Result<()> {
  .with_download_started_handler(move|_,path|{
  if !image_file(path){return false}
  let Some(name)=path.file_name().and_then(|s|s.to_str())else{return false};if clean(name)!=name{return false}
+ match desktop::choose(owner) {
+    desktop::Action::Cancel=>return false,
+    desktop::Action::Desktop=>{
+        let ext=path.extension().unwrap().to_owned();
+        *path=incoming.join(id()).with_extension(ext);
+        active.fetch_add(1,std::sync::atomic::Ordering::SeqCst);
+        return true
+    }
+    desktop::Action::Save=>{}
+ }
  let mut p=dest.join(name);if p.exists(){p=dest.join(format!("{}-{name}",id()))}
  *path=p;active.fetch_add(1,std::sync::atomic::Ordering::SeqCst);true})
  .with_download_completed_handler(move|_,p,ok|{let _=dl.send_event(Msg::Download(if ok{p}else{None}));})
@@ -792,7 +812,15 @@ fn run() -> Result<()> {
  }},
  Msg::Download(path)=>{
  count.fetch_update(std::sync::atomic::Ordering::SeqCst,std::sync::atomic::Ordering::SeqCst,|v|v.checked_sub(1)).ok();
- if let Some(path)=path.filter(|p|p.parent()==Some(pics.as_path())&&image_file(p)){
+ if let Some(path)=path.as_ref().filter(|p|p.parent()==Some(staged.path())&&image_file(p)){
+    busy+=1;
+    let (p,d,file)=(proxy.clone(),data.clone(),path.clone());
+    std::thread::spawn(move||{
+        let result=fs::read(&file).map_err(anyhow::Error::from).and_then(|b|desktop::set(&d,&b,false));
+        let _=fs::remove_file(file);
+        let _=p.send_event(Msg::Done(result,false));
+    });
+ } else if let Some(path)=path.filter(|p|p.parent()==Some(pics.as_path())&&image_file(p)){
  busy+=1;let p=proxy.clone();std::thread::spawn(move||{
  let result=(||->Result<String>{let out=free(path.parent().unwrap(),&format!("{} - enhanced 4K",path.file_stem().unwrap().to_string_lossy()),"jpg");
  save(&out,&render(&fs::read(path)?,false)?,false)?;Ok("Saved original and 4K copy".into())})();
@@ -833,8 +861,15 @@ fn run() -> Result<()> {
  "list"=>{},
  _ if local||m.starts_with("batch1:")||m.starts_with("export:")||m.starts_with("wallpaper:")=>{
  if !idle{alert("Please wait for the current operation to finish.");return}
+ let background=if local {false} else {
+    match desktop::choose(owner) {
+        desktop::Action::Cancel=>return,
+        desktop::Action::Desktop=>true,
+        desktop::Action::Save=>false
+    }
+ };
  busy+=1;let(p,r,d,l,c,a)=(proxy.clone(),root.clone(),data.clone(),links.clone(),catalog.clone(),atomic.clone());
- std::thread::spawn(move||{let res=if local{local_action(&m,&d,&r.join("Wallpapers"),&l)}else{export(&m,&r,&c,&a)};
+ std::thread::spawn(move||{let res=if local{local_action(&m,&d,&r.join("Wallpapers"),&l)}else{export(&m,&r,&c,&a,background.then_some(d.as_path()))};
  let _=p.send_event(Msg::Done(res,local));});},
  _=>{}
  }
