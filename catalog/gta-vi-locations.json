@@ -6,7 +6,7 @@
   },
   {
     "id": -906000002,
-    "name": "Vice City 02",
+    "name": "Vice City — Canal District Hotel",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_02.0c5.7qx17u9kl.jpg"
   },
   {
@@ -21,7 +21,7 @@
   },
   {
     "id": -906000005,
-    "name": "Vice City 05",
+    "name": "Vice Beach — Lifeguard Tower",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_05.0~r~o0jzpp4a-.jpg"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
     "id": -906000009,
-    "name": "Vice City 09",
+    "name": "Vice City — La Perle",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_09.0~ng.c8ack3fp.jpg"
   },
   {
@@ -86,7 +86,7 @@
   },
   {
     "id": -906000018,
-    "name": "Port Gellhorn 04",
+    "name": "Port Gellhorn — Delights",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Port_Gellhorn_04.0hd-7kzfi51q..jpg"
   },
   {
@@ -126,7 +126,7 @@
   },
   {
     "id": -906000026,
-    "name": "Grassrivers — Stilt Town Waterfront",
+    "name": "Grassrivers — Watson Bay Waterfront",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Grassrivers_02.0teqs5xe2pem1.jpg"
   },
   {
@@ -341,12 +341,12 @@
   },
   {
     "id": -906000069,
-    "name": "Port Gellhorn 06",
+    "name": "Port Gellhorn — Trailer Park",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Port_Gellhorn_06.13ghhmb440r6e.jpg"
   },
   {
     "id": -906000070,
-    "name": "Grassrivers 05",
+    "name": "Grassrivers — Sunrise RV Park",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Grassrivers_05.0.dx9~67tljry.jpg"
   },
   {
@@ -458,5 +458,30 @@
     "id": -906000092,
     "name": "Key Lento — Jason's Stilt House",
     "url": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg"
+  },
+  {
+    "id": -906000093,
+    "name": "Vice City — Venetian Isle Poolside",
+    "url": "https://www.rockstargames.com/VI/_next/static/media/Lucia_Caminos_02.16n.5umvlu_48.jpg"
+  },
+  {
+    "id": -906000094,
+    "name": "Tequesta Retreat — Pegassi Residences",
+    "url": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_GROTTI_CHEETAH_01.0a.wy3s_ogjey.jpg"
+  },
+  {
+    "id": -906000095,
+    "name": "Vice City — Cruise Port",
+    "url": "https://www.rockstargames.com/VI/_next/static/media/VINTAGE_VICE_CITY_PACK_02.14mvx9a15z8jv.jpg"
+  },
+  {
+    "id": -906000096,
+    "name": "Vice City — Downtown Rooftop",
+    "url": "https://www.rockstargames.com/VI/_next/static/media/VINTAGE_VICE_CITY_PACK_EXCLUSIVE_LOOKS_04.04mve901t8b.i.jpg"
+  },
+  {
+    "id": -906000097,
+    "name": "Vice City — Tequesta Parking Tower",
+    "url": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_GROTTI_CHEETAH_04.0caq_y0_f1rvt.jpg"
   }
 ]

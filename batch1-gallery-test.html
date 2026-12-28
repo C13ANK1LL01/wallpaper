@@ -30,7 +30,8 @@ const data=[{id:7,group:'Existing game',name:'Existing wallpaper'},
   {id:27,group:'Existing game',game:'Resident Evil Village',name:'Unrelated reference',thumb:'data:,'},
   {id:28,group:'Resident Evil',game:'Resident Evil 7 Biohazard',name:'Reference only',thumb:''}];
 const savedGroup=item=>item.id===7;
-const groups={Explore:()=>true,'Grand Theft Auto':item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView,
+data.push({id:29,group:'Afterdark Originals',name:'Neon Rain',path:'Artwork',thumb:'data:,'});
+const groups={Artwork:item=>item.group==='Afterdark Originals',Explore:()=>true,'Grand Theft Auto':item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView,
   'GTA V':item=>item.group==='GTA V',Campaigns:item=>item.group==='Call of Duty Campaigns',
   Multiplayer:item=>item.group==='Multiplayer','Warzone & Zombies':item=>item.group==='Warzone & Zombies',
   'Real world':item=>item.group==='Real world','Existing game':item=>item.group==='Existing game',
@@ -1782,8 +1783,9 @@ async function download(item){downloadCalls++}
     "-160403008":"3840 × 2160",
     "-160403006":"3840 × 2160"
   };
+  verify(!groups.Artwork&&!data.filter(groups.Explore).some(x=>x.id===17||x.id===29),'Retired artwork remains visible');
   const vi=data.filter(item=>item.batchOne&&item.group==='GTA VI');
-  verify(vi.length===92&&new Set(vi.map(x=>x.url)).size===92,'GTA VI locations missing or duplicated');
+  verify(vi.length===97&&new Set(vi.map(x=>x.url)).size===97,'GTA VI locations missing or duplicated');
   const expectedDownloads=vi.length+Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
   function verify(condition,message){if(!condition)throw Error(message)}
   const cyberpunk=data.filter(groups['Cyberpunk 2077']);
@@ -1969,8 +1971,8 @@ async function download(item){downloadCalls++}
   verify(mode==='Resident Evil Village'&&data.filter(groups[mode]).length===1&&data.filter(groups[mode])[0].id===25,'Resident Evil title filter leaked unrelated items');
   button('Existing game').click();
   verify(seriesTabs.hidden,'Standalone games should not have a series strip');
-  matchFamily('Grand Theft Auto',item=>/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView);
-  const gtaGames={'GTA III':[8],'GTA Vice City':[14],'GTA San Andreas':[15,19],'GTA IV & Episodes from Liberty City':[16],'GTA V':[9],'GTA VI':[17,...vi.map(x=>x.id)]};
+  matchFamily('Grand Theft Auto',item=>item.id!==17&&/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView);
+  const gtaGames={'GTA III':[8],'GTA Vice City':[14],'GTA San Andreas':[15,19],'GTA IV & Episodes from Liberty City':[16],'GTA V':[9],'GTA VI':[...vi.map(x=>x.id)]};
   for(const [game,ids] of Object.entries(gtaGames))matchFamily(game,item=>ids.includes(item.id));
   openFamily('Grand Theft Auto',Object.keys(gtaGames));
   verify(!seriesButton('GTA Liberty City Stories'),'Reference-only GTA collection should not show an empty tab');
