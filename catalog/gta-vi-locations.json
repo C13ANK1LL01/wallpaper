@@ -1,7 +1,7 @@
 [
   {
     "id": -906000001,
-    "name": "Vice City 01",
+    "name": "Three Toe Lake — Vice City Sign at Sunset",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_01.135x56yoeu.6t.jpg"
   },
   {
@@ -11,7 +11,7 @@
   },
   {
     "id": -906000003,
-    "name": "Vice City 03",
+    "name": "Vice City — Art Deco Hotels and Basketball Courts",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_03.0nqz~lrqdmlze.jpg"
   },
   {
@@ -26,7 +26,7 @@
   },
   {
     "id": -906000006,
-    "name": "Vice City 06",
+    "name": "Ocean Beach — Shore Drive at Night",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_06.0_tdmr3u9w84x.jpg"
   },
   {
@@ -36,7 +36,7 @@
   },
   {
     "id": -906000008,
-    "name": "Vice City 08",
+    "name": "Downtown Vice City — Ferris Wheel and Arena",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_08.0bbg_xp4hqdvz.jpg"
   },
   {
@@ -56,7 +56,7 @@
   },
   {
     "id": -906000012,
-    "name": "Leonida Keys 03",
+    "name": "Key Lento — The Rusty Anchor",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_03.0v_3~-9ceyixc.jpg"
   },
   {
@@ -71,7 +71,7 @@
   },
   {
     "id": -906000015,
-    "name": "Port Gellhorn 01",
+    "name": "Port Gellhorn — Starlet Motel at Night",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Port_Gellhorn_01.0fmisvza-5-cq.jpg"
   },
   {
@@ -101,7 +101,7 @@
   },
   {
     "id": -906000021,
-    "name": "Ambrosia 02",
+    "name": "Ambrosia — Refinery Lights at Night",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Ambrosia_02.0wtqs05ozl.ym.jpg"
   },
   {
@@ -126,7 +126,7 @@
   },
   {
     "id": -906000026,
-    "name": "Grassrivers 02",
+    "name": "Grassrivers — Stilt Town Waterfront",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Grassrivers_02.0teqs5xe2pem1.jpg"
   },
   {
@@ -156,7 +156,7 @@
   },
   {
     "id": -906000032,
-    "name": "Mount Kalaga National Park 04",
+    "name": "Mount Kalaga National Park — Canyon Highway",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Mount_Kalaga_National_Park_04.0e1sxnp1mln2u.jpg"
   },
   {
@@ -211,7 +211,7 @@
   },
   {
     "id": -906000043,
-    "name": "Stock 305 Clothing Store 03",
+    "name": "Stockyard — Stock 305 Mural Frontage",
     "url": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_STOCK_305_03.00wltke54q_n0.jpg"
   },
   {
@@ -316,12 +316,12 @@
   },
   {
     "id": -906000064,
-    "name": "Ambrosia 06",
+    "name": "Kelly County — Thrillbilly Mud Club, Ambrosia",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Ambrosia_06.0j9c7-8nfb_xf.jpg"
   },
   {
     "id": -906000065,
-    "name": "Vice City 10",
+    "name": "Vice City — Twin Towers on the Bay",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_10.0f1q-xa_4q8r2.jpg"
   },
   {
@@ -448,5 +448,15 @@
     "id": -906000090,
     "name": "'67 Vapid Dominator Buggy 04",
     "url": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_VAPID_BUGGY_04.0_29d.bgfvon7.jpg"
+  },
+  {
+    "id": -906000091,
+    "name": "Buckskin Swamp — King Gator Adventure Golf",
+    "url": "https://www.rockstargames.com/VI/_next/static/media/Cal_Hampton_01.0xlil231_osh4.jpg"
+  },
+  {
+    "id": -906000092,
+    "name": "Key Lento — Jason's Stilt House",
+    "url": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg"
   }
 ]
