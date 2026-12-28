@@ -1783,7 +1783,7 @@ async function download(item){downloadCalls++}
     "-160403006":"3840 × 2160"
   };
   const vi=data.filter(item=>item.batchOne&&item.group==='GTA VI');
-  verify(vi.length===71&&new Set(vi.map(x=>x.url)).size===71,'GTA VI locations missing or duplicated');
+  verify(vi.length===90&&new Set(vi.map(x=>x.url)).size===90,'GTA VI locations missing or duplicated');
   const expectedDownloads=vi.length+Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
   function verify(condition,message){if(!condition)throw Error(message)}
   const cyberpunk=data.filter(groups['Cyberpunk 2077']);
