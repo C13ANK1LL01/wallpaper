@@ -1884,7 +1884,13 @@ async function download(item){downloadCalls++}
     const b=button(key),slot=b.querySelector('.adLibIcon'),image=slot.querySelector('img');
     verify(visible(slot)&&slot.querySelector('.adLibFallback').dataset.mark===mark,'Missing franchise icon: '+key);
     verify(image&&image.getAttribute('src')===source,'Relative gallery thumbnail not used for '+key);
-    image.dispatchEvent(new Event('error'));
+    const attempted=new Set();
+    while(!image.hidden&&attempted.size<3){
+      const src=image.getAttribute('src');
+      verify(src&&!attempted.has(src),'Repeated icon candidate: '+key);
+      attempted.add(src);
+      image.dispatchEvent(new Event('error'));
+    }
     verify(image.hidden&&visible(slot)&&visible(slot.querySelector('.adLibFallback')),'Image failure removed the icon slot: '+key);
   }
   // Explicit regression for the user's Battlefield sidebar screenshot.
