@@ -22,9 +22,9 @@ delete groups.Saved;
 // Keep hosted ID lookups and saved items intact while retiring postcard artwork.
 const isPostcard=item=>/^(GTA VI|Grand Theft Auto VI)$/i.test(item.group)||/^(GTA VI|Grand Theft Auto VI)(?:\s*\/|$)/i.test(item.path||'')&&/^Grand Theft Auto/.test(item.group);
 const retired=new Set(data.filter(isPostcard));
-// Keep the stable IDs available to Saved, but omit character portraits,
-// vehicle showcases and action close-ups from location browsing and rotation.
-const nonLocationVI=new Set([-906000004,-906000020,-906000022,-906000024,-906000064,-906000081,-906000082,-906000083,-906000084,-906000085,-906000086,-906000087,-906000088,-906000089,-906000090,-906000091,-906000093,-906000094,-906000096,-906000097]);
+// Only reviewed location stills are eligible for browsing and rotation.
+// Keep promotional packs and HUD captures addressable by existing saved IDs.
+const mapViewsVI=new Set([-906000098,-906000099,-906000100,-906000101,-906000102,-906000103,-906000104,-906000105,-906000106,-906000107,-906000108,-906000109,-906000110,-906000111,-906000112,-906000113,-906000114,-906000115,-906000116,-906000122,-906000123,-906000124,-906000125,-906000126,-906000127,-906000128,-906000129,-906000130,-906000131,-906000132,-906000133,-906000134,-906000135]);
 for(const [key,match] of Object.entries(groups)){
   if(typeof match==='function')groups[key]=item=>!retired.has(item)&&match(item);
 }
@@ -50,13 +50,13 @@ for(const shot of batch){
   const squareTeamElite=squarePersonalized&&squareIndex>=67;
   const item={
     id:shot.id,name:shot.name,group:shot.game,
-    path:shot.game+' / '+(shot.game==='Square One'?'Generated artwork / '+squareStyle+(squarePersonalized?' / Personalized'+(squareTeamElite?' / Team Elite':''):''):shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+
+    path:shot.game+' / '+(shot.game==='Square One'?'Generated artwork / '+squareStyle+(squarePersonalized?' / Personalized'+(squareTeamElite?' / Team Elite':''):''):shot.game==='GTA VI'&&mapViewsVI.has(shot.id)?'Map location':shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+
       (native?'Native 3840 × 2160 source':'3840 × 2160 export from '+shot.width+' × '+shot.height),
     thumb:shot.thumb,url:shot.highwayCrop?shot.thumb:shot.url,links:[],pack:'',fresh:true,
     squareStyle,squarePersonalized,squareTeamElite,
     batchOne:true,resolution:shot.width+' × '+shot.height,native4k:native
   };
-  if(item.group==='GTA VI'&&nonLocationVI.has(item.id))retired.add(item);
+  if(item.group==='GTA VI'&&!mapViewsVI.has(item.id))retired.add(item);
   data.push(item);
   Object.defineProperty(data,item.id,{value:item});
 }
