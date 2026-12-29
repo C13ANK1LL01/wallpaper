@@ -1785,7 +1785,7 @@ async function download(item){downloadCalls++}
   };
   verify(data.filter(groups.Artwork).some(x=>x.id===29)&&data.filter(groups.Explore).some(x=>x.id===29)&&!data.filter(groups.Explore).some(x=>x.id===17),'Retired artwork remains visible');
   const vi=data.filter(item=>item.batchOne&&item.group==='GTA VI');
-  verify(vi.length===135&&new Set(vi.map(x=>x.url)).size===135,'GTA VI locations missing or duplicated');
+  verify(vi.length===138&&new Set(vi.map(x=>x.url)).size===138,'GTA VI locations missing or duplicated');
   const expectedDownloads=vi.length+Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
   function verify(condition,message){if(!condition)throw Error(message)}
   const cyberpunk=data.filter(groups['Cyberpunk 2077']);
@@ -1974,7 +1974,7 @@ async function download(item){downloadCalls++}
 
   const hiddenVI=new Set(vi.filter(x=>x.url.startsWith('https://www.rockstargames.com/')||(x.id<=-906000117&&x.id>=-906000121)).map(x=>x.id));
   const visibleVI=vi.filter(x=>!hiddenVI.has(x.id));
-  verify(visibleVI.length===33&&visibleVI.every(x=>x.path.includes('Map location'))&&visibleVI.some(x=>x.name.includes('Prison Guard Tower')),'Incorrect GTA VI location selection');
+  verify(visibleVI.length===36&&visibleVI.every(x=>x.path.includes('Map location'))&&visibleVI.some(x=>x.name.includes('Prison Guard Tower')),'Incorrect GTA VI location selection');
   for(const item of vi)for(const key of ['Explore','Grand Theft Auto','GTA VI']){
     verify(Boolean(groups[key](item))===!hiddenVI.has(item.id),'Unexpected GTA VI visibility in '+key+': '+item.name);
   }
@@ -2241,7 +2241,7 @@ async function download(item){downloadCalls++}
     const highway=item.id<=-906000123&&item.id>=-906000127;
     if(highway)verify(!item.native4k&&item.resolution==='3008 × 1692'&&item.thumb===item.url,'Incorrect highway crop');
     const archived=item.url.startsWith('https://www.gta6-creatorlab.com/media/store/full/world-leonida/');
-    const cinematic=item.id===-906000128||(item.id<=-906000108&&item.id>=-906000113);
+    const cinematic=item.id===-906000138||item.id===-906000128||(item.id<=-906000108&&item.id>=-906000113);
     if(archived)verify(item.native4k===!cinematic&&item.resolution===(cinematic?'3840 × 1728':'3840 × 2160'),'Incorrect source dimensions for '+item.name);
     verify(((archived||highway)?item.thumb.startsWith('data:image/jpeg;base64,/9j/'):item.thumb.startsWith('https://www.rockstargames.com/VI/'))&&data[item.id]===item,'Invalid GTA VI thumbnail or ID');
     preview(item);
