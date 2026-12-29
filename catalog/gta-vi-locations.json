@@ -647,27 +647,57 @@
   },
   {
     "id": -906000128,
-    "name": "Vice City — Palm-Framed Residential Towers",
-    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/towers-and-palms-from-below-41ceea.jpg"
-  },
-  {
-    "id": -906000129,
-    "name": "Grassrivers — Flamingo Wetlands",
-    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/flamingos-and-alligator-68799f.jpg"
-  },
-  {
-    "id": -906000130,
-    "name": "Vice Beach — City Beach Shoreline",
-    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/crowded-city-beach-ed13e5.jpg"
-  },
-  {
-    "id": -906000131,
-    "name": "Leonida — Prison Watchtower",
+    "name": "Grassrivers — Prison Guard Tower",
     "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/guard-tower-and-barbed-wire-27d5a0.jpg",
     "sourceHeight": 1728
   },
   {
+    "id": -906000129,
+    "name": "Vice City — Behind the VICE Sign at Sunset",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/vice-sign-at-sunset-b9b626.jpg"
+  },
+  {
+    "id": -906000130,
+    "name": "Vice Beach — Coastal Towers from Above",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/top-down-view-of-coastal-towers-cfa458.jpg"
+  },
+  {
+    "id": -906000131,
+    "name": "Vice City — Downtown Skyline at Dusk",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/skyline-at-dusk-cba4d3.jpg"
+  },
+  {
     "id": -906000132,
+    "name": "Vice City — Purple Office Tower at Night",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/purple-tower-at-night-3b8e79.jpg"
+  },
+  {
+    "id": -906000133,
+    "name": "Vice Beach — Oceanfront Skyline",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/beachfront-and-skyscrapers-53fc8f.jpg"
+  },
+  {
+    "id": -906000134,
+    "name": "Vice City — Residential Towers and Palms",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/towers-and-palms-from-below-41ceea.jpg"
+  },
+  {
+    "id": -906000135,
+    "name": "Vice City — Rooftop Terrace Pool",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/rooftop-terrace-pool-dd6661.jpg"
+  },
+  {
+    "id": -906000136,
+    "name": "Grassrivers — Flamingo Wetlands",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/flamingos-and-alligator-68799f.jpg"
+  },
+  {
+    "id": -906000137,
+    "name": "Vice Beach — City Beach Shoreline",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/crowded-city-beach-ed13e5.jpg"
+  },
+  {
+    "id": -906000138,
     "name": "Leonida — Bayside Dock at Sunset",
     "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/sunset-over-the-bay-287984.jpg",
     "sourceHeight": 1728
