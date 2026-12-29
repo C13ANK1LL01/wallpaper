@@ -786,7 +786,7 @@ foreach($id in $games.Keys){
 }
 # Rockstar's location gallery. IDs are fixed even when the gallery order changes.
 $places=Get-Content (Join-Path $PSScriptRoot 'catalog/gta-vi-locations.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if($places.Count -ne 127){throw 'Incomplete GTA VI location list'}
+if($places.Count -ne 132){throw 'Incomplete GTA VI location list'}
 $placeHashes=@{}
 foreach($existing in $manifest){$placeHashes[$existing.sha256]=$true}
 $nativePlaces=0

@@ -644,5 +644,32 @@
     "name": "Vice City — Coastal Highway — Roadworks",
     "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/construction-message-board-and-coastal-lane-54617e.jpg",
     "highwayCrop": true
+  },
+  {
+    "id": -906000128,
+    "name": "Vice City — Palm-Framed Residential Towers",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/towers-and-palms-from-below-41ceea.jpg"
+  },
+  {
+    "id": -906000129,
+    "name": "Grassrivers — Flamingo Wetlands",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/flamingos-and-alligator-68799f.jpg"
+  },
+  {
+    "id": -906000130,
+    "name": "Vice Beach — City Beach Shoreline",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/crowded-city-beach-ed13e5.jpg"
+  },
+  {
+    "id": -906000131,
+    "name": "Leonida — Prison Watchtower",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/guard-tower-and-barbed-wire-27d5a0.jpg",
+    "sourceHeight": 1728
+  },
+  {
+    "id": -906000132,
+    "name": "Leonida — Bayside Dock at Sunset",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/sunset-over-the-bay-287984.jpg",
+    "sourceHeight": 1728
   }
 ]
