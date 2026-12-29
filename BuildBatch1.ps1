@@ -786,13 +786,13 @@ foreach($id in $games.Keys){
 }
 # Rockstar's location gallery. IDs are fixed even when the gallery order changes.
 $places=Get-Content (Join-Path $PSScriptRoot 'catalog/gta-vi-locations.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if($places.Count -ne 142){throw 'Incomplete GTA VI location list'}
+if($places.Count -ne 149){throw 'Incomplete GTA VI location list'}
 $placeHashes=@{}
 foreach($existing in $manifest){$placeHashes[$existing.sha256]=$true}
 $nativePlaces=0
 foreach($place in $places){
   $highwayCrop=($place.PSObject.Properties['highwayCrop'] -and $place.highwayCrop -eq $true)
-  $archive=$place.url -cmatch '^https://www\.gta6-creatorlab\.com/media/store/full/world-leonida/[a-z0-9-]+\.jpg$'
+  $archive=$place.url -cmatch '^https://www\.gta6-creatorlab\.com/media/store/full/(?:world-leonida|vehicles)/[a-z0-9-]+\.jpg$'
   if(!$archive -and $place.url -cnotmatch '^https://www\.rockstargames\.com/VI/_next/static/media/[A-Za-z0-9_~.-]+\.jpg$'){throw 'Unexpected location source'}
   $full=$place.url+'?akim=1&imdensity=1&imwidth=3840'
   $small=$place.url+'?akim=1&imdensity=1&imwidth=640'

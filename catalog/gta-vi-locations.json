@@ -727,5 +727,47 @@
     "name": "Vice City — Waterfront Highway by the Port Cranes",
     "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/dark-sedan-on-a-coastal-road-port-cranes-b8078f.jpg",
     "highwayCrop": true
+  },
+  {
+    "id": -906000143,
+    "name": "Vice City — Shaded Residential Street by the Bay",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/brown-van-on-a-shaded-street-1dc96a.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000144,
+    "name": "Vice City — Waterfront Apartments at the Stop Sign",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/brown-van-seen-from-above-at-a-stop-sign-91411a.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000145,
+    "name": "Vice City — Palm-Lined Driveway and Apartment Towers",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/roof-folding-down-on-an-avenue-dffd61.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000146,
+    "name": "Vice City — Residential Crossroads by the Overpass",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/red-convertible-at-an-intersection-f25ffe.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000147,
+    "name": "Vice City — Highway Exits 21A and 21B — Ocean Beach and Washington Beach",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/sedan-and-pickup-under-exit-signs-707e3c.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000148,
+    "name": "Vice City — Palm-Lined Tollway Approach",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/red-van-approaching-a-toll-gate-afad0c.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000149,
+    "name": "Vice City — Airport Highway — Exit 3 to Southside and Peacock Bay",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/airliner-over-the-highway-5f269d.jpg",
+    "sourceHeight": 1728
   }
 ]
