@@ -22,15 +22,18 @@ delete groups.Saved;
 // Keep hosted ID lookups and saved items intact while retiring postcard artwork.
 const isPostcard=item=>/^(GTA VI|Grand Theft Auto VI)$/i.test(item.group)||/^(GTA VI|Grand Theft Auto VI)(?:\s*\/|$)/i.test(item.path||'')&&/^Grand Theft Auto/.test(item.group);
 const retired=new Set(data.filter(isPostcard));
+// Keep the stable IDs available to Saved, but omit character portraits,
+// vehicle showcases and action close-ups from location browsing and rotation.
+const nonLocationVI=new Set([-906000004,-906000020,-906000022,-906000024,-906000064,-906000081,-906000082,-906000083,-906000084,-906000085,-906000086,-906000087,-906000088,-906000089,-906000090,-906000091,-906000093,-906000094,-906000096,-906000097]);
 for(const [key,match] of Object.entries(groups)){
   if(typeof match==='function')groups[key]=item=>!retired.has(item)&&match(item);
 }
 const priorGTA=groups['Grand Theft Auto'];
 for(const game of new Set(batch.map(item=>item.game)))
-  groups[game]=item=>item.group===game;
+  groups[game]=item=>!retired.has(item)&&item.group===game;
 if(groups['GTA VI']&&typeof priorGTA==='function'){
-  groups['Grand Theft Auto']=item=>item.batchOne&&item.group==='GTA VI'||priorGTA(item);
-  groups['GTA VI']=item=>item.batchOne===true&&item.group==='GTA VI';
+  groups['Grand Theft Auto']=item=>!retired.has(item)&&(item.batchOne&&item.group==='GTA VI'||priorGTA(item));
+  groups['GTA VI']=item=>!retired.has(item)&&item.batchOne===true&&item.group==='GTA VI';
 }
 for(const shot of batch){
   if(!Number.isSafeInteger(shot.id)||existingIds.has(shot.id))continue;
@@ -53,6 +56,7 @@ for(const shot of batch){
     squareStyle,squarePersonalized,squareTeamElite,
     batchOne:true,resolution:shot.width+' × '+shot.height,native4k:native
   };
+  if(item.group==='GTA VI'&&nonLocationVI.has(item.id))retired.add(item);
   data.push(item);
   Object.defineProperty(data,item.id,{value:item});
 }
