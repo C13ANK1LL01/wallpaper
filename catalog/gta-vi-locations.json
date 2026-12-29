@@ -457,7 +457,7 @@
   {
     "id": -906000092,
     "name": "Key Lento — Jason's Stilt House",
-    "url": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg"
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/stilt-house-by-the-water-b25c68.jpg"
   },
   {
     "id": -906000093,
@@ -593,17 +593,20 @@
   {
     "id": -906000118,
     "name": "Vice City — Downtown Approach Road",
-    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/avenue-with-downtown-road-signs-66a449.jpg"
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/avenue-with-downtown-road-signs-66a449.jpg",
+    "highwayCrop": true
   },
   {
     "id": -906000119,
     "name": "Vice City — Intersection Under the Overpass",
-    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/intersection-under-an-elevated-road-aca8ad.jpg"
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/intersection-under-an-elevated-road-aca8ad.jpg",
+    "highwayCrop": true
   },
   {
     "id": -906000120,
     "name": "Vice City — Bay Bridge Crossing",
-    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/crossing-the-bridge-over-the-bay-11476a.jpg"
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/crossing-the-bridge-over-the-bay-11476a.jpg",
+    "highwayCrop": true
   },
   {
     "id": -906000121,
@@ -701,5 +704,28 @@
     "name": "Leonida — Bayside Dock at Sunset",
     "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/sunset-over-the-bay-287984.jpg",
     "sourceHeight": 1728
+  },
+  {
+    "id": -906000139,
+    "name": "Vice City — Poolside Apartments and Balconies",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/apartment-building-with-balcony-fe04f0.jpg"
+  },
+  {
+    "id": -906000140,
+    "name": "Vice City — Palm-Lined Boulevard to the Skyline",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/waterfront-intersection-99272a.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000141,
+    "name": "Vice City — Bridge Approach with City Bus",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/road-to-the-bridge-with-a-bus-c4e3df.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000142,
+    "name": "Vice City — Waterfront Highway by the Port Cranes",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/dark-sedan-on-a-coastal-road-port-cranes-b8078f.jpg",
+    "highwayCrop": true
   }
 ]
