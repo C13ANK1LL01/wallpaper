@@ -1785,7 +1785,7 @@ async function download(item){downloadCalls++}
   };
   verify(data.filter(groups.Artwork).some(x=>x.id===29)&&data.filter(groups.Explore).some(x=>x.id===29)&&!data.filter(groups.Explore).some(x=>x.id===17),'Retired artwork remains visible');
   const vi=data.filter(item=>item.batchOne&&item.group==='GTA VI');
-  verify(vi.length===122&&new Set(vi.map(x=>x.url)).size===122,'GTA VI locations missing or duplicated');
+  verify(vi.length===127&&new Set(vi.map(x=>x.url)).size===127,'GTA VI locations missing or duplicated');
   const expectedDownloads=vi.length+Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
   function verify(condition,message){if(!condition)throw Error(message)}
   const cyberpunk=data.filter(groups['Cyberpunk 2077']);
@@ -1974,7 +1974,7 @@ async function download(item){downloadCalls++}
 
   const hiddenVI=new Set([-906000004,-906000020,-906000022,-906000024,-906000064,-906000081,-906000082,-906000083,-906000084,-906000085,-906000086,-906000087,-906000088,-906000089,-906000090,-906000091,-906000093,-906000094,-906000096,-906000097]);
   const visibleVI=vi.filter(x=>!hiddenVI.has(x.id));
-  verify(visibleVI.length===102&&visibleVI.some(x=>x.name==='Ambrosia 04')&&visibleVI.some(x=>x.name.includes('Refinery Lights')),'Missing GTA VI scenery');
+  verify(visibleVI.length===107&&visibleVI.some(x=>x.name==='Ambrosia 04')&&visibleVI.some(x=>x.name.includes('Refinery Lights')),'Missing GTA VI scenery');
   for(const item of vi)for(const key of ['Explore','Grand Theft Auto','GTA VI']){
     verify(Boolean(groups[key](item))===!hiddenVI.has(item.id),'Unexpected GTA VI visibility in '+key+': '+item.name);
   }
@@ -2238,10 +2238,12 @@ async function download(item){downloadCalls++}
     }
   }
   for(const item of vi){
+    const highway=item.id<=-906000123&&item.id>=-906000127;
+    if(highway)verify(!item.native4k&&item.resolution==='3008 × 1692'&&item.thumb===item.url,'Incorrect highway crop');
     const archived=item.url.startsWith('https://www.gta6-creatorlab.com/media/store/full/world-leonida/');
     const cinematic=item.id<=-906000108&&item.id>=-906000113;
     if(archived)verify(item.native4k===!cinematic&&item.resolution===(cinematic?'3840 × 1728':'3840 × 2160'),'Incorrect source dimensions for '+item.name);
-    verify((archived?item.thumb.startsWith('data:image/jpeg;base64,/9j/'):item.thumb.startsWith('https://www.rockstargames.com/VI/'))&&data[item.id]===item,'Invalid GTA VI thumbnail or ID');
+    verify(((archived||highway)?item.thumb.startsWith('data:image/jpeg;base64,/9j/'):item.thumb.startsWith('https://www.rockstargames.com/VI/'))&&data[item.id]===item,'Invalid GTA VI thumbnail or ID');
     preview(item);
     verify(document.querySelector('#detail img').src===item.url,'GTA VI preview failed');
     verify(document.querySelector('#detail button').textContent===(item.native4k?'Download native 4K':'Download enhanced 4K'),'GTA VI export quality');

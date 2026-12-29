@@ -107,6 +107,9 @@ fn render(b: &[u8], native: bool) -> Result<Vec<u8>> {
         );
         return Ok(b.to_vec());
     }
+    render_scene(im)
+}
+fn render_scene(im: image::DynamicImage) -> Result<Vec<u8>> {
     let resized = im.resize_to_fill(3840, 2160, image::imageops::FilterType::Lanczos3);
     drop(im);
     let out = resized.adjust_contrast(2.0)
@@ -210,6 +213,13 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V, desktop_dir: Option<&Pa
         } else {
             fs::read(pics.join(row["file"].as_str().context("Missing file")?))?
         };
+        // Match the preview's top-centred crop, excluding the minimap.
+        let b=if row["game"]=="GTA VI" && row["highwayCrop"]==true {
+            let source=decode(&b)?;
+            ensure!(source.width()==3840 && source.height()==2160,"Unexpected highway dimensions");
+            render_scene(source.crop_imm(416,0,3008,1692))?
+        }else{b};
+        let native=native || (row["game"]=="GTA VI" && row["highwayCrop"]==true);
         if let Some(dir)=desktop_dir { return desktop::set(dir,&b,native); }
         save(&output.context("Missing output path")?, &render(&b, native)?, true)?;
     }

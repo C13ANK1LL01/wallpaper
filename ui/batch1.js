@@ -52,7 +52,7 @@ for(const shot of batch){
     id:shot.id,name:shot.name,group:shot.game,
     path:shot.game+' / '+(shot.game==='Square One'?'Generated artwork / '+squareStyle+(squarePersonalized?' / Personalized'+(squareTeamElite?' / Team Elite':''):''):shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+
       (native?'Native 3840 × 2160 source':'3840 × 2160 export from '+shot.width+' × '+shot.height),
-    thumb:shot.thumb,url:shot.url,links:[],pack:'',fresh:true,
+    thumb:shot.thumb,url:shot.highwayCrop?shot.thumb:shot.url,links:[],pack:'',fresh:true,
     squareStyle,squarePersonalized,squareTeamElite,
     batchOne:true,resolution:shot.width+' × '+shot.height,native4k:native
   };
