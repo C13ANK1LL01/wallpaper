@@ -46,7 +46,7 @@
   },
   {
     "id": -906000010,
-    "name": "Leonida Keys 01",
+    "name": "Leonida Keys — Island Highway from Above",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_01.0zgz7tveur6y8.jpg"
   },
   {
@@ -101,7 +101,7 @@
   },
   {
     "id": -906000021,
-    "name": "Ambrosia — Refinery Lights at Night",
+    "name": "Ambrosia — Highway and Refinery Lights at Night",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Ambrosia_02.0wtqs05ozl.ym.jpg"
   },
   {
@@ -588,7 +588,9 @@
   {
     "id": -906000117,
     "name": "Vice City — Night Drive toward the Keys Turnoff",
-    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/red-convertible-on-a-night-avenue-444fdc.jpg"
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/red-convertible-on-a-night-avenue-444fdc.jpg",
+    "highwayCrop": true,
+    "cropWidth": 2784
   },
   {
     "id": -906000118,
@@ -611,7 +613,9 @@
   {
     "id": -906000121,
     "name": "Vice City — Toll Gate Arches",
-    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/red-van-driving-through-a-toll-gate-s-arches-487e42.jpg"
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/red-van-driving-through-a-toll-gate-s-arches-487e42.jpg",
+    "highwayCrop": true,
+    "cropWidth": 2784
   },
   {
     "id": -906000122,
@@ -786,5 +790,15 @@
     "id": -906000152,
     "name": "Vice City — Residential Blocks from a Rooftop Terrace",
     "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/rooftop-terrace-with-skyline-91b71e.jpg"
+  },
+  {
+    "id": -906000153,
+    "name": "Port Gellhorn — Starlet Motel Neon Sign at Dusk",
+    "url": "https://www.gta6everything.com/images/official/gta-6-starlet-motel-trailer-2.jpg"
+  },
+  {
+    "id": -906000154,
+    "name": "La Cascara Motel — Roadside View",
+    "url": "https://gtajim.com/assets/directory/gameplay/locations/la-cascara-motel-roadside.webp"
   }
 ]

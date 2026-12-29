@@ -217,7 +217,9 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V, desktop_dir: Option<&Pa
         let b=if row["game"]=="GTA VI" && row["highwayCrop"]==true {
             let source=decode(&b)?;
             ensure!(source.width()==3840 && source.height()==2160,"Unexpected highway dimensions");
-            render_scene(source.crop_imm(416,0,3008,1692))?
+            let width = row["width"].as_u64().context("Missing crop width")? as u32;
+            ensure!(matches!(width, 2784 | 3008), "Unexpected highway crop");
+            render_scene(source.crop_imm((3840-width)/2,0,width,width*9/16))?
         }else{b};
         let native=native || (row["game"]=="GTA VI" && row["highwayCrop"]==true);
         if let Some(dir)=desktop_dir { return desktop::set(dir,&b,native); }
