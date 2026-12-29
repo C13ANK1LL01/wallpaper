@@ -786,11 +786,12 @@ foreach($id in $games.Keys){
 }
 # Rockstar's location gallery. IDs are fixed even when the gallery order changes.
 $places=Get-Content (Join-Path $PSScriptRoot 'catalog/gta-vi-locations.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if($places.Count -ne 122){throw 'Incomplete GTA VI location list'}
+if($places.Count -ne 127){throw 'Incomplete GTA VI location list'}
 $placeHashes=@{}
 foreach($existing in $manifest){$placeHashes[$existing.sha256]=$true}
 $nativePlaces=0
 foreach($place in $places){
+  $highwayCrop=($place.PSObject.Properties['highwayCrop'] -and $place.highwayCrop -eq $true)
   $archive=$place.url -cmatch '^https://www\.gta6-creatorlab\.com/media/store/full/world-leonida/[a-z0-9-]+\.jpg$'
   if(!$archive -and $place.url -cnotmatch '^https://www\.rockstargames\.com/VI/_next/static/media/[A-Za-z0-9_~.-]+\.jpg$'){throw 'Unexpected location source'}
   $full=$place.url+'?akim=1&imdensity=1&imwidth=3840'
@@ -804,7 +805,11 @@ foreach($place in $places){
     try{
       $expectedHeight=if($place.PSObject.Properties['sourceHeight'] -and $place.sourceHeight -eq 1728){1728}else{2160}
       if($source.Width -ne 3840 -or $source.Height -ne $expectedHeight){throw "Unexpected dimensions for $($place.name)"}
-      $thumbImage=[Drawing.Bitmap]::new($source,640,[int]($expectedHeight/6))
+      if($highwayCrop){
+        $rect=[Drawing.Rectangle]::new(416,0,3008,1692)
+        $scene=$source.Clone($rect,$source.PixelFormat)
+        try{$thumbImage=[Drawing.Bitmap]::new($scene,1280,720)}finally{$scene.Dispose()}
+      }else{$thumbImage=[Drawing.Bitmap]::new($source,640,[int]($expectedHeight/6))}
       try{$thumbImage.Save($previewFile,[Drawing.Imaging.ImageFormat]::Jpeg)}finally{$thumbImage.Dispose()}
       $small='data:image/jpeg;base64,'+[Convert]::ToBase64String([IO.File]::ReadAllBytes($previewFile))
     }finally{$source.Dispose()}
@@ -820,8 +825,9 @@ foreach($place in $places){
   $digest=(Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
   if($placeHashes.ContainsKey($digest)){throw "Duplicate GTA VI image $($place.name)"}
   $placeHashes[$digest]=$true
+  if($highwayCrop){$width=3008;$height=1692}
   if($width -eq 3840 -and $height -eq 2160){$nativePlaces++}
-  $manifest+=@{id=$place.id;name=$place.name;game='GTA VI';thumb=$small;url=$full;sha256=$digest;width=$width;height=$height}
+  $manifest+=@{id=$place.id;highwayCrop=$highwayCrop;name=$place.name;game='GTA VI';thumb=$small;url=$full;sha256=$digest;width=$width;height=$height}
 }
 Write-Host "GTA VI verified: $($places.Count) location views, $nativePlaces native 4K"
 # Rename the exact previously released images, not whatever happens to occupy

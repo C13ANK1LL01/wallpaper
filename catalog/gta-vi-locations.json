@@ -614,5 +614,35 @@
     "id": -906000122,
     "name": "Vice City — Tile-Roofed Homes Along the Bay",
     "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/panorama-of-a-palm-lined-bay-and-towers-877279.jpg"
+  },
+  {
+    "id": -906000123,
+    "name": "Vice City — Port Highway at Sunset",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/silver-pickup-on-the-coastal-road-at-sunset-7fa85c.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000124,
+    "name": "Vice City — Palm-Lined Highway in Golden Light",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/palm-lined-road-with-a-white-car-in-backlight-3e5420.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000125,
+    "name": "Vice City — Elevated Highway to Downtown",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/elevated-road-toward-the-city-towers-849ae3.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000126,
+    "name": "Vice City — Skyline Expressway — Cranes and Towers",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/towers-and-helicopters-above-an-elevated-road-5c01a5.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000127,
+    "name": "Vice City — Coastal Highway — Roadworks",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/construction-message-board-and-coastal-lane-54617e.jpg",
+    "highwayCrop": true
   }
 ]
