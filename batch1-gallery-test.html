@@ -1785,7 +1785,7 @@ async function download(item){downloadCalls++}
   };
   verify(data.filter(groups.Artwork).some(x=>x.id===29)&&data.filter(groups.Explore).some(x=>x.id===29)&&!data.filter(groups.Explore).some(x=>x.id===17),'Retired artwork remains visible');
   const vi=data.filter(item=>item.batchOne&&item.group==='GTA VI');
-  verify(vi.length===142&&new Set(vi.map(x=>x.url)).size===142,'GTA VI locations missing or duplicated');
+  verify(vi.length===149&&new Set(vi.map(x=>x.url)).size===149,'GTA VI locations missing or duplicated');
   const expectedDownloads=vi.length+Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
   function verify(condition,message){if(!condition)throw Error(message)}
   const cyberpunk=data.filter(groups['Cyberpunk 2077']);
@@ -1974,7 +1974,7 @@ async function download(item){downloadCalls++}
 
   const hiddenVI=new Set(vi.filter(x=>(x.id>-906000098&&![-906000032,-906000069,-906000092].includes(x.id))||[-906000117,-906000121].includes(x.id)).map(x=>x.id));
   const visibleVI=vi.filter(x=>!hiddenVI.has(x.id));
-  verify(visibleVI.length===46&&visibleVI.every(x=>x.path.includes('Map location'))&&visibleVI.some(x=>x.name.includes('Prison Guard Tower')),'Incorrect GTA VI location selection');
+  verify(visibleVI.length===53&&visibleVI.every(x=>x.path.includes('Map location'))&&visibleVI.some(x=>x.name.includes('Prison Guard Tower')),'Incorrect GTA VI location selection');
   for(const item of vi)for(const key of ['Explore','Grand Theft Auto','GTA VI']){
     verify(Boolean(groups[key](item))===!hiddenVI.has(item.id),'Unexpected GTA VI visibility in '+key+': '+item.name);
   }
@@ -2238,10 +2238,10 @@ async function download(item){downloadCalls++}
     }
   }
   for(const item of vi){
-    const highway=(item.id<=-906000123&&item.id>=-906000127)||[-906000118,-906000119,-906000120,-906000140,-906000141,-906000142].includes(item.id);
+    const highway=(item.id<=-906000143&&item.id>=-906000148)||(item.id<=-906000123&&item.id>=-906000127)||[-906000118,-906000119,-906000120,-906000140,-906000141,-906000142].includes(item.id);
     if(highway)verify(!item.native4k&&item.resolution==='3008 × 1692'&&item.thumb===item.url,'Incorrect highway crop');
-    const archived=item.url.startsWith('https://www.gta6-creatorlab.com/media/store/full/world-leonida/');
-    const cinematic=item.id===-906000138||item.id===-906000128||(item.id<=-906000108&&item.id>=-906000113);
+    const archived=['world-leonida','vehicles'].some(folder=>item.url.startsWith('https://www.gta6-creatorlab.com/media/store/full/'+folder+'/'));
+    const cinematic=item.id===-906000149||item.id===-906000138||item.id===-906000128||(item.id<=-906000108&&item.id>=-906000113);
     if(archived)verify(item.native4k===!cinematic&&item.resolution===(cinematic?'3840 × 1728':'3840 × 2160'),'Incorrect source dimensions for '+item.name);
     verify(((archived||highway)?item.thumb.startsWith('data:image/jpeg;base64,/9j/'):item.thumb.startsWith('https://www.rockstargames.com/VI/'))&&data[item.id]===item,'Invalid GTA VI thumbnail or ID');
     preview(item);
