@@ -786,27 +786,41 @@ foreach($id in $games.Keys){
 }
 # Rockstar's location gallery. IDs are fixed even when the gallery order changes.
 $places=Get-Content (Join-Path $PSScriptRoot 'catalog/gta-vi-locations.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if($places.Count -ne 152){throw 'Incomplete GTA VI location list'}
+if($places.Count -ne 154){throw 'Incomplete GTA VI location list'}
 $placeHashes=@{}
 foreach($existing in $manifest){$placeHashes[$existing.sha256]=$true}
 $nativePlaces=0
 foreach($place in $places){
   $highwayCrop=($place.PSObject.Properties['highwayCrop'] -and $place.highwayCrop -eq $true)
   $archive=$place.url -cmatch '^https://www\.gta6-creatorlab\.com/media/store/full/(?:world-leonida|vehicles)/[a-z0-9-]+\.jpg$'
-  if(!$archive -and $place.url -cnotmatch '^https://www\.rockstargames\.com/VI/_next/static/media/[A-Za-z0-9_~.-]+\.jpg$'){throw 'Unexpected location source'}
+  $motel=($place.url -ceq 'https://www.gta6everything.com/images/official/gta-6-starlet-motel-trailer-2.jpg' -or $place.url -ceq 'https://gtajim.com/assets/directory/gameplay/locations/la-cascara-motel-roadside.webp')
+  if(!$archive -and !$motel -and $place.url -cnotmatch '^https://www\.rockstargames\.com/VI/_next/static/media/[A-Za-z0-9_~.-]+\.jpg$'){throw 'Unexpected location source'}
   $full=$place.url+'?akim=1&imdensity=1&imwidth=3840'
   $small=$place.url+'?akim=1&imdensity=1&imwidth=640'
   $file=Join-Path $env:RUNNER_TEMP 'gta-vi-location.jpg'
   $previewFile=Join-Path $env:RUNNER_TEMP 'gta-vi-preview.jpg'
-  if($archive){$full=$place.url}
+  if($archive -or $motel){$full=$place.url}
   Get-BuildImage -Uri $full -Destination $file
-  if($archive){
+  if($motel){
+    if(!(Get-Command magick -ErrorAction SilentlyContinue)){choco install imagemagick -y --no-progress; $env:Path=[Environment]::GetEnvironmentVariable('Path','Machine')+';'+$env:Path}
+    if((Get-Item $file).Length -gt 33554432){throw 'Oversized motel image'}
+    $probe=& magick identify -ping -format '%m %w %h' $file
+    if($LASTEXITCODE -ne 0 -or $probe -notmatch '^(JPEG|WEBP) (\d+) (\d+)$'){throw "Invalid motel image $($place.name)"}
+    $width=[int]$Matches[2]
+    $height=[int]$Matches[3]
+    if($width -lt 960 -or $height -lt 540 -or ($width -eq 3840 -and $height -eq 2160 -and $Matches[1] -ne 'JPEG')){throw 'Unexpected motel dimensions or format'}
+    & magick $file -thumbnail '640x360>' -strip -quality 90 $previewFile
+    if($LASTEXITCODE -ne 0){throw 'Motel preview failed'}
+    $small='data:image/jpeg;base64,'+[Convert]::ToBase64String([IO.File]::ReadAllBytes($previewFile))
+  }elseif($archive){
     $source=[Drawing.Image]::FromFile($file)
     try{
       $expectedHeight=if($place.PSObject.Properties['sourceHeight'] -and $place.sourceHeight -eq 1728){1728}else{2160}
       if($source.Width -ne 3840 -or $source.Height -ne $expectedHeight){throw "Unexpected dimensions for $($place.name)"}
       if($highwayCrop){
-        $rect=[Drawing.Rectangle]::new(416,0,3008,1692)
+        $cropWidth=if($place.PSObject.Properties['cropWidth'] -and $place.cropWidth -eq 2784){2784}else{3008}
+        $cropHeight=[int]($cropWidth*9/16)
+        $rect=[Drawing.Rectangle]::new([int]((3840-$cropWidth)/2),0,$cropWidth,$cropHeight)
         $scene=$source.Clone($rect,$source.PixelFormat)
         try{$thumbImage=[Drawing.Bitmap]::new($scene,1280,720)}finally{$scene.Dispose()}
       }else{$thumbImage=[Drawing.Bitmap]::new($source,640,[int]($expectedHeight/6))}
@@ -816,16 +830,18 @@ foreach($place in $places){
   }else{Get-BuildImage -Uri $small -Destination $previewFile}
   $view=[Drawing.Image]::FromFile($previewFile)
   try{if($view.Width -lt 240){throw 'Invalid GTA VI thumbnail'}}finally{$view.Dispose()}
-  $image=[Drawing.Image]::FromFile($file)
-  try{
-    $width=$image.Width
-    $height=$image.Height
-    if($image.RawFormat.Guid -ne [Drawing.Imaging.ImageFormat]::Jpeg.Guid -or $width -lt 1920 -or $height -lt 1080 -or (Get-Item $file).Length -gt 33554432){throw "Invalid GTA VI source $($place.name)"}
-  }finally{$image.Dispose()}
+  if(!$motel){
+    $image=[Drawing.Image]::FromFile($file)
+    try{
+      $width=$image.Width
+      $height=$image.Height
+      if($image.RawFormat.Guid -ne [Drawing.Imaging.ImageFormat]::Jpeg.Guid -or $width -lt 1920 -or $height -lt 1080 -or (Get-Item $file).Length -gt 33554432){throw "Invalid GTA VI source $($place.name)"}
+    }finally{$image.Dispose()}
+  }
   $digest=(Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
   if($placeHashes.ContainsKey($digest)){throw "Duplicate GTA VI image $($place.name)"}
   $placeHashes[$digest]=$true
-  if($highwayCrop){$width=3008;$height=1692}
+  if($highwayCrop){$width=$cropWidth;$height=$cropHeight}
   if($width -eq 3840 -and $height -eq 2160){$nativePlaces++}
   $manifest+=@{id=$place.id;highwayCrop=$highwayCrop;name=$place.name;game='GTA VI';thumb=$small;url=$full;sha256=$digest;width=$width;height=$height}
 }
