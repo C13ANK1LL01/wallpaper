@@ -786,18 +786,28 @@ foreach($id in $games.Keys){
 }
 # Rockstar's location gallery. IDs are fixed even when the gallery order changes.
 $places=Get-Content (Join-Path $PSScriptRoot 'catalog/gta-vi-locations.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if($places.Count -ne 97){throw 'Incomplete GTA VI location list'}
+if($places.Count -ne 107){throw 'Incomplete GTA VI location list'}
 $placeHashes=@{}
 foreach($existing in $manifest){$placeHashes[$existing.sha256]=$true}
 $nativePlaces=0
 foreach($place in $places){
-  if($place.url -cnotmatch '^https://www\.rockstargames\.com/VI/_next/static/media/[A-Za-z0-9_~.-]+\.jpg$'){throw 'Unexpected location source'}
+  $archive=$place.url -cmatch '^https://www\.gta6-creatorlab\.com/media/store/full/world-leonida/[a-z0-9-]+\.jpg$'
+  if(!$archive -and $place.url -cnotmatch '^https://www\.rockstargames\.com/VI/_next/static/media/[A-Za-z0-9_~.-]+\.jpg$'){throw 'Unexpected location source'}
   $full=$place.url+'?akim=1&imdensity=1&imwidth=3840'
   $small=$place.url+'?akim=1&imdensity=1&imwidth=640'
   $file=Join-Path $env:RUNNER_TEMP 'gta-vi-location.jpg'
   $previewFile=Join-Path $env:RUNNER_TEMP 'gta-vi-preview.jpg'
+  if($archive){$full=$place.url}
   Get-BuildImage -Uri $full -Destination $file
-  Get-BuildImage -Uri $small -Destination $previewFile
+  if($archive){
+    $source=[Drawing.Image]::FromFile($file)
+    try{
+      if($source.Width -ne 3840 -or $source.Height -ne 2160){throw "Expected 4K for $($place.name)"}
+      $thumbImage=[Drawing.Bitmap]::new($source,640,360)
+      try{$thumbImage.Save($previewFile,[Drawing.Imaging.ImageFormat]::Jpeg)}finally{$thumbImage.Dispose()}
+      $small='data:image/jpeg;base64,'+[Convert]::ToBase64String([IO.File]::ReadAllBytes($previewFile))
+    }finally{$source.Dispose()}
+  }else{Get-BuildImage -Uri $small -Destination $previewFile}
   $view=[Drawing.Image]::FromFile($previewFile)
   try{if($view.Width -lt 240){throw 'Invalid GTA VI thumbnail'}}finally{$view.Dispose()}
   $image=[Drawing.Image]::FromFile($file)
