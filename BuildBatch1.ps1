@@ -786,7 +786,7 @@ foreach($id in $games.Keys){
 }
 # Rockstar's location gallery. IDs are fixed even when the gallery order changes.
 $places=Get-Content (Join-Path $PSScriptRoot 'catalog/gta-vi-locations.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if($places.Count -ne 107){throw 'Incomplete GTA VI location list'}
+if($places.Count -ne 122){throw 'Incomplete GTA VI location list'}
 $placeHashes=@{}
 foreach($existing in $manifest){$placeHashes[$existing.sha256]=$true}
 $nativePlaces=0
@@ -802,8 +802,9 @@ foreach($place in $places){
   if($archive){
     $source=[Drawing.Image]::FromFile($file)
     try{
-      if($source.Width -ne 3840 -or $source.Height -ne 2160){throw "Expected 4K for $($place.name)"}
-      $thumbImage=[Drawing.Bitmap]::new($source,640,360)
+      $expectedHeight=if($place.PSObject.Properties['sourceHeight'] -and $place.sourceHeight -eq 1728){1728}else{2160}
+      if($source.Width -ne 3840 -or $source.Height -ne $expectedHeight){throw "Unexpected dimensions for $($place.name)"}
+      $thumbImage=[Drawing.Bitmap]::new($source,640,[int]($expectedHeight/6))
       try{$thumbImage.Save($previewFile,[Drawing.Imaging.ImageFormat]::Jpeg)}finally{$thumbImage.Dispose()}
       $small='data:image/jpeg;base64,'+[Convert]::ToBase64String([IO.File]::ReadAllBytes($previewFile))
     }finally{$source.Dispose()}

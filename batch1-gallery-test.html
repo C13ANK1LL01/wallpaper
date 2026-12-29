@@ -1785,7 +1785,7 @@ async function download(item){downloadCalls++}
   };
   verify(data.filter(groups.Artwork).some(x=>x.id===29)&&data.filter(groups.Explore).some(x=>x.id===29)&&!data.filter(groups.Explore).some(x=>x.id===17),'Retired artwork remains visible');
   const vi=data.filter(item=>item.batchOne&&item.group==='GTA VI');
-  verify(vi.length===107&&new Set(vi.map(x=>x.url)).size===107,'GTA VI locations missing or duplicated');
+  verify(vi.length===122&&new Set(vi.map(x=>x.url)).size===122,'GTA VI locations missing or duplicated');
   const expectedDownloads=vi.length+Object.values(expected).reduce((sum,appId)=>sum+(expandedCounts[appId]||5),0);
   function verify(condition,message){if(!condition)throw Error(message)}
   const cyberpunk=data.filter(groups['Cyberpunk 2077']);
@@ -2232,7 +2232,9 @@ async function download(item){downloadCalls++}
   }
   for(const item of vi){
     const archived=item.url.startsWith('https://www.gta6-creatorlab.com/media/store/full/world-leonida/');
-    verify((archived?item.native4k&&item.thumb.startsWith('data:image/jpeg;base64,/9j/'):item.thumb.startsWith('https://www.rockstargames.com/VI/'))&&data[item.id]===item,'Invalid GTA VI thumbnail or ID');
+    const cinematic=item.id<=-906000108&&item.id>=-906000113;
+    if(archived)verify(item.native4k===!cinematic&&item.resolution===(cinematic?'3840 × 1728':'3840 × 2160'),'Incorrect source dimensions for '+item.name);
+    verify((archived?item.thumb.startsWith('data:image/jpeg;base64,/9j/'):item.thumb.startsWith('https://www.rockstargames.com/VI/'))&&data[item.id]===item,'Invalid GTA VI thumbnail or ID');
     preview(item);
     verify(document.querySelector('#detail img').src===item.url,'GTA VI preview failed');
     verify(document.querySelector('#detail button').textContent===(item.native4k?'Download native 4K':'Download enhanced 4K'),'GTA VI export quality');
