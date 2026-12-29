@@ -41,7 +41,7 @@
   },
   {
     "id": -906000009,
-    "name": "Vice City — La Perle",
+    "name": "Vice City — La Perle Mural Underpass",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_09.0~ng.c8ack3fp.jpg"
   },
   {
@@ -800,5 +800,36 @@
     "id": -906000154,
     "name": "La Cascara Motel — Roadside View",
     "url": "https://gtajim.com/assets/directory/gameplay/locations/la-cascara-motel-roadside.webp"
+  },
+  {
+    "id": -906000155,
+    "name": "Vice City — Toll Plaza Lanes",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/red-van-approaching-a-toll-gate-4b5a00.jpg",
+    "highwayCrop": true,
+    "cropWidth": 2784
+  },
+  {
+    "id": -906000156,
+    "name": "Leonida — Industrial Bridge at Dusk",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/modified-car-race-at-dusk-cea47f.jpg",
+    "highwayCrop": true,
+    "cropWidth": 2784
+  },
+  {
+    "id": -906000157,
+    "name": "Vice City — Bay Bridge Skyline and Promenade",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/convertible-on-the-bridge-figure-on-the-railing-585d34.jpg",
+    "highwayCrop": true,
+    "cropWidth": 2784
+  },
+  {
+    "id": -906000158,
+    "name": "Port Gellhorn — Starlet Motel Courtyard",
+    "url": "https://gtajim.com/assets/directory/gameplay/locations/starlet-motel-port-gellhorn-courtyard.webp"
+  },
+  {
+    "id": -906000159,
+    "name": "Port Gellhorn — Starlet Motel Roadside Sign",
+    "url": "https://gtajim.com/assets/directory/gameplay/locations/starlet-motel-roadside-sign.webp"
   }
 ]
