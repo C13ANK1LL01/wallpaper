@@ -1971,8 +1971,15 @@ async function download(item){downloadCalls++}
   verify(mode==='Resident Evil Village'&&data.filter(groups[mode]).length===1&&data.filter(groups[mode])[0].id===25,'Resident Evil title filter leaked unrelated items');
   button('Existing game').click();
   verify(seriesTabs.hidden,'Standalone games should not have a series strip');
-  matchFamily('Grand Theft Auto',item=>item.id!==17&&/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView);
-  const gtaGames={'GTA III':[8],'GTA Vice City':[14],'GTA San Andreas':[15,19],'GTA IV & Episodes from Liberty City':[16],'GTA V':[9],'GTA VI':[...vi.map(x=>x.id)]};
+
+  const hiddenVI=new Set([-906000004,-906000020,-906000022,-906000024,-906000064,-906000081,-906000082,-906000083,-906000084,-906000085,-906000086,-906000087,-906000088,-906000089,-906000090,-906000091,-906000093,-906000094,-906000096,-906000097]);
+  const visibleVI=vi.filter(x=>!hiddenVI.has(x.id));
+  verify(visibleVI.length===102&&visibleVI.some(x=>x.name==='Ambrosia 04')&&visibleVI.some(x=>x.name.includes('Refinery Lights')),'Missing GTA VI scenery');
+  for(const item of vi)for(const key of ['Explore','Grand Theft Auto','GTA VI']){
+    verify(Boolean(groups[key](item))===!hiddenVI.has(item.id),'Unexpected GTA VI visibility in '+key+': '+item.name);
+  }
+  matchFamily('Grand Theft Auto',item=>item.id!==17&&!hiddenVI.has(item.id)&&/^(GTA|Grand Theft Auto)/.test(item.group)&&!item.secondaryView);
+  const gtaGames={'GTA III':[8],'GTA Vice City':[14],'GTA San Andreas':[15,19],'GTA IV & Episodes from Liberty City':[16],'GTA V':[9],'GTA VI':[...visibleVI.map(x=>x.id)]};
   for(const [game,ids] of Object.entries(gtaGames))matchFamily(game,item=>ids.includes(item.id));
   openFamily('Grand Theft Auto',Object.keys(gtaGames));
   verify(!seriesButton('GTA Liberty City Stories'),'Reference-only GTA collection should not show an empty tab');
