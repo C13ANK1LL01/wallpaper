@@ -213,15 +213,25 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V, desktop_dir: Option<&Pa
         } else {
             fs::read(pics.join(row["file"].as_str().context("Missing file")?))?
         };
-        // Match the preview's top-centred crop, excluding the minimap.
+        // Use the same 16:9 framing as the gallery preview.
+        let courtyard = row["courtyardCrop"] == true;
+        let motel_crop = row["game"] == "GTA VI" && (courtyard || row["signCrop"] == true);
         let b=if row["game"]=="GTA VI" && row["highwayCrop"]==true {
             let source=decode(&b)?;
             ensure!(source.width()==3840 && source.height()==2160,"Unexpected highway dimensions");
             let width = row["width"].as_u64().context("Missing crop width")? as u32;
             ensure!(matches!(width, 2784 | 3008), "Unexpected highway crop");
             render_scene(source.crop_imm((3840-width)/2,0,width,width*9/16))?
+        }else if motel_crop {
+            let source = decode(&b)?;
+            let w = row["width"].as_u64().context("Missing motel crop width")? as u32;
+            let h = row["height"].as_u64().context("Missing motel crop height")? as u32;
+            ensure!(w > 0 && h > 0 && w <= source.width() && h <= source.height() && w*9 == h*16, "Invalid motel crop");
+            let x = if courtyard {source.width()-w} else {(source.width()-w)/2};
+            let y = if courtyard {0} else {(source.height()-h)/2};
+            render_scene(source.crop_imm(x,y,w,h))?
         }else{b};
-        let native=native || (row["game"]=="GTA VI" && row["highwayCrop"]==true);
+        let native=native || motel_crop || (row["game"]=="GTA VI" && row["highwayCrop"]==true);
         if let Some(dir)=desktop_dir { return desktop::set(dir,&b,native); }
         save(&output.context("Missing output path")?, &render(&b, native)?, true)?;
     }

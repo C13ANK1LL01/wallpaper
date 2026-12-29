@@ -24,7 +24,7 @@ const isPostcard=item=>/^(GTA VI|Grand Theft Auto VI)$/i.test(item.group)||/^(GT
 const retired=new Set(data.filter(isPostcard));
 // Only reviewed location stills are eligible for browsing and rotation.
 // Keep promotional packs and HUD captures addressable by existing saved IDs.
-const mapViewsVI=new Set([-906000098,-906000099,-906000100,-906000101,-906000102,-906000103,-906000104,-906000105,-906000106,-906000107,-906000108,-906000109,-906000110,-906000111,-906000112,-906000113,-906000114,-906000115,-906000116,-906000122,-906000123,-906000124,-906000125,-906000126,-906000127,-906000128,-906000129,-906000130,-906000131,-906000132,-906000133,-906000134,-906000135,-906000136,-906000137,-906000138,-906000032,-906000069,-906000092,-906000118,-906000119,-906000120,-906000139,-906000140,-906000141,-906000142,-906000143,-906000144,-906000145,-906000146,-906000147,-906000148,-906000149,-906000003,-906000026,-906000059,-906000065,-906000070,-906000150,-906000151,-906000152,-906000010,-906000015,-906000021,-906000117,-906000121,-906000153,-906000154]);
+const mapViewsVI=new Set([-906000098,-906000099,-906000100,-906000101,-906000102,-906000103,-906000104,-906000105,-906000106,-906000107,-906000108,-906000109,-906000110,-906000111,-906000112,-906000113,-906000114,-906000115,-906000116,-906000122,-906000123,-906000124,-906000125,-906000126,-906000127,-906000128,-906000129,-906000130,-906000131,-906000132,-906000133,-906000134,-906000135,-906000136,-906000137,-906000138,-906000032,-906000069,-906000092,-906000118,-906000119,-906000120,-906000139,-906000140,-906000141,-906000142,-906000143,-906000144,-906000145,-906000146,-906000147,-906000148,-906000149,-906000003,-906000026,-906000059,-906000065,-906000070,-906000150,-906000151,-906000152,-906000010,-906000015,-906000021,-906000117,-906000121,-906000153,-906000154,-906000009,-906000155,-906000156,-906000157,-906000158,-906000159]);
 for(const [key,match] of Object.entries(groups)){
   if(typeof match==='function')groups[key]=item=>!retired.has(item)&&match(item);
 }
@@ -52,7 +52,7 @@ for(const shot of batch){
     id:shot.id,name:shot.name,group:shot.game,
     path:shot.game+' / '+(shot.game==='Square One'?'Generated artwork / '+squareStyle+(squarePersonalized?' / Personalized'+(squareTeamElite?' / Team Elite':''):''):shot.game==='GTA VI'&&mapViewsVI.has(shot.id)?'Map location':shot.game==='Minions'?'Official movie image':'Official screenshot')+' / '+
       (native?'Native 3840 × 2160 source':'3840 × 2160 export from '+shot.width+' × '+shot.height),
-    thumb:shot.thumb,url:shot.highwayCrop?shot.thumb:shot.url,links:[],pack:'',fresh:true,
+    thumb:shot.thumb,url:(shot.highwayCrop||shot.courtyardCrop||shot.signCrop)?shot.thumb:shot.url,links:[],pack:'',fresh:true,
     squareStyle,squarePersonalized,squareTeamElite,
     batchOne:true,resolution:shot.width+' × '+shot.height,native4k:native
   };

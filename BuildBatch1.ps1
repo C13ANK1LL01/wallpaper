@@ -786,14 +786,16 @@ foreach($id in $games.Keys){
 }
 # Rockstar's location gallery. IDs are fixed even when the gallery order changes.
 $places=Get-Content (Join-Path $PSScriptRoot 'catalog/gta-vi-locations.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if($places.Count -ne 154){throw 'Incomplete GTA VI location list'}
+if($places.Count -ne 159){throw 'Incomplete GTA VI location list'}
 $placeHashes=@{}
 foreach($existing in $manifest){$placeHashes[$existing.sha256]=$true}
 $nativePlaces=0
 foreach($place in $places){
   $highwayCrop=($place.PSObject.Properties['highwayCrop'] -and $place.highwayCrop -eq $true)
   $archive=$place.url -cmatch '^https://www\.gta6-creatorlab\.com/media/store/full/(?:world-leonida|vehicles)/[a-z0-9-]+\.jpg$'
-  $motel=($place.url -ceq 'https://www.gta6everything.com/images/official/gta-6-starlet-motel-trailer-2.jpg' -or $place.url -ceq 'https://gtajim.com/assets/directory/gameplay/locations/la-cascara-motel-roadside.webp')
+  $courtyard=$place.url -ceq 'https://gtajim.com/assets/directory/gameplay/locations/starlet-motel-port-gellhorn-courtyard.webp'
+  $roadside=$place.url -ceq 'https://gtajim.com/assets/directory/gameplay/locations/starlet-motel-roadside-sign.webp'
+  $motel=($courtyard -or $roadside -or $place.url -ceq 'https://www.gta6everything.com/images/official/gta-6-starlet-motel-trailer-2.jpg' -or $place.url -ceq 'https://gtajim.com/assets/directory/gameplay/locations/la-cascara-motel-roadside.webp')
   if(!$archive -and !$motel -and $place.url -cnotmatch '^https://www\.rockstargames\.com/VI/_next/static/media/[A-Za-z0-9_~.-]+\.jpg$'){throw 'Unexpected location source'}
   $full=$place.url+'?akim=1&imdensity=1&imwidth=3840'
   $small=$place.url+'?akim=1&imdensity=1&imwidth=640'
@@ -808,8 +810,22 @@ foreach($place in $places){
     if($LASTEXITCODE -ne 0 -or $probe -notmatch '^(JPEG|WEBP) (\d+) (\d+)$'){throw "Invalid motel image $($place.name)"}
     $width=[int]$Matches[2]
     $height=[int]$Matches[3]
-    if($width -lt 960 -or $height -lt 540 -or ($width -eq 3840 -and $height -eq 2160 -and $Matches[1] -ne 'JPEG')){throw 'Unexpected motel dimensions or format'}
-    & magick $file -thumbnail '640x360>' -strip -quality 90 $previewFile
+    if($width -lt 960 -or $height -lt 540 -or (!$courtyard -and !$roadside -and $width -eq 3840 -and $height -eq 2160 -and $Matches[1] -ne 'JPEG')){throw 'Unexpected motel dimensions or format'}
+    if($courtyard -or $roadside){
+      # Frame the reception on the right or remove the sign's letterboxing.
+      $fraction=if($courtyard){0.54}else{0.875}
+      $units=[int][Math]::Floor([Math]::Min($width/16,$height/9)*$fraction)
+      $cropWidth=16*$units
+      $cropHeight=9*$units
+      $left=if($courtyard){$width-$cropWidth}else{[int][Math]::Floor(($width-$cropWidth)/2)}
+      $top=if($courtyard){0}else{[int][Math]::Floor(($height-$cropHeight)/2)}
+      $geometry='{0}x{1}+{2}+{3}' -f $cropWidth,$cropHeight,$left,$top
+      & magick $file -crop $geometry +repage -thumbnail '1280x720>' -strip -quality 92 $previewFile
+      $width=$cropWidth
+      $height=$cropHeight
+    }else{
+      & magick $file -thumbnail '640x360>' -strip -quality 90 $previewFile
+    }
     if($LASTEXITCODE -ne 0){throw 'Motel preview failed'}
     $small='data:image/jpeg;base64,'+[Convert]::ToBase64String([IO.File]::ReadAllBytes($previewFile))
   }elseif($archive){
@@ -843,7 +859,7 @@ foreach($place in $places){
   $placeHashes[$digest]=$true
   if($highwayCrop){$width=$cropWidth;$height=$cropHeight}
   if($width -eq 3840 -and $height -eq 2160){$nativePlaces++}
-  $manifest+=@{id=$place.id;highwayCrop=$highwayCrop;name=$place.name;game='GTA VI';thumb=$small;url=$full;sha256=$digest;width=$width;height=$height}
+  $manifest+=@{id=$place.id;highwayCrop=$highwayCrop;courtyardCrop=$courtyard;signCrop=$roadside;name=$place.name;game='GTA VI';thumb=$small;url=$full;sha256=$digest;width=$width;height=$height}
 }
 Write-Host "GTA VI verified: $($places.Count) location views, $nativePlaces native 4K"
 # Rename the exact previously released images, not whatever happens to occupy
