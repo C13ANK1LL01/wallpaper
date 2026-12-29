@@ -291,7 +291,7 @@
   },
   {
     "id": -906000059,
-    "name": "Vice City 27",
+    "name": "Vice City — Canal Neighborhood and Drawbridge at Night",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_27.0d2e~w_r93hmh.jpg"
   },
   {
@@ -346,7 +346,7 @@
   },
   {
     "id": -906000070,
-    "name": "Grassrivers — Sunrise RV Park",
+    "name": "Grassrivers — Waterside House and Seaplane Dock",
     "url": "https://www.rockstargames.com/VI/_next/static/media/Grassrivers_05.0.dx9~67tljry.jpg"
   },
   {
@@ -769,5 +769,22 @@
     "name": "Vice City — Airport Highway — Exit 3 to Southside and Peacock Bay",
     "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/airliner-over-the-highway-5f269d.jpg",
     "sourceHeight": 1728
+  },
+  {
+    "id": -906000150,
+    "name": "Vice City — Palm-Shaded Apartment Street",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/approaching-an-intersection-284049.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000151,
+    "name": "Vice City — Bayside Neighborhood — Waterfront Crosswalk",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/vehicles/brown-van-at-an-intersection-by-a-tree-lined-waterfront-cf50c0.jpg",
+    "highwayCrop": true
+  },
+  {
+    "id": -906000152,
+    "name": "Vice City — Residential Blocks from a Rooftop Terrace",
+    "url": "https://www.gta6-creatorlab.com/media/store/full/world-leonida/rooftop-terrace-with-skyline-91b71e.jpg"
   }
 ]
