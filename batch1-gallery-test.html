@@ -67,6 +67,12 @@ async function download(item){downloadCalls++}
     if(data[id]?.name!==name)throw Error('Renamed wallpaper identity mismatch '+id);
   }
   const expected={
+    "BioShock Remastered":409710,
+    "BioShock 2 Remastered":409720,
+    "BioShock Infinite":8870,
+    "BioShock 2: Minerva's Den":525720,
+    "BioShock Infinite: Burial at Sea - Episode One":214931,
+    "BioShock Infinite: Burial at Sea - Episode Two":214932,
     "Square One":9000030,
     "Assassin's Creed Liberation HD":260210,
     "Assassin's Creed III Remastered":911400,
@@ -484,6 +490,36 @@ async function download(item){downloadCalls++}
     2661300:10
   };
   const extraResolution={
+    "-40972002":"3840 × 2160",
+    "-40972004":"3840 × 2160",
+    "-40972003":"3840 × 2160",
+    "-40972001":"3840 × 2160",
+    "-40972005":"3840 × 2160",
+    "-52572004":"1920 × 1080",
+    "-52572003":"1920 × 1080",
+    "-52572001":"1920 × 1080",
+    "-52572005":"1280 × 720",
+    "-52572002":"1920 × 1080",
+    "-887001":"1920 × 1080",
+    "-887005":"1920 × 1080",
+    "-887002":"1920 × 1080",
+    "-887004":"1920 × 1080",
+    "-887003":"1920 × 1080",
+    "-21493103":"1920 × 1080",
+    "-21493104":"1920 × 1080",
+    "-21493105":"1920 × 1080",
+    "-21493102":"1920 × 1080",
+    "-21493101":"1920 × 1080",
+    "-21493205":"1920 × 1080",
+    "-21493202":"1920 × 1080",
+    "-21493204":"1920 × 1080",
+    "-21493201":"1920 × 1080",
+    "-21493203":"1920 × 1080",
+    "-40971005":"3840 × 2160",
+    "-40971002":"3840 × 2160",
+    "-40971004":"3840 × 2160",
+    "-40971001":"3840 × 2160",
+    "-40971003":"3840 × 2160",
     "-900003184":"1672 × 941",
     "-900003185":"1672 × 941",
     "-900003186":"1672 × 941",
@@ -1908,6 +1944,7 @@ async function download(item){downloadCalls++}
   filter('');
   // Verify aggregation for all existing multi-game families against the manifest.
   const families=[
+    ["BioShock",["BioShock Remastered", "BioShock 2 Remastered", "BioShock Infinite", "BioShock 2: Minerva's Den", "BioShock Infinite: Burial at Sea - Episode One", "BioShock Infinite: Burial at Sea - Episode Two"]],
     ["Grounded — All games",["Grounded","Grounded 2"]],
     ["The Outer Worlds",["The Outer Worlds: Spacer's Choice Edition","The Outer Worlds 2"]],
     ["Mortal Kombat",["Mortal Kombat 1","Mortal Kombat 11"]],
@@ -1945,6 +1982,7 @@ async function download(item){downloadCalls++}
     matchFamily(key,item=>titles.includes(item.group));
     openFamily(key,titles);
   }
+  verify(data.filter(groups.BioShock).length===30,'BioShock folder must contain 30 wallpapers');
   verify(data.filter(groups['Saints Row']).length===61,'Saints Row folder must contain 61 wallpapers');
   verify(data.filter(groups['The Forest — All games']).length===19,'Forest collection count changed');
   verify(data.filter(groups.Forza).length===27,'Forza collection count changed');
@@ -2391,7 +2429,7 @@ async function download(item){downloadCalls++}
       verify(item.batchOne&&item.thumb.startsWith('https://')&&item.url.startsWith('https://'),'Missing wallpaper URLs');
       preview(item);
       verify(document.querySelector('#detail img').src===item.url,'Full preview is not wired');
-      const nativeSquareOne=game==='Square One'&&item.native4k;
+      const nativeSquareOne=['Square One','BioShock Remastered','BioShock 2 Remastered'].includes(game)&&item.native4k;
       verify(document.querySelector('#detail p').textContent.includes(nativeSquareOne?'Direct 4K JPG download':'Enhanced 4K'),'Missing 4K description');
       if(game==='Minions')verify(document.querySelector('#detail p').textContent.includes('Official movie image'),'Incorrect movie source label');
       if(game==='Square One'){

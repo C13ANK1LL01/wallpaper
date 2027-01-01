@@ -79,7 +79,7 @@ preview=item=>{
   if(!detail)return;
   const photo=detail.querySelector('img'),description=detail.querySelector('p'),button=detail.querySelector('button[data-dl]');
   if(photo){photo.src=item.url;photo.alt=item.name+' · '+item.group;}
-  const nativeSquareOne=(item.group==='Square One'||item.group==='GTA VI')&&item.native4k;
+  const nativeSquareOne=(['Square One','GTA VI','BioShock Remastered','BioShock 2 Remastered'].includes(item.group))&&item.native4k;
   if(description)description.textContent=item.path+(nativeSquareOne?' · Direct 4K JPG download':' · Enhanced 4K export available');
   if(button)button.textContent=nativeSquareOne?'Download native 4K JPG':'Download enhanced 4K JPG';
 };
@@ -124,6 +124,7 @@ if(original && [...original.querySelectorAll('button')].some(b=>b.textContent.tr
  const originalFilters=new Map(Object.entries(groups).filter(([name,match])=>
    typeof match==='function'&&!['Explore','Saved',...utilities].includes(name)));
  const seriesRules=[
+   ['BioShock',/^BioShock(?:[:\s]|$)/i],
    ['State of Decay',/^State of Decay(?:[:\s]|$)/i],
    ['Grounded',/^Grounded(?:[:\s]|$)/i],
    ['The Outer Worlds',/^The Outer Worlds(?:[:\s]|$)/i],
@@ -558,6 +559,6 @@ preview=item=>{
   const detail=document.getElementById('detail');
   if(!detail||!window.chrome?.webview)return;
   const btn=detail.querySelector('button[data-dl]');
-  if(btn)btn.textContent=(item.group==='Square One'||item.group==='GTA VI')&&item.native4k?'Download native 4K':'Download enhanced 4K';
+  if(btn)btn.textContent=(['Square One','GTA VI','BioShock Remastered','BioShock 2 Remastered'].includes(item.group))&&item.native4k?'Download native 4K':'Download enhanced 4K';
 };
 })();
