@@ -72,7 +72,7 @@ partial class Gallery {
     try{shot=BatchOne().SingleOrDefault(x=>x.id==id);}
     catch(Exception ex){MessageBox.Show(this,ex.Message,"Afterdark Wallpapers");return;}
     if(shot==null)return;
-    bool nativeSquareOne=shot.game=="Square One"&&shot.width==Wallpaper4k.Width&&shot.height==Wallpaper4k.Height;
+    bool nativeSquareOne=(shot.game=="Square One"||shot.game=="BioShock Remastered"||shot.game=="BioShock 2 Remastered")&&shot.width==Wallpaper4k.Width&&shot.height==Wallpaper4k.Height;
     string name=String.Concat(shot.game.Where(c=>!Path.GetInvalidFileNameChars().Contains(c)))+" - "+
       String.Concat(shot.name.Where(c=>!Path.GetInvalidFileNameChars().Contains(c)))+
       (nativeSquareOne?" - native 4K.jpg":" - enhanced 4K.jpg");

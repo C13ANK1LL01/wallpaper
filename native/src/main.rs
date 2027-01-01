@@ -98,6 +98,11 @@ fn jpeg(im: &image::DynamicImage) -> Result<Vec<u8>> {
     }
     Ok(out)
 }
+// Preserve original JPEG bytes for the known native 4K collections.
+fn direct_4k(row: &V) -> bool {
+    matches!(row["game"].as_str(), Some("Square One" | "GTA VI" | "BioShock Remastered" | "BioShock 2 Remastered"))
+        && row["width"] == 3840 && row["height"] == 2160
+}
 fn render(b: &[u8], native: bool) -> Result<Vec<u8>> {
     let im = decode(b)?;
     if native {
@@ -180,7 +185,7 @@ fn export(m: &str, root: &Path, catalog: &V, atomic: &V, desktop_dir: Option<&Pa
                 )
                 .context("Unknown screenshot")?
         };
-        let native = (row["game"] == "Square One" || row["game"] == "GTA VI") && row["width"] == 3840 && row["height"] == 2160;
+        let native = direct_4k(row);
         let title = clean(&format!(
             "{} - {}",
             row["game"].as_str().unwrap_or("Atomic Heart"),
@@ -688,6 +693,11 @@ fn local_action(m: &str, data: &Path, pics: &Path, links: &Links) -> Result<Stri
 }
 #[test]
 fn export_sizes() -> Result<()> {
+    for game in ["BioShock Remastered", "BioShock 2 Remastered"] {
+        ensure!(direct_4k(&serde_json::json!({"game":game,"width":3840,"height":2160})));
+        ensure!(!direct_4k(&serde_json::json!({"game":game,"width":1920,"height":1080})));
+    }
+    ensure!(!direct_4k(&serde_json::json!({"game":"BioShock Infinite","width":1920,"height":1080})));
     let b = jpeg(&image::DynamicImage::new_rgb8(640, 360))?;
     ensure!(render(&b, true).is_err());
     let out = render(&b, false)?;
